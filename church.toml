@@ -11,11 +11,11 @@ schema = 1
 
 [church]
 # Required. The church's name, as shown on the site.
-name = "Grace Community Church"
+name = "Providence Fellowship"
 # Town shown in the footer and given to Whisper as a hint. Leave empty to leave it out.
-location = "Springfield, Ohio"
+location = "Harvest, Alabama"
 # The church's own website, linked from the footer.
-url = "https://example.org"
+url = "https://providencefellowship.org"
 # Required. Time zone used to date each sermon (a name from the tz database).
 timezone = "America/Chicago"
 
@@ -29,17 +29,17 @@ run_by = "actions"
 
 [site]
 # Required. Site name, used in page titles and link previews.
-title = "Grace Community Church Sermons"
+title = "Providence Fellowship Sermons"
 # Required. Public address of the site, with no trailing slash. Used in link previews.
-url = "https://sermons.example.org"
+url = "https://providence-fellowship.github.io/sermons-next"
 
 # Show "Created with the Sermon Indexer tool from solafide.dev" in the footer.
-credit = true
+credit = false
 
 [branding]
 # The name in the header: a bold part, then a plain part. Either can be empty.
-wordmark_bold = "Grace"
-wordmark_plain = "Community Church"
+wordmark_bold = "Providence"
+wordmark_plain = "Fellowship"
 # Folder (relative to this file) whose files replace or add to the built-in ones in the
 # built site, such as favicon.svg, favicon.ico, apple-touch-icon.png and share.png.
 # Leave empty for none.
@@ -55,7 +55,7 @@ logo = "mark.svg"
 theme = "classic"
 # A stylesheet of your own in the assets folder, loaded after the built-in one, for
 # anything the settings here don't cover. Leave empty for none.
-stylesheet = ""
+stylesheet = "custom.css"
 # A folder (relative to this file) of page templates of your own, such as
 # "branding/templates". A file there with the same name as one in
 # tools/sermon-index/sermons/templates/ replaces it. Leave empty for none. Templates you
@@ -103,11 +103,11 @@ body = '"Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif'
 # Required. Where sermons come from: "rss" (a podcast feed) or "youtube" (a playlist).
 type = "rss"
 # Required for rss. The podcast feed address.
-feed_url = "https://example.org/podcast/feed.xml"
+feed_url = "https://anchor.fm/s/74aab30/podcast/rss"
 # Where people can listen to the podcast. Shown as "Listen on <label>" in the footer and
 # "Open on <label>" next to each sermon's player. Leave the URL empty to hide the footer link.
 listen_label = "Spotify"
-listen_url = "https://open.spotify.com/show/your-show-id"
+listen_url = "https://open.spotify.com/show/4oSofM43XAo7ybS8xSE9Eh"
 # Speaker for sermons whose own details don't name one, for a church with one regular
 # preacher. Applies to every such sermon, old and new. Leave empty for none.
 speaker = ""

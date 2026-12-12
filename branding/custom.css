@@ -1,0 +1,9 @@
+/* Keeps a few details exactly as they were on this site before it moved to the shared
+   tool, where they now follow the theme's colours. Delete a rule to take the tool's look.
+   Screen only, so the printed page keeps its plain black-on-white layout. */
+@media screen {
+  #q { border: 0; }
+  select { border-color: #34373c; background: #17181b; color: #e6e8eb; }
+  .band .pill { background: #ffffff1a; color: #fff; }
+  .band .pill:hover { background: #ffffff33; }
+}
