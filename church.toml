@@ -32,7 +32,7 @@ run_by = "actions"
 # Required. Site name, used in page titles and link previews.
 title = "Providence Fellowship Sermons"
 # Required. Public address of the site, with no trailing slash. Used in link previews.
-url = "https://providence-fellowship.github.io/sermons-next"
+url = "https://sermons.providencefellowship.org"
 
 # Show "Created with the Sermon Indexer tool from solafide.dev" in the footer.
 credit = false
