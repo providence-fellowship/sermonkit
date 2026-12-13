@@ -121,13 +121,13 @@ Done before posting, from the trimmed audio.
 
 ## 8. The sermon website
 
-- Write the record, transcript and summary in `data/` (`docs/data-format.md`). The
-  record's `guid` is the episode's guid from the church's podcast feed, once Spotify has
-  published it. `published_to` holds the three links; `source_file` the recording's
-  name.
-- Put the sermon's `youtube_id` in `data/overrides.json` as well. `sync` drops it from
-  the record otherwise (this happened twice on 2026-12-13).
-- `uv run python -m sermons.check`, then push. Open the page and play it.
+Follow step 6 of `docs/publishing.md`: wait for the episode to appear in the podcast
+feed, run `sync` so it makes the record, then add `source_file` and `published_to` to
+that record, put the `youtube_id` in `data/overrides.json`, add the transcript and
+summary, run `check`, and push. Open the page and play it.
+
+On 2026-12-13 the record was written by hand first, with the feed's guid copied in, and
+`sync` then dropped its `youtube_id` twice. The order above avoids that.
 
 ## Not settled
 
