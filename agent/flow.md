@@ -105,9 +105,11 @@ Done before posting, from the trimmed audio.
 
 ## 5. YouTube
 
-- Channel: Providence Fellowship, https://www.youtube.com/@ProvidenceFellowship. On
-  2026-12-13 the browser was signed in as the owner's own Google account, so the first
-  step was switching to the church's channel.
+- Channel: Providence Fellowship, https://www.youtube.com/@ProvidenceFellowship. The
+  browser is signed in as the church account, but that account also has a "No channel"
+  identity, and YouTube may open on it and offer to create a channel. Never create one.
+  Switch account to the @ProvidenceFellowship channel identity first, then open
+  YouTube Studio. Verified 2026-12-13: upload flow reachable, nothing uploaded.
 - Title: "Title - Passage" ("The Blessing of Peace - Numbers 6:22-27"). Description with
   chapters. Not made for kids. Add to the Sermons playlist. Public.
 - The subtitles button is greyed out during upload. Publish, then add the `.srt` from the
@@ -118,8 +120,9 @@ Done before posting, from the trimmed audio.
 ## 6. Spotify
 
 - Show: Providence Fellowship, in Spotify for Creators.
-- Sign-in is the church's own account, by a one-time code sent to the church mailbox. On
-  2026-12-13 the owner read the code out. Signing in with the owner's personal Google
+- Sign-in is the church's own account, by a one-time code sent to the church mailbox.
+  The browser may not stay signed in between weeks, so expect the code step each run
+  and read the code from the church mailbox. Signing in with a personal Google
   account does not work; it is not linked to the show.
 - Upload the video file.
 - Title: the sermon title alone. Episode type Full. Season and episode numbers blank.
@@ -130,9 +133,10 @@ Done before posting, from the trimmed audio.
 ## 7. Facebook
 
 - Page: https://www.facebook.com/ProvidenceFellowshipMadison/
-- On 2026-12-13 sign-in was the owner's personal account, then switching into the Page.
-  It asked the owner to approve on their own phone and to pass a passkey check
-  themselves. Expect that on any new machine.
+- Post through the Meta Business connector as a Page Reel (one video file, caption
+  exact), not the browser: switching into the Page in the browser errored on
+  2026-12-13. The connected account needs full control of the Page in Meta Business
+  settings, and each Page post asks the owner for approval in the app.
 - Post the video from the Page. Facebook makes it a Reel, which the owner is content
   with. The caption is the Facebook post text exactly. Public.
 
