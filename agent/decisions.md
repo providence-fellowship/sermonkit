@@ -37,3 +37,41 @@ Decided by: the owner.
 Why: the church moved to Sermon Kit's current layout.
 What changes: https://sermons.providencefellowship.org is served from this repository,
 which was renamed `sermonkit`. The older repository no longer serves it.
+
+## 2026-12-13: Sermons are handed over through the upload form
+
+Decided by: the owner.
+Why: the details and the recording arrive together, in one place, and only the church
+account can open the form.
+What changes: the owner submits the private Sermon Upload form each week (anchor verse,
+preacher, sermon title, audio upload) instead of sending a message and uploading to a
+Drive folder. See "What is handed over" in `agent/flow.md`.
+
+## 2026-12-13: Proposals and approvals happen by email
+
+Decided by: the owner.
+Why: the owner does not keep the agent's chat open or its app signed in, but does keep
+the church mailbox signed in on their phone, so email is the channel that will
+actually be seen.
+What changes: each week the agent prepares everything as `agent/flow.md` describes,
+then emails the owner the details and waits for their go-ahead in that thread before
+posting. Follow-up, corrections and changes to the flow are settled by email and
+written back into `agent/`. This stays until the owner says they are confident enough
+to drop the weekly go-ahead.
+
+## 2026-12-13: Church accounts are used for posting
+
+Decided by: the owner.
+Why: personal accounts ask their owner to approve each new sign-in, and the work
+should belong to the church when people change.
+What changes: the church's own accounts are ready and are what the agent posts with
+(the upload form and folder, the church mailbox for sign-in codes, the YouTube
+channel, Spotify for Creators, and the Facebook Page), replacing the personal
+accounts used on the first run.
+
+## 2026-12-13: The agent runs the weekly work and writes the summaries
+
+Decided by: the owner.
+Why: an agent now does this work, and there is no Gemini key on the repository.
+What changes: `church.toml` sets `[weekly] run_by = "agent"` and
+`[inference] provider = "agent"`, replacing `"actions"` and `"gemini"`.

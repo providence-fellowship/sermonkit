@@ -26,7 +26,7 @@ timezone = "America/Chicago"
 #              podcast feed. See docs/weekly.md.
 #   "agent"    An AI agent, or a person, does the work and pushes the results. GitHub only
 #              rebuilds the site when something is pushed. See docs/ai-agents.md.
-run_by = "actions"
+run_by = "agent"
 
 [site]
 # Required. Site name, used in page titles and link previews.
@@ -157,7 +157,7 @@ hint = ""
 [inference]
 # Default language model for every task: "gemini" (free tier, needs GEMINI_API_KEY), or
 # "agent" (an AI agent answers prompt files; see docs/ai-agents.md).
-provider = "gemini"
+provider = "agent"
 model = "gemini-4-hydrogen"
 
 # A task can use its own provider and model. The only task today is "summarize".

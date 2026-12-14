@@ -25,20 +25,33 @@ https://sermons.providencefellowship.org.
 - Stage each place and stop before the final Publish or Post button for the owner's yes,
   unless they waive it that week.
 - Never post or send anything without the owner's approval.
+- Proposals and approvals happen by email, not in a chat window. The owner does not
+  keep the agent's chat open, but does keep the church mailbox signed in on their
+  phone. Each week the agent prepares everything the way this flow describes, then
+  emails the owner the details and waits for their go-ahead in that email thread.
+  Questions, corrections and changes to this flow are also settled in that thread,
+  and the agent writes what was agreed into this file and `agent/decisions.md`.
+  This stays until the owner says they are confident enough to drop the weekly
+  go-ahead. If no reply comes, nothing is posted; send one reminder the next
+  morning, and note in the run's log that it is waiting.
 - Audio is levelled to -16 LUFS. The video is one still slide (title, passage, speaker)
   in the church's style.
 
 ## 1. What is handed over
 
-- The owner sends the speaker, the passage and the title, for example
-  "Chad Cronin / Numbers 6:22-27 / The Blessing of Peace".
-- The owner uploads the raw recording to the upload folder in Google Drive. It is a WAV,
-  about 280 MB for 33 minutes.
-- The Drive connector the first agent had would not download a file that large (limits
-  of 50 and 100 MB). What worked: the owner shares that one file by link, and it is
-  fetched with `curl`. A shared folder the agent's own account can read would be better.
-- Under discussion, not set up: a form that collects the three details and the recording
-  together.
+- The owner submits the private Sermon Upload form, which only the church account can
+  open. It collects the anchor verse, the preacher (a choice of the regular preachers,
+  or another name written in), the sermon title, and the raw recording as an audio
+  upload. The recording lands in the form's upload folder in Google Drive.
+- The recording is a WAV, about 280 MB for 33 minutes. The agent reads the form's
+  responses and fetches the recording from Drive on its own machine.
+- A script on the form emails the agent's mailbox on each submission, so the agent
+  starts without waiting to be asked. An hourly check on Sundays and Mondays is the
+  backstop until that trigger has proven itself.
+- Either way works: the owner may instead email the agent the anchor verse, preacher
+  and sermon title with the recording attached. A large attachment sent from Gmail
+  arrives as a Drive link, which the agent downloads.
+- Decided 2026-12-13, replacing the earlier Drive-folder-and-message handover.
 
 ## 2. Trim
 
@@ -54,13 +67,16 @@ Tools: `agent/tools/sermon-slide/` (read its README first: the logo, backgrounds
 fonts are not in the repository yet).
 
 - Make the slide with `make_slide.py`. The default layout, "bands", matches the church's
-  recent videos. 2026-12-13 used a navy and gold background. Show the owner the slide
-  before rendering the video.
-- Make the video with `make_video.sh`. It levels the audio and prints the measured
-  loudness (2026-12-13: -16.3 LUFS).
+  recent videos. 2026-12-13 used a navy and gold background.
+- For now, render a few slide options and attach them to the weekly proposal email,
+  together with what was done to the audio (whether it was trimmed, where, and why)
+  and the rest of the proposal (summaries, post wording). The owner replies saying
+  which slide to use. After a few weeks the design language should be agreed, and
+  this back-and-forth can stop; record the agreed design here when it settles.
+- Make the video with `make_video.sh` from the chosen slide. It levels the audio and
+  prints the measured loudness (2026-12-13: -16.3 LUFS).
 - One file is used for all three places. See the tools' README for why it is 30 frames a
   second with a keyframe every 10 seconds.
-- Give the owner the finished video to check before posting.
 
 ## 4. Transcript and wording
 
@@ -74,7 +90,8 @@ Done before posting, from the trimmed audio.
 - Write `transcript.srt` for YouTube's subtitles.
 - **YouTube description:** a short summary, a "Scripture:" line and a "Preacher:" line,
   chapter times (check them against the transcript), then the church's name and
-  https://www.providencefellowship.org.
+  https://www.providencefellowship.org. Keep the chapters going: the owner likes them
+  on the latest published video.
 - **Spotify description:** one line, "Speaker - Passage" ("Chad Cronin - Numbers
   6:22-27"), a blank line, then the longer description.
 - **Facebook post.** The owner rejected two drafts before this was right:
@@ -126,18 +143,21 @@ feed, run `sync` so it makes the record, then add `source_file` and `published_t
 that record, put the `youtube_id` in `data/overrides.json`, add the transcript and
 summary, run `check`, and push. Open the page and play it.
 
+The summary paragraph's style is the church's choice (see `church.toml`); everything
+else the website needs from a sermon record is a hard line in the tool itself. Follow
+the tool and its guides for those, and do not ask the owner about them, so tool
+updates are actually used.
+
 On 2026-12-13 the record was written by hand first, with the feed's guid copied in, and
 `sync` then dropped its `youtube_id` twice. The order above avoids that.
 
+## 9. Finish
+
+- Write the run's log in `agent/log/`, and record the links where the sermon was posted.
+- Move the original recording to a done folder. Keep it there for now, until the owner
+  is comfortable the flow is very reliable; do not delete it.
+
 ## Not settled
 
-- **Accounts that belong to the church.** On 2026-12-13 the Drive folder, the YouTube
-  sign-in and the Facebook sign-in were the owner's personal accounts. The plan is an
-  account for the agent with: access to the upload folder; access to the church mailbox,
-  for Spotify's codes; the manager role on the YouTube channel; admin on the Facebook
-  Page.
-- **`church.toml` still says `[weekly] run_by = "actions"` and `[inference] provider =
-  "gemini"`,** from before an agent did this work. GitHub therefore runs `sync` on every
-  push. There is no Gemini key on the repository. Ask the owner before changing either.
 - **Which player the sermon page shows.** The owner prefers the podcast audio first, with
   a switch to the video. The kit cannot do that yet.
