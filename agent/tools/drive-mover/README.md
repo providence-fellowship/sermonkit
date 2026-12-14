@@ -35,8 +35,8 @@ A small Apps Script web endpoint in the church account does the move.
   cannot read, share, delete, or move files from anywhere else.
 - It is deployed as a web app executing as the church account, reachable by
   anyone who has the deployment address. That address is therefore treated
-  as a secret: it is stored in the agent's secure vault, never in this
-  repository, never in chat, and never in logs.
+  as a secret: the agent stores it itself in a private file on its own
+  machine, never in this repository, never in chat, and never in logs.
 - The agent calls it once per sermon, after posting is complete and the run
   log is written. A failed call leaves the original in the upload folder,
   which blocks nothing; retry on the next run and note it in the log.
@@ -49,8 +49,9 @@ A small Apps Script web endpoint in the church account does the move.
    them from the Drive folder URLs in the church account).
 3. Deploy as a web app: execute as the church account, access for anyone.
    Authorize the Drive permission Google asks for.
-4. Save the deployment address in the agent's secure vault as the drive
-   mover credential. Do not paste it in chat or commit it.
+4. The agent reads the deployment address off the deployment page and
+   stores it itself in a private file on its own machine. Do not ask the
+   owner to copy or paste it, and never commit it.
 5. Test with a dummy file in the upload folder. Confirm it lands in done
    and that a file outside the upload folder is refused.
 
@@ -60,15 +61,17 @@ A small Apps Script web endpoint in the church account does the move.
   connector. If a recording ever exceeds what the connector can download,
   revisit rclone then; the hurdles log has the details.
 - If the deployment address ever leaks, redeploy the web app to get a new
-  address and update the vault. The old address stops working.
+  address and update the agent's private file. The old address stops
+  working.
 
 ## Verified
 
 - Deployed and authorized 2026-12-13 evening from the script project bound
   to the upload form. The owner approved the Google phone prompt.
-- The deployment id is stored by the agent in a private local file on the
-  agent machine, at the owner instruction, because copy does not work from
-  the agent browser. An earlier vault attempt failed twice with a wrong id.
+- An earlier attempt that asked the owner to paste the deployment id into
+  a secure-entry form failed twice with a wrong id, because copy does not
+  work from the agent's browser. The agent then read the id off the page
+  and stored it itself, as above.
 - Test 2026-12-13 19:34 CST: a dummy file in the upload folder moved to the
   done folder in 11 seconds, no approval card, confirmed by reading its
   parent folder afterwards. The dummy was then trashed.

@@ -4,11 +4,13 @@ Written by the church's first publishing agent (Grok's bot) on 2026-12-13. They 
 single-slide sermon video: a 1920 by 1080 slide (speaker, title, passage) over audio
 levelled to -16 LUFS.
 
-**Not complete in this folder.** The scripts are here. The logo images, the slide
-backgrounds and the fonts they need were on that agent's machine and have not been
-copied in. Before using them, ask the person who hands over recordings for the church's
-logo and a clean background image, put them in `assets/` beside the scripts, and render
-a test slide for them to approve.
+**Assets are rebuilt, not committed.** The logo images, backgrounds and fonts are
+binary files and stay out of the repository. On a new machine run
+`python3 rebuild_assets.py` beside the scripts: it redraws the logo from
+`branding/mark.svg`, the wordmark from the church name in `church.toml`, the four
+gradient backgrounds, and copies Liberation Sans as the Selawik stand-in font.
+Verified 2026-12-13: rebuilt from scratch and the test slide matched the one in
+use.
 
 ## 1. Make the slide
 

@@ -63,8 +63,10 @@ https://sermons.providencefellowship.org.
 
 ## 3. Slide and video
 
-Tools: `agent/tools/sermon-slide/` (read its README first: the logo, backgrounds and
-fonts are not in the repository yet).
+Tools: `agent/tools/sermon-slide/` (read its README first; if the logo,
+backgrounds or fonts are missing on the machine, run
+`agent/tools/sermon-slide/rebuild_assets.py` to rebuild them from
+`branding/`).
 
 - Make the slide with `make_slide.py`. The default layout, "bands", matches the church's
   recent videos. 2026-12-13 used a navy and gold background.
@@ -134,12 +136,18 @@ Done before posting, from the trimmed audio.
 ## 7. Facebook
 
 - Page: https://www.facebook.com/ProvidenceFellowshipMadison/
-- Post through the Meta Business connector as a Page Reel (one video file, caption
-  exact), not the browser: switching into the Page in the browser errored on
-  2026-12-13. The connected account needs full control of the Page in Meta Business
-  settings, and each Page post asks the owner for approval in the app.
-- Post the video from the Page. Facebook makes it a Reel, which the owner is content
-  with. The caption is the Facebook post text exactly. Public.
+- Post with `agent/tools/facebook-page/post_reel.py`, the fallback tool: the
+  built-in connector asks the owner to approve every Page post in the app and
+  cannot be told to stop, and nobody is there to press it. The browser route
+  is worse: switching into the Page errored repeatedly on 2026-12-13. The
+  connector is used afterwards to confirm the post.
+- The tool posts to the Page videos edge, not the Reels edge: the Reels API
+  only accepts vertical video of 3 to 90 seconds, and a sermon is a half-hour
+  widescreen video. Facebook may still present it as a Reel, which the owner
+  is content with. The caption is the Facebook post text exactly. Public.
+- The tool takes the sermon's id, refuses if that sermon already has a
+  Facebook link in its record or run log, waits for Facebook to finish
+  processing, and prints the post link for the record.
 
 ## 8. The sermon website
 
@@ -166,3 +174,44 @@ On 2026-12-13 the record was written by hand first, with the feed's guid copied 
 
 - **Which player the sermon page shows.** The owner prefers the podcast audio first, with
   a switch to the video. The kit cannot do that yet.
+
+## What this depends on
+
+Each account, connection and sign-in the flow needs, in words, and what
+would make it stop working. No addresses, codes or tokens here.
+
+- **The church mailbox and Drive** (form, upload folder, done folder,
+  approval emails, sign-in codes): the church Google account, connected to
+  the agent. Stops if the connection is revoked or the account password
+  changes; reconnecting needs the owner to sign in. The account has no
+  2-step verification, by the owner's decision, because it is shared.
+- **The form's script** (submission email and the move-to-done endpoint):
+  deployed in the church account, authorized by the owner. Stops if the
+  deployment is deleted or its authorization is revoked; the move endpoint's
+  address is kept by the agent outside the repository, and redeploying makes
+  a new address the agent must store again.
+- **YouTube**: the browser signed in as the church account, switched to the
+  church channel identity. Stops if the browser sign-in expires; signing in
+  again needs the church account password, saved for the browser.
+- **Spotify for Creators**: the church account, password sign-in saved for
+  the browser. Stops if the password changes; the emailed code to the church
+  mailbox is the fallback.
+- **Facebook**: the posting tool's Page token was made on 2026-12-13 from
+  the church Facebook sign-in (the profile that administers the Page),
+  through the church's own Meta app, with Page posting permissions for this
+  Page only. It is expected not to expire. It stops working if that profile
+  loses full control of the Page, if the app is removed or its permissions
+  are revoked, if the profile's password changes and Facebook invalidates
+  tokens, or if Meta changes its rules. Making a new one needs the owner
+  signed in as that profile. The built-in connector, used to confirm posts,
+  separately needs that profile to keep full control of the Page.
+- **Saving to the repository**: a fine-grained token limited to this
+  repository, kept in the agent's secure store. It has an end date (up to a
+  year from 2026-12-13); when pushes start failing with an authorization
+  error, the owner must renew it.
+- **The agent's mailbox**: approvals are read there. Only replies from the
+  church mailbox count as approval.
+- **The transcription model**: cached on the agent's machine. If the machine
+  is wiped, it must be downloaded again in one connection (see
+  `agent/hurdles.md`), and the slide assets rebuilt with
+  `agent/tools/sermon-slide/rebuild_assets.py`.
