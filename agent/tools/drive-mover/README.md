@@ -61,3 +61,14 @@ A small Apps Script web endpoint in the church account does the move.
   revisit rclone then; the hurdles log has the details.
 - If the deployment address ever leaks, redeploy the web app to get a new
   address and update the vault. The old address stops working.
+
+## Verified
+
+- Deployed and authorized 2026-12-13 evening from the script project bound
+  to the upload form. The owner approved the Google phone prompt.
+- The deployment id is stored by the agent in a private local file on the
+  agent machine, at the owner instruction, because copy does not work from
+  the agent browser. An earlier vault attempt failed twice with a wrong id.
+- Test 2026-12-13 19:34 CST: a dummy file in the upload folder moved to the
+  done folder in 11 seconds, no approval card, confirmed by reading its
+  parent folder afterwards. The dummy was then trashed.
