@@ -87,3 +87,12 @@ step, the agent builds a small scoped tool around it instead (as already done
 for repository pushes). Known card sources to tool around: moving the
 original recording in Drive, and posting to the Facebook Page. Every such
 hurdle and its tool are recorded in the hurdles log.
+
+## 2026-12-13: Push every file change to the repository
+
+Decided by: the owner.
+Why: work that only exists on the agent machine is lost work; the repository
+is the record future agents and the church rely on.
+What changes: every change to a repository file is committed and pushed as
+soon as it is made, after the sermon check reports 0 errors. Binary assets
+that the push helper cannot carry stay local and are documented as such.
