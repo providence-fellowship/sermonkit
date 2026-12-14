@@ -36,7 +36,10 @@ A small Apps Script web endpoint in the church account does the move.
 - It is deployed as a web app executing as the church account, reachable by
   anyone who has the deployment address. That address is therefore treated
   as a secret: the agent stores it itself in a private file on its own
-  machine, never in this repository, never in chat, and never in logs.
+  machine, with a backup in a private unshared file in the church Drive
+  so a machine wipe does not lose it. Never in this repository or logs.
+  The agent's secure vault was tried and its path-segment credential
+  returned 404 repeatedly, so it is not used for this.
 - The agent calls it once per sermon, after posting is complete and the run
   log is written. A failed call leaves the original in the upload folder,
   which blocks nothing; retry on the next run and note it in the log.

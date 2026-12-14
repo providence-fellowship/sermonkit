@@ -48,8 +48,12 @@ in words. Started 2026-12-13; moved here from `agent/log/` the same day.
   the done folder and refuses anything else. Deployed and authorized
   2026-12-13; a dummy file moved in 11 seconds with no card. The deployment
   address is a secret the agent stores itself in a private file on its own
-  machine; copy does not work from the agent's browser, so never ask the
-  owner to paste it. Solved.
+  machine, with a backup in a private unshared file in the church Drive so
+  a machine wipe does not lose it; copy does not work from the agent's
+  browser, so never ask the owner to paste it. Putting it in the agent's
+  secure vault was tried three times and the path-segment credential
+  returned 404 every time, though bearer-header vault credentials work;
+  do not rely on the vault for this one. Solved.
 
 ## Email and the form
 
