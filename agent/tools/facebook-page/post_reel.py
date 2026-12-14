@@ -19,6 +19,7 @@ import argparse
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 
 GRAPH = "https://graph.facebook.com/v21.0"
@@ -35,19 +36,25 @@ def token() -> str:
 
 def graph(path: str, data: dict | None = None) -> dict:
     url = f"{GRAPH}/{path}"
+    # Token goes in the Authorization header, never the URL, so it cannot
+    # leak into logs. (Appending ?access_token= here also broke paths that
+    # already carry a query string, like the --check fields parameter.)
+    headers = {"Authorization": f"Bearer {token()}"}
     if data is None:
-        url += f"?access_token={token()}"
-        req = urllib.request.Request(url)
+        req = urllib.request.Request(url, headers=headers)
     else:
-        data = {**data, "access_token": token()}
+        headers["Content-Type"] = "application/json"
         req = urllib.request.Request(
             url,
             data=json.dumps(data).encode(),
-            headers={"Content-Type": "application/json"},
+            headers=headers,
             method="POST",
         )
-    with urllib.request.urlopen(req) as resp:
-        return json.loads(resp.read())
+    try:
+        with urllib.request.urlopen(req) as resp:
+            return json.loads(resp.read())
+    except urllib.error.HTTPError as err:
+        sys.exit(f"Graph API error {err.code}: {err.read().decode(errors='replace')}")
 
 
 def check() -> None:
@@ -63,16 +70,22 @@ def post_reel(video: str, description: str) -> None:
     with open(video, "rb") as fh:
         req = urllib.request.Request(
             upload_url,
-            data=fh.read(),
+            data=fh,
             headers={
                 "Authorization": f"OAuth {token()}",
                 "offset": "0",
                 "file_size": str(size),
+                "Content-Length": str(size),
             },
             method="POST",
         )
-        with urllib.request.urlopen(req) as resp:
-            result = json.loads(resp.read())
+        try:
+            with urllib.request.urlopen(req) as resp:
+                result = json.loads(resp.read())
+        except urllib.error.HTTPError as err:
+            sys.exit(
+                f"upload error {err.code}: {err.read().decode(errors='replace')}"
+            )
     if not result.get("success"):
         sys.exit(f"upload failed: {result}")
     finish = graph(
