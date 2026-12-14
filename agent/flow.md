@@ -120,10 +120,11 @@ Done before posting, from the trimmed audio.
 ## 6. Spotify
 
 - Show: Providence Fellowship, in Spotify for Creators.
-- Sign-in is the church's own account, by a one-time code sent to the church mailbox.
-  The browser may not stay signed in between weeks, so expect the code step each run
-  and read the code from the church mailbox. Signing in with a personal Google
-  account does not work; it is not linked to the show.
+- Sign-in is the church's own account. Use "Log in with a password": the password is
+  saved for the browser, so sign-in needs nobody. The emailed one-time code is the
+  fallback; it goes to the church mailbox. Signing in with a personal Google
+  account does not work; it is not linked to the show. Verified 2026-12-13: show
+  accessible, new-episode flow reachable, nothing created.
 - Upload the video file.
 - Title: the sermon title alone. Episode type Full. Season and episode numbers blank.
   Not explicit, not promotional. Keep the show's default art.
