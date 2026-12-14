@@ -1,18 +1,14 @@
 #!/usr/bin/env python3
-"""Post a sermon video as a Reel to the church Facebook Page via the Graph API.
+"""Post a sermon video as a Reel to the Providence Fellowship Facebook Page.
 
-Why this exists: the agent platform's built-in Facebook connector shows an
-approval card for every Page post and cannot be given a lasting allow. The
-owner's rule is zero approval cards a week (approval happens by email), so
-posting goes through this script with a never-expiring Page access token.
-The built-in connector is still used to confirm the post afterwards.
-
-The token never lives in this repository. It is read from the
-FACEBOOK_PAGE_TOKEN environment variable, which the agent's secure vault
-supplies when the script runs.
+Uses the never-expiring Page access token in the registered connection
+custom.facebook-page (surrogate exchange; the token is never read here).
+Exists because the built-in Facebook connector shows an approval card for
+every Page post; the owner's rule is zero cards a week. Confirm the post
+afterwards with the built-in connector.
 
 Usage:
-  post_reel.py --check                 # verify token reaches the Page
+  post_reel.py --check
   post_reel.py --video sermon.mp4 --description "..."
 """
 import argparse
@@ -22,70 +18,59 @@ import sys
 import urllib.error
 import urllib.request
 
+sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
+from dynamic_credentials import add_surrogate_to_request, read_json_response
+
 GRAPH = "https://graph.facebook.com/v21.0"
-# The Page's public numeric id. Not a secret; it is in every Page URL's source.
 PAGE_ID = "2171889716463928"
+HOSTS = ["graph.facebook.com", "graph-video.facebook.com", "rupload.facebook.com"]
 
 
-def token() -> str:
-    tok = os.environ.get("FACEBOOK_PAGE_TOKEN", "").strip()
-    if not tok:
-        sys.exit("FACEBOOK_PAGE_TOKEN is not set (secure vault supplies it).")
-    return tok
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        raise RuntimeError("redirect refused, verify the endpoint")
 
 
-def graph(path: str, data: dict | None = None) -> dict:
-    url = f"{GRAPH}/{path}"
-    # Token goes in the Authorization header, never the URL, so it cannot
-    # leak into logs. (Appending ?access_token= here also broke paths that
-    # already carry a query string, like the --check fields parameter.)
-    headers = {"Authorization": f"Bearer {token()}"}
-    if data is None:
-        req = urllib.request.Request(url, headers=headers)
-    else:
-        headers["Content-Type"] = "application/json"
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(data).encode(),
-            headers=headers,
-            method="POST",
-        )
+OPENER = urllib.request.build_opener(NoRedirect())
+
+
+def call(req):
+    add_surrogate_to_request(req, "custom.facebook-page", allowed_hosts=HOSTS)
     try:
-        with urllib.request.urlopen(req) as resp:
-            return json.loads(resp.read())
-    except urllib.error.HTTPError as err:
-        sys.exit(f"Graph API error {err.code}: {err.read().decode(errors='replace')}")
+        with OPENER.open(req, timeout=600) as resp:
+            return read_json_response(resp)
+    except urllib.error.HTTPError as e:
+        sys.exit(f"Graph API error {e.code}: {e.read().decode(errors='replace')}")
 
 
-def check() -> None:
-    page = graph(f"{PAGE_ID}?fields=id,name,username")
-    print(json.dumps(page))
+def graph(path, data=None):
+    if data is None:
+        return call(urllib.request.Request(f"{GRAPH}/{path}"))
+    req = urllib.request.Request(
+        f"{GRAPH}/{path}",
+        data=json.dumps(data).encode(),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    return call(req)
 
 
-def post_reel(video: str, description: str) -> None:
+def check():
+    print(json.dumps(graph(f"{PAGE_ID}?fields=id,name,username")))
+
+
+def post_reel(video, description):
     size = os.path.getsize(video)
     start = graph(f"{PAGE_ID}/video_reels", {"upload_phase": "start"})
-    video_id = start["video_id"]
-    upload_url = start["upload_url"]
+    video_id, upload_url = start["video_id"], start["upload_url"]
     with open(video, "rb") as fh:
         req = urllib.request.Request(
             upload_url,
             data=fh,
-            headers={
-                "Authorization": f"OAuth {token()}",
-                "offset": "0",
-                "file_size": str(size),
-                "Content-Length": str(size),
-            },
+            headers={"offset": "0", "file_size": str(size)},
             method="POST",
         )
-        try:
-            with urllib.request.urlopen(req) as resp:
-                result = json.loads(resp.read())
-        except urllib.error.HTTPError as err:
-            sys.exit(
-                f"upload error {err.code}: {err.read().decode(errors='replace')}"
-            )
+        result = call(req)
     if not result.get("success"):
         sys.exit(f"upload failed: {result}")
     finish = graph(
