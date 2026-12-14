@@ -75,3 +75,15 @@ Decided by: the owner.
 Why: an agent now does this work, and there is no Gemini key on the repository.
 What changes: `church.toml` sets `[weekly] run_by = "agent"` and
 `[inference] provider = "agent"`, replacing `"actions"` and `"gemini"`.
+
+## 2026-12-13: Zero approval cards a week; build tools around them
+
+Decided by: the owner.
+Why: the weekly flow is approved by email; app approval cards on top of that
+are friction the owner will not accept, and several cannot be given a lasting
+allow at all.
+What changes: where a built-in connector insists on a fresh card for a weekly
+step, the agent builds a small scoped tool around it instead (as already done
+for repository pushes). Known card sources to tool around: moving the
+original recording in Drive, and posting to the Facebook Page. Every such
+hurdle and its tool are recorded in the hurdles log.
