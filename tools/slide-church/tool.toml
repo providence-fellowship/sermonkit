@@ -1,0 +1,25 @@
+name = "slide-church"
+task = "make-a-slide"
+kind = "program"
+title = "Make the church slide"
+about = "Draws the sermon's picture in the church's bands layout (title top band, passage bottom left, speaker bottom right, logo right) over a gradient background. Renders the options named in settings; the first choice becomes the sermon's picture and the rest are left in the step folder to attach to the approval email."
+best = "This church: its recent videos use this layout. Assets are rebuilt from branding/ by rebuild_assets.py into resources/slide-church/."
+cost = "Free. Seconds."
+
+[settings.layout]
+about = "Slide layout: bands (recent videos) or stacked (older style)."
+default = "bands"
+choices = ["bands", "stacked"]
+
+[settings.options]
+about = "Backgrounds to render as options, first choice first: navy, green, autumn, teal, or a path to a clean background image. Until the design language settles, the owner picks from these in the approval email."
+default = ["navy", "green", "teal"]
+
+[settings.design]
+about = "How the slide should look, agreed with the church."
+default = "1920x1080. Bands layout: title large in the top dark band, passage bottom left, speaker bottom right, church logo on the right. Gradient background, no other artwork or text. Long titles shrink, then wrap to two lines."
+
+[[setup]]
+what = "Slide assets (logo, backgrounds, fonts) are in resources/slide-church/"
+check = "file:logo_icon.png"
+how = "Run rebuild_assets.py in tools/slide-church/; it redraws them from branding/ and the system Liberation Sans."

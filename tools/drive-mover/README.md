@@ -1,4 +1,6 @@
-# Drive mover workaround
+# Drive mover (not a kit tool)
+
+Filing the original recording is not a flow step: no kit task moves a file, so this is not a tool in the kit's sense and has no tool.toml. The agent runs it itself after the weekly flow has finished; see agent/setup.md.
 
 ## The problem
 

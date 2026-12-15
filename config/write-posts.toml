@@ -1,0 +1,11 @@
+# This church's settings for the tool `write-posts`.
+answered_by = "agent"
+places = ["youtube", "podcast", "facebook"]
+voice = """
+Short, warm, in the church's own voice ("This week we're in...", "we talk about..."). Talk about the sermon itself, not a report of an event. No hype.
+YouTube: title "Title - Passage". Description: a short summary, a "Scripture:" line, a "Preacher:" line, chapter times checked against the transcript (keep chapters going), then the church's name and https://www.providencefellowship.org.
+Podcast (Spotify): title is the sermon title alone. Description: first line "Speaker - Passage", a blank line, then the longer summary.
+Facebook: short and warm, do not name the speaker, no link (the video is posted directly). Approved example: "What does it really mean to be blessed by God? This week we're in Numbers 6:22-27, the blessing God gave His people, and we see how every line of it points to Jesus: the One who keeps us, shows us grace we could never earn, and gives us real peace. Come sit with us for this one."
+"""
+title = "{title} - {passage}"
+from_transcript = true

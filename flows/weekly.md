@@ -1,0 +1,181 @@
+<!-- Written by `uv run kit flows write` from weekly.toml. Do not edit this page: change the .toml and run that again. -->
+
+# The weekly sermon, from recording to everywhere
+
+The owner hands over the raw recording through the private upload form (or by email). It is transcribed and read, slide options and post wording are prepared, the owner approves by email, and only then is it cut, levelled, made into a video and posted to YouTube, Spotify and Facebook, and onto the sermon website.
+
+**What starts it:** The form script emails the agent on submission; an hourly Sunday/Monday backstop check catches a missed email. Fetch the recording and details, then run `uv run kit start weekly --file PATH --title TITLE --speaker SPEAKER --passage PASSAGE`. Never run `uv run kit go --start` without `--flow`: it would also run the website flow's podcast import.
+
+```mermaid
+flowchart TD
+  take_in["Take in a recording"]:::person
+  transcribe["Transcribe with Whisper"]:::code
+  read["Read the transcript"]:::agent
+  slide["Make the church slide"]:::code
+  posts["Write the posts"]:::agent
+  approve{{"Pause: The owner approves by replying to the proposal email from..."}}:::person
+  cut["Cut the recording to the sermon"]:::code
+  level["Level the audio"]:::code
+  subtitles["Make subtitles from the transcript"]:::code
+  video["Make a video from the audio and the picture"]:::code
+  youtube["Post to YouTube"]:::agent
+  podcast["Post to the podcast"]:::agent
+  facebook["Post to the Facebook Page"]:::code
+  publish["Publish through GitHub's API"]:::code
+  take_in --> transcribe
+  transcribe --> read
+  read --> slide
+  read --> posts
+  slide --> approve
+  posts --> approve
+  approve --> cut
+  cut --> level
+  cut --> subtitles
+  level --> video
+  slide --> video
+  approve --> video
+  approve --> youtube
+  video --> youtube
+  subtitles --> youtube
+  approve --> podcast
+  video --> podcast
+  approve --> facebook
+  video --> facebook
+  youtube --> publish
+  podcast --> publish
+  facebook --> publish
+  classDef code fill:#dbeafe,stroke:#2563eb,color:#0f172a
+  classDef agent fill:#fef3c7,stroke:#d97706,color:#0f172a
+  classDef person fill:#d1fae5,stroke:#059669,color:#0f172a
+```
+
+Blue steps are done by code. Yellow steps are done by the agent. Green steps wait for a person.
+
+## The steps
+
+### 1. Take in a recording
+
+- **Tool:** `take-in`. Someone hands over a recording, and the kit begins the sermon's record with it. Only the file is needed. The date, title, speaker and passage can be given at the same time, or found later by other steps.
+- **Who:** a person hands something over, and the kit files it.
+- **Needs:** nothing.
+- **Gives:** recording.
+- **Gives when it is there to be found:** date, title, speaker, passage.
+- **Set for this step:** `date_when_missing` = `last-sunday`.
+
+Details come from the upload form or the owner's email and are the person's word: anchor verse as passage, preacher as speaker, sermon title as title. Never guess them.
+
+### 2. Transcribe with Whisper
+
+- **Tool:** `transcribe`. Turns the recording into a transcript of timed sentences, with the Whisper speech-to-text model running on this machine. Uses a graphics card when there is one, and the processor otherwise.
+- **Who:** code runs it.
+- **Needs:** recording (and uses, when there: title, speaker, passage).
+- **Gives:** transcript.
+- **Comes after:** Take in a recording.
+
+### 3. Read the transcript
+
+- **Tool:** `read-transcript`. Reads the sermon's transcript and writes a short summary, tags it with topics from the church's list, marks the stretches that teach on a topic, names the passage it is preached from, and tidies the title. For a recording of a whole service it also finds where the sermon starts and stops. Everything comes from the transcript; nothing is guessed.
+- **Who:** the agent does it, following the tool's description.
+- **Needs:** transcript (and uses, when there: title, speaker, passage, length, picture).
+- **Gives:** summary.
+- **Gives when it is there to be found:** topics, sections, passage, topical, title, where the sermon is.
+- **Set for this step:** `whole_service` = `True`.
+- **Comes after:** Transcribe with Whisper.
+
+The recording starts with noise and an opening prayer, so the reader also finds where the sermon starts (the Amen) and ends. The title is the owner's and is never reworded.
+
+### 4. Make the church slide
+
+- **Tool:** `slide-church`. Draws the sermon's picture in the church's bands layout (title top band, passage bottom left, speaker bottom right, logo right) over a gradient background. Renders the options named in settings; the first choice becomes the sermon's picture and the rest are left in the step folder to attach to the approval email.
+- **Who:** code runs it.
+- **Needs:** title (and uses, when there: passage, speaker, date).
+- **Gives:** picture.
+- **Comes after:** Read the transcript.
+
+Renders a few options; the first choice becomes the sermon's picture and the others are attached to the approval email. If the owner picks another, set it with `uv run kit set SERMON picture ...` before the video is made.
+
+### 5. Write the posts
+
+- **Tool:** `write-posts`. Writes the title and the words to post with the sermon in each place the church posts to, from the sermon's summary and details. The words are kept with the sermon, under each place.
+- **Who:** the agent does it, following the tool's description.
+- **Needs:** title (and uses, when there: summary, transcript, speaker, passage, sections).
+- **Gives:** wording.
+- **Set for this step:** `places` = `['youtube', 'podcast', 'facebook']`.
+- **Comes after:** Read the transcript.
+
+### 6. Pause: The owner approves by replying to the proposal email from...
+
+The owner approves by replying to the proposal email from the church mailbox: the trim point with the sentences around it, the slide options, the summary, every post's wording, and any uncertain words. No reply means nothing is posted; send one reminder the next morning.
+
+- **Who:** a person. Nothing after this step happens until someone records that it is done.
+- **Comes after:** Make the church slide, Write the posts.
+
+### 7. Cut the recording to the sermon
+
+- **Tool:** `cut-recording`. Trims a recording of a whole service down to the sermon, using the start and stop that were found in the transcript. The transcript and the topic sections are moved to match, so nothing has to be transcribed again, and each place that still holds the whole service is given the offset that keeps the website's times right there.
+- **Who:** code runs it.
+- **Needs:** recording, where the sermon is (and uses, when there: transcript, sections, places).
+- **Changes:** recording, transcript, where the sermon is, sections, places.
+- **Comes after:** Pause: The owner approves by replying to the proposal email from....
+
+### 8. Level the audio
+
+- **Tool:** `level-audio`. Brings the recording's loudness to a steady, standard level, so quiet and loud sermons play alike. Measures first, then corrects in a second pass. A video keeps its picture untouched.
+- **Who:** code runs it.
+- **Needs:** recording.
+- **Gives:** loudness.
+- **Changes:** recording.
+- **Comes after:** Cut the recording to the sermon.
+
+### 9. Make subtitles from the transcript
+
+- **Tool:** `make-subtitles`. Writes a subtitle file from the transcript's timed sentences, with long sentences split into captions short enough to read.
+- **Who:** code runs it.
+- **Needs:** transcript.
+- **Gives:** subtitles.
+- **Comes after:** Cut the recording to the sermon.
+
+### 10. Make a video from the audio and the picture
+
+- **Tool:** `make-video`. Makes a video that shows the sermon's picture for the length of its audio, for places that only take video. The audio recording is kept as it is. A recording that is already a video becomes the sermon's video as it stands.
+- **Who:** code runs it.
+- **Needs:** recording, picture.
+- **Gives:** video.
+- **Comes after:** Level the audio, Make the church slide, Pause: The owner approves by replying to the proposal email from....
+
+One still-slide video file for YouTube, Spotify and Facebook: 30 frames a second, a keyframe every 10 seconds.
+
+### 11. Post to YouTube
+
+- **Tool:** `post-youtube`. The agent puts the video up on YouTube with the title and words written for it, in the way this church posts there, and brings back the link. The kit does not hold the account: the agent uses the connection or the tool the church gave it.
+- **Who:** the agent does it, following the tool's description.
+- **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date).
+- **Gives:** places.
+- **Comes after:** Pause: The owner approves by replying to the proposal email from..., Make a video from the audio and the picture, Make subtitles from the transcript.
+
+### 12. Post to the podcast
+
+- **Tool:** `post-podcast`. The agent puts the audio up on the podcast with the title and words written for it, in the way this church posts there, and brings back the link. The kit does not hold the account: the agent uses the connection or the tool the church gave it.
+- **Who:** the agent does it, following the tool's description.
+- **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date).
+- **Gives:** places.
+- **Comes after:** Pause: The owner approves by replying to the proposal email from..., Make a video from the audio and the picture.
+
+Spotify takes the video file, not audio alone.
+
+### 13. Post to the Facebook Page
+
+- **Tool:** `post-facebook-page`. Posts the sermon video to the church Facebook Page through the Meta Graph API (Page videos edge, chunked upload), waits for processing, and brings back the link. Refuses if the sermon is already on Facebook. The caption is the facebook wording exactly; public.
+- **Who:** code runs it.
+- **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date).
+- **Gives:** places.
+- **Comes after:** Pause: The owner approves by replying to the proposal email from..., Make a video from the audio and the picture.
+
+### 14. Publish through GitHub's API
+
+- **Tool:** `publish-github-api`. Sends every changed file in the church folder (data, flows, settings, resources, agent notes, branding, the church's own tools, church.toml), pictures included, deletions and renames included, to the church repository through GitHub's Git Data API. GitHub then rebuilds the website.
+- **Who:** code runs it.
+- **Needs:** nothing (and uses, when there: title).
+- **Comes after:** Post to YouTube, Post to the podcast, Post to the Facebook Page.
+
+After this step the agent opens the sermon's page and checks it plays, writes the run log, and moves the original recording to the done folder itself (see agent/setup.md); filing is not a flow step.

@@ -24,7 +24,8 @@ in words. Started 2026-12-13; moved here from `agent/log/` the same day.
   port. Do not spend time on SSH.
 - Works instead: a fine-grained token limited to this repository only
   (Contents read/write), kept in the agent's secure store, used by the
-  local push helper. It pushes text files onto the current remote head with
+  `tools/publish-github-api`. It sends changed files (pictures, deletions
+  and renames included) onto the current remote head with
   no approval card. After pushing, pull the local clone fast-forward; remove
   an untracked local copy of a just-pushed new file first or the pull
   refuses. When pushes start failing with an authorization error, the token
@@ -43,7 +44,7 @@ in words. Started 2026-12-13; moved here from `agent/log/` the same day.
   setup needs the owner to run an authorize step. Do not revive rclone for
   the move; revisit only if a recording exceeds what the connector can
   download.
-- Works instead: `agent/tools/drive-mover/`, a small Apps Script endpoint
+- Works instead: `tools/drive-mover/` (not a kit tool; the agent runs it after the flow), a small Apps Script endpoint
   in the church account that moves a named file from the upload folder to
   the done folder and refuses anything else. Deployed and authorized
   2026-12-13; a dummy file moved in 11 seconds with no card. The deployment
@@ -112,7 +113,7 @@ in words. Started 2026-12-13; moved here from `agent/log/` the same day.
   repeatedly hit the site's "Sorry, something went wrong" error.
 - 2026-12-13. Even when the connector works, each Page post shows an app
   approval card with no lasting allow, so weekly posting uses the fallback
-  tool `agent/tools/facebook-page/post_reel.py` and the connector only
+  tool `tools/post-facebook-page` and the connector only
   confirms the post. The Page is not in the business portfolio (adding it
   would pull in Instagram, require agreeing to terms, and drop five
   people's access), so the token was made through the church's existing
@@ -129,6 +130,10 @@ in words. Started 2026-12-13; moved here from `agent/log/` the same day.
 
 - 2026-12-13. The slide scripts ship without their logo images,
   backgrounds and font; those are binary files outside the repository.
-  `agent/tools/sermon-slide/rebuild_assets.py` rebuilds them from
-  `branding/` and the system Liberation Sans. Run it on a new machine
-  rather than redesigning. Solved.
+  `tools/slide-church/rebuild_assets.py` rebuilds them into
+  `resources/slide-church/` from `branding/` and the system Liberation
+  Sans. Run it on a new machine rather than redesigning. Solved.
+- 2026-12-15. `git push` over HTTPS from the agent's machine fails at once
+  ("could not read Username"): no credential is available to git, because
+  the token lives in the secure store as a header stand-in. The API tool
+  above is the way; do not ask the owner to paste the token anywhere.

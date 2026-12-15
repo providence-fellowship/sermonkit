@@ -96,3 +96,39 @@ is the record future agents and the church rely on.
 What changes: every change to a repository file is committed and pushed as
 soon as it is made, after the sermon check reports 0 errors. Binary assets
 that the push helper cannot carry stay local and are documented as such.
+
+## 2026-12-15: Moved to Sermon Kit 0.2; the weekly flow is a flow file
+
+Decided by: the owner.
+Why: the kit was rebuilt around tasks, tools and flows; `agent/flow.md` is
+no longer read by anything.
+What changes: the agreed weekly work is now `flows/weekly.toml` (form or
+email handover, transcribe, read with whole_service, slide options, posts,
+one email approval pause, cut, level, subtitles, video, YouTube, Spotify,
+Facebook, publish). How each step is done here moved into `config/` for
+each tool. The church's own tools moved to `tools/slide-church`
+(make-a-slide), `tools/post-facebook-page` (post-to-a-place) and
+`tools/publish-github-api` (publish-the-data, replacing push-to-github
+because git push does not work from the agent's machine). Filing the
+original recording is not a step (no kit task moves a file): the agent
+runs the drive mover itself after the flow, as `agent/setup.md` says.
+The slide step gives one picture: options are rendered, the first choice
+is the sermon's picture, the others go on the approval email, and a
+different pick is set with `uv run kit set SERMON picture ...` before the
+video is made. `agent/flow.md` is deleted.
+Changed: `flows/weekly.toml`, `config/*.toml`, `tools/slide-church/`,
+`tools/post-facebook-page/`, `tools/publish-github-api/`,
+`tools/drive-mover/`, `resources/slide-church/`, `agent/setup.md`.
+
+## 2026-12-15: Keep the website flow; never go --start without --flow
+
+Decided by: the owner.
+Why: all 374 existing sermons are on the website flow, and removing it
+warns about every one. But the weekly flow posts the sermon itself, so
+importing from the podcast could make a second record for one sermon.
+What changes: `flows/website.toml` stays, `since = "2026-12-14"` in
+`config/import-podcast.toml` (the day after the latest sermon already in
+the data) so an import can only bring in newer sermons, and
+`uv run kit go --start` is never run without `--flow`. The weekly flow
+starts with `uv run kit start weekly ...` and needs no --start.
+Changed: `config/import-podcast.toml`, `flows/weekly.toml` (starts note).

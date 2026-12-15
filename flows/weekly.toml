@@ -1,0 +1,67 @@
+title = "The weekly sermon, from recording to everywhere"
+about = "The owner hands over the raw recording through the private upload form (or by email). It is transcribed and read, slide options and post wording are prepared, the owner approves by email, and only then is it cut, levelled, made into a video and posted to YouTube, Spotify and Facebook, and onto the sermon website."
+starts = "The form script emails the agent on submission; an hourly Sunday/Monday backstop check catches a missed email. Fetch the recording and details, then run `uv run kit start weekly --file PATH --title TITLE --speaker SPEAKER --passage PASSAGE`. Never run `uv run kit go --start` without `--flow`: it would also run the website flow's podcast import."
+
+[steps.take-in]
+tool = "take-in"
+with = { date_when_missing = "last-sunday" }
+note = "Details come from the upload form or the owner's email and are the person's word: anchor verse as passage, preacher as speaker, sermon title as title. Never guess them."
+
+[steps.transcribe]
+tool = "transcribe"
+after = ["take-in"]
+
+[steps.read]
+tool = "read-transcript"
+after = ["transcribe"]
+with = { whole_service = true }
+note = "The recording starts with noise and an opening prayer, so the reader also finds where the sermon starts (the Amen) and ends. The title is the owner's and is never reworded."
+
+[steps.slide]
+tool = "slide-church"
+after = ["read"]
+note = "Renders a few options; the first choice becomes the sermon's picture and the others are attached to the approval email. If the owner picks another, set it with `uv run kit set SERMON picture ...` before the video is made."
+
+[steps.posts]
+tool = "write-posts"
+after = ["read"]
+with = { places = ["youtube", "podcast", "facebook"] }
+
+[steps.approve]
+pause = "The owner approves by replying to the proposal email from the church mailbox: the trim point with the sentences around it, the slide options, the summary, every post's wording, and any uncertain words. No reply means nothing is posted; send one reminder the next morning."
+after = ["slide", "posts"]
+
+[steps.cut]
+tool = "cut-recording"
+after = ["approve"]
+
+[steps.level]
+tool = "level-audio"
+after = ["cut"]
+
+[steps.subtitles]
+tool = "make-subtitles"
+after = ["cut"]
+
+[steps.video]
+tool = "make-video"
+after = ["level", "slide", "approve"]
+note = "One still-slide video file for YouTube, Spotify and Facebook: 30 frames a second, a keyframe every 10 seconds."
+
+[steps.youtube]
+tool = "post-youtube"
+after = ["approve", "video", "subtitles"]
+
+[steps.podcast]
+tool = "post-podcast"
+after = ["approve", "video"]
+note = "Spotify takes the video file, not audio alone."
+
+[steps.facebook]
+tool = "post-facebook-page"
+after = ["approve", "video"]
+
+[steps.publish]
+tool = "publish-github-api"
+after = ["youtube", "podcast", "facebook"]
+note = "After this step the agent opens the sermon's page and checks it plays, writes the run log, and moves the original recording to the done folder itself (see agent/setup.md); filing is not a flow step."

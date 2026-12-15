@@ -2,3 +2,4 @@
 # `uv run kit tool import-podcast` shows every setting, what it means and what is in force.
 
 feed = "https://anchor.fm/s/74aab30/podcast/rss"
+since = "2026-12-14"

@@ -4,12 +4,12 @@
 The slide scripts need logo images, backgrounds and a font that are binary
 files and do not live in the repository. Run this once on a new machine:
 
-  python3 agent/tools/sermon-slide/rebuild_assets.py
+  python3 tools/slide-church/rebuild_assets.py
 
-It writes assets/logo_icon.png (drawn from branding/mark.svg),
-assets/logo_wordmark.png (the church name from church.toml),
-assets/bg_*.jpg (the four gradient backgrounds in use), and
-fonts/selawksl.ttf (Liberation Sans standing in for Selawik Semilight,
+It writes resources/slide-church/logo_icon.png (drawn from branding/mark.svg),
+resources/slide-church/logo_wordmark.png (the church name from church.toml),
+resources/slide-church/bg_*.jpg (the four gradient backgrounds in use), and
+resources/slide-church/selawksl.ttf (Liberation Sans standing in for Selawik Semilight,
 which is not freely redistributable; Liberation Sans is metric-compatible
 enough at slide sizes and is what the current slides were rendered with).
 Needs Pillow and a Liberation Sans install (fonts-liberation on Debian).
@@ -23,8 +23,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-ASSETS = os.path.join(HERE, "assets")
-FONTS = os.path.join(HERE, "fonts")
+ASSETS = os.path.join(REPO, "resources", "slide-church")
+FONTS = ASSETS
 FONT_SEARCH = [
     "/usr/share/fonts/truetype/liberation",
     "/usr/share/fonts/truetype/liberation2",

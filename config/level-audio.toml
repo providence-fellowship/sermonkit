@@ -1,0 +1,4 @@
+# This church's settings for the tool `level-audio`.
+target = -16.0
+peak = -1.5
+range = 11.0

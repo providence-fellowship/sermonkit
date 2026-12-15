@@ -1,0 +1,4 @@
+# This church's settings for the tool `post-facebook-page`.
+place = "facebook"
+page_id = "2171889716463928"
+how = "Through tools/post-facebook-page with the Page token in the agent's secure store (zero approval cards); confirm the post afterwards with the built-in Facebook connection. Page: Providence Fellowship (ProvidenceFellowshipMadison). Caption exactly as written, public, video posted directly, no link in the words."

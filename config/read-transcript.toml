@@ -1,0 +1,4 @@
+# This church's settings for the tool `read-transcript`.
+answered_by = "agent"
+preacher = "by first name only, and never use a title such as Pastor, Elder, Brother or Dr."
+title_when_missing = "leave"

@@ -1,0 +1,26 @@
+name = "post-facebook-page"
+task = "post-to-a-place"
+kind = "program"
+place = "facebook"
+title = "Post to the Facebook Page"
+about = "Posts the sermon video to the church Facebook Page through the Meta Graph API (Page videos edge, chunked upload), waits for processing, and brings back the link. Refuses if the sermon is already on Facebook. The caption is the facebook wording exactly; public."
+best = "Muse, whose built-in Facebook connection asks a person to approve every Page post: this tool uses a Page token in Muse's secure store instead, so no card. Another agent sets FACEBOOK_PAGE_TOKEN in its environment. See agent/setup.md for how the token is made."
+cost = "Free. Upload plus processing, a few minutes for a sermon."
+
+[settings.place]
+about = "The name this place has in a sermon's record."
+default = "facebook"
+
+[settings.page_id]
+about = "The Facebook Page's id (public: it is in the Page's own addresses)."
+default = ""
+required = true
+
+[settings.how]
+about = "How this church posts to Facebook, in words."
+default = "Through this tool with the Page token; confirm afterwards with the built-in connection. The browser route is fragile and the connection asks for approval every time."
+
+[[setup]]
+what = "The agent has posted to Facebook once as a trial, and the church has seen it"
+check = "confirm:trial_post"
+how = "A sermon-length draft was uploaded, processed and deleted on 2026-12-13; a real published post is the first live sermon, done with the owner."
