@@ -1,0 +1,12 @@
+name = "drive-mover"
+task = "custom-file-the-recording"
+kind = "agent"
+title = "Move the recording to the done folder"
+about = "The agent asks the church's own Apps Script endpoint to move the original recording from the upload folder to the done folder in the church's Drive. The endpoint can move a file between those two folders and do nothing else. README.md in this folder says why it exists and how to rebuild it."
+best = "This church, with Muse: the built-in Drive connection shows an approval card for every move, and the owner's rule is no approval cards in the weekly work. An agent whose Drive connection can move a file without a card can do the same job with that."
+cost = "Free. A few seconds."
+
+[[setup]]
+what = "The Apps Script endpoint is deployed, and its address is in the agent's private file"
+check = "confirm:endpoint"
+how = "Follow \"Rebuilding it from scratch\" in custom/tools/drive-mover/README.md, test it with a dummy file, then write endpoint = true under [setup] in config/custom-drive-mover.toml."

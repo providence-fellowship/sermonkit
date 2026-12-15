@@ -1,4 +1,4 @@
-# This church's settings for the tool `slide-church`.
+# This church's settings for the tool `custom-slide-church`.
 layout = "bands"
 options = ["navy", "green", "teal"]
 design = "1920x1080 bands layout matching recent videos: title top band, passage bottom left, speaker bottom right, logo right, gradient background. Render a few options for the approval email until the design language is agreed, then stop the back-and-forth and record it here."

@@ -8,7 +8,7 @@ cost = "Free. Seconds to a minute."
 
 [settings.paths]
 about = "The folders and files that are sent."
-default = ["data", "flows", "config", "resources", "agent", "branding", "tools", "church.toml"]
+default = ["data", "flows", "config", "resources", "agent", "branding", "custom", "church.toml"]
 
 [settings.message]
 about = "The note saved with the change. {title} stands for the sermon's title."
@@ -17,4 +17,4 @@ default = "Sermon data: {title}"
 [[setup]]
 what = "This machine can send to the church's repository through the API"
 check = "confirm:can_publish"
-how = "Run the tool's --check read, then a real send, and confirm can_publish in config/publish-github-api.toml."
+how = "Run the tool's --check read, then a real send, and confirm can_publish in config/custom-publish-github-api.toml."

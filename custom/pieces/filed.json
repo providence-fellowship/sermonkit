@@ -1,0 +1,12 @@
+{
+  "title": "Filed",
+  "about": "When the original recording was moved out of the upload folder into the done folder in the church's Drive.",
+  "schema": {
+    "type": "object",
+    "required": ["at"],
+    "properties": {
+      "at": {"type": "string", "format": "date-time"}
+    },
+    "additionalProperties": false
+  }
+}

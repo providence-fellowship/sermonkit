@@ -1,5 +1,0 @@
-# This church's settings for the tool `publish-github-api`.
-message = "Sermon data: {title}"
-
-[setup]
-can_publish = true

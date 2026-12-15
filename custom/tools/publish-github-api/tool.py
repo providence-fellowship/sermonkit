@@ -14,7 +14,7 @@ from pathlib import Path
 try:
     from kit import ROOT
 except Exception:
-    ROOT=Path(__file__).resolve().parents[2]
+    ROOT=Path(__file__).resolve().parents[3]
 OWNER="providence-fellowship"; REPO="sermonkit"; BRANCH="main"
 BASE=f"https://api.github.com/repos/{OWNER}/{REPO}"
 try:
@@ -96,5 +96,5 @@ if __name__=="__main__":
         ref=call("GET",f"/git/ref/heads/{BRANCH}"); repo=call("GET","")
         print(json.dumps({"repo":repo["full_name"],"private":repo["private"],"branch":BRANCH,"head":ref["object"]["sha"]}))
     elif a.message:
-        send(a.paths or ["data","flows","config","resources","agent","branding","tools","church.toml"],a.message)
+        send(a.paths or ["data","flows","config","resources","agent","branding","custom","church.toml"],a.message)
     else: ap.error("give --check or --message")

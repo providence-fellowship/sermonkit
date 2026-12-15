@@ -1,6 +1,10 @@
-# Drive mover (not a kit tool)
+# Drive mover
 
-Filing the original recording is not a flow step: no kit task moves a file, so this is not a tool in the kit's sense and has no tool.toml. The agent runs it itself after the weekly flow has finished; see agent/setup.md.
+Filing the original recording is a step of the weekly flow. The kit has no task for
+moving a file, so the church has one of its own, `custom-file-the-recording`
+(`custom/tasks/file-the-recording.json`), and this tool, `custom-drive-mover`, does it:
+the agent calls the endpoint described here and hands back when the move was confirmed.
+See `prompt.md` beside this file, and agent/setup.md.
 
 ## The problem
 

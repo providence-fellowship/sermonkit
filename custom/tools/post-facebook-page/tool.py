@@ -80,7 +80,7 @@ def post_video(video,description,draft=False):
     return vid,link,info
 def run(job):
     global PAGE_ID; PAGE_ID=job.settings["page_id"]
-    if not PAGE_ID: raise SystemExit("set page_id in config/post-facebook-page.toml")
+    if not PAGE_ID: raise SystemExit("set page_id in config/custom-post-facebook-page.toml")
     places=(job.record.get("places") or {})
     if (places.get("facebook") or {}).get("url"):
         raise SystemExit(f"refusing: already posted to Facebook: {places['facebook']['url']}")

@@ -1,0 +1,7 @@
+{
+  "title": "File the recording",
+  "about": "Move the original recording out of the upload folder into the done folder in the church's Drive, once the sermon has been posted. The recording is moved, never deleted.",
+  "needs": ["title"],
+  "uses": ["recording", "places"],
+  "gives": ["custom-filed"]
+}

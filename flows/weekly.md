@@ -21,6 +21,7 @@ flowchart TD
   youtube["Post to YouTube"]:::agent
   podcast["Post to the podcast"]:::agent
   facebook["Post to the Facebook Page"]:::code
+  file["Move the recording to the done folder"]:::agent
   publish["Publish through GitHub's API"]:::code
   take_in --> transcribe
   transcribe --> read
@@ -41,6 +42,9 @@ flowchart TD
   video --> podcast
   approve --> facebook
   video --> facebook
+  youtube --> file
+  podcast --> file
+  facebook --> file
   youtube --> publish
   podcast --> publish
   facebook --> publish
@@ -86,7 +90,7 @@ The recording starts with noise and an opening prayer, so the reader also finds 
 
 ### 4. Make the church slide
 
-- **Tool:** `slide-church`. Draws the sermon's picture in the church's bands layout (title top band, passage bottom left, speaker bottom right, logo right) over a gradient background. Renders the options named in settings; the first choice becomes the sermon's picture and the rest are left in the step folder to attach to the approval email.
+- **Tool:** `custom-slide-church`. Draws the sermon's picture in the church's bands layout (title top band, passage bottom left, speaker bottom right, logo right) over a gradient background. Renders the options named in settings; the first choice becomes the sermon's picture and the rest are left in the step folder to attach to the approval email.
 - **Who:** code runs it.
 - **Needs:** title (and uses, when there: passage, speaker, date).
 - **Gives:** picture.
@@ -155,7 +159,7 @@ One still-slide video file for YouTube, Spotify and Facebook: 30 frames a second
 
 ### 12. Post to the podcast
 
-- **Tool:** `post-podcast`. The agent puts the audio up on the podcast with the title and words written for it, in the way this church posts there, and brings back the link. The kit does not hold the account: the agent uses the connection or the tool the church gave it.
+- **Tool:** `post-podcast`. The agent puts the sermon up on the podcast with the title and words written for it, in the way this church posts there, and brings back the link. The kit does not hold the account: the agent uses the connection or the tool the church gave it.
 - **Who:** the agent does it, following the tool's description.
 - **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date).
 - **Gives:** places.
@@ -165,17 +169,27 @@ Spotify takes the video file, not audio alone.
 
 ### 13. Post to the Facebook Page
 
-- **Tool:** `post-facebook-page`. Posts the sermon video to the church Facebook Page through the Meta Graph API (Page videos edge, chunked upload), waits for processing, and brings back the link. Refuses if the sermon is already on Facebook. The caption is the facebook wording exactly; public.
+- **Tool:** `custom-post-facebook-page`. Posts the sermon video to the church Facebook Page through the Meta Graph API (Page videos edge, chunked upload), waits for processing, and brings back the link. Refuses if the sermon is already on Facebook. The caption is the facebook wording exactly; public.
 - **Who:** code runs it.
 - **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date).
 - **Gives:** places.
 - **Comes after:** Pause: The owner approves by replying to the proposal email from..., Make a video from the audio and the picture.
 
-### 14. Publish through GitHub's API
+### 14. Move the recording to the done folder
 
-- **Tool:** `publish-github-api`. Sends every changed file in the church folder (data, flows, settings, resources, agent notes, branding, the church's own tools, church.toml), pictures included, deletions and renames included, to the church repository through GitHub's Git Data API. GitHub then rebuilds the website.
+- **Tool:** `custom-drive-mover`. The agent asks the church's own Apps Script endpoint to move the original recording from the upload folder to the done folder in the church's Drive. The endpoint can move a file between those two folders and do nothing else. README.md in this folder says why it exists and how to rebuild it.
+- **Who:** the agent does it, following the tool's description.
+- **Needs:** title (and uses, when there: recording, places).
+- **Gives:** filed.
+- **Comes after:** Post to YouTube, Post to the podcast, Post to the Facebook Page.
+
+The original recording is moved from the upload folder to the done folder, never deleted. Do this before `publish`, so that the note of it is sent with the rest. If the move fails, publish anyway; this step is tried again on the next run.
+
+### 15. Publish through GitHub's API
+
+- **Tool:** `custom-publish-github-api`. Sends every changed file in the church folder (data, flows, settings, resources, agent notes, branding, the church's own tools, church.toml), pictures included, deletions and renames included, to the church repository through GitHub's Git Data API. GitHub then rebuilds the website.
 - **Who:** code runs it.
 - **Needs:** nothing (and uses, when there: title).
 - **Comes after:** Post to YouTube, Post to the podcast, Post to the Facebook Page.
 
-After this step the agent opens the sermon's page and checks it plays, writes the run log, and moves the original recording to the done folder itself (see agent/setup.md); filing is not a flow step.
+After this step the agent opens the sermon's page and checks it plays, and writes the run log.

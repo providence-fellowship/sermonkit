@@ -18,7 +18,7 @@ with = { whole_service = true }
 note = "The recording starts with noise and an opening prayer, so the reader also finds where the sermon starts (the Amen) and ends. The title is the owner's and is never reworded."
 
 [steps.slide]
-tool = "slide-church"
+tool = "custom-slide-church"
 after = ["read"]
 note = "Renders a few options; the first choice becomes the sermon's picture and the others are attached to the approval email. If the owner picks another, set it with `uv run kit set SERMON picture ...` before the video is made."
 
@@ -58,10 +58,15 @@ after = ["approve", "video"]
 note = "Spotify takes the video file, not audio alone."
 
 [steps.facebook]
-tool = "post-facebook-page"
+tool = "custom-post-facebook-page"
 after = ["approve", "video"]
 
-[steps.publish]
-tool = "publish-github-api"
+[steps.file]
+tool = "custom-drive-mover"
 after = ["youtube", "podcast", "facebook"]
-note = "After this step the agent opens the sermon's page and checks it plays, writes the run log, and moves the original recording to the done folder itself (see agent/setup.md); filing is not a flow step."
+note = "The original recording is moved from the upload folder to the done folder, never deleted. Do this before `publish`, so that the note of it is sent with the rest. If the move fails, publish anyway; this step is tried again on the next run."
+
+[steps.publish]
+tool = "custom-publish-github-api"
+after = ["youtube", "podcast", "facebook"]
+note = "After this step the agent opens the sermon's page and checks it plays, and writes the run log."
