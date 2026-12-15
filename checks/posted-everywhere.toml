@@ -1,0 +1,6 @@
+title = "Every sermon is posted everywhere"
+about = "A sermon on the website has its passage and its speaker, and is posted to every place the church posts to. It catches a week that was only half done before anyone else finds it."
+level = "warning"
+sermons = "public"
+needs = ["passage", "speaker"]
+asks = ["places"]

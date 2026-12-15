@@ -1,0 +1,37 @@
+name = "send-to-github"
+task = "publish-the-data"
+kind = "program"
+title = "Send to GitHub without git push"
+about = "Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository through GitHub's own web address, as one saved change: text, pictures, removals and renames. GitHub then rebuilds the website. It does the same job as push-to-github for a machine where `git push` cannot be made to work."
+best = "An agent whose machine cannot `git push`: one that keeps its GitHub token in a secure store git cannot reach (Muse), or that cannot sign in to git at all. Where `git push` works, use push-to-github."
+cost = "Free. Seconds to a minute."
+
+[settings.paths]
+about = "The folders and files that are sent."
+default = ["data", "flows", "config", "resources", "agent", "branding", "custom", "church.toml"]
+
+[settings.message]
+about = "The note saved with the change. {title} stands for the sermon's title, or \"12 sermons\" when several go at once."
+default = "Sermon data: {title}"
+
+[settings.repository]
+about = "The church's repository on GitHub, as owner/name. Left empty, it is read from the folder's own `origin`."
+default = ""
+
+[settings.branch]
+about = "The branch the website is built from."
+default = "main"
+
+[settings.credential]
+about = "Where the token is, on an agent that keeps it in a secure store of its own. On Muse: the name the token has in Muse's store, like custom.github-sermons, and Muse puts the token on each request itself. Left empty, the token is read from GITHUB_TOKEN in the machine's environment."
+default = ""
+
+[[setup]]
+what = "git is installed (it is only used to see what has changed)"
+check = "program:git"
+how = "Install git from git-scm.com."
+
+[[setup]]
+what = "This machine can send to the church's repository"
+check = "confirm:can_send"
+how = "Make a fine-grained token on GitHub for the church's repository alone, with Contents set to read and write, and keep it as docs/publishing.md says. Then run `uv run python tools/send-to-github/tool.py --check`: it reads the repository back and changes nothing."

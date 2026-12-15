@@ -178,7 +178,7 @@ Run them from the top of the church's folder.
 
 | Command | What it does |
 | --- | --- |
-| `uv run kit check` | Checks the settings, the data, the tools, the flows and everything in `custom/`, and holds every sermon to the church's own checks. Changes nothing. |
+| `uv run kit check` | Checks the settings, the data, the tools, the flows and everything in `custom/`, and holds every sermon to the church's checks. Changes nothing. |
 | `uv run kit build` | Builds the website, and any product of the church's own, into `dist/`. `--no-pagefind` skips the search index for a quick look. `uv run kit build NAME` builds one product. |
 | `uv run kit flows` | Lists the church's flows and whether each is ready to run. |
 | `uv run kit flows write` | Writes each flow's page, and `flows/README.md`. |
@@ -196,7 +196,7 @@ Run them from the top of the church's folder.
 | `uv run kit tool NAME` | One tool or product: what it does, its settings in force, and its set-up. For a tool an agent does, `--prompt` prints what the agent is asked. |
 | `uv run kit products` | Every product. |
 | `uv run kit tasks`, `uv run kit pieces` | The contracts, the kit's and the church's own. |
-| `uv run kit checks` | The church's own checks. |
+| `uv run kit checks` | The checks: the church's own, and those that come with the kit, on or off. |
 | `uv run kit plan NAME --from START --want GOAL...` | Drafts a flow from what the church wants to end with. |
 | `uv run kit migrate` | Brings a church from an earlier layout to this one. |
 
@@ -210,6 +210,7 @@ sermon shares (`good-shepherd`), or `latest`.
 | `church.toml` | Who the church is, and how its pages and pictures look. |
 | `config/<tool>.toml` | The church's settings for one tool or product. |
 | `config/<tool>.prompt.md` | A prompt of the church's own for a tool an agent does, when it has one. |
+| `config/<check>.toml` | What turns on one of the kit's checks, and what the church says of it. |
 | `flows/<name>.toml` | A flow. `flows/<name>.md` is its page, written by the kit. |
 | `data/sermons/<id>.json` | A sermon's record. |
 | `data/transcripts/<id>.json` | Its transcript. |
@@ -222,4 +223,5 @@ sermon shares (`good-shepherd`), or `latest`.
 | `agent/` | What the church's agent has learned and decided. |
 | `tools/<name>/` | One of the kit's tools: `tool.toml`, and its code or its description. |
 | `products/<name>/` | One of the kit's products: the website is `products/sermon-index/`. |
+| `checks/<name>.toml` | One of the kit's checks: a rule a church can turn on ([Checks](checks.md)). |
 | `contracts/` | The shape of every piece of the kit's, and every task's contract. |

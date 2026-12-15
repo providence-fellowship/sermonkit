@@ -362,3 +362,134 @@ def test_a_folder_of_old_recordings_is_taken_in(church, capsys, tmp_path):
     code, said = church.kit("start", "archive", "--folder", archive, capsys=capsys)
     assert code == 0 and "0 new" in said
     assert {r["id"]: r for r in church.records.every()} == before
+
+
+# --- Sending the data to GitHub without git push -------------------------------------------
+
+SEND = PUSH.replace("push-to-github", "send-to-github")
+
+
+class GitHub:
+    """GitHub's web address, stood in for by a clone of the church's repository: what the
+    tool asks for is done there with git, so what arrives can be looked at."""
+
+    def __init__(self, remote, scratch):
+        self.remote, self.clone, self.blobs, self.trees, self.asked = remote, scratch / "github", {}, {}, []
+        subprocess.run(["git", "-c", "core.autocrlf=false", "clone", "-q", str(remote), str(self.clone)], check=True, capture_output=True)
+        for key, value in (("user.name", "A Test"), ("user.email", "test@example.org"), ("commit.gpgsign", "false"), ("core.autocrlf", "false")):
+            git(self.clone, "config", key, value)
+
+    def call(self, settings, method, path, payload=None):
+        import base64
+
+        self.asked.append(f"{method} {path}")
+        if path.startswith("/git/ref/heads/"):
+            return {"object": {"sha": git(self.remote, "rev-parse", path.rsplit("/", 1)[1])}}
+        if method == "GET" and path.startswith("/git/commits/"):
+            return {"tree": {"sha": git(self.remote, "rev-parse", path.rsplit("/", 1)[1] + "^{tree}")}}
+        if path == "/git/blobs":
+            self.blobs[name := f"blob{len(self.blobs)}"] = base64.b64decode(payload["content"])
+            return {"sha": name}
+        if path == "/git/trees":
+            self.trees[name := f"tree{len(self.trees)}"] = payload["tree"]
+            return {"sha": name}
+        if path == "/git/commits":
+            git(self.clone, "pull", "-q")
+            for entry in self.trees[payload["tree"]]:
+                file = self.clone / entry["path"]
+                if entry["sha"] is None:
+                    file.unlink()
+                else:
+                    file.parent.mkdir(parents=True, exist_ok=True)
+                    file.write_bytes(self.blobs[entry["sha"]])
+            git(self.clone, "add", "-A")
+            git(self.clone, "commit", "-q", "-m", payload["message"])
+            return {"sha": git(self.clone, "rev-parse", "HEAD")}
+        if method == "PATCH":
+            git(self.clone, "push", "-q")
+            return {}
+        raise AssertionError(f"not expected: {method} {path}")
+
+
+@pytest.fixture
+def sending(pushed, tmp_path, monkeypatch):
+    church = pushed
+    church.write("config/send-to-github.toml", "[setup]\ncan_send = true\n")
+    church.github = GitHub(church.remote, tmp_path)
+    monkeypatch.setattr(church.tool("send-to-github"), "call", church.github.call)
+    return church
+
+
+@needs_git
+def test_the_data_is_sent_without_git_push_and_the_folder_is_left_level(sending, capsys):
+    church = sending
+    flow = church.flow("send", SEND)
+    church.sermon(flow="send", summary="Jesus knows his sheep.")
+    church.write("custom/tools/our own/read me.md", "A name with spaces in it.\n")
+    (church.home / "branding").mkdir(exist_ok=True)
+    (church.home / "branding" / "mark.png").write_bytes(bytes(range(256)))
+    church.write("work/recording.txt", "never sent")
+    code, said = church.kit("go", capsys=capsys)
+    assert code == 0, said
+    assert git(church.remote, "log", "-1", "--format=%s") == "Sermon data: The Good Shepherd"
+    sent = json.loads(git(church.remote, "show", "main:data/sermons/2026-03-08-the-good-shepherd.json"))
+    assert sent["flow"]["steps"]["publish"]["tool"] == "send-to-github"  # what was sent already says so
+    assert (church.github.clone / "branding" / "mark.png").read_bytes() == bytes(range(256))  # a picture arrives whole
+    assert (church.github.clone / "custom" / "tools" / "our own" / "read me.md").exists()
+    assert "work" not in git(church.remote, "ls-tree", "--name-only", "main").split()
+    assert git(church.home, "status", "--porcelain") == ""  # git here knows what was sent
+    assert git(church.home, "rev-parse", "HEAD") == git(church.remote, "rev-parse", "main")
+    assert church.flows.finished(flow, church.records.read("2026-03-08-the-good-shepherd"))
+
+    # A file removed, and one renamed, go the same way.
+    (church.home / "custom" / "tools" / "our own" / "read me.md").unlink()
+    git(church.home, "mv", "branding/mark.png", "branding/logo.png")
+    church.sermon("2026-03-15-the-vine", flow="send", summary="Abide in him.")
+    assert church.kit("go", capsys=capsys)[0] == 0
+    there = git(church.remote, "ls-tree", "-r", "--name-only", "main")
+    assert "branding/logo.png" in there and "branding/mark.png" not in there and "read me.md" not in there
+    assert git(church.home, "status", "--porcelain") == ""
+
+    # Nothing changed: nothing is asked of GitHub.
+    before = len(church.github.asked)
+    assert church.tool("send-to-github").send(church.tools.settings_for(church.tools.get("send-to-github")), "Again") == ""
+    assert len(church.github.asked) == before
+
+
+@needs_git
+def test_nothing_is_sent_when_github_has_changes_this_folder_does_not(sending, capsys):
+    church = sending
+    flow = church.flow("send", SEND)
+    (church.github.clone / "elsewhere.txt").write_text("someone else's change")
+    git(church.github.clone, "add", "-A")
+    git(church.github.clone, "commit", "-q", "-m", "Elsewhere")
+    git(church.github.clone, "push", "-q")
+    church.sermon(flow="send", summary="Jesus knows his sheep.")
+    code, said = church.kit("go", capsys=capsys)
+    assert code == 1 and "GitHub has changes this folder does not" in said and "git pull" in said
+    assert git(church.remote, "log", "-1", "--format=%s") == "Elsewhere"
+    record = church.records.read("2026-03-08-the-good-shepherd")
+    assert "publish" not in record["flow"]["steps"] and not church.flows.finished(flow, record)
+
+
+@needs_git
+def test_the_token_comes_from_the_environment_and_goes_nowhere_but_github(pushed, monkeypatch):
+    church = pushed
+    tool = church.tool("send-to-github")
+    git(church.home, "remote", "set-url", "origin", "https://github.com/grace-chapel/sermons.git")
+    settings = church.tools.settings_for(church.tools.get("send-to-github"))
+    assert tool.repository(settings) == "grace-chapel/sermons"
+    assert tool.repository({"repository": "other/place"}) == "other/place"
+    git(church.home, "remote", "set-url", "origin", "git@github.com:grace-chapel/sermons")
+    assert tool.repository(settings) == "grace-chapel/sermons"
+    import urllib.request
+
+    request = urllib.request.Request("https://api.github.com/repos/grace-chapel/sermons")
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    with pytest.raises(SystemExit, match="There is no token"):
+        tool.authorise(request, settings)
+    monkeypatch.setenv("GITHUB_TOKEN", "a-token")
+    tool.authorise(request, settings)
+    assert request.get_header("Authorization") == "Bearer a-token"
+    with pytest.raises(SystemExit, match="secure store of its own"):
+        tool.authorise(request, {"credential": "custom.github-sermons"})  # Muse's store, on a machine that is not Muse

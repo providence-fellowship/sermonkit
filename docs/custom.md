@@ -540,6 +540,7 @@ needs = ["passage"]
 | `sermons` | `"public"` (the default): sermons that are on the website. `"all"`: every record. |
 | `since` | Only sermons dated on or after this day. Leave it out for every sermon. |
 | `needs` | Pieces each sermon must have. |
+| `places` | Places each sermon must be posted to, by the names they have in the records: `places = ["youtube", "podcast"]`. |
 | `[shape.<piece>]` | More that a piece must fit, as JSON Schema, on top of the piece's own shape. |
 
 A rule about a piece's shape, saved as `custom/checks/short-title.toml`:
@@ -568,7 +569,9 @@ What a check finds is reported with the sermon and the rule:
 data/sermons/2026-03-08-the-good-shepherd.json: has no passage (custom-has-passage: Every sermon has a passage)
 ```
 
-`uv run kit checks` lists the church's checks. A check only reads. It never changes a
+`uv run kit checks` lists the church's checks, and the ones that come with the kit,
+which a church turns on and does not have to write ([Checks](checks.md)). Look there
+first. A check only reads. It never changes a
 record; putting a sermon right is a person's or a tool's work
 ([Fixing things](fixing-things.md)).
 

@@ -12,7 +12,7 @@ server and no database. `docs/how-it-works.md` is the overview.
 | Path | What it is | May you change it? |
 | --- | --- | --- |
 | `church.toml` | Who the church is, and how its pages and pictures look. | Yes, when the church asks. |
-| `config/` | The church's settings for each tool and for the website: `config/<tool>.toml`. A prompt of the church's own for a tool you do: `config/<tool>.prompt.md`. | Yes. See `docs/settings.md`. |
+| `config/` | The church's settings for each tool and for the website: `config/<tool>.toml`. One of the kit's checks is turned on in `config/<check>.toml`. A prompt of the church's own for a tool you do: `config/<tool>.prompt.md`. | Yes. See `docs/settings.md`. |
 | `flows/*.toml` | The church's flows: its jobs, step by step. | Yes, with the church. Then run `uv run kit flows write`. |
 | `flows/*.md`, `flows/README.md` | Each flow's page, written by `uv run kit flows write`. | No. Change the `.toml` and run that again. |
 | `flows/examples/` | The example flows that come with the kit. | No. Copy one into `flows/` to use it. |
@@ -22,7 +22,7 @@ server and no database. `docs/how-it-works.md` is the overview.
 | `branding/` | The church's logo, icons, stylesheet and page templates. | Yes, when the church asks. |
 | `agent/` | What you know about doing this church's work. | Yes. You write it. Leave `agent/README.md` alone. |
 | `custom/` | What the church has made for itself: pieces of sermon data, tasks, tools, checks and products, each called with `custom-` in front of its name. | Yes. This is where anything you build goes. See `docs/custom.md`. |
-| `tools/`, `products/` | The kit's tools, and what is made from the sermon data (the website is `products/sermon-index/`). | No. See "Leave the kit alone". |
+| `tools/`, `checks/`, `products/` | The kit's tools, the checks a church can turn on (`docs/checks.md`), and what is made from the sermon data (the website is `products/sermon-index/`). | No. See "Leave the kit alone". |
 | `kit/`, `contracts/`, `docs/` | The kit's code, its contracts and its guides. | No. |
 | `.github/workflows/site.yml` | Checks the data and publishes the website on every push. | No. A schedule of the church's own goes in another file there (`docs/on-a-schedule.md`). |
 | `work/` | Recordings and working files. Never committed. | Yes. It is yours to work in. |

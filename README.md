@@ -141,6 +141,7 @@ the [Sermon Indexer's](products/sermon-index/README.md), published at
 | [Posting to places](docs/publishing.md) | How an agent posts to YouTube, a podcast and Facebook, approval by email, and what we found at each site. |
 | [Working with an AI agent](docs/ai-agents.md) | Which work needs an agent, how an agent does one of the kit's jobs, and what to ask of it. |
 | [Running it on a schedule](docs/on-a-schedule.md) | Starting the work with GitHub, a scheduler on your own computer, or an agent's own schedule. |
+| [Checks](docs/checks.md) | The rules every sermon is held to before the website is published, and the checks a church can turn on. |
 | [Fixing things](docs/fixing-things.md) | Correcting a title, speaker, passage, summary or transcript; hiding a sermon; doing a step again; topics. |
 | [Make your own](docs/custom.md) | Pieces of sermon data, tasks, tools, checks and products of the church's own, for what the kit does not do or does differently from how your church needs it. |
 | [Updating](docs/updating.md) | Picking up a newer version of the kit, and moving a church from an earlier layout. |
@@ -160,8 +161,9 @@ A church forks this repository. Its copy holds:
 | `agent/` | What the church's AI agent has learned and decided, so another agent can take over. |
 | `custom/` | What the church has made for itself: pieces, tasks, tools, checks and products. |
 | `tools/` | The kit's tools. |
+| `checks/` | The kit's checks: rules a church can turn on. |
 | `products/` | What is made from the sermon data. The website is `products/sermon-index/`. |
-| `contracts/`, `kit/` | The contracts and the code that reads them. A church does not change these, or `tools/` and `products/`. |
+| `contracts/`, `kit/` | The contracts and the code that reads them. A church does not change these, or `tools/`, `checks/` and `products/`. |
 | `docs/` | These guides. |
 | `AGENTS.md` | Standing instructions for an AI agent working in the repository. |
 | `CHANGELOG.md` | What changed in each version, and what to do when updating. |

@@ -3,6 +3,31 @@
 What changed in each version of Sermon Kit, newest first, and what a church has to do
 when updating. See `docs/updating.md` for how to update.
 
+## 0.4.0: saving without git push, and checks to turn on (December 2026)
+
+### What a church has to do
+
+Nothing. A church that set its own `paths` for `push-to-github` should add `"custom"`
+to it (`docs/updating.md`, "Moving from 0.3 to 0.4").
+
+### What changed
+
+- **`send-to-github`**, a second tool for the task `publish-the-data`. It sends what
+  changed to the church's repository through GitHub's own web address with a token, as
+  one saved change: text, pictures, removals and renames. It is for a machine where
+  `git push` cannot be made to work, such as an agent that keeps its token in a secure
+  store git cannot reach. An agent no longer has to write this for itself
+  (`docs/publishing.md`, "Without `git push`"; `docs/with-muse.md`).
+- **Checks that come with the kit**, in `checks/`. Each is off until a church turns it
+  on in `config/<name>.toml`, where it also says from which day and for which places
+  (`docs/checks.md`). The first is `posted-everywhere`: every sermon on the website has
+  its passage and speaker and is posted to every place the church names.
+- A check, the kit's or a church's own, can name `places` each sermon must be posted to.
+- `uv run kit checks` lists the kit's checks beside the church's, and says which are
+  off.
+- Fixed: `push-to-github` did not send `custom/`. Its `paths` named `tools/`, where a
+  church's own tools lived before 0.3.
+
 ## 0.3.0: a church's own, and products (December 2026)
 
 A church can now make its own pieces of sermon data, tasks, tools, checks and products,

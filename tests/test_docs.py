@@ -104,7 +104,9 @@ def test_every_command_in_the_guides_is_one_the_kit_has():
 
 
 def test_every_tool_task_and_settings_file_a_guide_names_exists():
-    every = {**tools.every(), **products.every()}
+    from kit import rules
+
+    every = {**tools.every(), **products.every(), **rules.every()}
     wrong = []
     for page in PAGES:
         if page.name == "CHANGELOG.md":
@@ -112,7 +114,7 @@ def test_every_tool_task_and_settings_file_a_guide_names_exists():
         text = page.read_text(encoding="utf-8")
         for name in re.findall(r"config/([a-z0-9-]+)\.toml", text):
             if name not in every:
-                wrong.append(f"{name_of(page)}: config/{name}.toml is for a tool or a product the kit does not have")
+                wrong.append(f"{name_of(page)}: config/{name}.toml is for a tool, a product or a check the kit does not have")
         for name in re.findall(r"\btool = \"([a-z0-9-]+)\"", text):
             if name not in every:
                 wrong.append(f"{name_of(page)}: a flow step names the tool {name!r}, which the kit does not have")
@@ -161,3 +163,12 @@ def test_the_guides_do_not_keep_a_record_of_what_has_been_tested():
     for tool in tools.every().values():
         raw = tomllib.loads((tool.folder / "tool.toml").read_text(encoding="utf-8"))
         assert "tested" not in raw, f"tools/{tool.name}/tool.toml still has a 'tested' line"
+
+
+def test_every_check_that_comes_with_the_kit_is_in_the_guide():
+    from kit import rules
+
+    guide = (KIT / "docs" / "checks.md").read_text(encoding="utf-8")
+    for name, rule in rules.every().items():
+        assert rule.kit and not rule.on and rule.problems == [], name  # the starter turns none on
+        assert f"### `{name}`" in guide, f"docs/checks.md does not describe {name}"
