@@ -6,18 +6,22 @@ found running Sermon Kit with Muse. It adds to Start here; it does not replace i
 
 **Where this stands.** One sermon was taken from a YouTube playlist to the website on a
 free account (2026-12-12), and one church was set up for weekly posting, with every step
-rehearsed and nothing yet posted for real (2026-12-13). Products change. Where what you
-find differs from this page, trust what you find, and write it in `agent/hurdles.md`.
+rehearsed and nothing yet posted for real (2026-12-13). Both were with the earlier
+layout of the kit, before flows. Muse has not yet run this version, so the commands
+below are this version's and the findings are from before it. Products change too.
+Where what you find differs from this page, trust what you find, and write it in
+`agent/hurdles.md`.
 
 ## What you can and cannot do
 
 | | |
 | --- | --- |
-| Run the kit's tools | Yes. `uv` was not installed; installing it with `pip` worked. |
-| Transcribe | Yes, slowly: a 69-minute sermon took about 31 minutes with `large-v3-turbo` on the processor (`--device cpu`). |
-| Save to GitHub | Not with `git push`, and SSH to GitHub does not work at all. See below. |
-| Post to YouTube and Spotify | In your browser, signed in as the church. |
-| Post to a Facebook Page | Through your connection, with an approval each time, or with a small tool. See below. |
+| Run the kit | Yes. `uv` was not installed; installing it with `pip` worked. |
+| Transcribe | Yes, slowly: a 69-minute sermon took about 31 minutes on the processor. Set `device = "cpu"` in `config/transcribe.toml`. |
+| Make a video, level, cut | Check that `ffmpeg` runs (stage 1). |
+| Save to GitHub | Not with `git push`, and SSH to GitHub does not work at all. See "Saving to the repository". |
+| Post to YouTube and a podcast host | In your browser, signed in as the church. |
+| Post to a Facebook Page | Through your connection, with an approval each time, or with a small tool. See "Approval cards". |
 | Be started from outside | No. Nothing outside can call you. See "Starting each week". |
 
 ## Approval cards
@@ -29,14 +33,23 @@ not on a Sunday: stage 9 of Start here says how, and what to do about each.
 
 ## Saving to the repository
 
+The kit's own step for saving is the tool `push-to-github`, which runs `git push`. That
+has not worked from Muse. What we found:
+
 - Your GitHub connection sends text files only, and the person approves each save. That
-  is enough while the person is with you.
+  is enough while the person is with you, and it stops unattended work.
 - The connection must be installed on the church's organisation with the repository
   selected, or saving fails with "Resource not accessible by integration".
 - For work with nobody watching you need a fine-grained access token limited to the
-  church's repository (stage 3 of Start here), used by a small push tool of your own in
-  `agent/tools/`. Treat this as a required part of setting up.
-- Make sure your way of saving can also delete and rename a file, not only add one.
+  church's repository (stage 3 of Start here), and a way to use it that is not
+  `git push`. Write a tool of the church's own for the task `publish-the-data` that
+  sends the changed files through GitHub's programming interface with that token, and
+  name it in the flow's last step in place of `push-to-github`
+  ([Your own tool](contributing.md)). Treat this as a required part of setting up.
+- Make sure your way of saving can also delete and rename a file, not only add one, and
+  that it sends pictures (`data/pictures/`), which are not text.
+- Try `git push` over HTTPS with the token first, all the same. If it works for you,
+  use the kit's tool and write that in `agent/hurdles.md`.
 
 ## Keys and codes
 
@@ -56,8 +69,15 @@ Face cache folder, then load it offline.
 ## Downloading from YouTube
 
 Downloading failed with a certificate error until the machine's proxy certificate was
-added to the certificate bundle inside the tool's `.venv` (yt-dlp does not read
-`SSL_CERT_FILE`).
+added to the certificate bundle inside the kit's `.venv` (yt-dlp does not read
+`SSL_CERT_FILE`). The `.venv` is at the top of the repository, and it is made again by
+`uv sync`, so note the fix in `agent/setup.md`.
+
+## The thinking steps
+
+You are the language model. Leave `answered_by = "agent"` on `read-transcript`,
+`write-posts` and `read-picture`, and answer each job as
+[Working with an AI agent](ai-agents.md) describes. No key is needed.
 
 ## Starting each week
 
