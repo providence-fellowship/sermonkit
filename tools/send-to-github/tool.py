@@ -15,8 +15,10 @@ from __future__ import annotations
 import base64
 import json
 import re
+import ssl
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -35,6 +37,18 @@ MUSE_HELPER = "/opt/muse/skills/custom-connector-setup/bin"
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args):  # a token must never follow a redirect to another address
         raise SystemExit("GitHub answered with a redirect, so nothing was sent. Check 'repository' in config/send-to-github.toml.")
+
+
+def _trust() -> ssl.SSLContext:
+    """Which sites' certificates are believed. The list that comes with Python's own
+    packages when it is there, because Windows hands Python only the part of its list it
+    has used before, and a request then fails now and again."""
+    try:
+        import certifi
+
+        return ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        return ssl.create_default_context()
 
 
 def git(*args: str) -> str:
@@ -88,17 +102,26 @@ def call(settings: dict, method: str, path: str, payload: dict | None = None) ->
     if data:
         request.add_header("Content-Type", "application/json")
     authorise(request, settings)
+    opener = urllib.request.build_opener(_NoRedirect(), urllib.request.HTTPSHandler(context=_trust()))
     try:
-        with urllib.request.build_opener(_NoRedirect()).open(request, timeout=120) as answer:
-            return json.loads(answer.read().decode() or "{}")
+        for attempt in (1, 2, 3):
+            try:
+                with opener.open(request, timeout=120) as answer:
+                    return json.loads(answer.read().decode() or "{}")
+            except urllib.error.HTTPError:
+                raise
+            except (urllib.error.URLError, TimeoutError):  # the line dropped: nothing was changed, so ask again
+                if attempt == 3:
+                    raise
+                time.sleep(2 * attempt)
     except urllib.error.HTTPError as err:
         said = err.read().decode(errors="replace")[:300]
         hint = {401: " The token was refused: it may have run out, or been made for another repository.",
                 403: " The token may not write here: it needs Contents set to read and write for this repository.",
                 404: " GitHub does not show this repository to the token: check 'repository', and that the token is for it."}.get(err.code, "")
         raise SystemExit(f"GitHub answered {err.code} to {method} {path}.{hint} {said}") from None
-    except urllib.error.URLError as err:
-        raise SystemExit(f"GitHub could not be reached ({err.reason}). Nothing was sent.") from None
+    except (urllib.error.URLError, TimeoutError) as err:
+        raise SystemExit(f"GitHub could not be reached ({getattr(err, 'reason', err)}). Nothing was sent.") from None
 
 
 def changed(paths: list[str]) -> tuple[list[str], list[str]]:
