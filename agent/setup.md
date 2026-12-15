@@ -1,7 +1,6 @@
 # What this work depends on
 
-Last checked: 2026-12-15, by the move to Sermon Kit 0.2 (see
-`agent/log/2026-12-15-move-to-0-2.md`).
+Last checked: 2026-12-15, by the move to Sermon Kit 0.3.
 
 ## The agent
 
@@ -28,7 +27,7 @@ replies from that mailbox. Only replies from the church mailbox count.
 
 - What it can do: save files to this repository, and nothing else.
 - Ends: within a year of 2026-12-13; renew when sends start failing with 401.
-- Used by: `tools/publish-github-api`, the weekly flow's `publish` step.
+- Used by: `custom/tools/publish-github-api`, the weekly flow's `publish` step.
   `git push` does not work from the agent's machine (no credential, SSH
   blocked) and the built-in GitHub connection asks for approval every save.
 - Where it lives: the agent's secure store (`custom.github-sermonkit`),
@@ -48,7 +47,7 @@ replies from that mailbox. Only replies from the church mailbox count.
 - Ends: expected never; stops if the profile loses full control of the
   Page, the app is removed, permissions are revoked, or the profile
   password changes and tokens are invalidated.
-- Used by: `tools/post-facebook-page`, the weekly flow's `facebook` step.
+- Used by: `custom/tools/post-facebook-page`, the weekly flow's `facebook` step.
   The built-in connection asks for approval every post; the browser route
   errored repeatedly. Confirm posts with the connection afterwards.
 - Where it lives: the agent's secure store (`custom.facebook-page`),
@@ -67,12 +66,12 @@ replies from that mailbox. Only replies from the church mailbox count.
 ### Drive mover deployment address
 
 - What it can do: move one named file from the upload folder to the done
-  folder, nothing else. See `tools/drive-mover/README.md`.
+  folder, nothing else. See `custom/tools/drive-mover/README.md`.
 - Where it lives: a private file on the agent's machine, backed up in a
   private unshared file in the church Drive. Never in this repository.
   The secure vault cannot hold it (path-segment credential returned 404
   three times).
-- To make it again: follow `tools/drive-mover/README.md` "Rebuilding it
+- To make it again: follow `custom/tools/drive-mover/README.md` "Rebuilding it
   from scratch". The agent reads the address off the deployment page and
   stores it itself; never ask the owner to copy it.
 
@@ -92,8 +91,8 @@ identity first, never create a channel. Spotify: "Log in with a password".
   offline. Downloading it by name opens many parallel connections and
   floods the owner with approval cards; fetch the model file in one
   single connection into the cache instead (see `agent/hurdles.md`).
-- Slide assets are in `resources/slide-church/`; rebuild with
-  `python3 tools/slide-church/rebuild_assets.py` if they are lost.
+- Slide assets are in `resources/custom-slide-church/`; rebuild with
+  `python3 custom/tools/slide-church/rebuild_assets.py` if they are lost.
 
 ## Kept outside the repository
 
@@ -117,12 +116,14 @@ website flow's podcast import.
 
 ## After the flow finishes
 
-Filing is not a flow step (no kit task moves a file). After `publish`,
-the agent: opens the sermon's page and checks it plays, writes the run
-log in `agent/log/`, moves the original recording to the done folder with
-the drive mover (never deletes it), and saves any log/notes change with
-`tools/publish-github-api` after `uv run kit check` reports 0 errors.
-Every push rebuilds the live website.
+Filing is the flow's `file` step (`custom-drive-mover`, task
+`custom-file-the-recording`, piece `custom-filed`), before `publish` so
+the note of it is sent with the rest; if the move fails, publish anyway
+and the step is tried again next run. After `publish`, the agent opens
+the sermon's page and checks it plays, writes the run log in
+`agent/log/`, and saves any log/notes change with
+`custom/tools/publish-github-api` after `uv run kit check` reports
+0 errors. Every push rebuilds the live website.
 
 ## Starting again from nothing
 

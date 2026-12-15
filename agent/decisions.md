@@ -132,3 +132,22 @@ the data) so an import can only bring in newer sermons, and
 `uv run kit go --start` is never run without `--flow`. The weekly flow
 starts with `uv run kit start weekly ...` and needs no --start.
 Changed: `config/import-podcast.toml`, `flows/weekly.toml` (starts note).
+
+## 2026-12-15: Moved to Sermon Kit 0.3; the church's own work is in custom/
+
+Decided by: the owner (the repository was moved upstream).
+Why: 0.3 gives a church its own pieces, tasks, tools, checks and products
+in `custom/`, each called with `custom-` in front, so they can never
+collide with the kit's; `tools/` now holds only the kit's.
+What changes: the church's tools are `custom-slide-church`,
+`custom-post-facebook-page`, `custom-publish-github-api` and
+`custom-drive-mover` in `custom/tools/`, settings in
+`config/custom-<name>.toml`, slide files in
+`resources/custom-slide-church/`, and `flows/weekly.toml` names them so.
+Filing the recording is now a real step (`file`, after the three posts,
+before `publish`): the church's own task `custom-file-the-recording`
+gives its own piece `custom-filed`, done by `custom-drive-mover`. The
+publish tool sends `custom/` where it sent `tools/`. This supersedes the
+0.2 entry's paths and its "filing is not a step".
+Changed: `custom/`, `config/custom-*.toml`, `flows/weekly.toml`,
+`agent/setup.md`, `agent/hurdles.md`.

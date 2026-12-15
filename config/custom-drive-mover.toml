@@ -1,0 +1,4 @@
+# This church's settings for the tool `custom-drive-mover`.
+
+[setup]
+endpoint = true
