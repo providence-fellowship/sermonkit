@@ -404,7 +404,7 @@ def main() -> int:
     print(
         f"checked {counted} sermons{shown}, {len(list(TRANSCRIPT_DIR.glob('*.json')))} transcripts, "
         f"{len(flows.every())} flows, {len(tools.every())} tools"
-        + (f", {len(rules.in_force())} checks of its own" if rules.in_force() else "") + ": "
+        + (f", {len(rules.in_force())} check{'' if len(rules.in_force()) == 1 else 's'} in force" if rules.in_force() else "") + ": "
         f"{len(report.errors)} errors, {len(report.warnings)} warnings"
     )
     return 1 if report.errors else 0
