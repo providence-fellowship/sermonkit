@@ -1,15 +1,64 @@
 {
  "id": "2023-09-24-a-god-pleasing-walk",
- "guid": "85cebfa3-4d47-45c9-939e-aa14cb524b30",
  "title": "A God Pleasing Walk",
  "date": "2023-09-24",
- "published": "2023-09-24T22:35:16+00:00",
  "speaker": "Chris Price",
  "passage": "1 Thessalonians 4:1-12",
- "summary": "In this sermon on 1 Thessalonians 4, we discuss the importance of walking in holiness, harmony, and honesty as followers of Christ.",
+ "description": "In this sermon on 1 Thessalonians 4, we discuss the importance of walking in holiness, harmony, and honesty as followers of Christ.",
+ "summary": "In this sermon on 1 Thessalonians 4:1-12, Chris explains that God's will is our sanctification, and Paul urges believers to walk in a way that pleases God more and more. He lays out three parts of that walk: holiness, including sexual purity; harmony, loving and forgiving one another; and honesty, working quietly and responsibly before outsiders. He calls listeners to study God's Word, rely on the Spirit, and teach their families and church.",
+ "topics": [
+  "Holiness",
+  "Spiritual Growth"
+ ],
+ "sections": [
+  {"topic": "Sexual Purity", "start": 578, "end": 1029, "note": "Abstain from sexual immorality; control your body in holiness"},
+  {"topic": "Love for Others", "start": 1236, "end": 1580, "note": "Walk in brotherly love within the church"},
+  {"topic": "Forgiveness and Conflict", "start": 1580, "end": 1701, "note": "Be quick to forgive and restore harmony"},
+  {"topic": "Work and Diligence", "start": 1701, "end": 1998, "note": "Live quietly, work with your hands, avoid idleness"}
+ ],
  "duration": 2485,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/76323706/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-8-24%2Fb29995d9-1703-42d4-4a92-7d5f20841b44.mp3",
- "audio_bytes": 39766125,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-God-Pleasing-Walk-e29nndq",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2023-09-24T22:35:16+00:00",
+ "transcript": {
+  "file": "transcripts/2023-09-24-a-god-pleasing-walk.json",
+  "model": "large-v3-turbo",
+  "duration": 2485.33
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "85cebfa3-4d47-45c9-939e-aa14cb524b30",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-God-Pleasing-Walk-e29nndq",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/76323706/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-8-24%2Fb29995d9-1703-42d4-4a92-7d5f20841b44.mp3",
+   "bytes": 39766125,
+   "at": "2023-09-24T22:35:16+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

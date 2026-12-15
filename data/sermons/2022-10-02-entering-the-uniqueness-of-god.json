@@ -1,15 +1,61 @@
 {
  "id": "2022-10-02-entering-the-uniqueness-of-god",
- "guid": "2cfc8b7b-6f51-4f59-8c70-c80ed6aca85b",
  "title": "Entering the Uniqueness of God",
  "date": "2022-10-02",
- "published": "2022-10-02T22:37:10+00:00",
  "speaker": "Andy Wulff",
  "passage": "Exodus 33",
- "summary": "In this sermon on Exodus 33, Pastor reminds us of the necessity of God's presence in our lives and the importance of seeking intimacy with Him.",
+ "description": "In this sermon on Exodus 33, Pastor reminds us of the necessity of God's presence in our lives and the importance of seeking intimacy with Him.",
+ "summary": "In this sermon on Exodus 33, Andy shows that after the golden calf God offers Israel the land without His presence, and Moses pleads that they not go without Him. Andy teaches that God's presence is what makes His people distinct, that Moses asks to know God Himself and not just His gifts, and that God reveals His merciful name. He calls listeners to long for God above His blessings, and for heaven because God is there.",
+ "topics": [
+  "Seeking God",
+  "Heaven"
+ ],
+ "sections": [
+  {"topic": "Prayer", "start": 1839, "end": 2047, "note": "Moses prays to know God himself, not just blessings"},
+  {"topic": "God's Love and Mercy", "start": 2297, "end": 2658, "note": "God proclaims his name: gracious, merciful, slow to anger"}
+ ],
  "duration": 2999,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/58475412/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-9-2%2F9fd941b3-1861-0679-233c-8a113d63d3ef.mp3",
- "audio_bytes": 37394937,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Entering-the-Uniqueness-of-God-e1on1ek",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ "published": "2022-10-02T22:37:10+00:00",
+ "transcript": {
+  "file": "transcripts/2022-10-02-entering-the-uniqueness-of-god.json",
+  "model": "large-v3-turbo",
+  "duration": 2999.79
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "2cfc8b7b-6f51-4f59-8c70-c80ed6aca85b",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Entering-the-Uniqueness-of-God-e1on1ek",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/58475412/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-9-2%2F9fd941b3-1861-0679-233c-8a113d63d3ef.mp3",
+   "bytes": 37394937,
+   "at": "2022-10-02T22:37:10+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

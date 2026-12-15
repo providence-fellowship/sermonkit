@@ -1,15 +1,63 @@
 {
  "id": "2021-12-05-god-of-peace",
- "guid": "a754dc22-50a6-4512-bb75-37a8474da16a",
  "title": "God of Peace",
  "date": "2021-12-05",
- "published": "2021-12-05T18:03:55+00:00",
  "speaker": "Chase Comeaux",
  "passage": "Romans 5:1",
- "summary": "In this sermon on Romans 5, we learn about the importance of faith in God's promises and how it leads to peace with God.",
+ "description": "In this sermon on Romans 5, we learn about the importance of faith in God's promises and how it leads to peace with God.",
+ "summary": "In this sermon on Romans 5:1, Chase explains that we will one day stand before God's judgment, and our works cannot justify us. We are justified by faith, which simply grasps God's promise in Jesus and clothes us in his righteousness, given as a free gift. Chase calls listeners to believe the gospel, rest on God's promises, and live at peace with God and with one another.",
+ "topics": [
+  "The Gospel",
+  "Assurance of Salvation"
+ ],
+ "sections": [
+  {"topic": "Judgment and Hell", "start": 283, "end": 727, "note": "Standing before God's courtroom; our works cannot justify us"},
+  {"topic": "God's Promises", "start": 830, "end": 1123, "note": "Abraham believed God; faith grasps God's promises in Christ"},
+  {"topic": "Grace", "start": 1187, "end": 1382, "note": "God justifies the ungodly; grace as gratuity, not wages"}
+ ],
  "duration": 2150,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/44398482/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-11-5%2Fb0a1b2e5-c3c0-fe1d-6221-624e3752b2d9.mp3",
- "audio_bytes": 27567906,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/God-of-Peace-e1b9eei",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2021-12-05T18:03:55+00:00",
+ "transcript": {
+  "file": "transcripts/2021-12-05-god-of-peace.json",
+  "model": "large-v3-turbo",
+  "duration": 2150.87
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "a754dc22-50a6-4512-bb75-37a8474da16a",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/God-of-Peace-e1b9eei",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/44398482/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-11-5%2Fb0a1b2e5-c3c0-fe1d-6221-624e3752b2d9.mp3",
+   "bytes": 27567906,
+   "at": "2021-12-05T18:03:55+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

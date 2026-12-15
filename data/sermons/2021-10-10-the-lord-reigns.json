@@ -1,15 +1,61 @@
 {
  "id": "2021-10-10-the-lord-reigns",
- "guid": "3c7d157e-da89-4966-8048-be446b4a0118",
  "title": "The Lord Reigns",
  "date": "2021-10-10",
- "published": "2021-10-10T17:08:07+00:00",
  "speaker": "Chase Comeaux",
  "passage": "Psalm 93",
- "summary": "In this sermon on Psalm 93, we learn that the Lord reigns with majesty and strength. He established the world and His throne is everlasting. Despite the floods and challenges we face, we can trust in His providence and precision. His kingdom is holy and fit for Him.",
+ "description": "In this sermon on Psalm 93, we learn that the Lord reigns with majesty and strength. He established the world and His throne is everlasting. Despite the floods and challenges we face, we can trust in His providence and precision. His kingdom is holy and fit for Him.",
+ "summary": "In this sermon on Psalm 93, Chase proclaims that the Lord reigns, in majesty, in strength, over creation, and in providence. Even when floods of financial trouble, broken relationships, or besetting sin rise up, the Lord is mightier than the waves and works every circumstance out with precision for His purposes. Chase calls listeners to truly believe this, to trust Him in the storm, and to receive the kingdom Christ purchased.",
+ "topics": [
+  "God's Sovereignty"
+ ],
+ "sections": [
+  {"topic": "God's Greatness", "start": 404, "end": 988, "note": "The Lord reigns in majesty, strength, creation and eternity"},
+  {"topic": "Anxiety and Peace", "start": 988, "end": 1563, "note": "Floods of trouble and fear; trust the reigning Lord"}
+ ],
  "duration": 1922,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/41574672/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-9-10%2F0e5cd623-7521-979d-8464-8469b57a23e4.mp3",
- "audio_bytes": 25382345,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Lord-Reigns-e18j8qg",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2021-10-10T17:08:07+00:00",
+ "transcript": {
+  "file": "transcripts/2021-10-10-the-lord-reigns.json",
+  "model": "large-v3-turbo",
+  "duration": 1922.53
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "3c7d157e-da89-4966-8048-be446b4a0118",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Lord-Reigns-e18j8qg",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/41574672/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-9-10%2F0e5cd623-7521-979d-8464-8469b57a23e4.mp3",
+   "bytes": 25382345,
+   "at": "2021-10-10T17:08:07+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,63 @@
 {
  "id": "2019-04-28-heaven-bound",
- "guid": "d133ed14-cdb9-061c-fbb0-f4728890efa5",
  "title": "Heaven bound",
  "date": "2019-04-28",
- "published": "2019-04-28T17:30:44+00:00",
  "speaker": "Chase Comeaux",
  "passage": "2 Corinthians 5:1-10",
- "summary": "In this sermon on 2 Corinthians 5:1-10, we discuss the hope of being heaven bound, which strengthens us to run with courage, allows us to rest in confidence, and enables us to remain committed.",
+ "description": "In this sermon on 2 Corinthians 5:1-10, we discuss the hope of being heaven bound, which strengthens us to run with courage, allows us to rest in confidence, and enables us to remain committed.",
+ "summary": "In this sermon on 2 Corinthians 5:1-10, Chase teaches that the hope of being heaven-bound shapes how Christians live now. This hope strengthens us to run with courage through suffering, lets us rest in confidence because we walk by faith and not by sight, and keeps us committed to pleasing the Lord, knowing we will stand before Christ. Chase calls listeners to long for the resurrection body and for Jesus' presence, and to trust and obey.",
+ "topics": [
+  "Heaven",
+  "Hope"
+ ],
+ "sections": [
+  {"topic": "Resurrection", "start": 604, "end": 915, "note": "Our literal resurrection body, and why it matters"},
+  {"topic": "Suffering and Trials", "start": 1247, "end": 1491, "note": "God purposes our groaning; suffering is brief and meaningful"},
+  {"topic": "Assurance of Salvation", "start": 1530, "end": 1724, "note": "Rest in confidence, walking by faith in God's word"}
+ ],
  "duration": 2517,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/3074239/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-3-28%2F13599598-44100-1-320be2c09709a.mp3",
- "audio_bytes": 33434357,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Heaven-bound-e3sanv",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-04-28T17:30:44+00:00",
+ "transcript": {
+  "file": "transcripts/2019-04-28-heaven-bound.json",
+  "model": "large-v3-turbo",
+  "duration": 2517.7
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "d133ed14-cdb9-061c-fbb0-f4728890efa5",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Heaven-bound-e3sanv",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/3074239/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-3-28%2F13599598-44100-1-320be2c09709a.mp3",
+   "bytes": 33434357,
+   "at": "2019-04-28T17:30:44+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

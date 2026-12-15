@@ -1,15 +1,61 @@
 {
  "id": "2018-12-09-in-death-and-darkness",
- "guid": "77dc2050-7125-5cec-77fa-e4bb4afca7d5",
  "title": "In Death and Darkness",
  "date": "2018-12-09",
- "published": "2018-12-09T18:13:26+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 4:12-17",
- "summary": "In this sermon on Matthew 4:12-17, Chad discusses the significance of Jesus coming into our darkness and how His light can shine in our lives.",
+ "description": "In this sermon on Matthew 4:12-17, Chad discusses the significance of Jesus coming into our darkness and how His light can shine in our lives.",
+ "summary": "In this sermon on Matthew 4:12-17, Chad shows that Jesus moves into Galilee, a land of spiritual darkness, as the great light of Isaiah's prophecy, coming near to sinners who cannot rescue themselves. He urges listeners not to be ignorant or complacent about sin, to treat it as the cancer God sees, and to stay saturated in the Word. Chad calls the church to live in, look at, and shine the light of Christ, who bore our darkness and death.",
+ "topics": [
+  "Who Jesus Is",
+  "Sin and Temptation"
+ ],
+ "sections": [
+  {"topic": "The Cross", "start": 1747, "end": 1877, "note": "Jesus bore our darkness and curse, died and rose"}
+ ],
  "duration": 2019,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/1879487/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2018-11-9%2F6883639-44100-1-f0ad3e095293a.mp3",
- "audio_bytes": 25105411,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/In-Death-and-Darkness-e2nrvv",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2018-12-09T18:13:26+00:00",
+ "transcript": {
+  "file": "transcripts/2018-12-09-in-death-and-darkness.json",
+  "model": "large-v3-turbo",
+  "duration": 2019.15
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "77dc2050-7125-5cec-77fa-e4bb4afca7d5",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/In-Death-and-Darkness-e2nrvv",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/1879487/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2018-11-9%2F6883639-44100-1-f0ad3e095293a.mp3",
+   "bytes": 25105411,
+   "at": "2018-12-09T18:13:26+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

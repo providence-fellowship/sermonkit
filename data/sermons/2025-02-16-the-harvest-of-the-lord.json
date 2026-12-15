@@ -1,15 +1,62 @@
 {
  "id": "2025-02-16-the-harvest-of-the-lord",
- "guid": "9636c7c1-678e-48e7-8f8a-940a59bbb678",
  "title": "The Harvest of the Lord",
  "date": "2025-02-16",
- "published": "2025-02-16T17:42:57+00:00",
  "speaker": "Chad Cronin",
  "passage": "Mark 4:26-29",
- "summary": "Listen along as Pastor Chad Cronin leads us through Mark 4:26-29 and we explore Jesus' Parable of the Seed.",
+ "description": "Listen along as Pastor Chad Cronin leads us through Mark 4:26-29 and we explore Jesus' Parable of the Seed.",
+ "summary": "In this sermon on Mark 4:26-29, Chad teaches from the parable of the growing seed that God's kingdom comes His way, not by human wisdom or power. Kingdom workers must embrace their own impotence, since only God makes the seed grow, and be certain of the coming full harvest. He calls listeners to be faithful rather than results-driven, to scatter the Word boldly, and to pray, trusting the Spirit and the Word to do their work.",
+ "topics": [
+  "God's Sovereignty",
+  "Sharing the Gospel"
+ ],
+ "sections": [
+  {"topic": "Humility", "start": 572, "end": 1165, "note": "Embrace our powerlessness; faithfulness, not results, is success"},
+  {"topic": "The Holy Spirit", "start": 1165, "end": 1530, "note": "The Spirit and Word build the kingdom automatically"}
+ ],
  "duration": 1998,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/98579656/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-1-16%2F394978289-44100-2-c395666ed5235.mp3",
- "audio_bytes": 31969279,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Harvest-of-the-Lord-e2uuto8",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2025-02-16T17:42:57+00:00",
+ "transcript": {
+  "file": "transcripts/2025-02-16-the-harvest-of-the-lord.json",
+  "model": "large-v3-turbo",
+  "duration": 1998.01
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "9636c7c1-678e-48e7-8f8a-940a59bbb678",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Harvest-of-the-Lord-e2uuto8",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/98579656/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-1-16%2F394978289-44100-2-c395666ed5235.mp3",
+   "bytes": 31969279,
+   "at": "2025-02-16T17:42:57+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

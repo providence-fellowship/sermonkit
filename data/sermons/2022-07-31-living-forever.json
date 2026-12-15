@@ -1,15 +1,61 @@
 {
  "id": "2022-07-31-living-forever",
- "guid": "38a66cc2-cbe0-4eec-ac9d-e9c9ee2272d4",
  "title": "Living Forever",
  "date": "2022-07-31",
- "published": "2022-07-31T22:33:10+00:00",
  "speaker": "Chad Cronin",
  "passage": "1 Corinthians 15:35-49",
- "summary": "In this sermon on 1 Corinthians 15, we discuss the resurrection and how it is possible only with the Christian faith.",
+ "description": "In this sermon on 1 Corinthians 15, we discuss the resurrection and how it is possible only with the Christian faith.",
+ "summary": "In this sermon on 1 Corinthians 15:35-49, Chad shows how Paul describes the resurrection body, using the seed that must die to bear far better fruit. Our perishable, dishonored bodies will be raised imperishable, bearing the image of Christ, the last Adam and life-giving Spirit. Chad calls listeners to die well by loosening their grip on this life, and to live well now through daily apprenticeship to Jesus, who is already renewing us.",
+ "topics": [
+  "Resurrection",
+  "Heaven"
+ ],
+ "sections": [
+  {"topic": "Spiritual Growth", "start": 1534, "end": 2036, "note": "Christ renews us now; daily apprenticeship and growing in Him"}
+ ],
  "duration": 2290,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/55565693/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-6-31%2F2bdbbea4-1f9f-f3e9-4b4e-92415f1b27d3.mp3",
- "audio_bytes": 28871226,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Living-Forever-e1lu7tt",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ "published": "2022-07-31T22:33:10+00:00",
+ "transcript": {
+  "file": "transcripts/2022-07-31-living-forever.json",
+  "model": "large-v3-turbo",
+  "duration": 2290.77
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "38a66cc2-cbe0-4eec-ac9d-e9c9ee2272d4",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Living-Forever-e1lu7tt",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/55565693/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-6-31%2F2bdbbea4-1f9f-f3e9-4b4e-92415f1b27d3.mp3",
+   "bytes": 28871226,
+   "at": "2022-07-31T22:33:10+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

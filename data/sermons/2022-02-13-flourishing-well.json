@@ -1,15 +1,61 @@
 {
  "id": "2022-02-13-flourishing-well",
- "guid": "962ba8bc-c29a-42b7-9131-3a8865e27d37",
  "title": "Flourishing Well",
  "date": "2022-02-13",
- "published": "2022-02-13T23:47:24+00:00",
  "speaker": "Chad Cronin",
  "passage": "1 Corinthians 7:25-40",
- "summary": "In this sermon, Paul addresses the issue of marriage and singleness, urging believers to be devoted to the Lord regardless of their marital status",
+ "description": "In this sermon, Paul addresses the issue of marriage and singleness, urging believers to be devoted to the Lord regardless of their marital status",
+ "summary": "In this sermon on 1 Corinthians 7:25-40, Chad explains Paul's practical counsel that married and single believers alike should remain free from unnecessary burdens and devoted to the Lord, since the present form of the world is passing away. Marriage is good and singleness is a gift, and neither is superior. Chad calls listeners to take regular inventory of their time, money and priorities, hold everything loosely, and flourish for Christ wherever they are planted.",
+ "topics": [
+  "Marriage",
+  "Rest and Priorities"
+ ],
+ "sections": [
+  {"topic": "Sexual Purity", "start": 1845, "end": 2114, "note": "Marry rather than burn; no alternatives to marriage"}
+ ],
  "duration": 2480,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/47618965/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-13%2Ff6156c4c-9008-d152-7c79-694c35138224.mp3",
- "audio_bytes": 31246255,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Flourishing-Well-e1ebnel",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2022-02-13T23:47:24+00:00",
+ "transcript": {
+  "file": "transcripts/2022-02-13-flourishing-well.json",
+  "model": "large-v3-turbo",
+  "duration": 2480.43
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "962ba8bc-c29a-42b7-9131-3a8865e27d37",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Flourishing-Well-e1ebnel",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/47618965/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-13%2Ff6156c4c-9008-d152-7c79-694c35138224.mp3",
+   "bytes": 31246255,
+   "at": "2022-02-13T23:47:24+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

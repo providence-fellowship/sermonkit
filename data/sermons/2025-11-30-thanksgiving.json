@@ -1,15 +1,59 @@
 {
  "id": "2025-11-30-thanksgiving",
- "guid": "e3ca0c1c-d855-4f76-acbb-c7bd3eeecafc",
  "title": "Thanksgiving",
  "date": "2025-11-30",
- "published": "2025-11-30T15:38:24+00:00",
  "speaker": "Chad Cronin",
  "passage": "Philippians 4:5-7",
- "summary": "",
+ "summary": "In this sermon on Philippians 4:5-7, Chad teaches that Christians have a thanksgiving that does not depend on circumstances, because the Lord is at hand. He calls listeners to be gentle and yielding toward everyone, to refuse anxiety as a lie that distrusts God's goodness, and to bring everything to God in prayer with thanksgiving. In return, God's peace, which surpasses understanding, guards their hearts and minds.",
+ "topics": [
+  "Anxiety and Peace",
+  "Thankfulness and Joy"
+ ],
+ "sections": [
+  {"topic": "Prayer", "start": 1016, "end": 1147, "note": "Praying about everything instead of being anxious"}
+ ],
  "duration": 1990,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/111918151/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-10-30%2F413460957-44100-2-66321fa1d2c36.mp3",
- "audio_bytes": 31847234,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Thanksgiving-e3blvk7",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2025-11-30T15:38:24+00:00",
+ "transcript": {
+  "file": "transcripts/2025-11-30-thanksgiving.json",
+  "model": "large-v3-turbo",
+  "duration": 1990.4
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "e3ca0c1c-d855-4f76-acbb-c7bd3eeecafc",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Thanksgiving-e3blvk7",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/111918151/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-10-30%2F413460957-44100-2-66321fa1d2c36.mp3",
+   "bytes": 31847234,
+   "at": "2025-11-30T15:38:24+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

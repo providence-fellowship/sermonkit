@@ -1,15 +1,63 @@
 {
  "id": "2019-12-01-living-hope",
- "guid": "afaad56c-5c39-e62e-d711-f4d9850049d8",
  "title": "Living Hope",
  "date": "2019-12-01",
- "published": "2019-12-01T18:18:54+00:00",
  "speaker": "Chad Cronin",
  "passage": "1 Peter 1:3-4",
- "summary": "In this sermon on 1 Peter 1:3-4, we discuss the concept of hope that we have through Jesus Christ. We explore how this hope is anchored in the past through the resurrection of Christ, active in the present as we experience the mercy and forgiveness of God, and extends to the future securing our eternal inheritance. Trusting in this hope, we are called to live with a forward-looking mindset, prioritizing our lives according to the realities of God's kingdom.",
+ "description": "In this sermon on 1 Peter 1:3-4, we discuss the concept of hope that we have through Jesus Christ. We explore how this hope is anchored in the past through the resurrection of Christ, active in the present as we experience the mercy and forgiveness of God, and extends to the future securing our eternal inheritance. Trusting in this hope, we are called to live with a forward-looking mindset, prioritizing our lives according to the realities of God's kingdom.",
+ "summary": "In this sermon on 1 Peter 1:3-4, Chad celebrates the living hope that Advent brings. Out of great mercy, the Father has caused us to be born again through Jesus' resurrection, which secures our past and keeps us in the present by the Spirit. It also guarantees an inheritance that is imperishable, undefiled, and unfading. Chad calls listeners to cherish the gospel, show mercy, share this hope, and cling to Christ through suffering.",
+ "topics": [
+  "Hope",
+  "Christmas"
+ ],
+ "sections": [
+  {"topic": "God's Greatness", "start": 404, "end": 678, "note": "God's intrinsic blessedness: creative, holy, powerful and good"},
+  {"topic": "God's Love and Mercy", "start": 678, "end": 830, "note": "Deserved condemnation, yet God chose mercy through Christ"},
+  {"topic": "Resurrection", "start": 830, "end": 1041, "note": "Born again to living hope through Christ's resurrection"}
+ ],
  "duration": 2151,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/8747032/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-11-1%2F36224085-44100-1-71aa76e27e96c.mp3",
- "audio_bytes": 27273118,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Living-Hope-e99eio",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-12-01T18:18:54+00:00",
+ "transcript": {
+  "file": "transcripts/2019-12-01-living-hope.json",
+  "model": "large-v3-turbo",
+  "duration": 2151.51
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "afaad56c-5c39-e62e-d711-f4d9850049d8",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Living-Hope-e99eio",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/8747032/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-11-1%2F36224085-44100-1-71aa76e27e96c.mp3",
+   "bytes": 27273118,
+   "at": "2019-12-01T18:18:54+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

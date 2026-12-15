@@ -1,15 +1,59 @@
 {
  "id": "2026-02-15-the-greatness-of-god-s-grace",
- "guid": "201f9b51-332c-4494-b633-69194f174c6f",
  "title": "The Greatness of God's Grace",
  "date": "2026-02-15",
- "published": "2026-02-15T17:45:44+00:00",
  "speaker": "Chase Comeaux",
  "passage": "Acts 9:1-19",
- "summary": "",
+ "summary": "In this sermon on Acts 9:1-19, Chase shows how only the greatness of God's grace could overcome Saul's hostility toward God. That grace is able to transform even the hardest heart, comes in the wisdom of God's timing, and employs messengers like Ananias. Chase calls listeners not to give up on those far from the Lord, to be willing and compassionate messengers of the gospel, and not to resist Christ's call.",
+ "topics": [
+  "Grace"
+ ],
+ "sections": [
+  {"topic": "God's Sovereignty", "start": 900, "end": 1469, "note": "God's wise timing of salvation, shown in Paul"},
+  {"topic": "Sharing the Gospel", "start": 1502, "end": 1945, "note": "Be willing messengers like Ananias, compassionate toward others"}
+ ],
  "duration": 2307,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/115542270/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-1-15%2F418152071-44100-2-0ee9a80dfe50b.mp3",
- "audio_bytes": 36926274,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Greatness-of-Gods-Grace-e3f4ipu",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2026-02-15T17:45:44+00:00",
+ "transcript": {
+  "file": "transcripts/2026-02-15-the-greatness-of-god-s-grace.json",
+  "model": "large-v3-turbo",
+  "duration": 2307.82
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "201f9b51-332c-4494-b633-69194f174c6f",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Greatness-of-Gods-Grace-e3f4ipu",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/115542270/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-1-15%2F418152071-44100-2-0ee9a80dfe50b.mp3",
+   "bytes": 36926274,
+   "at": "2026-02-15T17:45:44+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

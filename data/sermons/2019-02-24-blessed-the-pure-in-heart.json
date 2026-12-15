@@ -1,15 +1,62 @@
 {
  "id": "2019-02-24-blessed-the-pure-in-heart",
- "guid": "3e2038b5-3239-b954-1e7f-1c699e779e50",
  "title": "Blessed: The Pure in Heart",
  "date": "2019-02-24",
- "published": "2019-02-24T18:14:04+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 5:8",
- "summary": "In this sermon on Matthew 5:8, we discuss the importance of having a pure heart and the consequences of an impure heart. Jesus, as the God-man, is the only one who can purify our hearts and bring us into the presence of God. Through faith in Him, we can experience the joy and peace of being near to God and strive to live a life of purity.",
+ "description": "In this sermon on Matthew 5:8, we discuss the importance of having a pure heart and the consequences of an impure heart. Jesus, as the God-man, is the only one who can purify our hearts and bring us into the presence of God. Through faith in Him, we can experience the joy and peace of being near to God and strive to live a life of purity.",
+ "summary": "In this sermon on Matthew 5:8, Chad explains that an impure heart costs us both nearness to God and likeness to God, and that no outward effort can fix it. Only Jesus, fully God and fully man, purifies our hearts and brings us back into God's presence. Chad calls listeners to fix their eyes on Jesus, to live repentantly with a passion for purity, and to surrender to Him in faith, looking forward to seeing God.",
+ "topics": [
+  "Who Jesus Is",
+  "Holiness"
+ ],
+ "sections": [
+  {"topic": "Seeking God", "start": 1010, "end": 1262, "note": "Enjoying nearness to God's presence through Jesus"},
+  {"topic": "Repentance", "start": 1456, "end": 1645, "note": "David's repentance and a lifestyle of confessing sin"}
+ ],
  "duration": 2154,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/2472868/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-1-24%2F10415052-44100-1-1c7b8e45f298f.mp3",
- "audio_bytes": 27352906,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Blessed-The-Pure-in-Heart-e39vf4",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-02-24T18:14:04+00:00",
+ "transcript": {
+  "file": "transcripts/2019-02-24-blessed-the-pure-in-heart.json",
+  "model": "large-v3-turbo",
+  "duration": 2154.74
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "3e2038b5-3239-b954-1e7f-1c699e779e50",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Blessed-The-Pure-in-Heart-e39vf4",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/2472868/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-1-24%2F10415052-44100-1-1c7b8e45f298f.mp3",
+   "bytes": 27352906,
+   "at": "2019-02-24T18:14:04+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

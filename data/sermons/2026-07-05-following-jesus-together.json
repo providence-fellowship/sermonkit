@@ -1,15 +1,62 @@
 {
  "id": "2026-07-05-following-jesus-together",
- "guid": "2425e221-630c-4f46-8af1-32b4bb79858f",
  "title": "Following Jesus Together",
  "date": "2026-07-05",
- "published": "2026-07-05T16:38:52+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 28:16-20",
- "summary": "",
+ "summary": "In this sermon on Matthew 28:16-20, Chad teaches that we follow Jesus because the cross and resurrection give every reason to believe him, and because he holds all authority and gives the Spirit's power to obey the Great Commission. He calls the church to make disciples by being a Christ-centered community that is word-saturated, prayer-dependent, and gospel-proclaiming, trusting Christ's promise to be with us always.",
+ "topics": [
+  "Following Jesus",
+  "The Local Church"
+ ],
+ "sections": [
+  {"topic": "The Cross", "start": 329, "end": 863, "note": "The cross proves Christ's control through darkness and suffering"},
+  {"topic": "The Holy Spirit", "start": 1189, "end": 1330, "note": "Disciples cannot be made without the Spirit's power"},
+  {"topic": "The Bible", "start": 1576, "end": 1718, "note": "Word-saturated community gathers around Scripture"},
+  {"topic": "Prayer", "start": 1718, "end": 1867, "note": "Prayer as breathing; a prayer-dependent church"}
+ ],
  "duration": 2122,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/122415995/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-6-5%2F427395077-44100-2-d63025c33cd5d.mp3",
- "audio_bytes": 33964198,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Following-Jesus-Together-e3lmbdr",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2026-07-05T16:38:52+00:00",
+ "transcript": {
+  "file": "transcripts/2026-07-05-following-jesus-together.json",
+  "model": "large-v3-turbo",
+  "duration": 2122.71
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "2425e221-630c-4f46-8af1-32b4bb79858f",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Following-Jesus-Together-e3lmbdr",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/122415995/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-6-5%2F427395077-44100-2-d63025c33cd5d.mp3",
+   "bytes": 33964198,
+   "at": "2026-07-05T16:38:52+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,62 @@
 {
  "id": "2024-05-05-the-realized-wrath-of-god",
- "guid": "a44cf1bf-9ff8-49bc-b497-cf7d4573c077",
  "title": "The Realized Wrath of God",
  "date": "2024-05-05",
- "published": "2024-05-06T01:27:57+00:00",
  "speaker": "Chase Comeaux",
  "passage": "Revelation 16",
- "summary": "In this sermon on Revelation 16, Pastor discusses the final outpouring of God's wrath on the earth. He emphasizes the settled, sudden, sovereign, and severe nature of these judgments. The sermon concludes with three applications: being diligent in kingdom work, conditioning our hearts to praise God, and staying faithful in our faith.",
+ "description": "In this sermon on Revelation 16, Pastor discusses the final outpouring of God's wrath on the earth. He emphasizes the settled, sudden, sovereign, and severe nature of these judgments. The sermon concludes with three applications: being diligent in kingdom work, conditioning our hearts to praise God, and staying faithful in our faith.",
+ "summary": "In this sermon on Revelation 16, Chase shows that the seven bowls bring God's warned-of wrath into reality, and that these judgments are settled, sudden, sovereign and severe. Sinners blaspheme rather than repent, and the bowls are deserved. He calls listeners not to waste time but to plead with people to repent and preach the gospel, to praise God's ways and thank Him for His patience, and to keep their faith fit and ready for Jesus' return.",
+ "topics": [
+  "Judgment and Hell",
+  "Christ's Return"
+ ],
+ "sections": [
+  {"topic": "God's Sovereignty", "start": 1339, "end": 1515, "note": "God controls the bowls and no kingdom can stop him"},
+  {"topic": "Repentance", "start": 1719, "end": 1884, "note": "God's patience ends; turn to Christ before wrath comes"}
+ ],
  "duration": 2105,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/86356109/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-4-6%2Fd71de2c1-7694-76a5-ec32-a0cb9bf95134.mp3",
- "audio_bytes": 84206235,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Realized-Wrath-of-God-e2j9smd",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1714958868308-af4a6abd744a1.jpg"
+ "published": "2024-05-06T01:27:57+00:00",
+ "transcript": {
+  "file": "transcripts/2024-05-05-the-realized-wrath-of-god.json",
+  "model": "large-v3-turbo",
+  "duration": 2105.09
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1714958868308-af4a6abd744a1.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "a44cf1bf-9ff8-49bc-b497-cf7d4573c077",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Realized-Wrath-of-God-e2j9smd",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/86356109/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-4-6%2Fd71de2c1-7694-76a5-ec32-a0cb9bf95134.mp3",
+   "bytes": 84206235,
+   "at": "2024-05-06T01:27:57+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

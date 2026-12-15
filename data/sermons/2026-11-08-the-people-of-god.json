@@ -1,15 +1,60 @@
 {
  "id": "2026-11-08-the-people-of-god",
- "guid": "93aa01a1-8ebb-4a92-ab3b-031c096383fc",
  "title": "The People of God",
  "date": "2026-11-08",
- "published": "2026-11-08T17:43:01+00:00",
  "speaker": "Chad Cronin",
  "passage": "Acts 15:12-21",
- "summary": "",
+ "summary": "In this sermon on Acts 15:12-21, Chad explains that God Himself is taking a people from Jews and Gentiles alike, as James shows from Amos and the rebuilt tent of David. Believers have received enduring mercy and true rest, and are called to a love and unity that lays down personal rights for the consciences of others. Chad urges listeners to rest in their citizenship, love their brothers and sisters, and pray and look for chances to share Christ.",
+ "topics": [
+  "The Local Church",
+  "Unity"
+ ],
+ "sections": [
+  {"topic": "God's Love and Mercy", "start": 983, "end": 1248, "note": "Benefit of God's people: enduring mercy and irrevocable citizenship"},
+  {"topic": "Rest and Priorities", "start": 1248, "end": 1532, "note": "Present and eternal rest for God's people in Christ"}
+ ],
  "duration": 2494,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/129058588/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-8%2F436228782-44100-2-cec8271cd093c.mp3",
- "audio_bytes": 39905488,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-People-of-God-e3s12as",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2026-11-08T17:43:01+00:00",
+ "transcript": {
+  "file": "transcripts/2026-11-08-the-people-of-god.json",
+  "model": "large-v3-turbo",
+  "duration": 2494.02
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "93aa01a1-8ebb-4a92-ab3b-031c096383fc",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-People-of-God-e3s12as",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/129058588/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-8%2F436228782-44100-2-cec8271cd093c.mp3",
+   "bytes": 39905488,
+   "at": "2026-11-08T17:43:01+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

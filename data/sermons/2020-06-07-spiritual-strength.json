@@ -1,15 +1,58 @@
 {
  "id": "2020-06-07-spiritual-strength",
- "guid": "e7b5f536-9942-4e09-adee-094f8256b442",
  "title": "Spiritual Strength",
  "date": "2020-06-07",
- "published": "2020-06-07T17:07:04+00:00",
  "speaker": "Chad Cronin",
  "passage": "Ephesians 3:14-19",
- "summary": "In this sermon on Ephesians 3:14-17, Chad encourages the listeners to seek spiritual strength from the Holy Spirit. He emphasizes the importance of having power for believing and power for comprehending the love of God. Through prayer and a deep understanding of God's love, Christians can thrive and be filled with the fullness of God.",
+ "description": "In this sermon on Ephesians 3:14-17, Chad encourages the listeners to seek spiritual strength from the Holy Spirit. He emphasizes the importance of having power for believing and power for comprehending the love of God. Through prayer and a deep understanding of God's love, Christians can thrive and be filled with the fullness of God.",
+ "summary": "In this sermon on Ephesians 3, Chad shows that Paul prays for believers to be strengthened by the Holy Spirit, since spiritual strength is as necessary as blood is to life. We need the Spirit's power to keep believing and to grasp the breadth, length, height and depth of Christ's love, which Chad ties to the cross. He calls listeners to admit their weakness, ask God daily for power, wrestle in prayer, and savor God's love together.",
+ "topics": [
+  "The Holy Spirit",
+  "Endurance",
+  "God's Love and Mercy"
+ ],
  "duration": 2301,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/14862492/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-5-7%2F80267849-44100-1-0bc541d861cb9.mp3",
- "audio_bytes": 29031969,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Spiritual-Strength-ef42ms",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2020-06-07T17:07:04+00:00",
+ "transcript": {
+  "file": "transcripts/2020-06-07-spiritual-strength.json",
+  "model": "large-v3-turbo",
+  "duration": 2301.31
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "e7b5f536-9942-4e09-adee-094f8256b442",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Spiritual-Strength-ef42ms",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/14862492/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-5-7%2F80267849-44100-1-0bc541d861cb9.mp3",
+   "bytes": 29031969,
+   "at": "2020-06-07T17:07:04+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

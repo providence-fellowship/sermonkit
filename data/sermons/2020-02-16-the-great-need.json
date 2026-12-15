@@ -1,15 +1,62 @@
 {
  "id": "2020-02-16-the-great-need",
- "guid": "297b19dc-ad3a-41dc-a40c-00fb5cfa5940",
  "title": "The Great Need",
  "date": "2020-02-16",
- "published": "2020-02-16T18:16:21+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 9:35-38",
- "summary": "In this sermon on Matthew 9:35-38, we discuss the unique and effective nature of Jesus, the compassion He has for the crowds, and the importance of prayer and laboring for the harvest.",
+ "description": "In this sermon on Matthew 9:35-38, we discuss the unique and effective nature of Jesus, the compassion He has for the crowds, and the importance of prayer and laboring for the harvest.",
+ "summary": "In this sermon on Matthew 9:35-38, Chad shows that Jesus is unique and effective, and that He looked on the crowds with deep compassion because they were helpless like sheep without a shepherd. True disciples see the great need and live for it, empowered by the Spirit. Chad calls listeners to look on sinners with Christ's compassion, to see the harvest in their own lives, and to pray earnestly to the Lord of the harvest.",
+ "topics": [
+  "Sharing the Gospel",
+  "God's Love and Mercy"
+ ],
+ "sections": [
+  {"topic": "Who Jesus Is", "start": 175, "end": 347, "note": "Jesus is unique and effective; unstoppable kingdom"},
+  {"topic": "Prayer", "start": 1742, "end": 2113, "note": "Pray to the Lord of the harvest; prayer is the work"}
+ ],
  "duration": 2304,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/10414472/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-1-16%2F49999612-44100-1-ffe057f5f96c6.mp3",
- "audio_bytes": 28757778,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Great-Need-easau8",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2020-02-16T18:16:21+00:00",
+ "transcript": {
+  "file": "transcripts/2020-02-16-the-great-need.json",
+  "model": "large-v3-turbo",
+  "duration": 2304.06
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "297b19dc-ad3a-41dc-a40c-00fb5cfa5940",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Great-Need-easau8",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/10414472/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-1-16%2F49999612-44100-1-ffe057f5f96c6.mp3",
+   "bytes": 28757778,
+   "at": "2020-02-16T18:16:21+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

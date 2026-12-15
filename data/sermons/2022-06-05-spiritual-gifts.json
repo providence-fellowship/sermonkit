@@ -1,15 +1,62 @@
 {
  "id": "2022-06-05-spiritual-gifts",
- "guid": "e0185a77-7215-4b6c-b01d-f7b1cdaaa3f2",
  "title": "Spiritual Gifts",
  "date": "2022-06-05",
- "published": "2022-06-05T22:36:51+00:00",
  "speaker": "Chad Cronin",
  "passage": "1 Corinthians 14:1-12",
- "summary": "In this sermon on 1 Corinthians 14, the pastor emphasizes the importance of love and being outwardly focused in the use of spiritual gifts. He highlights the need for regulated and edifying speech, and discusses the role of prophecy in building up the church. The pastor also addresses the place of tongues in the church and the significance of the Word of God in convicting and transforming lives.",
+ "description": "In this sermon on 1 Corinthians 14, the pastor emphasizes the importance of love and being outwardly focused in the use of spiritual gifts. He highlights the need for regulated and edifying speech, and discusses the role of prophecy in building up the church. The pastor also addresses the place of tongues in the church and the significance of the Word of God in convicting and transforming lives.",
+ "summary": "In this sermon on 1 Corinthians 14:1-12, Chad explains that being Spirit-filled means being governed by Christlike love, using our gifts to build up the church rather than ourselves. Paul does not forbid tongues but ranks prophecy higher, since it speaks God's Word in ways everyone can understand and be strengthened by. Chad calls listeners to pursue love and eagerly seek gifts, setting aside personal preference to edify the body, and to be filled with Christ so they can be poured out for others.",
+ "topics": [
+  "Serving and Spiritual Gifts",
+  "Love for Others",
+  "The Holy Spirit"
+ ],
+ "sections": [
+  {"topic": "The Bible", "start": 2323, "end": 2603, "note": "Faith comes by hearing; the Word builds up believers and unbelievers"}
+ ],
  "duration": 2791,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/53066492/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-5-5%2F269969000-44100-2-3380ef24787ec.m4a",
- "audio_bytes": 45151950,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Spiritual-Gifts-e1jhv9s",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2022-06-05T22:36:51+00:00",
+ "transcript": {
+  "file": "transcripts/2022-06-05-spiritual-gifts.json",
+  "model": "large-v3-turbo",
+  "duration": 2791.8
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "e0185a77-7215-4b6c-b01d-f7b1cdaaa3f2",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Spiritual-Gifts-e1jhv9s",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/53066492/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-5-5%2F269969000-44100-2-3380ef24787ec.m4a",
+   "bytes": 45151950,
+   "at": "2022-06-05T22:36:51+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

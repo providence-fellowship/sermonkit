@@ -1,15 +1,63 @@
 {
  "id": "2023-06-11-the-two-witnesses",
- "guid": "936ac69f-26db-4208-9551-7c90916ae6c8",
  "title": "The Two Witnesses",
  "date": "2023-06-11",
- "published": "2023-06-11T22:13:02+00:00",
  "speaker": "Chad Cronin",
  "passage": "Revelation 11:1-13",
- "summary": "In this sermon on Revelation chapter 11, Chad discusses the preservation of God's people and the power of the Spirit in their lives.",
+ "description": "In this sermon on Revelation chapter 11, Chad discusses the preservation of God's people and the power of the Spirit in their lives.",
+ "summary": "In this sermon on Revelation 11:1-13, Chad reads the measured temple and the two witnesses as the church, preserved by God yet handed over to suffering while it testifies in the power of the Spirit. Even when the enemy seems to win, the Spirit raises God's people up. Chad calls listeners not to fear man or soft-sell the gospel, to embrace hostility rather than seek comfort, and to keep their eyes on the eternal glory ahead.",
+ "topics": [
+  "Persecution",
+  "The Holy Spirit"
+ ],
+ "sections": [
+  {"topic": "Assurance of Salvation", "start": 250, "end": 511, "note": "God measures and preserves his people the church"},
+  {"topic": "Sharing the Gospel", "start": 1564, "end": 1749, "note": "Do not soft sell the offensive gospel"},
+  {"topic": "Hope", "start": 2191, "end": 2438, "note": "God raises his saints; glory outweighs present suffering"}
+ ],
  "duration": 2462,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/71990970/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-5-11%2F0d519880-b3ff-a1c5-0789-b35228c77d31.mp3",
- "audio_bytes": 98511933,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Two-Witnesses-e25jg7q",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2023-06-11T22:13:02+00:00",
+ "transcript": {
+  "file": "transcripts/2023-06-11-the-two-witnesses.json",
+  "model": "large-v3-turbo",
+  "duration": 2462.74
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "936ac69f-26db-4208-9551-7c90916ae6c8",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Two-Witnesses-e25jg7q",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/71990970/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-5-11%2F0d519880-b3ff-a1c5-0789-b35228c77d31.mp3",
+   "bytes": 98511933,
+   "at": "2023-06-11T22:13:02+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

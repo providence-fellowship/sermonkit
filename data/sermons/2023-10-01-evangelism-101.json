@@ -1,15 +1,56 @@
 {
  "id": "2023-10-01-evangelism-101",
- "guid": "3fd0177f-e57d-4912-9b5d-ae6afd5805c5",
  "title": "Evangelism 101",
  "date": "2023-10-01",
- "published": "2023-10-01T22:31:03+00:00",
  "speaker": "Phil Cronin",
  "passage": "Revelation 20:15",
- "summary": "In this sermon on personal evangelism, Phil emphasizes the importance of sharing the gospel and encourages the congregation to be bold in their faith. He provides practical tools for sharing the gospel, such as using QR code cards or personal testimony, and addresses common objections to the gospel. The speaker reminds the listeners that the ultimate goal is to lead people to faith in Jesus Christ and save them from eternal damnation.",
+ "description": "In this sermon on personal evangelism, Phil emphasizes the importance of sharing the gospel and encourages the congregation to be bold in their faith. He provides practical tools for sharing the gospel, such as using QR code cards or personal testimony, and addresses common objections to the gospel. The speaker reminds the listeners that the ultimate goal is to lead people to faith in Jesus Christ and save them from eternal damnation.",
+ "summary": "In this sermon, Phil teaches that sharing the gospel is the calling of every believer, not just pastors, drawing on commands such as 1 Peter 2:9 and 2 Corinthians 5 and closing with Revelation 20:15. He offers simple, practical tools: telling your own testimony, asking whether someone is sure they would go to heaven, and handing out cards. He calls listeners to overcome fear and be faithful to share Christ daily.",
+ "topics": [
+  "Sharing the Gospel"
+ ],
  "duration": 2974,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/76643857/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-9-1%2F2919198c-8d40-49dd-cfe4-72bdcb9c951d.mp3",
- "audio_bytes": 47584365,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Evangelism-101-e2a1g2h",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2023-10-01T22:31:03+00:00",
+ "transcript": {
+  "file": "transcripts/2023-10-01-evangelism-101.json",
+  "model": "large-v3-turbo",
+  "duration": 2973.97
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "3fd0177f-e57d-4912-9b5d-ae6afd5805c5",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Evangelism-101-e2a1g2h",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/76643857/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-9-1%2F2919198c-8d40-49dd-cfe4-72bdcb9c951d.mp3",
+   "bytes": 47584365,
+   "at": "2023-10-01T22:31:03+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,62 @@
 {
  "id": "2024-11-25-reminding-you-always",
- "guid": "9d7db9b2-b944-4995-86a9-d258218b6032",
  "title": "Reminding You Always",
  "date": "2024-11-25",
- "published": "2024-11-26T01:10:17+00:00",
  "speaker": "Chad Cronin",
  "passage": "2 Peter 1:12-15",
- "summary": "In this sermon on 2 Peter 1:12-15, Chad emphasizes the importance of constantly being reminded of the fundamentals of the Christian faith. He warns against the dangers of pride and complacency, and highlights the need for humility and a continuous growth in one's relationship with Christ.",
+ "description": "In this sermon on 2 Peter 1:12-15, Chad emphasizes the importance of constantly being reminded of the fundamentals of the Christian faith. He warns against the dangers of pride and complacency, and highlights the need for humility and a continuous growth in one's relationship with Christ.",
+ "summary": "In this sermon on 2 Peter 1:12-15, Chad explains why Peter keeps reminding believers of truths they already know: we always risk regressing. We know less than we think, and we neglect the basics of the faith. Chad calls listeners to guard their hearts against pride, to keep returning to the gospel, and to welcome being reminded, trusting the Spirit's wisdom in hearing the same Word again and again.",
+ "topics": [
+  "Humility",
+  "Spiritual Growth"
+ ],
+ "sections": [
+  {"topic": "The Gospel", "start": 969, "end": 1247, "note": "Why we must keep revisiting the basics of the gospel"},
+  {"topic": "Leadership", "start": 2051, "end": 2219, "note": "The shepherd's job is to remind and proclaim God's Word"}
+ ],
  "duration": 2244,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/94962979/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-10-26%2F5c4fbb1b-1333-f7f4-ea81-d78ffb6492aa.mp3",
- "audio_bytes": 17954733,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Reminding-You-Always-e2rghr3",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1732583395085-24fde6f9159a3.jpg"
+ "published": "2024-11-26T01:10:17+00:00",
+ "transcript": {
+  "file": "transcripts/2024-11-25-reminding-you-always.json",
+  "model": "large-v3-turbo",
+  "duration": 2244.29
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1732583395085-24fde6f9159a3.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "9d7db9b2-b944-4995-86a9-d258218b6032",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Reminding-You-Always-e2rghr3",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/94962979/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-10-26%2F5c4fbb1b-1333-f7f4-ea81-d78ffb6492aa.mp3",
+   "bytes": 17954733,
+   "at": "2024-11-26T01:10:17+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

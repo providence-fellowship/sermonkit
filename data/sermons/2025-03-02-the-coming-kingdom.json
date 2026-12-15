@@ -1,15 +1,60 @@
 {
  "id": "2025-03-02-the-coming-kingdom",
- "guid": "2df59346-9b41-47be-ae24-4cb844b24cbd",
  "title": "The Coming Kingdom",
  "date": "2025-03-02",
- "published": "2025-03-02T17:46:08+00:00",
  "speaker": "Chad Cronin",
  "passage": "Acts 1:6-11",
- "summary": "",
+ "summary": "In this sermon on Acts 1:6-11, Chad explains that Christ's kingdom is not an earthly one of worldly power but a kingdom of repentance that comes in the Father's timing and by the Spirit's power. The disciples are called to be witnesses, which means willingness to suffer and be made low. Chad urges listeners to live repentantly, and to pray, train, encourage, and share the gospel together, while awaiting Jesus' return.",
+ "topics": [
+  "Sharing the Gospel",
+  "God's Sovereignty"
+ ],
+ "sections": [
+  {"topic": "Repentance", "start": 553, "end": 749, "note": "Christ's kingdom advances by conviction and repentance, not force"},
+  {"topic": "Persecution", "start": 1235, "end": 1568, "note": "Spirit's power is for witnessing and suffering well"}
+ ],
  "duration": 1974,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/99258586/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-2-2%2F395824121-44100-2-5435377d9539a.mp3",
- "audio_bytes": 31599803,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Coming-Kingdom-e2vjkoq",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2025-03-02T17:46:08+00:00",
+ "transcript": {
+  "file": "transcripts/2025-03-02-the-coming-kingdom.json",
+  "model": "large-v3-turbo",
+  "duration": 1974.93
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "2df59346-9b41-47be-ae24-4cb844b24cbd",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Coming-Kingdom-e2vjkoq",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/99258586/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-2-2%2F395824121-44100-2-5435377d9539a.mp3",
+   "bytes": 31599803,
+   "at": "2025-03-02T17:46:08+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,60 @@
 {
  "id": "2026-09-20-a-good-response",
- "guid": "ebccfd12-33b3-41ac-b17d-ea5384c84b82",
  "title": "A Good Response",
  "date": "2026-09-20",
- "published": "2026-09-20T16:41:20+00:00",
  "speaker": "Chase Comeaux",
  "passage": "Acts 13:40-52",
- "summary": "",
+ "summary": "In this sermon on Acts 13:40-52, Chase shows that a faithful sermon requires a genuine response, since Paul closes his message with a warning not to hear the Word without being moved. A good sermon calls us to examine our hearts, take seriously that Christ is speaking, glorify God for the good news, and stand steadfast against opposition. Chase urges listeners to come expecting to hear from Christ and to continue in the grace of God.",
+ "topics": [
+  "The Bible",
+  "Spiritual Growth"
+ ],
+ "sections": [
+  {"topic": "Repentance", "start": 488, "end": 779, "note": "Taking inventory of the heart and ignoring conviction"},
+  {"topic": "Spiritual Warfare", "start": 1658, "end": 1876, "note": "Satan's tactics against the church; preaching equips us to stand"}
+ ],
  "duration": 2148,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/126037107/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-8-20%2F432299700-44100-2-b9c6c77d96834.mp3",
- "audio_bytes": 34379649,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-Good-Response-e3p4rlj",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2026-09-20T16:41:20+00:00",
+ "transcript": {
+  "file": "transcripts/2026-09-20-a-good-response.json",
+  "model": "large-v3-turbo",
+  "duration": 2148.65
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "ebccfd12-33b3-41ac-b17d-ea5384c84b82",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-Good-Response-e3p4rlj",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/126037107/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-8-20%2F432299700-44100-2-b9c6c77d96834.mp3",
+   "bytes": 34379649,
+   "at": "2026-09-20T16:41:20+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,62 @@
 {
  "id": "2022-03-27-desiring-god",
- "guid": "acd8c0fb-47d6-4dd5-81c4-5b67a79f9f1c",
  "title": "Desiring God",
  "date": "2022-03-27",
- "published": "2022-03-27T22:31:36+00:00",
  "speaker": "Chad Cronin",
  "passage": "1 Corinthians 10:1-14",
- "summary": "In this sermon, Paul reminds the Corinthians of their need to desire God above all else and to be aware of the potential blessings and dangers of their exposure to God. He urges them to not be content with outward signs of faith, but to truly desire and seek after God in their hearts.",
+ "description": "In this sermon, Paul reminds the Corinthians of their need to desire God above all else and to be aware of the potential blessings and dangers of their exposure to God. He urges them to not be content with outward signs of faith, but to truly desire and seek after God in their hearts.",
+ "summary": "In this sermon on 1 Corinthians 10:1-13, Chad uses Israel's wilderness generation to show that outward signs like baptism and communion do not save without a heart that desires Christ. He warns that no one is free from susceptibility to sin and that Israel's failures were written as examples for us. Chad calls listeners to guard what shapes them, examine themselves, and look to the faithful God who provides a way of escape in every temptation.",
+ "topics": [
+  "Seeking God",
+  "Sin and Temptation"
+ ],
+ "sections": [
+  {"topic": "Baptism and the Lord's Supper", "start": 557, "end": 768, "note": "Outward signs point to Christ, not mere ritual"},
+  {"topic": "Sexual Purity", "start": 1529, "end": 1748, "note": "Israel's sexual immorality with Moab and how seriously God takes it"}
+ ],
  "duration": 2773,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/49707549/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-2-27%2F53433ab0-7cde-0c5d-27a4-2e8147c419ce.mp3",
- "audio_bytes": 32904097,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Desiring-God-e1gbf2t",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2022-03-27T22:31:36+00:00",
+ "transcript": {
+  "file": "transcripts/2022-03-27-desiring-god.json",
+  "model": "large-v3-turbo",
+  "duration": 2773.7
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "acd8c0fb-47d6-4dd5-81c4-5b67a79f9f1c",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Desiring-God-e1gbf2t",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/49707549/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-2-27%2F53433ab0-7cde-0c5d-27a4-2e8147c419ce.mp3",
+   "bytes": 32904097,
+   "at": "2022-03-27T22:31:36+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

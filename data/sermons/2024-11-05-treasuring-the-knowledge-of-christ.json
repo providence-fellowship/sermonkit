@@ -1,15 +1,63 @@
 {
  "id": "2024-11-05-treasuring-the-knowledge-of-christ",
- "guid": "8816c3c7-b680-4c57-be73-6e4c654b77fe",
  "title": "Treasuring The Knowledge of Christ",
  "date": "2024-11-05",
- "published": "2024-11-05T21:43:32+00:00",
  "speaker": "Chad Cronin",
  "passage": "2 Peter 1:3-4",
- "summary": "In this sermon, Chad emphasizes the preciousness of the saving knowledge of Christ and urges the listeners to treasure it above all else.",
+ "description": "In this sermon, Chad emphasizes the preciousness of the saving knowledge of Christ and urges the listeners to treasure it above all else.",
+ "summary": "In this sermon on 2 Peter 1:3-4, Chad shows that God's divine power has given believers everything needed for eternal life and godliness through the saving knowledge of Christ, who authoritatively calls us. This knowledge brings precious promises: that we will be restored to what we ought to be, and that Christ will return and make all things new. Chad calls listeners to treasure Christ above the world and sin, to avoid a bare-minimum Christianity, and to share this treasure with others.",
+ "topics": [
+  "The Gospel",
+  "Grace"
+ ],
+ "sections": [
+  {"topic": "Christ's Return", "start": 1438, "end": 1593, "note": "Promise of being restored and Christ's return"},
+  {"topic": "Holiness", "start": 1744, "end": 1916, "note": "Treasuring Christ frees us from worldliness and sin"},
+  {"topic": "Sharing the Gospel", "start": 2061, "end": 2182, "note": "Treasuring Christ means sharing him with others"}
+ ],
  "duration": 2290,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/94023757/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-10-5%2F948737d5-9e9c-166d-bb95-fe32c8b29056.mp3",
- "audio_bytes": 18326637,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Treasuring-The-Knowledge-of-Christ-e2qjskd",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1730843001747-f5bfd2f7b296a.jpg"
+ "published": "2024-11-05T21:43:32+00:00",
+ "transcript": {
+  "file": "transcripts/2024-11-05-treasuring-the-knowledge-of-christ.json",
+  "model": "large-v3-turbo",
+  "duration": 2290.75
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1730843001747-f5bfd2f7b296a.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "8816c3c7-b680-4c57-be73-6e4c654b77fe",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Treasuring-The-Knowledge-of-Christ-e2qjskd",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/94023757/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-10-5%2F948737d5-9e9c-166d-bb95-fe32c8b29056.mp3",
+   "bytes": 18326637,
+   "at": "2024-11-05T21:43:32+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

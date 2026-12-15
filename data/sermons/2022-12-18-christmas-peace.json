@@ -1,15 +1,63 @@
 {
  "id": "2022-12-18-christmas-peace",
- "guid": "06cc851d-8845-4e16-a827-9a2e0ecf3cf9",
  "title": "Christmas Peace",
  "date": "2022-12-18",
- "published": "2022-12-18T23:39:09+00:00",
  "speaker": "Chad Cronin",
  "passage": "Luke 2:14",
- "summary": "In this sermon on Luke 2:14, we discuss the message of peace that the angels proclaimed at the birth of Jesus. The sermon emphasizes the peace that comes from faith in the gospel and the fullness of Christ. It highlights the importance of sharing this peace with others and living in a state of worship and praise.",
+ "description": "In this sermon on Luke 2:14, we discuss the message of peace that the angels proclaimed at the birth of Jesus. The sermon emphasizes the peace that comes from faith in the gospel and the fullness of Christ. It highlights the importance of sharing this peace with others and living in a state of worship and praise.",
+ "summary": "In this sermon on Luke 2:14, Chad explains that the angels give God glory in the highest for the work of redemption, which brings Christmas peace. This peace is outer peace between us and a holy God, now our Father through Christ, and inner peace through Christ's presence in the midst of anxiety and trials. Chad calls listeners to marvel at the gospel, share that peace with others, and step off the merry-go-round of worry by trusting Jesus.",
+ "topics": [
+  "Christmas",
+  "Anxiety and Peace"
+ ],
+ "sections": [
+  {"topic": "God's Greatness", "start": 107, "end": 561, "note": "God's innate glory and greatest glory in redemption"},
+  {"topic": "The Gospel", "start": 618, "end": 1062, "note": "Peace with God through Christ; false versions of peace"},
+  {"topic": "Sharing the Gospel", "start": 1062, "end": 1251, "note": "Publishing our peace with God to others"}
+ ],
  "duration": 2131,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/62389877/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-11-18%2F4bd48ef8-533a-244b-770b-0ae33d57389c.mp3",
- "audio_bytes": 27688009,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Christmas-Peace-e1seg5l",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ "published": "2022-12-18T23:39:09+00:00",
+ "transcript": {
+  "file": "transcripts/2022-12-18-christmas-peace.json",
+  "model": "large-v3-turbo",
+  "duration": 2131.88
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "06cc851d-8845-4e16-a827-9a2e0ecf3cf9",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Christmas-Peace-e1seg5l",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/62389877/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-11-18%2F4bd48ef8-533a-244b-770b-0ae33d57389c.mp3",
+   "bytes": 27688009,
+   "at": "2022-12-18T23:39:09+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,62 @@
 {
  "id": "2024-07-08-the-deliverance-of-god",
- "guid": "b2b708c5-6048-4f79-93fb-bba29745ee9c",
  "title": "The Deliverance of God",
  "date": "2024-07-08",
- "published": "2024-07-09T01:52:19+00:00",
  "speaker": "Chad Cronin",
  "passage": "Psalm 51",
- "summary": "In this sermon on Psalm 51:14-19, Chad discusses the deliverance of God and the importance of being broken before Him. He emphasizes the need for humility, repentance, and belief in Jesus as the savior of sinners. The sermon concludes with a call to sing praises and worship God for His deliverance.",
+ "description": "In this sermon on Psalm 51:14-19, Chad discusses the deliverance of God and the importance of being broken before Him. He emphasizes the need for humility, repentance, and belief in Jesus as the savior of sinners. The sermon concludes with a call to sing praises and worship God for His deliverance.",
+ "summary": "In this sermon on Psalm 51:14-19, Chad shows David, guilty of blood and helpless like a child trapped in a well, seeking God alone as his deliverer. God does not despise a broken and contrite heart, because He loves to save sinners. Chad calls listeners to come to Christ in honest brokenness, to avoid both indifference and the pride of thinking their sin is too great, and to respond with joyful singing.",
+ "topics": [
+  "The Gospel",
+  "Repentance"
+ ],
+ "sections": [
+  {"topic": "Assurance of Salvation", "start": 1613, "end": 1790, "note": "Don't doubt Christ's mercy covers you; unbelief is pride"},
+  {"topic": "Worship", "start": 1844, "end": 2053, "note": "Forgiven sinners cannot help singing praise to God"}
+ ],
  "duration": 2314,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/88996713/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-6-9%2F2ae9d35b-cb6e-634e-dcf4-14604006906e.mp3",
- "audio_bytes": 27489646,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Deliverance-of-God-e2lqfd9",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1720489931171-b82924f400661.jpg"
+ "published": "2024-07-09T01:52:19+00:00",
+ "transcript": {
+  "file": "transcripts/2024-07-08-the-deliverance-of-god.json",
+  "model": "large-v3-turbo",
+  "duration": 2314.95
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1720489931171-b82924f400661.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "b2b708c5-6048-4f79-93fb-bba29745ee9c",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Deliverance-of-God-e2lqfd9",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/88996713/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-6-9%2F2ae9d35b-cb6e-634e-dcf4-14604006906e.mp3",
+   "bytes": 27489646,
+   "at": "2024-07-09T01:52:19+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

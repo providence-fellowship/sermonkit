@@ -1,15 +1,60 @@
 {
  "id": "2026-08-30-biblical-relationships",
- "guid": "657822f3-308d-4511-b84a-65daf4b1c392",
  "title": "Biblical Relationships",
  "date": "2026-08-30",
- "published": "2026-08-30T16:47:23+00:00",
  "speaker": "Bill Klein",
  "passage": "2 Timothy 2:24-26",
- "summary": "",
+ "summary": "In this sermon on 2 Timothy 2:24-26, Bill teaches how the Lord's servant is to relate to everyone: not quarrelsome but kind, patient when wronged, and gentle in correction. He explains that unbelievers are captives of the enemy rather than the enemy themselves, and that God may grant them repentance as he did with Paul. Bill calls listeners to respond with understanding and compassion, remembering they were once rescued too.",
+ "topics": [
+  "Love for Others"
+ ],
+ "sections": [
+  {"topic": "Forgiveness and Conflict", "start": 598, "end": 726, "note": "Patiently enduring wrongs and not seeking vengeance"},
+  {"topic": "Spiritual Warfare", "start": 1482, "end": 1638, "note": "Unbelievers are captives of our enemy, not the enemy"},
+  {"topic": "Grace", "start": 1739, "end": 1945, "note": "We were once enslaved; God rescued us by mercy"}
+ ],
  "duration": 2079,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/124939605/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-7-30%2F430824251-44100-2-05f8622c1955a.mp3",
- "audio_bytes": 33279581,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Biblical-Relationships-e3o3bsl",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2026-08-30T16:47:23+00:00",
+ "transcript": {
+  "file": "transcripts/2026-08-30-biblical-relationships.json",
+  "model": "large-v3-turbo",
+  "duration": 2079.91
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "657822f3-308d-4511-b84a-65daf4b1c392",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Biblical-Relationships-e3o3bsl",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/124939605/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-7-30%2F430824251-44100-2-05f8622c1955a.mp3",
+   "bytes": 33279581,
+   "at": "2026-08-30T16:47:23+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

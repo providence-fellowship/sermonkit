@@ -1,15 +1,60 @@
 {
  "id": "2021-09-05-following-jesus-together",
- "guid": "9515078d-f11c-4026-9471-7ddbfdb70ba3",
  "title": "Following Jesus Together",
  "date": "2021-09-05",
- "published": "2021-09-05T17:02:28+00:00",
  "speaker": "Chad Cronin",
  "passage": "1 Corinthians 1:10-17",
- "summary": "In this sermon on 1 Corinthians 1:10, Paul urges the church to be unified in Christ, emphasizing the importance of fellowship, obedience to the truth, and love for one another.",
+ "description": "In this sermon on 1 Corinthians 1:10, Paul urges the church to be unified in Christ, emphasizing the importance of fellowship, obedience to the truth, and love for one another.",
+ "summary": "In this sermon on 1 Corinthians 1:10-17, Chad explains Paul's urgent appeal for unity in the church, grounded in the name of Jesus alone. Unity gives God glory and is a witness to the world. Chad warns against factions built on loyalty to leaders or petty preferences, and calls listeners to keep allegiance to Christ, choose carefully what to divide over, and fight for unity.",
+ "topics": [
+  "Unity"
+ ],
+ "sections": [
+  {"topic": "Leadership", "start": 1274, "end": 1514, "note": "Honor leaders but give allegiance to Christ alone"}
+ ],
  "duration": 2035,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/39851763/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-5%2F0dddab7c-b9d7-e998-f839-61a611081e0b.mp3",
- "audio_bytes": 25399872,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Following-Jesus-Together-e16um9j",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2021-09-05T17:02:28+00:00",
+ "transcript": {
+  "file": "transcripts/2021-09-05-following-jesus-together.json",
+  "model": "large-v3-turbo",
+  "duration": 2035.2
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "9515078d-f11c-4026-9471-7ddbfdb70ba3",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Following-Jesus-Together-e16um9j",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/39851763/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-5%2F0dddab7c-b9d7-e998-f839-61a611081e0b.mp3",
+   "bytes": 25399872,
+   "at": "2021-09-05T17:02:28+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

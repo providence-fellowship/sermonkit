@@ -1,15 +1,60 @@
 {
  "id": "2026-07-26-the-mercies-of-god",
- "guid": "dcd5e13d-a952-4dcc-8c5c-6319a5aee1a0",
  "title": "The Mercies of God",
  "date": "2026-07-26",
- "published": "2026-07-26T16:34:25+00:00",
  "speaker": "Chad Cronin",
  "passage": "Romans 12:1-2",
- "summary": "",
+ "summary": "In this sermon on Romans 12:1-2, Chad teaches that God's mercy in Christ is the foundation for obedience. He calls listeners to present their whole lives as a living sacrifice, daily dying to self and holding nothing back. Chad also urges them not to be conformed to the world but to be transformed by renewing their minds in Scripture, praying for hunger for God's Word so they can discern and please God.",
+ "topics": [
+  "God's Love and Mercy",
+  "Holiness"
+ ],
+ "sections": [
+  {"topic": "Sin and Temptation", "start": 1038, "end": 1334, "note": "What worldliness is: culture, morality and purpose"},
+  {"topic": "The Bible", "start": 1334, "end": 1694, "note": "Renewing the mind through Scripture to discern God's will"}
+ ],
  "duration": 1785,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/123346581/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-6-26%2F428650186-44100-2-92edc765943ed.mp3",
- "audio_bytes": 28565419,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Mercies-of-God-e3mio6l",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2026-07-26T16:34:25+00:00",
+ "transcript": {
+  "file": "transcripts/2026-07-26-the-mercies-of-god.json",
+  "model": "large-v3-turbo",
+  "duration": 1785.28
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "dcd5e13d-a952-4dcc-8c5c-6319a5aee1a0",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Mercies-of-God-e3mio6l",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/123346581/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-6-26%2F428650186-44100-2-92edc765943ed.mp3",
+   "bytes": 28565419,
+   "at": "2026-07-26T16:34:25+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

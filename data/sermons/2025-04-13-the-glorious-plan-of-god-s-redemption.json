@@ -1,15 +1,61 @@
 {
  "id": "2025-04-13-the-glorious-plan-of-god-s-redemption",
- "guid": "a4c5e30f-8495-4846-a899-e9cbe6b521dd",
  "title": "The Glorious Plan of God's Redemption",
  "date": "2025-04-13",
- "published": "2025-04-13T16:42:48+00:00",
  "speaker": "Chad Cronin",
  "passage": "Acts 2:22-28; Acts 2:22-28",
- "summary": "",
+ "summary": "In this sermon on Acts 2:22-28, Chad shows that Jesus' crucifixion was no failure of God's plan but the fulfillment of His definite plan and foreknowledge, even as people remained responsible for their choices. The plan had a remarkable purpose: Jesus bore the curse of sin and death, and God raised Him because death could not hold Him. Chad calls listeners to rest in God's sovereignty, answer what they will do with Jesus, worship, and share this good news.",
+ "topics": [
+  "God's Sovereignty",
+  "Easter"
+ ],
+ "sections": [
+  {"topic": "The Cross", "start": 1340, "end": 1569, "note": "Christ bore the curse and death we deserved"},
+  {"topic": "Resurrection", "start": 1569, "end": 1716, "note": "God raised Jesus as foretold in the Psalm"},
+  {"topic": "Hope", "start": 1716, "end": 1911, "note": "Death has no sting; assurance of coming resurrection"}
+ ],
  "duration": 2033,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/101233672/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-3-13%2F398326017-44100-2-9026821fdbb17.mp3",
- "audio_bytes": 32541465,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Glorious-Plan-of-Gods-Redemption-e31fti8",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2025-04-13T16:42:48+00:00",
+ "transcript": {
+  "file": "transcripts/2025-04-13-the-glorious-plan-of-god-s-redemption.json",
+  "model": "large-v3-turbo",
+  "duration": 2033.77
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "a4c5e30f-8495-4846-a899-e9cbe6b521dd",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Glorious-Plan-of-Gods-Redemption-e31fti8",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/101233672/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-3-13%2F398326017-44100-2-9026821fdbb17.mp3",
+   "bytes": 32541465,
+   "at": "2025-04-13T16:42:48+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

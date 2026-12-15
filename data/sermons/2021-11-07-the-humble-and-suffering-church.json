@@ -1,15 +1,63 @@
 {
  "id": "2021-11-07-the-humble-and-suffering-church",
- "guid": "b0a632a4-1098-4c33-9738-b4542bdf0918",
  "title": "The Humble and Suffering Church",
  "date": "2021-11-07",
- "published": "2021-11-07T18:26:14+00:00",
  "speaker": "Chad Cronin",
  "passage": "1 Corinthians 4:1-17",
- "summary": "In this sermon on 1 Corinthians 4, Paul addresses the issue of division in the Corinthian church. He emphasizes the need for humility and to seek only the approval of the Lord. He also warns that followers of Christ should expect the disapproval of the world. Paul urges the Corinthians to imitate him and his ways in Christ, and reminds them of the importance of faithful discipleship.",
+ "description": "In this sermon on 1 Corinthians 4, Paul addresses the issue of division in the Corinthian church. He emphasizes the need for humility and to seek only the approval of the Lord. He also warns that followers of Christ should expect the disapproval of the world. Paul urges the Corinthians to imitate him and his ways in Christ, and reminds them of the importance of faithful discipleship.",
+ "summary": "In this sermon on 1 Corinthians 4:1-17, Chad shows Paul closing his appeal against division by calling leaders and members to be faithful stewards who seek only the Lord's approval. This takes Christ-like humility, which neither cares about others' opinions nor judges others with finality. Chad also warns that following Jesus brings the world's disapproval and suffering, which the church bears together. He urges listeners to walk well with others by walking with Jesus.",
+ "topics": [
+  "Humility",
+  "Suffering and Trials"
+ ],
+ "sections": [
+  {"topic": "Leadership", "start": 295, "end": 581, "note": "Apostles as faithful stewards and servants of Christ"},
+  {"topic": "Unity", "start": 1068, "end": 1324, "note": "Stop judging and tearing down; seek unity in Christ"},
+  {"topic": "Persecution", "start": 1561, "end": 2068, "note": "Expect the world's disapproval; apostles' suffering and the cross before glory"}
+ ],
  "duration": 2587,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/42955270/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-10-7%2F229371281-44100-2-4fcf3d4d6802.m4a",
- "audio_bytes": 41843679,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Humble-and-Suffering-Church-e19td26",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2021-11-07T18:26:14+00:00",
+ "transcript": {
+  "file": "transcripts/2021-11-07-the-humble-and-suffering-church.json",
+  "model": "large-v3-turbo",
+  "duration": 2587.26
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "b0a632a4-1098-4c33-9738-b4542bdf0918",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Humble-and-Suffering-Church-e19td26",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/42955270/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-10-7%2F229371281-44100-2-4fcf3d4d6802.m4a",
+   "bytes": 41843679,
+   "at": "2021-11-07T18:26:14+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

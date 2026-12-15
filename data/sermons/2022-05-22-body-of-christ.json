@@ -1,15 +1,61 @@
 {
  "id": "2022-05-22-body-of-christ",
- "guid": "98c621cc-83d9-439f-8a5f-0b4ae888a442",
  "title": "Body of Christ",
  "date": "2022-05-22",
- "published": "2022-05-22T22:23:09+00:00",
  "speaker": "Chad Cronin",
  "passage": "1 Corinthians 12:12-27",
- "summary": "In this sermon on 1 Corinthians 12:12-27, Chad emphasizes the importance of unity and interconnectedness within the body of Christ. He highlights how each member has unique gifts and talents that are necessary for the overall functioning of the church. The sermon encourages listeners to embrace their role in the body and to rely on others for support and growth.",
+ "description": "In this sermon on 1 Corinthians 12:12-27, Chad emphasizes the importance of unity and interconnectedness within the body of Christ. He highlights how each member has unique gifts and talents that are necessary for the overall functioning of the church. The sermon encourages listeners to embrace their role in the body and to rely on others for support and growth.",
+ "summary": "In this sermon on 1 Corinthians 12:12-27, Chad teaches that believers are united to Jesus and to one another as one body, and that no Christian is a lone ranger. Each member is necessary and placed by God, and each needs the other members to persevere. Chad calls listeners to stop comparing themselves, to serve and disciple others with humility, and to depend on the church, drawing love from Jesus.",
+ "topics": [
+  "The Local Church",
+  "Serving and Spiritual Gifts"
+ ],
+ "sections": [
+  {"topic": "The Gospel", "start": 312, "end": 743, "note": "Saved into Christ's body by grace, united with him"}
+ ],
  "duration": 2148,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/52392513/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-4-22%2F9759dc50-5f41-cf8f-3f99-4965ca916a1b.mp3",
- "audio_bytes": 26754335,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Body-of-Christ-e1itd41",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2022-05-22T22:23:09+00:00",
+ "transcript": {
+  "file": "transcripts/2022-05-22-body-of-christ.json",
+  "model": "large-v3-turbo",
+  "duration": 2148.65
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "98c621cc-83d9-439f-8a5f-0b4ae888a442",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Body-of-Christ-e1itd41",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/52392513/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-4-22%2F9759dc50-5f41-cf8f-3f99-4965ca916a1b.mp3",
+   "bytes": 26754335,
+   "at": "2022-05-22T22:23:09+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

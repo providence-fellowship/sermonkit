@@ -1,15 +1,62 @@
 {
  "id": "2019-03-31-the-demands-of-discipleship",
- "guid": "db86cb26-54ee-087c-8e85-e871e94320bd",
  "title": "The Demands of Discipleship",
  "date": "2019-03-31",
- "published": "2019-03-31T17:11:31+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 5:17-20",
- "summary": "In this sermon, Jesus emphasizes the importance of obeying the law and the demands of discipleship. He challenges his followers to exceed the righteousness of the scribes and Pharisees and reminds them that he came to fulfill the law, not abolish it. He also highlights the significance of teaching others to obey God's commands.",
+ "description": "In this sermon, Jesus emphasizes the importance of obeying the law and the demands of discipleship. He challenges his followers to exceed the righteousness of the scribes and Pharisees and reminds them that he came to fulfill the law, not abolish it. He also highlights the significance of teaching others to obey God's commands.",
+ "summary": "In this sermon on Matthew 5:17-20, Chad shows that Jesus did not come to abolish the Law and the Prophets but to fulfill them. The demands of discipleship include taking all of God's Word seriously, refusing to relax or customize its commands, and teaching others to obey it as well. Chad calls listeners to be zealous in obedience, and he points out that Jesus himself supplies the righteousness that exceeds the Pharisees' for those who trust him.",
+ "topics": [
+  "Following Jesus",
+  "The Bible"
+ ],
+ "sections": [
+  {"topic": "Holiness", "start": 865, "end": 1051, "note": "Law still stands; be zealous to obey, not excuse sin"},
+  {"topic": "The Gospel", "start": 1944, "end": 2091, "note": "Christ's imputed righteousness meets the demands we cannot"}
+ ],
  "duration": 2120,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/2796704/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-2-31%2F12181756-44100-1-be7124be94a13.mp3",
- "audio_bytes": 26927318,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Demands-of-Discipleship-e3jrn0",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-03-31T17:11:31+00:00",
+ "transcript": {
+  "file": "transcripts/2019-03-31-the-demands-of-discipleship.json",
+  "model": "large-v3-turbo",
+  "duration": 2120.64
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "db86cb26-54ee-087c-8e85-e871e94320bd",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Demands-of-Discipleship-e3jrn0",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/2796704/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-2-31%2F12181756-44100-1-be7124be94a13.mp3",
+   "bytes": 26927318,
+   "at": "2019-03-31T17:11:31+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

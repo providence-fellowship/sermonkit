@@ -1,15 +1,62 @@
 {
  "id": "2022-11-06-kingdom-purity-to-the-church-in-thyatira",
- "guid": "3e3216a6-236d-442f-839f-9603529ac3eb",
  "title": "Kingdom Purity (To the Church in Thyatira)",
  "date": "2022-11-06",
- "published": "2022-11-06T23:38:54+00:00",
  "speaker": "Chad Cronin",
  "passage": "Revelation 2:18-29",
- "summary": "In this sermon on Revelation 2:18-29, we discuss the importance of holiness in the Christian life and the need to actively pursue growth and improvement in our walk with God.",
+ "description": "In this sermon on Revelation 2:18-29, we discuss the importance of holiness in the Christian life and the need to actively pursue growth and improvement in our walk with God.",
+ "summary": "In this sermon on Revelation 2:18-29, Chad shows Jesus, the holy Son of God with eyes of fire, commending Thyatira's growing works but rebuking the church for tolerating Jezebel's teaching and sexual compromise. He teaches that holiness should keep growing, and that believers must actively hold fast rather than passively wait. Chad calls listeners to refuse to tolerate sin, repent continually, and walk in purity, trusting Christ's promise to share His rule.",
+ "topics": [
+  "Holiness"
+ ],
+ "sections": [
+  {"topic": "Who Jesus Is", "start": 528, "end": 746, "note": "Jesus as Son of God with fiery eyes and bronze feet"},
+  {"topic": "Sexual Purity", "start": 1330, "end": 1648, "note": "Do not tolerate sexual sin; guard what entertainment shapes"},
+  {"topic": "Spiritual Growth", "start": 1993, "end": 2469, "note": "Holiness requires active effort, not passive let go and let God"}
+ ],
  "duration": 2812,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/60200452/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-10-6%2Fc85bd4f8-90a9-1e0d-5286-441dff306836.mp3",
- "audio_bytes": 28504918,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Kingdom-Purity-To-the-Church-in-Thyatira-e1qbm24",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ "published": "2022-11-06T23:38:54+00:00",
+ "transcript": {
+  "file": "transcripts/2022-11-06-kingdom-purity-to-the-church-in-thyatira.json",
+  "model": "large-v3-turbo",
+  "duration": 2812.07
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "3e3216a6-236d-442f-839f-9603529ac3eb",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Kingdom-Purity-To-the-Church-in-Thyatira-e1qbm24",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/60200452/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-10-6%2Fc85bd4f8-90a9-1e0d-5286-441dff306836.mp3",
+   "bytes": 28504918,
+   "at": "2022-11-06T23:38:54+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,60 @@
 {
  "id": "2026-10-11-going-onward",
- "guid": "16994327-be77-4d15-95b7-e7edb3479a83",
  "title": "Going Onward",
  "date": "2026-10-11",
- "published": "2026-10-11T16:47:16+00:00",
  "speaker": "Chad Cronin",
  "passage": "Acts 14:19-23",
- "summary": "",
+ "summary": "In this sermon on Acts 14:19-23, Chad uses Paul's stoning and return to ministry to show what it means to go onward in the Christian race. Paul was defined by God's calling rather than his setbacks, and he went back to strengthen the churches with the Word, exhortation, and the reminder that through many tribulations we enter the kingdom. Chad calls listeners to hunger for Scripture, welcome exhortation, expect trials with joy, and keep hoping.",
+ "topics": [
+  "Endurance",
+  "Spiritual Growth"
+ ],
+ "sections": [
+  {"topic": "Suffering and Trials", "start": 1858, "end": 2246, "note": "Through many tribulations we enter the kingdom; expect adversity"},
+  {"topic": "Leadership", "start": 2387, "end": 2509, "note": "Appointing elders and the weighty work of shepherding"}
+ ],
  "duration": 2546,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/127297797/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-9-11%2F433930278-44100-2-d4abbd6f00fcc.mp3",
- "audio_bytes": 40740988,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Going-Onward-e3qbaq5",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2026-10-11T16:47:16+00:00",
+ "transcript": {
+  "file": "transcripts/2026-10-11-going-onward.json",
+  "model": "large-v3-turbo",
+  "duration": 2546.24
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "16994327-be77-4d15-95b7-e7edb3479a83",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Going-Onward-e3qbaq5",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/127297797/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-9-11%2F433930278-44100-2-d4abbd6f00fcc.mp3",
+   "bytes": 40740988,
+   "at": "2026-10-11T16:47:16+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

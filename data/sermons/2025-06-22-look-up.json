@@ -1,15 +1,61 @@
 {
  "id": "2025-06-22-look-up",
- "guid": "de8bb7e7-b350-449f-a752-260c4c1b072e",
  "title": "Look Up!",
  "date": "2025-06-22",
- "published": "2025-06-22T16:53:48+00:00",
  "speaker": "Chase Comeaux",
  "passage": "Acts 3:11-26",
- "summary": "",
+ "summary": "In this sermon on Acts 3:11-26, Chase shows Peter responding to the healing of the lame man by telling the crowd to look up to the risen Jesus rather than gaze at the apostles. Chase calls listeners to give God the glory when he uses them, to rejoice rather than envy when he works through others, and to look at Christ crucified until broken over sin. He urges them to repent, receive forgiveness and refreshing, and point others to Jesus.",
+ "topics": [
+  "God's Greatness",
+  "Humility"
+ ],
+ "sections": [
+  {"topic": "Sharing the Gospel", "start": 615, "end": 980, "note": "God uses ordinary means and weak vessels in witness"},
+  {"topic": "Repentance", "start": 1563, "end": 1928, "note": "Look at the cross, be broken, repent and return"},
+  {"topic": "Hope", "start": 1928, "end": 2196, "note": "Times of refreshing now and Christ's return restoring all things"}
+ ],
  "duration": 2417,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/104480906/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-5-22%2F402606871-44100-2-90157c70d862f.mp3",
- "audio_bytes": 38675434,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Look-Up-e34j0ma",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2025-06-22T16:53:48+00:00",
+ "transcript": {
+  "file": "transcripts/2025-06-22-look-up.json",
+  "model": "large-v3-turbo",
+  "duration": 2417.15
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "de8bb7e7-b350-449f-a752-260c4c1b072e",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Look-Up-e34j0ma",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/104480906/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-5-22%2F402606871-44100-2-90157c70d862f.mp3",
+   "bytes": 38675434,
+   "at": "2025-06-22T16:53:48+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

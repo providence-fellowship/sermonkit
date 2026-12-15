@@ -1,15 +1,62 @@
 {
  "id": "2018-12-30-faithfulness-to-god",
- "guid": "360dcbf1-4b13-e358-a05d-7d7a9e75923a",
  "title": "Faithfulness to God",
  "date": "2018-12-30",
- "published": "2018-12-30T18:10:58+00:00",
  "speaker": "Chad Cronin",
  "passage": "Genesis 24:1-9",
- "summary": "This sermon takes a close look at Genesis chapter 24, verses 1 through 9, emphasizing faithfulness in the story of Abraham. It discusses how in our struggle to be faithful in all aspects of life, we need to remember that Abraham's God was faithful to him and is faithful to us too. Following the example of Abraham, we are called to be faithful in our relationship with God, not compromising on our convictions or being drawn into a comfortable and convenient life that could pull us away from God. We're reminded that it's not about religion or following rules, but about embracing a personal, loving relationship with Jesus.",
+ "description": "This sermon takes a close look at Genesis chapter 24, verses 1 through 9, emphasizing faithfulness in the story of Abraham. It discusses how in our struggle to be faithful in all aspects of life, we need to remember that Abraham's God was faithful to him and is faithful to us too. Following the example of Abraham, we are called to be faithful in our relationship with God, not compromising on our convictions or being drawn into a comfortable and convenient life that could pull us away from God. We're reminded that it's not about religion or following rules, but about embracing a personal, loving relationship with Jesus.",
+ "summary": "In this sermon on Genesis 24:1-9, Chad shows Abraham's determination to stay faithful to the God who has been faithful to him, as he binds his servant by oath not to find Isaac a wife among the Canaanites. Chad warns against compromised conviction and against the comforts and conveniences that pull us from God, and calls listeners to run from sin rather than flirt with it. Faithfulness comes through loving Jesus, which makes obedience a happy choice.",
+ "topics": [
+  "Following Jesus",
+  "Holiness"
+ ],
+ "sections": [
+  {"topic": "Sin and Temptation", "start": 564, "end": 792, "note": "Refuse compromise; run from sin rather than flirt with it"},
+  {"topic": "Hope", "start": 1252, "end": 1428, "note": "Abraham kept his eyes on eternity, not temporal comfort"}
+ ],
  "duration": 2118,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/2006710/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2018-11-30%2F7713856-44100-1-2c2f69a9cf6c1.mp3",
- "audio_bytes": 26322305,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Faithfulness-to-God-e2ro7m",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2018-12-30T18:10:58+00:00",
+ "transcript": {
+  "file": "transcripts/2018-12-30-faithfulness-to-god.json",
+  "model": "large-v3-turbo",
+  "duration": 2118.27
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "360dcbf1-4b13-e358-a05d-7d7a9e75923a",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Faithfulness-to-God-e2ro7m",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/2006710/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2018-11-30%2F7713856-44100-1-2c2f69a9cf6c1.mp3",
+   "bytes": 26322305,
+   "at": "2018-12-30T18:10:58+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

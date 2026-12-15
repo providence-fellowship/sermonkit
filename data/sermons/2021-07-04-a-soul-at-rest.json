@@ -1,15 +1,61 @@
 {
  "id": "2021-07-04-a-soul-at-rest",
- "guid": "78322af8-b940-4cd8-8e80-21b5533d5f26",
  "title": "A Soul at Rest",
  "date": "2021-07-04",
- "published": "2021-07-04T17:04:38+00:00",
  "speaker": "Chad Cronin",
  "passage": "Psalm 131:1-3",
- "summary": "This sermon from Psalm 131 discusses the concept of finding internal peace through trust in God. It emphasizes the importance of humility, experiencing calmness in the face of trials, and maintaining hope in God's greatness. The sermon warns against pride and self-glory, and encourages believers to keep focus on the greatness of God.",
+ "description": "This sermon from Psalm 131 discusses the concept of finding internal peace through trust in God. It emphasizes the importance of humility, experiencing calmness in the face of trials, and maintaining hope in God's greatness. The sermon warns against pride and self-glory, and encourages believers to keep focus on the greatness of God.",
+ "summary": "In this sermon on Psalm 131, Chad teaches that a soul at rest is one freed from the pride that chases its own greatness. David shows this humility, content with God's greatness rather than his own, and likens his calmed soul to a weaned child resting with its mother. Chad calls listeners to stop fretting, grow in mature trust, find satisfaction in Jesus, and hope in the Lord now and forevermore.",
+ "topics": [
+  "Humility",
+  "Anxiety and Peace"
+ ],
+ "sections": [
+  {"topic": "Contentment", "start": 1461, "end": 1606, "note": "Being satisfied in Christ, not merely fine with him"}
+ ],
  "duration": 2077,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/36674661/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-6-4%2F202790061-44100-2-5be0e9ff7c63b.m4a",
- "audio_bytes": 33592338,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-Soul-at-Rest-e13tnl5",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2021-07-04T17:04:38+00:00",
+ "transcript": {
+  "file": "transcripts/2021-07-04-a-soul-at-rest.json",
+  "model": "large-v3-turbo",
+  "duration": 2077.05
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "78322af8-b940-4cd8-8e80-21b5533d5f26",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-Soul-at-Rest-e13tnl5",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/36674661/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-6-4%2F202790061-44100-2-5be0e9ff7c63b.m4a",
+   "bytes": 33592338,
+   "at": "2021-07-04T17:04:38+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

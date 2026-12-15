@@ -1,15 +1,63 @@
 {
  "id": "2023-05-28-following-godly-leadership",
- "guid": "ab6e4a89-b917-4323-94d8-3b450eb6f0a6",
  "title": "Following Godly Leadership",
  "date": "2023-05-28",
- "published": "2023-05-28T22:28:43+00:00",
  "speaker": "Chris Price",
  "passage": "Judges 3:7-11",
- "summary": "In this sermon on Judges chapter 3, we discuss the importance of godly leadership and the need for believers to be diligent students of God's Word. We are reminded to lead in a way that is pleasing to God and to be cautious of the voices we allow to speak into our lives. The sermon also points to Jesus as our ultimate deliverer and encourages believers to follow Him faithfully.",
+ "description": "In this sermon on Judges chapter 3, we discuss the importance of godly leadership and the need for believers to be diligent students of God's Word. We are reminded to lead in a way that is pleasing to God and to be cautious of the voices we allow to speak into our lives. The sermon also points to Jesus as our ultimate deliverer and encourages believers to follow Him faithfully.",
+ "summary": "In this sermon on Judges 3:7-11, Chris traces Israel's cycle of forgetting the Lord, falling under oppression, and being rescued by Othniel, whom God raised up and empowered by His Spirit. He points to Othniel as a shadow of Jesus, our perfect deliverer. Chris calls listeners to lead faithfully at home, work and church, to be careful whose voices they follow, and to teach the next generation what God has done.",
+ "topics": [
+  "Leadership",
+  "Following Jesus"
+ ],
+ "sections": [
+  {"topic": "Family and Parenting", "start": 549, "end": 942, "note": "Teaching children God's ways; praying for wayward children"},
+  {"topic": "God's Love and Mercy", "start": 1033, "end": 1204, "note": "God's righteous anger, yet patience and discipline of his people"},
+  {"topic": "The Gospel", "start": 2039, "end": 2207, "note": "Othniel points to Jesus, our deliverer who gives rest"}
+ ],
  "duration": 2322,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/71176985/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-4-28%2Fac86f0ad-3f37-37e4-b0c1-1e6adef29b9d.mp3",
- "audio_bytes": 92890382,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Following-Godly-Leadership-e24qlap",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2023-05-28T22:28:43+00:00",
+ "transcript": {
+  "file": "transcripts/2023-05-28-following-godly-leadership.json",
+  "model": "large-v3-turbo",
+  "duration": 2322.19
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "ab6e4a89-b917-4323-94d8-3b450eb6f0a6",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Following-Godly-Leadership-e24qlap",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/71176985/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-4-28%2Fac86f0ad-3f37-37e4-b0c1-1e6adef29b9d.mp3",
+   "bytes": 92890382,
+   "at": "2023-05-28T22:28:43+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

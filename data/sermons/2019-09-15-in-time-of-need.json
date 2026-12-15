@@ -1,15 +1,56 @@
 {
  "id": "2019-09-15-in-time-of-need",
- "guid": "2cf3d26e-c189-3f95-d82a-27c32c0000a3",
  "title": "In Time of Need",
  "date": "2019-09-15",
- "published": "2019-09-15T17:27:46+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 6:25-34",
- "summary": "In this sermon on Matthew 6:25-34, Jesus teaches us not to be anxious and to trust in God's provision. Anxiety is a fruitless and faithless labor, but when we remember who God is and seek His kingdom, He will take care of our needs.",
+ "description": "In this sermon on Matthew 6:25-34, Jesus teaches us not to be anxious and to trust in God's provision. Anxiety is a fruitless and faithless labor, but when we remember who God is and seek His kingdom, He will take care of our needs.",
+ "summary": "In this sermon on Matthew 6:25-34, Chad teaches that anxiety in times of need is both a fruitless and a faithless labor, since worry adds nothing and shows we have not trusted God. Using the birds and lilies, Jesus points to the Father who provides for His image bearers. Chad calls listeners to remember who God is, believe Him with single-minded faith, and seek His kingdom first.",
+ "topics": [
+  "Anxiety and Peace"
+ ],
  "duration": 2126,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/4666099/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-8-15%2F23763060-44100-1-ef10ac0f36b21.mp3",
- "audio_bytes": 26918698,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/In-Time-of-Need-e5ct9j",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-09-15T17:27:46+00:00",
+ "transcript": {
+  "file": "transcripts/2019-09-15-in-time-of-need.json",
+  "model": "large-v3-turbo",
+  "duration": 2126.53
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "2cf3d26e-c189-3f95-d82a-27c32c0000a3",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/In-Time-of-Need-e5ct9j",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/4666099/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-8-15%2F23763060-44100-1-ef10ac0f36b21.mp3",
+   "bytes": 26918698,
+   "at": "2019-09-15T17:27:46+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

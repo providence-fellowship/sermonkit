@@ -1,15 +1,60 @@
 {
  "id": "2025-12-14-the-magnificat-part-ii",
- "guid": "d2394d52-6509-4d6a-b92f-6963b0262c65",
  "title": "The Magnificat: Part II",
  "date": "2025-12-14",
- "published": "2025-12-14T17:52:00+00:00",
  "speaker": "Chad Cronin",
  "passage": "Luke 1:50",
- "summary": "",
+ "summary": "In this sermon on Luke 1:50, Chad explains that Mary magnifies God's mercy, which is undeserved relief that flows from his character and is found only in Christ, for those who fear him. Fearing the Lord means reverent obedience, not perfection, and it keeps bringing us to repentance. Chad calls listeners to turn to Christ for mercy, show mercy to others, walk in holy reverence, and share the gospel in light of eternal judgment.",
+ "topics": [
+  "God's Love and Mercy",
+  "Fear of the Lord"
+ ],
+ "sections": [
+  {"topic": "Love for Others", "start": 1189, "end": 1367, "note": "Those shown mercy must show mercy to others"},
+  {"topic": "Judgment and Hell", "start": 2072, "end": 2499, "note": "Defending eternal conscious punishment against annihilationism"}
+ ],
  "duration": 2521,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/112620737/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-11-14%2F414367016-44100-2-ed880b102408c.mp3",
- "audio_bytes": 40341837,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Magnificat-Part-II-e3cbdo1",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2025-12-14T17:52:00+00:00",
+ "transcript": {
+  "file": "transcripts/2025-12-14-the-magnificat-part-ii.json",
+  "model": "large-v3-turbo",
+  "duration": 2521.3
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "d2394d52-6509-4d6a-b92f-6963b0262c65",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Magnificat-Part-II-e3cbdo1",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/112620737/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-11-14%2F414367016-44100-2-ed880b102408c.mp3",
+   "bytes": 40341837,
+   "at": "2025-12-14T17:52:00+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

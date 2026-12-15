@@ -1,15 +1,62 @@
 {
  "id": "2021-10-17-jesus-knows-you",
- "guid": "85977011-b88d-4812-b192-b780b92c98e1",
  "title": "Jesus Knows You",
  "date": "2021-10-17",
- "published": "2021-10-17T17:20:39+00:00",
  "speaker": "Chase Comeaux",
  "passage": "John 1:43-51",
- "summary": "In this sermon on John 1:43-51, we learn that Jesus knows how to use us, woo us, and bless us. He calls us specifically, knows where to find us, and gives us everything we need when we answer his call.",
+ "description": "In this sermon on John 1:43-51, we learn that Jesus knows how to use us, woo us, and bless us. He calls us specifically, knows where to find us, and gives us everything we need when we answer his call.",
+ "summary": "In this sermon on John 1:43-51, Chase shows that when Jesus calls someone, He knows where to find them, knows how to use them, and knows how to woo them. Philip's imperfect testimony still brought Nathanael to Jesus, and Jesus saw Nathanael under the fig tree just as He saw each believer in their lowest state. Chase encourages listeners to share Christ boldly, simply bringing people to Jesus, and to take comfort that no one is too far gone.",
+ "topics": [
+  "Following Jesus",
+  "Grace"
+ ],
+ "sections": [
+  {"topic": "Sharing the Gospel", "start": 645, "end": 1080, "note": "Philip finds Nathanael; Jesus uses imperfect witnesses; come and see"},
+  {"topic": "The Bible", "start": 1080, "end": 1343, "note": "Nazareth, Matthew's fulfilled prophecy, and the Old Testament pointing to Christ"}
+ ],
  "duration": 2278,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/41920443/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-9-17%2F224987090-44100-2-d35eea76f4716.m4a",
- "audio_bytes": 36846904,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Jesus-Knows-You-e18tqfr",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2021-10-17T17:20:39+00:00",
+ "transcript": {
+  "file": "transcripts/2021-10-17-jesus-knows-you.json",
+  "model": "large-v3-turbo",
+  "duration": 2278.3
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "85977011-b88d-4812-b192-b780b92c98e1",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Jesus-Knows-You-e18tqfr",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/41920443/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-9-17%2F224987090-44100-2-d35eea76f4716.m4a",
+   "bytes": 36846904,
+   "at": "2021-10-17T17:20:39+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

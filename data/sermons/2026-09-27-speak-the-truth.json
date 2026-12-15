@@ -1,15 +1,57 @@
 {
  "id": "2026-09-27-speak-the-truth",
- "guid": "16a23500-1d7e-4666-a16c-8d392051e845",
  "title": "Speak The Truth",
  "date": "2026-09-27",
- "published": "2026-09-27T16:42:18+00:00",
  "speaker": "Chad Cronin",
  "passage": "Acts 14:1-7",
- "summary": "",
+ "summary": "In this sermon on Acts 14:1-7, Chad shows Paul and Barnabas speaking the gospel with clarity and boldness at Iconium, staying put in the face of opposition and trusting God to save. He reminds us that the gospel divides and cannot be reshaped to please everyone. Chad calls listeners to know the gospel and their testimony, pray for boldness, stop fearing what others think, and keep sharing Christ out of love for people and truth.",
+ "topics": [
+  "Sharing the Gospel"
+ ],
+ "sections": [
+  {"topic": "Persecution", "start": 1370, "end": 1834, "note": "The gospel divides; speak truth despite rejection and fear of man"}
+ ],
  "duration": 2166,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/126377511/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-8-27%2F432759608-44100-2-e4683a228bd7e.mp3",
- "audio_bytes": 34658846,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Speak-The-Truth-e3pf837",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2026-09-27T16:42:18+00:00",
+ "transcript": {
+  "file": "transcripts/2026-09-27-speak-the-truth.json",
+  "model": "large-v3-turbo",
+  "duration": 2166.1
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "16a23500-1d7e-4666-a16c-8d392051e845",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Speak-The-Truth-e3pf837",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/126377511/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-8-27%2F432759608-44100-2-e4683a228bd7e.mp3",
+   "bytes": 34658846,
+   "at": "2026-09-27T16:42:18+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

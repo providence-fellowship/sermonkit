@@ -1,22 +1,78 @@
 {
  "id": "2026-12-13-the-blessing-of-peace",
- "guid": "3da887a3-c8ad-47c1-bec1-22acfdfb8d4d",
  "title": "The Blessing of Peace",
  "date": "2026-12-13",
- "published": "2026-12-13T20:09:24+00:00",
  "speaker": "Chad Cronin",
  "passage": "Numbers 6:22-27",
- "summary": "In this Christmas sermon from Numbers 6:22-27, Chad Cronin of Providence Fellowship Church unpacks the Aaronic blessing: \"The LORD bless you and keep you; the LORD make his face to shine upon you and be gracious to you; the LORD lift up his countenance upon you and give you peace.\" He shows that God not only blesses His people but keeps and guards them, and that His grace is given to those who are helpless and undeserving. What Israel received as a shadow is fulfilled in Jesus, our great high priest, who saved sinners all by Himself. The peace of this blessing, shalom, can't be found or created by our own efforts; it is God's gift through Jesus, who made peace by the blood of His cross. If you need peace in your life, turn to Jesus.",
+ "description": "In this Christmas sermon from Numbers 6:22-27, Chad Cronin of Providence Fellowship Church unpacks the Aaronic blessing: \"The LORD bless you and keep you; the LORD make his face to shine upon you and be gracious to you; the LORD lift up his countenance upon you and give you peace.\" He shows that God not only blesses His people but keeps and guards them, and that His grace is given to those who are helpless and undeserving. What Israel received as a shadow is fulfilled in Jesus, our great high priest, who saved sinners all by Himself. The peace of this blessing, shalom, can't be found or created by our own efforts; it is God's gift through Jesus, who made peace by the blood of His cross. If you need peace in your life, turn to Jesus.",
+ "summary": "Preaching the Aaronic blessing in Numbers 6:22-27 at Christmas, Chad shows that the LORD who blesses His people also keeps them, is gracious to those who are helpless and undeserving, and gives them peace. What was a shadow for Israel is fulfilled in Jesus, our great high priest, who blesses, keeps, saves and gives true, lasting shalom. He calls listeners to live as people who are blessed and kept, and to turn to Jesus for peace.",
+ "topics": [
+  "Anxiety and Peace",
+  "God's Love and Mercy",
+  "Grace"
+ ],
+ "sections": [
+  {"topic": "God's Love and Mercy", "start": 540.46, "end": 990, "note": "\"Keep you\": God guards and preserves His blessing; the greater blessing is Christ"},
+  {"topic": "Grace", "start": 989.96, "end": 1509, "note": "\"Be gracious to you\": grace for the helpless and undeserving"},
+  {"topic": "Anxiety and Peace", "start": 1509.4, "end": 1848, "note": "\"Give you peace\": shalom is God's gift in Christ"}
+ ],
  "duration": 1851,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/131315666/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-13%2F439290051-44100-2-08b5796315a668.mp3",
- "audio_bytes": 29624946,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Blessing-of-Peace-e3u5ugi",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg",
- "source_file": "2026-12-13 10.50.24.wav",
- "published_to": {
-  "youtube": "https://youtu.be/eGIWKk1LMQ0",
-  "spotify": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Blessing-of-Peace-e3u5ugi",
-  "facebook": "https://www.facebook.com/reel/28812326088440430"
+ "published": "2026-12-13T20:09:24+00:00",
+ "recording": {
+  "file": "2026-12-13 10.50.24.wav",
+  "original": "2026-12-13 10.50.24.wav",
+  "kind": "audio"
  },
- "youtube_id": "eGIWKk1LMQ0"
+ "transcript": {
+  "file": "transcripts/2026-12-13-the-blessing-of-peace.json",
+  "model": "small (faster-whisper; spans ~10:04-10:35, ~12:00-13:06 and ~22:02-22:29 recovered with large-v3-turbo / temperature fallback; obvious mis-hearings corrected)",
+  "duration": 1851.6
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "3da887a3-c8ad-47c1-bec1-22acfdfb8d4d",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Blessing-of-Peace-e3u5ugi",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/131315666/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-13%2F439290051-44100-2-08b5796315a668.mp3",
+   "bytes": 29624946,
+   "at": "2026-12-13T20:09:24+00:00"
+  },
+  "youtube": {
+   "id": "eGIWKk1LMQ0",
+   "url": "https://youtu.be/eGIWKk1LMQ0"
+  },
+  "facebook": {
+   "url": "https://www.facebook.com/reel/28812326088440430"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.facebook": {"by": "agent", "tool": "", "at": "2026-12-15T15:02:47+00:00"},
+  "recording": {"by": "agent", "tool": "", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "grok-bot"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "grok-bot"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "grok-bot"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

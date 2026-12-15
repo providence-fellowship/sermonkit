@@ -1,15 +1,63 @@
 {
  "id": "2019-01-13-blessed-in-poverty-and-mourning",
- "guid": "b46e895e-24bf-fd6b-7eb2-7d76616cf0a4",
  "title": "Blessed: In Poverty and Mourning",
  "date": "2019-01-13",
- "published": "2019-01-13T18:14:20+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 5:1-4",
- "summary": "In this sermon on Matthew 5, we discuss the blessings of being poor in spirit and those who mourn.",
+ "description": "In this sermon on Matthew 5, we discuss the blessings of being poor in spirit and those who mourn.",
+ "summary": "In this sermon on Matthew 5:1-4, Chad looks at the first two Beatitudes and the upside-down values of God's kingdom, distinguishing the crowd that comes to get from the disciple who comes to give. To be poor in spirit is to humbly recognize our spiritual bankruptcy and receive Christ's riches freely, and to mourn is to grieve sin with godly sorrow that leads to repentance. Chad calls listeners to live as repentant, mourning disciples who point others to the comfort of the cross.",
+ "topics": [
+  "Humility",
+  "Repentance",
+  "Following Jesus"
+ ],
+ "sections": [
+  {"topic": "Grace", "start": 710, "end": 1057, "note": "Salvation is a free gift, not earned by works"},
+  {"topic": "Heaven", "start": 2068, "end": 2192, "note": "Comfort in heaven means wanting Jesus himself, not rewards"}
+ ],
  "duration": 2422,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/2097783/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-0-13%2F8299105-44100-1-af0a74e55aabd.mp3",
- "audio_bytes": 29882410,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Blessed-In-Poverty-and-Mourning-e2uh5n",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-01-13T18:14:20+00:00",
+ "transcript": {
+  "file": "transcripts/2019-01-13-blessed-in-poverty-and-mourning.json",
+  "model": "large-v3-turbo",
+  "duration": 2422.87
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "b46e895e-24bf-fd6b-7eb2-7d76616cf0a4",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Blessed-In-Poverty-and-Mourning-e2uh5n",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/2097783/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-0-13%2F8299105-44100-1-af0a74e55aabd.mp3",
+   "bytes": 29882410,
+   "at": "2019-01-13T18:14:20+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

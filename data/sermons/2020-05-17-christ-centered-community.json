@@ -1,15 +1,63 @@
 {
  "id": "2020-05-17-christ-centered-community",
- "guid": "19d9c843-e39d-4aa3-b614-4708c219fa48",
  "title": "Christ Centered Community",
  "date": "2020-05-17",
- "published": "2020-05-17T06:38:25+00:00",
  "speaker": "Chad Cronin",
  "passage": "John 17:20-23",
- "summary": "In this sermon, we explore Jesus' famous last prayer in John chapter 17 and discuss the importance of unity in the church and the shared glory and love that comes from being a Christ-centered community.",
+ "description": "In this sermon, we explore Jesus' famous last prayer in John chapter 17 and discuss the importance of unity in the church and the shared glory and love that comes from being a Christ-centered community.",
+ "summary": "In this sermon on John 17, Chad looks at Jesus' prayer that his followers would be one, and describes two marks of Christ-centered community: a shared glory and a shared love. The church is united in pursuing God's power and holiness, and in the love Christ displayed on the cross. Chad encourages listeners to live holy lives together and to love one another sacrificially so that the world may know God.",
+ "topics": [
+  "Unity",
+  "The Local Church"
+ ],
+ "sections": [
+  {"topic": "God's Greatness", "start": 296, "end": 619, "note": "The glory of God's power and majesty"},
+  {"topic": "Holiness", "start": 619, "end": 1082, "note": "God's holy glory; Christ purifies us for holiness"},
+  {"topic": "The Cross", "start": 1464, "end": 1660, "note": "Christ's death displays God's perfect love"}
+ ],
  "duration": 2315,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/13867726/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-4-17%2F73947671-44100-2-d48d985060786.mp3",
- "audio_bytes": 55136409,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Christ-Centered-Community-ee5n8e",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2020-05-17T06:38:25+00:00",
+ "transcript": {
+  "file": "transcripts/2020-05-17-christ-centered-community.json",
+  "model": "large-v3-turbo",
+  "duration": 2315.31
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "19d9c843-e39d-4aa3-b614-4708c219fa48",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Christ-Centered-Community-ee5n8e",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/13867726/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-4-17%2F73947671-44100-2-d48d985060786.mp3",
+   "bytes": 55136409,
+   "at": "2020-05-17T06:38:25+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

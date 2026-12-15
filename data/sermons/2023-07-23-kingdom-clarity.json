@@ -1,15 +1,63 @@
 {
  "id": "2023-07-23-kingdom-clarity",
- "guid": "f4468267-3e39-4d33-8c19-776e92467af4",
  "title": "Kingdom Clarity",
  "date": "2023-07-23",
- "published": "2023-07-23T22:35:19+00:00",
  "speaker": "Chad Cronin",
  "passage": "Psalm 90",
- "summary": "In this sermon, Chad discusses the importance of seeing God as our dwelling place and finding the purpose and meaning of life in Him. He emphasizes the need to number our days and live with wisdom, to use our hands for the work of God in our families, in the local church, and in reaching out to non-believers.",
+ "description": "In this sermon, Chad discusses the importance of seeing God as our dwelling place and finding the purpose and meaning of life in Him. He emphasizes the need to number our days and live with wisdom, to use our hands for the work of God in our families, in the local church, and in reaching out to non-believers.",
+ "summary": "In this sermon on Psalm 90, Chad shows how Moses gives clarity about God, ourselves and eternity. God is our eternal dwelling place in good times and hard, our lives are short and marked by sin, and yet God's steadfast love gives wisdom and purpose. Chad calls listeners to abide in Jesus and then to give their hands to kingdom work in their families, the church and evangelism.",
+ "topics": [
+  "God's Greatness",
+  "Serving and Spiritual Gifts"
+ ],
+ "sections": [
+  {"topic": "Judgment and Hell", "start": 1191, "end": 1516, "note": "God's righteous anger at sin makes our lives short"},
+  {"topic": "Family and Parenting", "start": 2002, "end": 2213, "note": "Make your home a dwelling with Jesus; disciple your children"},
+  {"topic": "Sharing the Gospel", "start": 2354, "end": 2552, "note": "Look for daily opportunities to share the gospel"}
+ ],
  "duration": 2736,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/73760059/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-6-24%2F340432891-44100-2-dae2c91617a2c.m4a",
- "audio_bytes": 44257279,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Kingdom-Clarity-e279frr",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1690151688913-42b0001d2d774.jpg"
+ "published": "2023-07-23T22:35:19+00:00",
+ "transcript": {
+  "file": "transcripts/2023-07-23-kingdom-clarity.json",
+  "model": "large-v3-turbo",
+  "duration": 2736.54
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1690151688913-42b0001d2d774.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "f4468267-3e39-4d33-8c19-776e92467af4",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Kingdom-Clarity-e279frr",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/73760059/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-6-24%2F340432891-44100-2-dae2c91617a2c.m4a",
+   "bytes": 44257279,
+   "at": "2023-07-23T22:35:19+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

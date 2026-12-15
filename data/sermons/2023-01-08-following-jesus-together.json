@@ -1,15 +1,63 @@
 {
  "id": "2023-01-08-following-jesus-together",
- "guid": "bdf8f1ba-cf07-4327-86d0-b05dc4bcc98a",
  "title": "Following Jesus Together",
  "date": "2023-01-08",
- "published": "2023-01-08T23:26:15+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 28:16-20",
- "summary": "In this sermon, Chad emphasizes the importance of being a Christ-centered community, saturated in the Word, prayer-dependent, and proclaiming the gospel. They discuss the need to prioritize Sunday worship, engage in family worship, participate in discipleship groups, and engage in local and foreign missions.",
+ "description": "In this sermon, Chad emphasizes the importance of being a Christ-centered community, saturated in the Word, prayer-dependent, and proclaiming the gospel. They discuss the need to prioritize Sunday worship, engage in family worship, participate in discipleship groups, and engage in local and foreign missions.",
+ "summary": "In this sermon on Matthew 28:16-20, Chad reminds the church that the risen Jesus holds all authority and has made the local church his means of advancing his kingdom through making disciples. He describes a church that is Christ-centered in community, word-saturated, prayer-dependent, and gospel-proclaiming. He calls listeners to gather on Sundays, practice family worship, join Wednesday discipleship groups, and take part in missions, trusting Jesus' promise to be with them always.",
+ "topics": [
+  "The Local Church",
+  "Following Jesus"
+ ],
+ "sections": [
+  {"topic": "Who Jesus Is", "start": 382, "end": 714, "note": "Jesus' authority and the better Adam"},
+  {"topic": "Prayer", "start": 1421, "end": 1608, "note": "A prayer-dependent church; Spurgeon and the prayer room"},
+  {"topic": "Family and Parenting", "start": 1850, "end": 1993, "note": "Family worship; the home as first church"}
+ ],
  "duration": 2610,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/63226414/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-0-8%2F02de09d0-0f47-7e30-b958-30b8e6f99a81.mp3",
- "audio_bytes": 34977913,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Following-Jesus-Together-e1t813e",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ "published": "2023-01-08T23:26:15+00:00",
+ "transcript": {
+  "file": "transcripts/2023-01-08-following-jesus-together.json",
+  "model": "large-v3-turbo",
+  "duration": 2610.5
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "bdf8f1ba-cf07-4327-86d0-b05dc4bcc98a",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Following-Jesus-Together-e1t813e",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/63226414/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-0-8%2F02de09d0-0f47-7e30-b958-30b8e6f99a81.mp3",
+   "bytes": 34977913,
+   "at": "2023-01-08T23:26:15+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

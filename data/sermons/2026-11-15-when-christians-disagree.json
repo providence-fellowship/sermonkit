@@ -1,15 +1,55 @@
 {
  "id": "2026-11-15-when-christians-disagree",
- "guid": "74751fcd-fcfd-4319-abd3-2151d624e3de",
  "title": "When Christians Disagree",
  "date": "2026-11-15",
- "published": "2026-11-15T17:45:26+00:00",
  "speaker": "Chris Price",
  "passage": "Acts 15:36-41",
- "summary": "",
+ "summary": "In this sermon on Acts 15:36-41, Chris looks at the sharp disagreement between Paul and Barnabas over John Mark and how God still advanced the gospel through it. He shows that disagreements are inevitable and that Christ remains faithful to those who falter. Chris calls listeners to respond rather than react, pray, examine their own hearts in light of Scripture, forgive, and pursue unity without sacrificing biblical truth.",
+ "topics": [
+  "Forgiveness and Conflict",
+  "Unity"
+ ],
  "duration": 2257,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/129493616/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-15%2F436800291-44100-2-4d825459968368.mp3",
- "audio_bytes": 36126301,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/When-Christians-Disagree-e3seb5g",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2026-11-15T17:45:26+00:00",
+ "transcript": {
+  "file": "transcripts/2026-11-15-when-christians-disagree.json",
+  "model": "large-v3-turbo",
+  "duration": 2257.83
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "74751fcd-fcfd-4319-abd3-2151d624e3de",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/When-Christians-Disagree-e3seb5g",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/129493616/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-15%2F436800291-44100-2-4d825459968368.mp3",
+   "bytes": 36126301,
+   "at": "2026-11-15T17:45:26+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

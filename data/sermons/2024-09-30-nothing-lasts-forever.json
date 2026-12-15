@@ -1,15 +1,61 @@
 {
  "id": "2024-09-30-nothing-lasts-forever",
- "guid": "800e45ee-bdbb-4b63-ad69-4e43cf8d8190",
  "title": "Nothing Lasts Forever",
  "date": "2024-09-30",
- "published": "2024-09-30T18:08:39+00:00",
  "speaker": "Chad Cronin",
  "passage": "Ecclesiastes 3:1-11",
- "summary": "In this sermon on Ecclesiastes 3, Chad emphasizes the importance of trusting in God's providence in every season of life. He encourages listeners to embrace both the good and difficult seasons, knowing that God is working all things together for their good and sanctification.",
+ "description": "In this sermon on Ecclesiastes 3, Chad emphasizes the importance of trusting in God's providence in every season of life. He encourages listeners to embrace both the good and difficult seasons, knowing that God is working all things together for their good and sanctification.",
+ "summary": "In this sermon on Ecclesiastes 3:1-11, Chad teaches that every season of life, hard or easy, comes under God's good providence, and that nothing lasts forever. He urges listeners not to wish away or complain through difficult seasons but to fear God and trust Him. God's chief concern is our holiness, so each season is a chance to learn obedience and become more like Christ, and our future in Him is bright.",
+ "topics": [
+  "God's Sovereignty",
+  "Suffering and Trials"
+ ],
+ "sections": [
+  {"topic": "Holiness", "start": 1544, "end": 1887, "note": "God's chief concern is our holiness, learned through seasons"}
+ ],
  "duration": 2662,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/92397050/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-8-30%2F8bbd0000-45e2-0449-051b-379f066cacdb.mp3",
- "audio_bytes": 21303815,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Nothing-Lasts-Forever-e2p281q",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1727719689402-eba552b507dec.jpg"
+ "published": "2024-09-30T18:08:39+00:00",
+ "transcript": {
+  "file": "transcripts/2024-09-30-nothing-lasts-forever.json",
+  "model": "large-v3-turbo",
+  "duration": 2662.92
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1727719689402-eba552b507dec.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "800e45ee-bdbb-4b63-ad69-4e43cf8d8190",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Nothing-Lasts-Forever-e2p281q",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/92397050/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-8-30%2F8bbd0000-45e2-0449-051b-379f066cacdb.mp3",
+   "bytes": 21303815,
+   "at": "2024-09-30T18:08:39+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

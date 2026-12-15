@@ -1,15 +1,62 @@
 {
  "id": "2019-03-10-truth-and-love",
- "guid": "440af847-87a3-839d-a7ee-4281a9a652db",
  "title": "Truth and Love",
  "date": "2019-03-10",
- "published": "2019-03-10T17:27:16+00:00",
  "speaker": "Chad Cronin",
  "passage": "2 John",
- "summary": "In this sermon, John warns against false teachers and encourages the church to remain faithful to the truth of the Gospel. He emphasizes the importance of knowing and abiding in the teachings of Christ, and guarding against deception.",
+ "description": "In this sermon, John warns against false teachers and encourages the church to remain faithful to the truth of the Gospel. He emphasizes the importance of knowing and abiding in the teachings of Christ, and guarding against deception.",
+ "summary": "In this sermon on 2 John, Chad shows that truth and love are inseparable and are found in Jesus. John gives two warnings, that we not forsake faithfulness to what we already know and that we protect it from deceivers who deny that Christ came in the flesh. Chad calls listeners to be word-saturated, to guard the gospel together as a church and pass it to their children, and to invite others into this fellowship.",
+ "topics": [
+  "False Teaching",
+  "The Bible"
+ ],
+ "sections": [
+  {"topic": "Who Jesus Is", "start": 680, "end": 878, "note": "Jesus is the fulfillment and fullness of all truth"},
+  {"topic": "Unity", "start": 1825, "end": 2002, "note": "Guarding the gospel together so we all finish home"}
+ ],
  "duration": 2585,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/2604019/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-2-10%2F11097556-44100-1-2db2354976a38.mp3",
- "audio_bytes": 32036337,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Truth-and-Love-e3dvhj",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-03-10T17:27:16+00:00",
+ "transcript": {
+  "file": "transcripts/2019-03-10-truth-and-love.json",
+  "model": "large-v3-turbo",
+  "duration": 2585.97
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "440af847-87a3-839d-a7ee-4281a9a652db",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Truth-and-Love-e3dvhj",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/2604019/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-2-10%2F11097556-44100-1-2db2354976a38.mp3",
+   "bytes": 32036337,
+   "at": "2019-03-10T17:27:16+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

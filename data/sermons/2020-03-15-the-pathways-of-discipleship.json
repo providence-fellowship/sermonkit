@@ -1,15 +1,62 @@
 {
  "id": "2020-03-15-the-pathways-of-discipleship",
- "guid": "https://anchor.fm/providence-fellowship/episodes/Matthew-103---The-Pathways-of-Discipleship-ebhvgl",
  "title": "The Pathways of Discipleship",
  "date": "2020-03-15",
- "published": "2020-03-15T17:10:47+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 10:3",
- "summary": "In this sermon on John 14:1-6, Jesus comforts his troubled disciples and asserts his equality with God the Father. He challenges them to trust in him even when they don't fully understand, and encourages them to continue doing the works of the kingdom.",
+ "description": "In this sermon on John 14:1-6, Jesus comforts his troubled disciples and asserts his equality with God the Father. He challenges them to trust in him even when they don't fully understand, and encourages them to continue doing the works of the kingdom.",
+ "summary": "In this sermon on Matthew 10:3, Chad uses Thomas and Philip in John 14 to show how Jesus answers troubled disciples. Jesus is the way, the truth and the life, and he is one with the Father, so we can trust him even when we cannot understand what he is doing. Chad calls listeners to take Jesus at his word, to worship where mystery exceeds the mind, and to make him known to others.",
+ "topics": [
+  "Following Jesus",
+  "Who Jesus Is"
+ ],
+ "sections": [
+  {"topic": "God's Greatness", "start": 703, "end": 855, "note": "God's unsearchable depths; discipleship is trust, not full understanding"},
+  {"topic": "Sharing the Gospel", "start": 1844, "end": 1964, "note": "Greater works: making Christ known to others"}
+ ],
  "duration": 1964,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/11123669/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-2-15%2F56708910-44100-1-452c0b0917135.mp3",
- "audio_bytes": 25550211,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Pathways-of-Discipleship-ebhvgl",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2020-03-15T17:10:47+00:00",
+ "transcript": {
+  "file": "transcripts/2020-03-15-the-pathways-of-discipleship.json",
+  "model": "large-v3-turbo",
+  "duration": 1964.6
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "https://anchor.fm/providence-fellowship/episodes/Matthew-103---The-Pathways-of-Discipleship-ebhvgl",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Pathways-of-Discipleship-ebhvgl",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/11123669/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-2-15%2F56708910-44100-1-452c0b0917135.mp3",
+   "bytes": 25550211,
+   "at": "2020-03-15T17:10:47+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

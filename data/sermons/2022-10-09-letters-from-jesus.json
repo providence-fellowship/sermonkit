@@ -1,15 +1,62 @@
 {
  "id": "2022-10-09-letters-from-jesus",
- "guid": "990af3d4-60f2-48a0-83e1-e23c4d3b011e",
  "title": "Letters from Jesus",
  "date": "2022-10-09",
- "published": "2022-10-09T22:39:09+00:00",
  "speaker": "Chad Cronin",
  "passage": "Revelation 1:9-20",
- "summary": "In this sermon, we explore the letters from Jesus to the seven churches in Revelation. Jesus encourages and empowers believers in tribulation, reminds them of the coming kingdom, and calls them to patient endurance. He is a faithful and powerful friend who stands among the churches, offering guidance and care.",
+ "description": "In this sermon, we explore the letters from Jesus to the seven churches in Revelation. Jesus encourages and empowers believers in tribulation, reminds them of the coming kingdom, and calls them to patient endurance. He is a faithful and powerful friend who stands among the churches, offering guidance and care.",
+ "summary": "In this sermon on Revelation 1:9-20, Chad shows John as a brother and partner in tribulation, the kingdom, and patient endurance, then turns to his vision of the risen Christ standing among the lampstands. Chad teaches that faithfulness will cost something, that the kingdom rules in us now, and that Jesus supplies the endurance He requires. He calls listeners to live as though Christ returns soon and to trust the Lord who holds His churches.",
+ "topics": [
+  "Who Jesus Is",
+  "Suffering and Trials"
+ ],
+ "sections": [
+  {"topic": "Christ's Return", "start": 1001, "end": 1594, "note": "The kingdom now and coming; live as if Jesus returns soon"},
+  {"topic": "Endurance", "start": 1594, "end": 2079, "note": "Patient endurance is supplied by Jesus for the race"}
+ ],
  "duration": 2848,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/58809498/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-9-9%2F644febe1-1d6f-4bae-a0f1-9bf87197f1dc.mp3",
- "audio_bytes": 36390901,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Letters-from-Jesus-e1p17mq",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ "published": "2022-10-09T22:39:09+00:00",
+ "transcript": {
+  "file": "transcripts/2022-10-09-letters-from-jesus.json",
+  "model": "large-v3-turbo",
+  "duration": 2848.85
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "990af3d4-60f2-48a0-83e1-e23c4d3b011e",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Letters-from-Jesus-e1p17mq",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/58809498/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-9-9%2F644febe1-1d6f-4bae-a0f1-9bf87197f1dc.mp3",
+   "bytes": 36390901,
+   "at": "2022-10-09T22:39:09+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,61 @@
 {
  "id": "2025-02-02-a-right-response",
- "guid": "5c7ebffe-40c4-4b33-841a-9cb35104fb1f",
  "title": "A Right Response",
  "date": "2025-02-02",
- "published": "2025-02-02T17:48:35+00:00",
  "speaker": "Chase Comeaux",
  "passage": "Deuteronomy 6:4-9",
- "summary": "",
+ "summary": "In this sermon on Deuteronomy 6:4-9, Chase explains the Shema: since the Lord alone is God, and He has revealed Himself most fully in Jesus, we owe Him supreme, sincere love. Because we cannot keep this command on our own, it drives us to rely on the new covenant promises and Christ's mercy. Chase calls listeners to guard against idols and to love God systematically by saturating their hearts, homes, and daily lives with His Word.",
+ "topics": [
+  "Seeking God",
+  "The Bible"
+ ],
+ "sections": [
+  {"topic": "Who Jesus Is", "start": 586, "end": 763, "note": "Jesus reveals God's name better than Moses and Exodus"},
+  {"topic": "Sin and Temptation", "start": 953, "end": 1233, "note": "Idolatry: guarding the heart against rival gods"},
+  {"topic": "Grace", "start": 1346, "end": 1756, "note": "We cannot love God; new covenant heart transplant"}
+ ],
  "duration": 2420,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/97905957/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-1-2%2F394141815-44100-2-0219b61d9f046.mp3",
- "audio_bytes": 38721409,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-Right-Response-e2uabr5",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2025-02-02T17:48:35+00:00",
+ "transcript": {
+  "file": "transcripts/2025-02-02-a-right-response.json",
+  "model": "large-v3-turbo",
+  "duration": 2420.02
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "5c7ebffe-40c4-4b33-841a-9cb35104fb1f",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-Right-Response-e2uabr5",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/97905957/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-1-2%2F394141815-44100-2-0219b61d9f046.mp3",
+   "bytes": 38721409,
+   "at": "2025-02-02T17:48:35+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

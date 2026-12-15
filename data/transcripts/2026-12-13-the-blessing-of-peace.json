@@ -2,2410 +2,486 @@
  "model": "small (faster-whisper; spans ~10:04-10:35, ~12:00-13:06 and ~22:02-22:29 recovered with large-v3-turbo / temperature fallback; obvious mis-hearings corrected)",
  "duration": 1851.6,
  "segments": [
-  [
-   4.53,
-   8.19,
-   "Well, good morning and Merry Christmas."
-  ],
-  [
-   11.96,
-   16.08,
-   "I'm going to be this morning in the book of Numbers."
-  ],
-  [
-   16.08,
-   25.26,
-   "It's probably an unexpected book of the Bible for Christmas, but Numbers, Numbers chapter"
-  ],
-  [
-   27.56,
-   48.73,
-   "6 verses 22-27, Numbers chapter 6 verse 22-27, and the scriptures say, The LORD spoke to"
-  ],
-  [
-   48.73,
-   56.91,
-   "Moses saying, Speak to Aaron and his sons saying, Thus you shall bless the people of Israel."
-  ],
-  [
-   58.25,
-   61.37,
-   "You shall say to them, The LORD bless you and keep you."
-  ],
-  [
-   62.35,
-   66.37,
-   "The LORD make his face to shine upon you and be gracious to you."
-  ],
-  [
-   67.47,
-   71.91,
-   "The LORD lift up his countenance upon you and give you peace."
-  ],
-  [
-   73.21,
-   81.07,
-   "So shall they put my name upon the people of Israel, and I will bless them."
-  ],
-  [
-   84.85,
-   95.47,
-   "If you talk to any pastor, one of the hardest things in preparing a sermon is coming up with an illustration, coming up with a good intro."
-  ],
-  [
-   97.09,
-   105.69,
-   "There was a Babylon Bee a while back about a family that had a child and the pastor announced it to the church and the church celebrated with them."
-  ],
-  [
-   105.79,
-   110.27,
-   "And they said, No, it's only the sermon illustrations and people are coming up after and shaking their hand."
-  ],
-  [
-   110.37,
-   113.83,
-   "And they said, No, it's really we just had the kid for more sermon illustrations."
-  ],
-  [
-   114.51,
-   116.41,
-   "So that's a real thing."
-  ],
-  [
-   117.35,
-   121.41,
-   "There have been times when I've prepared sermons and I've racked my brain and I can't come up with the good."
-  ],
-  [
-   122.01,
-   123.57,
-   "Intro, how do I want to come into the sermon?"
-  ],
-  [
-   123.75,
-   127.93,
-   "And the Lord will give it to me, literally as we're singing the worship songs right before,"
-  ],
-  [
-   127.93,
-   131.23,
-   "it will come into my mind as I walk up on stage and I'll think, thank you, Lord."
-  ],
-  [
-   132.93,
-   135.33,
-   "And my sermon last week was the same."
-  ],
-  [
-   135.49,
-   136.95,
-   "I was thinking through."
-  ],
-  [
-   137.15,
-   137.61,
-   "I had one."
-  ],
-  [
-   137.83,
-   138.45,
-   "I didn't love it."
-  ],
-  [
-   138.49,
-   142.07,
-   "And I thought, man, I need a better sermon opener for this."
-  ],
-  [
-   142.75,
-   149.23,
-   "And the Lord gave the sermon opener while the service should have been happening last week."
-  ],
-  [
-   153.17,
-   160.05,
-   "As you well, as you, as you well know, yeah, our building."
-  ],
-  [
-   161.05,
-   163.47,
-   "Our building flooded as service began and."
-  ],
-  [
-   163.57,
-   165.75,
-   "And we weren't able to meet last week."
-  ],
-  [
-   166.81,
-   167.93,
-   "And so this is a?"
-  ],
-  [
-   168.03,
-   171.29,
-   "This is a good week to talk about peace."
-  ],
-  [
-   172.39,
-   176.23,
-   "Having peace in all things and how Christmas promises us."
-  ],
-  [
-   176.95,
-   180.63,
-   "True, true transcendent everlasting peace."
-  ],
-  [
-   181.97,
-   183.35,
-   "Peace is precious."
-  ],
-  [
-   184.05,
-   188.69,
-   "Because it has everything to do with the moment you live in."
-  ],
-  [
-   189.91,
-   191.77,
-   "Real peace is abiding."
-  ],
-  [
-   192.87,
-   194.35,
-   "It's not a future possibility."
-  ],
-  [
-   194.65,
-   198.31,
-   "Doesn't depend on something happening for you to have it."
-  ],
-  [
-   198.43,
-   199.85,
-   "It's not a fleeting moment."
-  ],
-  [
-   200.83,
-   205.07,
-   "Peace, real peace is yours in every moment you live in."
-  ],
-  [
-   206.96,
-   208.24,
-   "It doesn't shift."
-  ],
-  [
-   208.44,
-   209.02,
-   "It doesn't change."
-  ],
-  [
-   210.1,
-   214.4,
-   "And it doesn't shift and it doesn't change because God doesn't shift and God doesn't change."
-  ],
-  [
-   214.48,
-   220.42,
-   "And I think if you ask most people today, if you ask them, do you have peace today?"
-  ],
-  [
-   221.16,
-   223.84,
-   "Do you really have peace as you go through your life?"
-  ],
-  [
-   224.04,
-   227.94,
-   "I think people would probably describe peace more like a unicorn."
-  ],
-  [
-   228.72,
-   229.7,
-   "It's something."
-  ],
-  [
-   230.44,
-   236.04,
-   "Maybe I've glimpsed once, but it's not it's not really something tangible or."
-  ],
-  [
-   236.04,
-   240.36,
-   "Substantive I can hold onto and I think our answers should be very different."
-  ],
-  [
-   241.72,
-   244.98,
-   "As followers of Jesus, as God's people."
-  ],
-  [
-   247.76,
-   256.84,
-   "Now in verse 22 of Numbers chapter 6, the Lord is in the midst of giving the people who have recently been saved."
-  ],
-  [
-   256.84,
-   257.6,
-   "Saved out of slavery."
-  ],
-  [
-   257.98,
-   263.7,
-   "He's giving them rules and commands how they need to live and function as his distinct people."
-  ],
-  [
-   263.7,
-   273.0,
-   "And on top of that he's given the priest and the high priest all the guidelines commands for how they're to function as God's priests."
-  ],
-  [
-   274.6,
-   284.52,
-   "And in the midst of doing that God gives to the priests to Aaron and his sons who are the first priests for the people of God, a benediction."
-  ],
-  [
-   285.28,
-   286.4,
-   "A benediction."
-  ],
-  [
-   286.54,
-   287.42,
-   "What is a benediction?"
-  ],
-  [
-   287.56,
-   288.28,
-   "A benediction."
-  ],
-  [
-   288.54,
-   290.28,
-   "It's a bestowal of blessings."
-  ],
-  [
-   295.72,
-   305.22,
-   "So you think, you think what God was giving the people as a gift in the high priest."
-  ],
-  [
-   305.44,
-   307.18,
-   "What essentially was a high priest?"
-  ],
-  [
-   308.24,
-   309.62,
-   "A priest was an intermediary."
-  ],
-  [
-   310.46,
-   325.4,
-   "In other words, God used use the priest to represent himself to the people and he did that through the presenting of his law and teaching and all the ways that the priest would decide matters and situations amongst the people."
-  ],
-  [
-   325.4,
-   326.02,
-   "People of God."
-  ],
-  [
-   326.16,
-   335.26,
-   "And then the priest, he represented people and bringing sacrifices to God for their sin."
-  ],
-  [
-   336.66,
-   338.1,
-   "So priests were unique."
-  ],
-  [
-   338.26,
-   345.3,
-   "They didn't have a land inheritance with the other tribes. It says that the Lord himself, he was the Levites' inheritance."
-  ],
-  [
-   345.58,
-   347.02,
-   "They wore special clothes."
-  ],
-  [
-   347.26,
-   348.66,
-   "They lived by special guidelines."
-  ],
-  [
-   349.22,
-   352.32,
-   "They were different because they had a special role to fulfill."
-  ],
-  [
-   354.08,
-   356.64,
-   "Here's the thing about priests, God's priests."
-  ],
-  [
-   357.1,
-   362.14,
-   "Priests never did anything or said anything that was self-appropriated."
-  ],
-  [
-   362.82,
-   367.5,
-   "In other words, priests did not have the freedom, the license to function the way they wanted to"
-  ],
-  [
-   367.5,
-   368.24,
-   "function as priests."
-  ],
-  [
-   368.66,
-   372.88,
-   "As priests, everything the priests did was something that God said, this is what you"
-  ],
-  [
-   372.88,
-   378.94,
-   "say this is what you do, this is how you act. So God determines the relationship"
-  ],
-  [
-   378.94,
-   383.1,
-   "between himself and his people and that's really good news that God didn't"
-  ],
-  [
-   383.1,
-   388.36,
-   "say to us how do you want this relationship to look? Why? Because God's"
-  ],
-  [
-   388.36,
-   393.96,
-   "relationship with us it's based on his character which is good. So in other"
-  ],
-  [
-   393.96,
-   397.46,
-   "words everything that God's intermediary does, everything his"
-  ],
-  [
-   397.46,
-   401.34,
-   "priest does, can only be good for us because it came from God not the"
-  ],
-  [
-   401.34,
-   408.2,
-   "intermediary. Everything the priest says is for our good. It came from God, not"
-  ],
-  [
-   408.2,
-   410.1,
-   "this man who was an intermediary."
-  ],
-  [
-   413.66,
-   427.84,
-   "Matthew Henry said the priest of himself could do no more than beg a, a blessing from God. Yet because he was an intercessor, and he did what God commanded him to do, the prayer carried with it a promise. And"
-  ],
-  [
-   427.84,
-   431.9,
-   "Then the priest pronounced the blessing as one having authority."
-  ],
-  [
-   432.54,
-   438.06,
-   "He lifted up his hands, his face toward the people."
-  ],
-  [
-   438.6,
-   439.24,
-   "See what he's saying?"
-  ],
-  [
-   439.38,
-   441.54,
-   "He's saying anyone can give a blessing."
-  ],
-  [
-   442.1,
-   442.98,
-   "The priest could have done that."
-  ],
-  [
-   443.06,
-   443.64,
-   "It wasn't effective."
-  ],
-  [
-   443.88,
-   444.08,
-   "Why?"
-  ],
-  [
-   444.46,
-   446.5,
-   "Because those aren't the words God put in his mouth."
-  ],
-  [
-   446.9,
-   452.76,
-   "But here we have a blessing that God put in the priest's mouth for the people."
-  ],
-  [
-   454.56,
-   460.92,
-   "And then notice in these verses it's not a blessing which that would be enough to"
-  ],
-  [
-   460.92,
-   467.14,
-   "say God has blessed you God has blessed me. But notice it's a three three time"
-  ],
-  [
-   467.14,
-   472.62,
-   "blessing the Lord bless you the Lord make his face shine upon, upon you the"
-  ],
-  [
-   472.62,
-   478.24,
-   "Lord lift up his countenance. So you see what God's doing in repetition he is"
-  ],
-  [
-   478.24,
-   486.36,
-   "threefold, abundantly invoking his own name so that you would know God only"
-  ],
-  [
-   486.36,
-   490.36,
-   "blesses his people with a boundless benevolence"
-  ],
-  [
-   491.86,
-   498.48,
-   "and that he blesses you, he blesses the people of God distinct from all other people."
-  ],
-  [
-   498.6,
-   504.06,
-   "Remember this goes back to Abraham in Genesis chapter 12 when the Lord says"
-  ],
-  [
-   504.06,
-   510.16,
-   "Because I will bless you and make your name great."
-  ],
-  [
-   512.16,
-   515.9,
-   "I'll bless those who bless you, dishonor those who dishonor you."
-  ],
-  [
-   516.04,
-   522.14,
-   "This was God blessing his people and God blessed Abraham in Abraham's lifetime"
-  ],
-  [
-   522.14,
-   526.52,
-   "and God blessed Isaac in Isaac's lifetime and God blessed Jacob and God"
-  ],
-  [
-   526.52,
-   531.52,
-   "blessed the 12 tribes of Israel and God pronounces blessing upon blessing"
-  ],
-  [
-   531.52,
-   540.46,
-   "on them all. God only, because of his character, blesses his people."
-  ],
-  [
-   540.46,
-   547.88,
-   "Notice though in verse 24 it says the Lord bless you and it says keep"
-  ],
-  [
-   547.88,
-   553.16,
-   "you. Now when it says keep you it means specifically to guard you to watch"
-  ],
-  [
-   553.16,
-   559.58,
-   "over you. As much as God abundantly pours out his blessing on you, he preserves the blessing for you."
-  ],
-  [
-   561.82,
-   563.78,
-   "Think about how important that is."
-  ],
-  [
-   564.52,
-   565.64,
-   "Think about how important that is."
-  ],
-  [
-   566.1,
-   567.32,
-   "You read sometimes these stories."
-  ],
-  [
-   567.5,
-   569.06,
-   "I think there's even a TV show about it now."
-  ],
-  [
-   569.2,
-   569.96,
-   "They run episodes."
-  ],
-  [
-   571.0,
-   572.02,
-   "It could be someone"
-  ],
-  [
-   572.02,
-   574.12,
-   "owns a mansion and squatters"
-  ],
-  [
-   574.12,
-   575.66,
-   "go into someone's mansion"
-  ],
-  [
-   575.66,
-   578.32,
-   "and these rightful owners"
-  ],
-  [
-   578.32,
-   579.92,
-   "have to jump through all these legal"
-  ],
-  [
-   579.92,
-   581.22,
-   "hoops and they have"
-  ],
-  [
-   581.22,
-   583.72,
-   "get help to"
-  ],
-  [
-   583.72,
-   585.8,
-   "remove and sometimes it seems like"
-  ],
-  [
-   585.8,
-   587.58,
-   "it's impossible for them to simply"
-  ],
-  [
-   587.58,
-   588.74,
-   "get back"
-  ],
-  [
-   588.74,
-   596.02,
-   "what already belongs to them. But that's not that's not how God's blessings and"
-  ],
-  [
-   596.02,
-   604.78,
-   "goodness work to you. God blesses you but then God abides with you to protect you."
-  ],
-  [
-   605.43,
-   607.31,
-   "God's vigilant in His care."
-  ],
-  [
-   607.43,
-   608.09,
-   "He's vigilant."
-  ],
-  [
-   609.05,
-   611.15,
-   "He counts you so dear."
-  ],
-  [
-   611.15,
-   614.11,
-   "So He doesn't say to the Israelites"
-  ],
-  [
-   614.11,
-   614.95,
-   "in the Old Testament,"
-  ],
-  [
-   615.55,
-   617.21,
-   "here's the promised land,"
-  ],
-  [
-   618.85,
-   620.45,
-   "you do your best with it."
-  ],
-  [
-   620.69,
-   621.41,
-   "Hands off."
-  ],
-  [
-   621.53,
-   622.43,
-   "I gave you something,"
-  ],
-  [
-   622.59,
-   623.81,
-   "now you protect it."
-  ],
-  [
-   625.27,
-   627.89,
-   "That's not what happened."
-  ],
-  [
-   627.89,
-   629.33,
-   "God guarded them."
-  ],
-  [
-   629.33,
-   635.46,
-   "He defeated their every foe."
-  ],
-  [
-   641.94,
-   646.16,
-   "look at this like a monument and say, wow, God, you were really good to your people back"
-  ],
-  [
-   646.16,
-   653.4,
-   "then. This is a beautiful monument. This is a memorial to how God once was. The beauty"
-  ],
-  [
-   653.4,
-   660.6,
-   "of this passage church for us is that what was a shadow of a blessing for the"
-  ],
-  [
-   660.6,
-   667.46,
-   "Israelites in receiving a physical land and all kinds of riches and wealth. God has"
-  ],
-  [
-   667.46,
-   674.6,
-   "given you and I the greater blessing under the new covenant of His Son. By the"
-  ],
-  [
-   674.6,
-   680.16,
-   "blood of Jesus you and I have the better, the eternal blessing. Under the"
-  ],
-  [
-   680.16,
-   683.12,
-   "New Covenant, Jesus is not a high priest."
-  ],
-  [
-   683.9,
-   689.36,
-   "Jesus is the last and greatest high priest for you."
-  ],
-  [
-   690.06,
-   697.24,
-   "Jesus represents you to God and God speaks to you through his son."
-  ],
-  [
-   698.88,
-   704.86,
-   "Through his son, the father has not temporarily atoned for your sin,"
-  ],
-  [
-   704.96,
-   707.56,
-   "but through Christ, what's that high priest done?"
-  ],
-  [
-   707.56,
-   712.68,
-   "He's offered himself to do away with your sins once and for all and"
-  ],
-  [
-   713.72,
-   716.72,
-   "There's so many Christmas passages that point to this for us"
-  ],
-  [
-   717.38,
-   718.78,
-   "Matthew chapter 1"
-  ],
-  [
-   719.32,
-   720.32,
-   "verse 21"
-  ],
-  [
-   721.18,
-   722.9,
-   "For she will bear a son,"
-  ],
-  [
-   723.08,
-   723.88,
-   "talking to Joseph,"
-  ],
-  [
-   723.88,
-   726.68,
-   "and you shall call His name Jesus"
-  ],
-  [
-   727.98,
-   730.88,
-   "for He will save His people"
-  ],
-  [
-   730.88,
-   733.46,
-   "from their sins."
-  ],
-  [
-   736.72,
-   737.92,
-   "Christ didn't just come"
-  ],
-  [
-   737.92,
-   739.02,
-   "to teach you the law."
-  ],
-  [
-   740.44,
-   742.18,
-   "Christ came as the word of God"
-  ],
-  [
-   742.18,
-   742.98,
-   "to you Himself."
-  ],
-  [
-   744.0,
-   745.6,
-   "Christ wasn't a good teacher"
-  ],
-  [
-   745.6,
-   748.46,
-   "who could be God's truth to you."
-  ],
-  [
-   748.78,
-   751.1,
-   "Jesus came as the truth."
-  ],
-  [
-   751.84,
-   754.4,
-   "He came as everything good"
-  ],
-  [
-   754.4,
-   755.38,
-   "and beautiful"
-  ],
-  [
-   755.38,
-   756.98,
-   "and godly and right."
-  ],
-  [
-   757.32,
-   760.12,
-   "Jesus is the imprint of the Father."
-  ],
-  [
-   760.96,
-   765.6,
-   "So again, we have a wonderful scripture"
-  ],
-  [
-   765.6,
-   766.86,
-   "that points us to that."
-  ],
-  [
-   767.12,
-   770.14,
-   "The Word became flesh."
-  ],
-  [
-   771.02,
-   773.94,
-   "The word, Jesus in a manger,"
-  ],
-  [
-   774.12,
-   776.44,
-   "the word became flesh."
-  ],
-  [
-   776.44,
-   778.3,
-   "And dwelt among us."
-  ],
-  [
-   778.5,
-   779.98,
-   "And we have seen His glory."
-  ],
-  [
-   780.24,
-   782.0,
-   "glory as of the only Son"
-  ],
-  [
-   782.0,
-   784.66,
-   "from the Father, full of grace"
-  ],
-  [
-   785.46,
-   786.56,
-   "and truth."
-  ],
-  [
-   788.6,
-   794.1,
-   "And you know, this priest doesn't just represent you to God. This last and greatest high priest,"
-  ],
-  [
-   794.1,
-   799.16,
-   "he tore through the barrier and Jesus takes each"
-  ],
-  [
-   799.16,
-   801.98,
-   "of us into the presence of God"
-  ],
-  [
-   803.74,
-   807.4,
-   "by the removal of your sin and the word of the gospel we believe"
-  ],
-  [
-   807.82,
-   813.42,
-   "the spirit of God has made you new clean and presentable"
-  ],
-  [
-   813.42,
-   817.56,
-   "in the presence of the father through the son so sorry if you were hoping I was"
-  ],
-  [
-   817.56,
-   823.76,
-   "going to say Abraham was filthy rich thus because of Jesus you get to be filthy rich too"
-  ],
-  [
-   824.86,
-   825.56,
-   "that's not"
-  ],
-  [
-   825.56,
-   828.94,
-   "the greater blessing the good life"
-  ],
-  [
-   828.94,
-   835.4,
-   "is not the greater blessing the blessing the Christmas blessing divine and precious"
-  ],
-  [
-   835.4,
-   842.46,
-   "is Christ in whom the father is revealed by whom we are deeply loved through whom we have"
-  ],
-  [
-   842.46,
-   846.98,
-   "assurance of eternal life and eternal promised land now and forever kept"
-  ],
-  [
-   848.26,
-   853.06,
-   "and you know the beautiful thing about this Christmas gift it keeps on giving"
-  ],
-  [
-   853.06,
-   862.08,
-   "because just as God kept Israel in the Old Testament, Jesus says, I will never leave you"
-  ],
-  [
-   862.08,
-   870.12,
-   "nor forsake you so Jesus is always keeping you in all things Jesus abides and protects"
-  ],
-  [
-   870.12,
-   877.26,
-   "you never will Jesus send you away because of Jesus the heart of God is set"
-  ],
-  [
-   877.26,
-   881.84,
-   "on you and you are a distinct people to God"
-  ],
-  [
-   882.64,
-   886.08,
-   "all to the praise and glory of the father"
-  ],
-  [
-   888.04,
-   891.96,
-   "I think that gives a lot more a lot more power and depth"
-  ],
-  [
-   892.64,
-   897.52,
-   "in Luke 24 right before Jesus ascends into heaven this is the last thing that he does"
-  ],
-  [
-   898.24,
-   903.64,
-   "it says he led them out as far as Bethany and lifting up his hands"
-  ],
-  [
-   904.76,
-   911.1,
-   "he blessed the blessing of God"
-  ],
-  [
-   912.62,
-   923.5,
-   "from Jesus this season the father has gifted you his son and the son has gifted you all life"
-  ],
-  [
-   923.5,
-   929.98,
-   "through the father has given you every spiritual blessing in the heavenly places"
-  ],
-  [
-   931.86,
-   937.12,
-   "you are in the heart of the heart of God kept forever more and God does you good"
-  ],
-  [
-   937.76,
-   941.68,
-   "even when it doesn't seem like it God is always doing you good"
-  ],
-  [
-   943.04,
-   950.68,
-   "to paraphrase something I heard recently it takes a believer a true Christian to agree with that"
-  ],
-  [
-   950.68,
-   954.92,
-   "to really believe it yes it takes a mature Christian to experience it"
-  ],
-  [
-   956.1,
-   960.76,
-   "I think it's one thing for us to agree with these things and celebrate Christmas season"
-  ],
-  [
-   960.76,
-   965.22,
-   "man it's another thing isn't it to walk as one who's been blessed"
-  ],
-  [
-   965.22,
-   970.1,
-   "to walk as one who is kept all the days of the year"
-  ],
-  [
-   970.1,
-   976.9,
-   "don't just don't just amen and be glad that we read of God's Christmas blessing to you"
-  ],
-  [
-   976.9,
-   983.24,
-   "but live as one who experiences lives with the wonder of how God has blessed you"
-  ],
-  [
-   983.24,
-   986.92,
-   "and keeps you in his son Jesus what a gift"
-  ],
-  [
-   989.96,
-   997.14,
-   "verse 25 the blessing goes on the Lord make his face to shine upon you"
-  ],
-  [
-   997.14,
-   1003.15,
-   "and be gracious to you now God richly blessed Israel"
-  ],
-  [
-   1003.15,
-   1009.51,
-   "but God also for a season allowed Israel to be greatly oppressed right"
-  ],
-  [
-   1010.37,
-   1016.87,
-   "if any people knew oppression firsthand it was Israel under the Pharaoh"
-  ],
-  [
-   1019.27,
-   1025.03,
-   "now it goes without saying part of being an oppressed people is you have no means to help yourself"
-  ],
-  [
-   1026.07,
-   1030.11,
-   "if the Israelites had some means to help themselves it wouldn't really be oppression it would just be a war"
-  ],
-  [
-   1031.01,
-   1033.03,
-   "even if it was an underdog situation"
-  ],
-  [
-   1033.75,
-   1037.89,
-   "but Israel they have no means to put together an army"
-  ],
-  [
-   1040.72,
-   1048.3,
-   "Israel like any other people group on earth has no right to claim that God has to help them"
-  ],
-  [
-   1048.3,
-   1050.34,
-   "they deserve God's help"
-  ],
-  [
-   1052.14,
-   1057.16,
-   "and third if God were to help memorizing God has to recognize"
-  ],
-  [
-   1057.96,
-   1063.56,
-   "it has to be on his own divine initiative and he has to take care of the entire problem with no help from the Israelites"
-  ],
-  [
-   1065.48,
-   1071.58,
-   "that same word gracious you see in verse 25 littered all over the Hebrew Bible"
-  ],
-  [
-   1071.58,
-   1075.74,
-   "and that word gracious has the thrust of being rescued"
-  ],
-  [
-   1076.4,
-   1081.92,
-   "it has the thrust of being delivered and even so undeserving"
-  ],
-  [
-   1082.98,
-   1087.12,
-   "in 2 Kings chapter 13 verses 22 verse 23"
-  ],
-  [
-   1088.86,
-   1091.88,
-   "Israel is in apostasy"
-  ],
-  [
-   1092.42,
-   1096.5,
-   "King Jehoahaz leads the people to do evil"
-  ],
-  [
-   1097.26,
-   1104.6,
-   "it says this now Hazael the king of Syria oppressed Israel all the days, all the days of Jehoahaz"
-  ],
-  [
-   1105.25,
-   1105.6,
-   "but"
-  ],
-  [
-   1106.39,
-   1109.1,
-   "the Lord was gracious to them"
-  ],
-  [
-   1109.1,
-   1111.74,
-   "and had compassion on them"
-  ],
-  [
-   1112.17,
-   1117.26,
-   "and he turned toward them because of his covenant with Abraham and Isaac and Jacob"
-  ],
-  [
-   1117.26,
-   1118.7,
-   "and would not destroy them"
-  ],
-  [
-   1119.56,
-   1123.56,
-   "nor has he cast them from his presence until now"
-  ],
-  [
-   1123.56,
-   1126.98,
-   "Psalm 51 is translated as the word mercy in English"
-  ],
-  [
-   1128.76,
-   1130.52,
-   "have mercy on me"
-  ],
-  [
-   1130.52,
-   1132.28,
-   "what is Psalm 51 about?"
-  ],
-  [
-   1132.42,
-   1135.02,
-   "Psalm 51 is about David murdering"
-  ],
-  [
-   1135.26,
-   1136.62,
-   "it's about his adultery"
-  ],
-  [
-   1137.56,
-   1139.5,
-   "David does not deserve God's help"
-  ],
-  [
-   1139.5,
-   1141.32,
-   "David cannot help himself"
-  ],
-  [
-   1141.32,
-   1144.68,
-   "David relies entirely on God doing everything"
-  ],
-  [
-   1144.68,
-   1148.46,
-   "have mercy on me O God according to your steadfast love"
-  ],
-  [
-   1148.46,
-   1150.1,
-   "according to your abundant mercy"
-  ],
-  [
-   1150.1,
-   1153.22,
-   "blot out my transgressions"
-  ],
-  [
-   1154.08,
-   1155.0,
-   "so if you take"
-  ],
-  [
-   1155.0,
-   1157.54,
-   "both of those instances and you can find many more"
-  ],
-  [
-   1157.54,
-   1161.14,
-   "in the text of scripture"
-  ],
-  [
-   1162.5,
-   1164.26,
-   "those three things are present"
-  ],
-  [
-   1165.04,
-   1167.18,
-   "they're helpless to improve their situation"
-  ],
-  [
-   1168.7,
-   1171.28,
-   "the entirety of the help has to come from God"
-  ],
-  [
-   1172.22,
-   1173.7,
-   "and they're unworthy of it"
-  ],
-  [
-   1175.59,
-   1178.87,
-   "when we read this benediction in verse 25"
-  ],
-  [
-   1179.59,
-   1185.79,
-   "we're not reading about a general benevolence that's deserved"
-  ],
-  [
-   1188.41,
-   1192.35,
-   "I think too often we think about the word compassion as meaning"
-  ],
-  [
-   1192.87,
-   1194.91,
-   "helping someone who deserves help"
-  ],
-  [
-   1195.85,
-   1198.35,
-   "there may be someone in life who"
-  ],
-  [
-   1198.73,
-   1201.17,
-   "by no fault of their own came into poverty"
-  ],
-  [
-   1201.17,
-   1202.59,
-   "by no fault of their own"
-  ],
-  [
-   1202.59,
-   1203.61,
-   "or in a bad situation"
-  ],
-  [
-   1203.61,
-   1206.53,
-   "and such people may be received"
-  ],
-  [
-   1206.53,
-   1207.73,
-   "help from nonprofits"
-  ],
-  [
-   1208.47,
-   1211.17,
-   "that's not really biblical compassion and biblical mercy"
-  ],
-  [
-   1211.17,
-   1213.19,
-   "biblical compassion means"
-  ],
-  [
-   1213.19,
-   1215.95,
-   "helping people who especially don't deserve it"
-  ],
-  [
-   1216.61,
-   1218.97,
-   "that kind of compassion we struggle with don't we"
-  ],
-  [
-   1219.61,
-   1221.19,
-   "because we don't realize how"
-  ],
-  [
-   1221.19,
-   1223.67,
-   "we have been helped in such a way by God himself"
-  ],
-  [
-   1224.69,
-   1226.63,
-   "this kind of compassion"
-  ],
-  [
-   1227.29,
-   1228.65,
-   "shows us a God"
-  ],
-  [
-   1229.61,
-   1230.55,
-   "radically devoted"
-  ],
-  [
-   1231.75,
-   1232.87,
-   "to a people"
-  ],
-  [
-   1232.87,
-   1234.69,
-   "who can't help themselves"
-  ],
-  [
-   1234.69,
-   1235.93,
-   "who don't deserve it"
-  ],
-  [
-   1235.93,
-   1238.33,
-   "and where God has to do everything by himself"
-  ],
-  [
-   1239.95,
-   1241.85,
-   "you and I are worse than infants"
-  ],
-  [
-   1242.63,
-   1245.21,
-   "at least infants on some level deserve"
-  ],
-  [
-   1245.21,
-   1247.95,
-   "to be taken care of by their parents"
-  ],
-  [
-   1249.39,
-   1251.43,
-   "you and I deserve nothing from God"
-  ],
-  [
-   1251.43,
-   1253.43,
-   "Israel deserves nothing from God"
-  ],
-  [
-   1253.43,
-   1255.97,
-   "yet what is this benediction and blessing say"
-  ],
-  [
-   1257.09,
-   1260.51,
-   "the Lord make his face shine upon"
-  ],
-  [
-   1260.51,
-   1265.12,
-   "God be gracious to you"
-  ],
-  [
-   1265.12,
-   1266.72,
-   "it's saying God help you"
-  ],
-  [
-   1266.72,
-   1268.62,
-   "God be merciful to you"
-  ],
-  [
-   1269.12,
-   1269.5,
-   "why"
-  ],
-  [
-   1270.38,
-   1273.42,
-   "why would God be so gracious and merciful to you"
-  ],
-  [
-   1277.11,
-   1278.16,
-   "because he said he would"
-  ],
-  [
-   1278.82,
-   1280.08,
-   "out of his kindness"
-  ],
-  [
-   1280.95,
-   1283.14,
-   "out of his divine mercy"
-  ],
-  [
-   1286.72,
-   1289.33,
-   "so we rejoice that Jesus did not leave the everlasting"
-  ],
-  [
-   1289.33,
-   1291.11,
-   "to step down off of his throne"
-  ],
-  [
-   1291.11,
-   1293.97,
-   "because he saw a good and noble and righteous people"
-  ],
-  [
-   1293.97,
-   1297.79,
-   "Jesus looked down and saw people"
-  ],
-  [
-   1297.79,
-   1298.69,
-   "deserving of judgment"
-  ],
-  [
-   1300.17,
-   1302.47,
-   "Jesus did not observe an able people"
-  ],
-  [
-   1302.47,
-   1304.61,
-   "who could help themselves if they tried"
-  ],
-  [
-   1305.53,
-   1308.33,
-   "no he saw people enslaved to sin,"
-  ],
-  [
-   1308.33,
-   1309.87,
-   "hating righteousness"
-  ],
-  [
-   1310.57,
-   1312.41,
-   "murders and swindlers"
-  ],
-  [
-   1312.41,
-   1314.05,
-   "and liars and cheats"
-  ],
-  [
-   1314.79,
-   1316.51,
-   "idolaters, pleasure seekers"
-  ],
-  [
-   1316.51,
-   1318.47,
-   "warmongers oppressors, haters"
-  ],
-  [
-   1318.47,
-   1321.77,
-   "all manner of licentiousness and immorality"
-  ],
-  [
-   1321.8,
-   1325.6,
-   "only going from bad to worse. That's what God saw when he looked."
-  ],
-  [
-   1327.4,
-   1331.3,
-   "Jesus looked down and saw great work that only he could accomplish."
-  ],
-  [
-   1333.3,
-   1342.0,
-   "Jesus looked down and saw that he would have to walk the Via Dolorosa. Have you heard that phrase, Via Dolorosa? It's Latin for the way of suffering, way of pain."
-  ],
-  [
-   1342.0,
-   1349.3,
-   "It's the pathway that Jesus took through Jerusalem to reach Calvary. Nobody could walk that path for Jesus. He did it all by himself."
-  ],
-  [
-   1353.54,
-   1354.84,
-   "even from the manger"
-  ],
-  [
-   1354.84,
-   1356.42,
-   "no one could do it"
-  ],
-  [
-   1356.42,
-   1359.0,
-   "but Jesus from birth until his cross"
-  ],
-  [
-   1359.76,
-   1362.46,
-   "and it required Jesus to give up all"
-  ],
-  [
-   1363.4,
-   1364.08,
-   "for us"
-  ],
-  [
-   1364.08,
-   1368.66,
-   "so we rejoice"
-  ],
-  [
-   1369.54,
-   1371.2,
-   "for this reason"
-  ],
-  [
-   1371.2,
-   1373.04,
-   "Christ came into the world"
-  ],
-  [
-   1374.02,
-   1375.96,
-   "to save sinners"
-  ],
-  [
-   1378.84,
-   1379.96,
-   "single-handedly"
-  ],
-  [
-   1381.68,
-   1383.7,
-   "Jesus took on the powers of darkness"
-  ],
-  [
-   1387.92,
-   1390.14,
-   "he defeated the serpent"
-  ],
-  [
-   1391.64,
-   1394.34,
-   "he broke the fangs of the serpent"
-  ],
-  [
-   1396.65,
-   1398.19,
-   "he put death to death"
-  ],
-  [
-   1399.7,
-   1400.56,
-   "and the"
-  ],
-  [
-   1400.56,
-   1402.9,
-   "the oppression of God's people came to an end"
-  ],
-  [
-   1402.9,
-   1406.12,
-   "when Jesus fulfilled his mission"
-  ],
-  [
-   1406.12,
-   1408.16,
-   "that he had from the manger"
-  ],
-  [
-   1408.16,
-   1409.62,
-   "to set us free"
-  ],
-  [
-   1409.62,
-   1414.25,
-   "I love that Christmas song, O Holy night"
-  ],
-  [
-   1414.25,
-   1415.71,
-   "it's really good theology"
-  ],
-  [
-   1415.71,
-   1417.51,
-   "in a lot of those Christmas hymns"
-  ],
-  [
-   1418.75,
-   1420.37,
-   "with that line in O Holy Night"
-  ],
-  [
-   1420.37,
-   1422.13,
-   "that says, chains he shall break"
-  ],
-  [
-   1422.13,
-   1424.41,
-   "for the slave is our brother"
-  ],
-  [
-   1425.05,
-   1426.45,
-   "and in his name"
-  ],
-  [
-   1427.13,
-   1430.01,
-   "all oppression shall cease"
-  ],
-  [
-   1432.74,
-   1435.2,
-   "that's good news this Christmas for you"
-  ],
-  [
-   1435.2,
-   1436.96,
-   "that Jesus all by himself"
-  ],
-  [
-   1438.78,
-   1440.06,
-   "without your help"
-  ],
-  [
-   1441.22,
-   1442.86,
-   "without your worthiness"
-  ],
-  [
-   1442.86,
-   1446.42,
-   "all by himself Jesus saved you"
-  ],
-  [
-   1446.42,
-   1447.2,
-   "he saved us"
-  ],
-  [
-   1450.78,
-   1452.43,
-   "and the beautiful thing is the gift"
-  ],
-  [
-   1452.43,
-   1454.59,
-   "it gives us what we talked about last"
-  ],
-  [
-   1454.59,
-   1455.55,
-   "it gives us hope"
-  ],
-  [
-   1456.29,
-   1457.93,
-   "hope of a future day"
-  ],
-  [
-   1457.93,
-   1459.61,
-   "when Jesus comes again"
-  ],
-  [
-   1459.61,
-   1462.21,
-   "and all oppression among men ends"
-  ],
-  [
-   1462.21,
-   1464.87,
-   "all oppression of God's church will end"
-  ],
-  [
-   1465.36,
-   1467.01,
-   "Jesus then will cast the devil"
-  ],
-  [
-   1467.01,
-   1470.07,
-   "and death and Hades into the lake of fire forever"
-  ],
-  [
-   1472.94,
-   1475.4,
-   "it may seem as, as you look at your own life"
-  ],
-  [
-   1475.4,
-   1477.62,
-   "at times that sin is winning"
-  ],
-  [
-   1477.62,
-   1480.12,
-   "maybe it feels like Satan"
-  ],
-  [
-   1480.12,
-   1481.8,
-   "darkness has the upper hand"
-  ],
-  [
-   1482.7,
-   1484.66,
-   "maybe at times you feel like giving up"
-  ],
-  [
-   1486.06,
-   1488.04,
-   "you can certainly look around the world"
-  ],
-  [
-   1488.04,
-   1489.56,
-   "as evils multiply"
-  ],
-  [
-   1489.56,
-   1491.8,
-   "but friend don't forget this"
-  ],
-  [
-   1491.8,
-   1493.92,
-   "Jesus already, he already won the war"
-  ],
-  [
-   1493.92,
-   1497.46,
-   "Jesus has already given you the blessing"
-  ],
-  [
-   1497.46,
-   1499.88,
-   "his face has shone upon you"
-  ],
-  [
-   1499.88,
-   1502.26,
-   "Jesus has already been gracious to you"
-  ],
-  [
-   1502.26,
-   1504.7,
-   "and Jesus will come again some day"
-  ],
-  [
-   1504.7,
-   1506.3,
-   "to consummate it at his return"
-  ],
-  [
-   1507.38,
-   1509.4,
-   "that's yours this Christmas season"
-  ],
-  [
-   1509.4,
-   1518.23,
-   "it's the last bit of this blessing"
-  ],
-  [
-   1518.23,
-   1518.93,
-   "this benediction"
-  ],
-  [
-   1522.4,
-   1524.84,
-   "the Lord lift up his countenance upon upon you"
-  ],
-  [
-   1526.74,
-   1527.9,
-   "and give you peace"
-  ],
-  [
-   1528.88,
-   1529.98,
-   "give you peace"
-  ],
-  [
-   1533.62,
-   1535.48,
-   "the ultimate word for peace"
-  ],
-  [
-   1535.48,
-   1536.8,
-   "and we've talked about this in years past"
-  ],
-  [
-   1536.8,
-   1538.32,
-   "the ultimate word for peace"
-  ],
-  [
-   1538.99,
-   1539.78,
-   "in the scriptures"
-  ],
-  [
-   1539.78,
-   1541.1,
-   "I think in the Old Testament"
-  ],
-  [
-   1541.1,
-   1542.6,
-   "is the word shalom"
-  ],
-  [
-   1543.38,
-   1545.34,
-   "if you heard that word you know it's"
-  ],
-  [
-   1545.34,
-   1547.24,
-   "you know it's associated with the Far East"
-  ],
-  [
-   1547.24,
-   1550.18,
-   "you know Jews would use that word"
-  ],
-  [
-   1550.18,
-   1551.3,
-   "still shalom"
-  ],
-  [
-   1551.93,
-   1553.04,
-   "what is shalom"
-  ],
-  [
-   1553.04,
-   1556.5,
-   "shalom is this perfect state of peace"
-  ],
-  [
-   1557.36,
-   1558.9,
-   "it's all inclusive"
-  ],
-  [
-   1558.9,
-   1560.6,
-   "all inclusive"
-  ],
-  [
-   1561.68,
-   1564.96,
-   "shalom is you having inner peace"
-  ],
-  [
-   1564.96,
-   1567.48,
-   "it's you being in just a state"
-  ],
-  [
-   1567.48,
-   1571.1,
-   "of wellness, wholeness, prosperity"
-  ],
-  [
-   1572.1,
-   1573.98,
-   "shalom is you having harmony"
-  ],
-  [
-   1573.98,
-   1576.16,
-   "and peace with other people around you"
-  ],
-  [
-   1577.18,
-   1579.32,
-   "so it's a peace between man and man"
-  ],
-  [
-   1579.32,
-   1582.14,
-   "and ultimately for shalom to happen"
-  ],
-  [
-   1582.14,
-   1584.02,
-   "what you really need is peace with God"
-  ],
-  [
-   1585.02,
-   1587.36,
-   "that's the fullness of shalom"
-  ],
-  [
-   1590.37,
-   1593.55,
-   "we live in a world where everybody wants inner peace"
-  ],
-  [
-   1594.63,
-   1596.37,
-   "an age of self help"
-  ],
-  [
-   1597.27,
-   1599.59,
-   "people study"
-  ],
-  [
-   1600.69,
-   1602.19,
-   "people teach people"
-  ],
-  [
-   1603.25,
-   1605.47,
-   "attempt to help other people find peace"
-  ],
-  [
-   1605.47,
-   1607.75,
-   "you do a quick search online"
-  ],
-  [
-   1607.75,
-   1609.57,
-   "you'll find that people are attempting"
-  ],
-  [
-   1610.09,
-   1612.25,
-   "to get true inner peace through yoga"
-  ],
-  [
-   1614.13,
-   1616.39,
-   "through learning better breathing habits"
-  ],
-  [
-   1618.05,
-   1619.37,
-   "spiritual journeys"
-  ],
-  [
-   1619.37,
-   1622.43,
-   "people need to go on guided tours"
-  ],
-  [
-   1624.67,
-   1625.89,
-   "transcendental meditation"
-  ],
-  [
-   1625.89,
-   1628.01,
-   "that's very popular today"
-  ],
-  [
-   1630.43,
-   1631.09,
-   "nature"
-  ],
-  [
-   1632.59,
-   1634.49,
-   "best psychologist would tell you"
-  ],
-  [
-   1634.49,
-   1636.41,
-   "you don't spend enough time in nature"
-  ],
-  [
-   1638.04,
-   1641.0,
-   "or you just need to learn new thought patterns"
-  ],
-  [
-   1641.72,
-   1644.32,
-   "you need to learn how to push out negative thoughts"
-  ],
-  [
-   1644.32,
-   1647.64,
-   "you just need to control your mind with positive thinking"
-  ],
-  [
-   1648.42,
-   1650.54,
-   "positive thinking will get you a long way"
-  ],
-  [
-   1654.57,
-   1657.37,
-   "the thing about true and lasting peace though"
-  ],
-  [
-   1657.37,
-   1660.21,
-   "friends is it can't be found"
-  ],
-  [
-   1660.21,
-   1661.65,
-   "it can't be discovered"
-  ],
-  [
-   1661.65,
-   1663.49,
-   "it can't be created"
-  ],
-  [
-   1664.81,
-   1667.97,
-   "peace only comes from God as a gift to you"
-  ],
-  [
-   1671.84,
-   1675.02,
-   "peace with others only comes as a gift from God to you"
-  ],
-  [
-   1677.86,
-   1679.32,
-   "peace with him only comes"
-  ],
-  [
-   1679.32,
-   1680.98,
-   "as a gift to you"
-  ],
-  [
-   1685.06,
-   1686.4,
-   "maybe you're tired of hearing about"
-  ],
-  [
-   1686.4,
-   1688.22,
-   "wars in the Middle East"
-  ],
-  [
-   1689.34,
-   1691.66,
-   "or World War 3 is on its way"
-  ],
-  [
-   1691.66,
-   1692.24,
-   "what would"
-  ],
-  [
-   1692.24,
-   1694.34,
-   "what would have to happen for us to get to World War 3"
-  ],
-  [
-   1695.36,
-   1698.12,
-   "maybe what terrifies you more than World War 3"
-  ],
-  [
-   1698.12,
-   1701.26,
-   "is realizing you've got to go to a Christmas dinner this year"
-  ],
-  [
-   1701.26,
-   1702.78,
-   "and see certain family members"
-  ],
-  [
-   1704.62,
-   1705.1,
-   "right"
-  ],
-  [
-   1705.78,
-   1707.72,
-   "you're not looking forward to it at all"
-  ],
-  [
-   1708.2,
-   1709.54,
-   "you're thinking about somebody"
-  ],
-  [
-   1709.54,
-   1715.92,
-   "but from the blessedness of Christmas is this"
-  ],
-  [
-   1716.86,
-   1720.16,
-   "though there's been a great breakdown of peace in our world"
-  ],
-  [
-   1722.11,
-   1723.97,
-   "God sent Jesus"
-  ],
-  [
-   1723.97,
-   1726.05,
-   "to give you and I"
-  ],
-  [
-   1726.05,
-   1728.71,
-   "true lasting peace"
-  ],
-  [
-   1729.04,
-   1731.81,
-   "the glory of Christmas is God's initiative"
-  ],
-  [
-   1731.81,
-   1733.91,
-   "by his own tender mercy"
-  ],
-  [
-   1733.91,
-   1736.67,
-   "to send Jesus to make peace"
-  ],
-  [
-   1736.67,
-   1737.99,
-   "by the blood of his cross"
-  ],
-  [
-   1737.99,
-   1742.09,
-   "so that there would be true peace between God and man"
-  ],
-  [
-   1742.09,
-   1744.01,
-   "and when there's true peace between God and man"
-  ],
-  [
-   1744.01,
-   1747.07,
-   "all friends that's when inner peace truly comes"
-  ],
-  [
-   1747.67,
-   1751.39,
-   "when Jesus the Lord of peace reigns and rules in your heart"
-  ],
-  [
-   1751.39,
-   1752.15,
-   "and in your mind"
-  ],
-  [
-   1753.31,
-   1756.67,
-   "and you can have peace even though the world is falling apart"
-  ],
-  [
-   1756.67,
-   1758.07,
-   "and it's at odds with itself"
-  ],
-  [
-   1758.07,
-   1761.15,
-   "because you know Jesus is coming to make all things new some day"
-  ],
-  [
-   1762.21,
-   1765.75,
-   "you know that Jesus is coming to bring God's eternal peace"
-  ],
-  [
-   1765.75,
-   1766.59,
-   "some day"
-  ],
-  [
-   1769.63,
-   1770.99,
-   "soon the day will come"
-  ],
-  [
-   1771.67,
-   1773.47,
-   "and there will be peace on earth"
-  ],
-  [
-   1774.97,
-   1776.43,
-   "perfect good will toward men"
-  ],
-  [
-   1777.65,
-   1781.25,
-   "can you imagine a world where war is a non-word"
-  ],
-  [
-   1783.07,
-   1784.75,
-   "violence is a non-word"
-  ],
-  [
-   1786.89,
-   1788.77,
-   "estrangement is a non-word"
-  ],
-  [
-   1791.74,
-   1793.5,
-   "abortion is, is a non-word"
-  ],
-  [
-   1796.22,
-   1798.08,
-   "then God will dwell with his people"
-  ],
-  [
-   1798.92,
-   1801.52,
-   "then you and I will have peace that we can't even"
-  ],
-  [
-   1802.08,
-   1803.12,
-   "begin to imagine"
-  ],
-  [
-   1804.12,
-   1805.14,
-   "every moment"
-  ],
-  [
-   1805.94,
-   1807.0,
-   "in every moment"
-  ],
-  [
-   1807.0,
-   1809.3,
-   "in every moment forever"
-  ],
-  [
-   1812.42,
-   1814.4,
-   "church, we glory in Christ Jesus"
-  ],
-  [
-   1815.02,
-   1816.44,
-   "because he is our peace"
-  ],
-  [
-   1817.36,
-   1818.78,
-   "Jesus is our peace"
-  ],
-  [
-   1820.2,
-   1822.66,
-   "Jesus lifts up his hands and he blesses you"
-  ],
-  [
-   1823.36,
-   1825.16,
-   "and he promises to keep you"
-  ],
-  [
-   1826.12,
-   1827.8,
-   "Jesus is gracious to you"
-  ],
-  [
-   1827.8,
-   1829.62,
-   "because he saves you to the uttermost"
-  ],
-  [
-   1830.6,
-   1833.6,
-   "and Jesus is your true and everlasting peace"
-  ],
-  [
-   1834.38,
-   1836.82,
-   "and he'll never leave you and he'll never forsake you"
-  ],
-  [
-   1838.06,
-   1840.1,
-   "you need some peace in your life?"
-  ],
-  [
-   1842.97,
-   1843.69,
-   "turn to Jesus"
-  ],
-  [
-   1844.47,
-   1845.69,
-   "Jesus offers peace"
-  ],
-  [
-   1847.07,
-   1847.77,
-   "let's pray"
-  ]
+  [4.53, 8.19, "Well, good morning and Merry Christmas."],
+  [11.96, 16.08, "I'm going to be this morning in the book of Numbers."],
+  [16.08, 25.26, "It's probably an unexpected book of the Bible for Christmas, but Numbers, Numbers chapter"],
+  [27.56, 48.73, "6 verses 22-27, Numbers chapter 6 verse 22-27, and the scriptures say, The LORD spoke to"],
+  [48.73, 56.91, "Moses saying, Speak to Aaron and his sons saying, Thus you shall bless the people of Israel."],
+  [58.25, 61.37, "You shall say to them, The LORD bless you and keep you."],
+  [62.35, 66.37, "The LORD make his face to shine upon you and be gracious to you."],
+  [67.47, 71.91, "The LORD lift up his countenance upon you and give you peace."],
+  [73.21, 81.07, "So shall they put my name upon the people of Israel, and I will bless them."],
+  [84.85, 95.47, "If you talk to any pastor, one of the hardest things in preparing a sermon is coming up with an illustration, coming up with a good intro."],
+  [97.09, 105.69, "There was a Babylon Bee a while back about a family that had a child and the pastor announced it to the church and the church celebrated with them."],
+  [105.79, 110.27, "And they said, No, it's only the sermon illustrations and people are coming up after and shaking their hand."],
+  [110.37, 113.83, "And they said, No, it's really we just had the kid for more sermon illustrations."],
+  [114.51, 116.41, "So that's a real thing."],
+  [117.35, 121.41, "There have been times when I've prepared sermons and I've racked my brain and I can't come up with the good."],
+  [122.01, 123.57, "Intro, how do I want to come into the sermon?"],
+  [123.75, 127.93, "And the Lord will give it to me, literally as we're singing the worship songs right before,"],
+  [127.93, 131.23, "it will come into my mind as I walk up on stage and I'll think, thank you, Lord."],
+  [132.93, 135.33, "And my sermon last week was the same."],
+  [135.49, 136.95, "I was thinking through."],
+  [137.15, 137.61, "I had one."],
+  [137.83, 138.45, "I didn't love it."],
+  [138.49, 142.07, "And I thought, man, I need a better sermon opener for this."],
+  [142.75, 149.23, "And the Lord gave the sermon opener while the service should have been happening last week."],
+  [153.17, 160.05, "As you well, as you, as you well know, yeah, our building."],
+  [161.05, 163.47, "Our building flooded as service began and."],
+  [163.57, 165.75, "And we weren't able to meet last week."],
+  [166.81, 167.93, "And so this is a?"],
+  [168.03, 171.29, "This is a good week to talk about peace."],
+  [172.39, 176.23, "Having peace in all things and how Christmas promises us."],
+  [176.95, 180.63, "True, true transcendent everlasting peace."],
+  [181.97, 183.35, "Peace is precious."],
+  [184.05, 188.69, "Because it has everything to do with the moment you live in."],
+  [189.91, 191.77, "Real peace is abiding."],
+  [192.87, 194.35, "It's not a future possibility."],
+  [194.65, 198.31, "Doesn't depend on something happening for you to have it."],
+  [198.43, 199.85, "It's not a fleeting moment."],
+  [200.83, 205.07, "Peace, real peace is yours in every moment you live in."],
+  [206.96, 208.24, "It doesn't shift."],
+  [208.44, 209.02, "It doesn't change."],
+  [210.1, 214.4, "And it doesn't shift and it doesn't change because God doesn't shift and God doesn't change."],
+  [214.48, 220.42, "And I think if you ask most people today, if you ask them, do you have peace today?"],
+  [221.16, 223.84, "Do you really have peace as you go through your life?"],
+  [224.04, 227.94, "I think people would probably describe peace more like a unicorn."],
+  [228.72, 229.7, "It's something."],
+  [230.44, 236.04, "Maybe I've glimpsed once, but it's not it's not really something tangible or."],
+  [236.04, 240.36, "Substantive I can hold onto and I think our answers should be very different."],
+  [241.72, 244.98, "As followers of Jesus, as God's people."],
+  [247.76, 256.84, "Now in verse 22 of Numbers chapter 6, the Lord is in the midst of giving the people who have recently been saved."],
+  [256.84, 257.6, "Saved out of slavery."],
+  [257.98, 263.7, "He's giving them rules and commands how they need to live and function as his distinct people."],
+  [263.7, 273.0, "And on top of that he's given the priest and the high priest all the guidelines commands for how they're to function as God's priests."],
+  [274.6, 284.52, "And in the midst of doing that God gives to the priests to Aaron and his sons who are the first priests for the people of God, a benediction."],
+  [285.28, 286.4, "A benediction."],
+  [286.54, 287.42, "What is a benediction?"],
+  [287.56, 288.28, "A benediction."],
+  [288.54, 290.28, "It's a bestowal of blessings."],
+  [295.72, 305.22, "So you think, you think what God was giving the people as a gift in the high priest."],
+  [305.44, 307.18, "What essentially was a high priest?"],
+  [308.24, 309.62, "A priest was an intermediary."],
+  [310.46, 325.4, "In other words, God used use the priest to represent himself to the people and he did that through the presenting of his law and teaching and all the ways that the priest would decide matters and situations amongst the people."],
+  [325.4, 326.02, "People of God."],
+  [326.16, 335.26, "And then the priest, he represented people and bringing sacrifices to God for their sin."],
+  [336.66, 338.1, "So priests were unique."],
+  [338.26, 345.3, "They didn't have a land inheritance with the other tribes. It says that the Lord himself, he was the Levites' inheritance."],
+  [345.58, 347.02, "They wore special clothes."],
+  [347.26, 348.66, "They lived by special guidelines."],
+  [349.22, 352.32, "They were different because they had a special role to fulfill."],
+  [354.08, 356.64, "Here's the thing about priests, God's priests."],
+  [357.1, 362.14, "Priests never did anything or said anything that was self-appropriated."],
+  [362.82, 367.5, "In other words, priests did not have the freedom, the license to function the way they wanted to"],
+  [367.5, 368.24, "function as priests."],
+  [368.66, 372.88, "As priests, everything the priests did was something that God said, this is what you"],
+  [372.88, 378.94, "say this is what you do, this is how you act. So God determines the relationship"],
+  [378.94, 383.1, "between himself and his people and that's really good news that God didn't"],
+  [383.1, 388.36, "say to us how do you want this relationship to look? Why? Because God's"],
+  [388.36, 393.96, "relationship with us it's based on his character which is good. So in other"],
+  [393.96, 397.46, "words everything that God's intermediary does, everything his"],
+  [397.46, 401.34, "priest does, can only be good for us because it came from God not the"],
+  [401.34, 408.2, "intermediary. Everything the priest says is for our good. It came from God, not"],
+  [408.2, 410.1, "this man who was an intermediary."],
+  [413.66, 427.84, "Matthew Henry said the priest of himself could do no more than beg a, a blessing from God. Yet because he was an intercessor, and he did what God commanded him to do, the prayer carried with it a promise. And"],
+  [427.84, 431.9, "Then the priest pronounced the blessing as one having authority."],
+  [432.54, 438.06, "He lifted up his hands, his face toward the people."],
+  [438.6, 439.24, "See what he's saying?"],
+  [439.38, 441.54, "He's saying anyone can give a blessing."],
+  [442.1, 442.98, "The priest could have done that."],
+  [443.06, 443.64, "It wasn't effective."],
+  [443.88, 444.08, "Why?"],
+  [444.46, 446.5, "Because those aren't the words God put in his mouth."],
+  [446.9, 452.76, "But here we have a blessing that God put in the priest's mouth for the people."],
+  [454.56, 460.92, "And then notice in these verses it's not a blessing which that would be enough to"],
+  [460.92, 467.14, "say God has blessed you God has blessed me. But notice it's a three three time"],
+  [467.14, 472.62, "blessing the Lord bless you the Lord make his face shine upon, upon you the"],
+  [472.62, 478.24, "Lord lift up his countenance. So you see what God's doing in repetition he is"],
+  [478.24, 486.36, "threefold, abundantly invoking his own name so that you would know God only"],
+  [486.36, 490.36, "blesses his people with a boundless benevolence"],
+  [491.86, 498.48, "and that he blesses you, he blesses the people of God distinct from all other people."],
+  [498.6, 504.06, "Remember this goes back to Abraham in Genesis chapter 12 when the Lord says"],
+  [504.06, 510.16, "Because I will bless you and make your name great."],
+  [512.16, 515.9, "I'll bless those who bless you, dishonor those who dishonor you."],
+  [516.04, 522.14, "This was God blessing his people and God blessed Abraham in Abraham's lifetime"],
+  [522.14, 526.52, "and God blessed Isaac in Isaac's lifetime and God blessed Jacob and God"],
+  [526.52, 531.52, "blessed the 12 tribes of Israel and God pronounces blessing upon blessing"],
+  [531.52, 540.46, "on them all. God only, because of his character, blesses his people."],
+  [540.46, 547.88, "Notice though in verse 24 it says the Lord bless you and it says keep"],
+  [547.88, 553.16, "you. Now when it says keep you it means specifically to guard you to watch"],
+  [553.16, 559.58, "over you. As much as God abundantly pours out his blessing on you, he preserves the blessing for you."],
+  [561.82, 563.78, "Think about how important that is."],
+  [564.52, 565.64, "Think about how important that is."],
+  [566.1, 567.32, "You read sometimes these stories."],
+  [567.5, 569.06, "I think there's even a TV show about it now."],
+  [569.2, 569.96, "They run episodes."],
+  [571.0, 572.02, "It could be someone"],
+  [572.02, 574.12, "owns a mansion and squatters"],
+  [574.12, 575.66, "go into someone's mansion"],
+  [575.66, 578.32, "and these rightful owners"],
+  [578.32, 579.92, "have to jump through all these legal"],
+  [579.92, 581.22, "hoops and they have"],
+  [581.22, 583.72, "get help to"],
+  [583.72, 585.8, "remove and sometimes it seems like"],
+  [585.8, 587.58, "it's impossible for them to simply"],
+  [587.58, 588.74, "get back"],
+  [588.74, 596.02, "what already belongs to them. But that's not that's not how God's blessings and"],
+  [596.02, 604.78, "goodness work to you. God blesses you but then God abides with you to protect you."],
+  [605.43, 607.31, "God's vigilant in His care."],
+  [607.43, 608.09, "He's vigilant."],
+  [609.05, 611.15, "He counts you so dear."],
+  [611.15, 614.11, "So He doesn't say to the Israelites"],
+  [614.11, 614.95, "in the Old Testament,"],
+  [615.55, 617.21, "here's the promised land,"],
+  [618.85, 620.45, "you do your best with it."],
+  [620.69, 621.41, "Hands off."],
+  [621.53, 622.43, "I gave you something,"],
+  [622.59, 623.81, "now you protect it."],
+  [625.27, 627.89, "That's not what happened."],
+  [627.89, 629.33, "God guarded them."],
+  [629.33, 635.46, "He defeated their every foe."],
+  [641.94, 646.16, "look at this like a monument and say, wow, God, you were really good to your people back"],
+  [646.16, 653.4, "then. This is a beautiful monument. This is a memorial to how God once was. The beauty"],
+  [653.4, 660.6, "of this passage church for us is that what was a shadow of a blessing for the"],
+  [660.6, 667.46, "Israelites in receiving a physical land and all kinds of riches and wealth. God has"],
+  [667.46, 674.6, "given you and I the greater blessing under the new covenant of His Son. By the"],
+  [674.6, 680.16, "blood of Jesus you and I have the better, the eternal blessing. Under the"],
+  [680.16, 683.12, "New Covenant, Jesus is not a high priest."],
+  [683.9, 689.36, "Jesus is the last and greatest high priest for you."],
+  [690.06, 697.24, "Jesus represents you to God and God speaks to you through his son."],
+  [698.88, 704.86, "Through his son, the father has not temporarily atoned for your sin,"],
+  [704.96, 707.56, "but through Christ, what's that high priest done?"],
+  [707.56, 712.68, "He's offered himself to do away with your sins once and for all and"],
+  [713.72, 716.72, "There's so many Christmas passages that point to this for us"],
+  [717.38, 718.78, "Matthew chapter 1"],
+  [719.32, 720.32, "verse 21"],
+  [721.18, 722.9, "For she will bear a son,"],
+  [723.08, 723.88, "talking to Joseph,"],
+  [723.88, 726.68, "and you shall call His name Jesus"],
+  [727.98, 730.88, "for He will save His people"],
+  [730.88, 733.46, "from their sins."],
+  [736.72, 737.92, "Christ didn't just come"],
+  [737.92, 739.02, "to teach you the law."],
+  [740.44, 742.18, "Christ came as the word of God"],
+  [742.18, 742.98, "to you Himself."],
+  [744.0, 745.6, "Christ wasn't a good teacher"],
+  [745.6, 748.46, "who could be God's truth to you."],
+  [748.78, 751.1, "Jesus came as the truth."],
+  [751.84, 754.4, "He came as everything good"],
+  [754.4, 755.38, "and beautiful"],
+  [755.38, 756.98, "and godly and right."],
+  [757.32, 760.12, "Jesus is the imprint of the Father."],
+  [760.96, 765.6, "So again, we have a wonderful scripture"],
+  [765.6, 766.86, "that points us to that."],
+  [767.12, 770.14, "The Word became flesh."],
+  [771.02, 773.94, "The word, Jesus in a manger,"],
+  [774.12, 776.44, "the word became flesh."],
+  [776.44, 778.3, "And dwelt among us."],
+  [778.5, 779.98, "And we have seen His glory."],
+  [780.24, 782.0, "glory as of the only Son"],
+  [782.0, 784.66, "from the Father, full of grace"],
+  [785.46, 786.56, "and truth."],
+  [788.6, 794.1, "And you know, this priest doesn't just represent you to God. This last and greatest high priest,"],
+  [794.1, 799.16, "he tore through the barrier and Jesus takes each"],
+  [799.16, 801.98, "of us into the presence of God"],
+  [803.74, 807.4, "by the removal of your sin and the word of the gospel we believe"],
+  [807.82, 813.42, "the spirit of God has made you new clean and presentable"],
+  [813.42, 817.56, "in the presence of the father through the son so sorry if you were hoping I was"],
+  [817.56, 823.76, "going to say Abraham was filthy rich thus because of Jesus you get to be filthy rich too"],
+  [824.86, 825.56, "that's not"],
+  [825.56, 828.94, "the greater blessing the good life"],
+  [828.94, 835.4, "is not the greater blessing the blessing the Christmas blessing divine and precious"],
+  [835.4, 842.46, "is Christ in whom the father is revealed by whom we are deeply loved through whom we have"],
+  [842.46, 846.98, "assurance of eternal life and eternal promised land now and forever kept"],
+  [848.26, 853.06, "and you know the beautiful thing about this Christmas gift it keeps on giving"],
+  [853.06, 862.08, "because just as God kept Israel in the Old Testament, Jesus says, I will never leave you"],
+  [862.08, 870.12, "nor forsake you so Jesus is always keeping you in all things Jesus abides and protects"],
+  [870.12, 877.26, "you never will Jesus send you away because of Jesus the heart of God is set"],
+  [877.26, 881.84, "on you and you are a distinct people to God"],
+  [882.64, 886.08, "all to the praise and glory of the father"],
+  [888.04, 891.96, "I think that gives a lot more a lot more power and depth"],
+  [892.64, 897.52, "in Luke 24 right before Jesus ascends into heaven this is the last thing that he does"],
+  [898.24, 903.64, "it says he led them out as far as Bethany and lifting up his hands"],
+  [904.76, 911.1, "he blessed the blessing of God"],
+  [912.62, 923.5, "from Jesus this season the father has gifted you his son and the son has gifted you all life"],
+  [923.5, 929.98, "through the father has given you every spiritual blessing in the heavenly places"],
+  [931.86, 937.12, "you are in the heart of the heart of God kept forever more and God does you good"],
+  [937.76, 941.68, "even when it doesn't seem like it God is always doing you good"],
+  [943.04, 950.68, "to paraphrase something I heard recently it takes a believer a true Christian to agree with that"],
+  [950.68, 954.92, "to really believe it yes it takes a mature Christian to experience it"],
+  [956.1, 960.76, "I think it's one thing for us to agree with these things and celebrate Christmas season"],
+  [960.76, 965.22, "man it's another thing isn't it to walk as one who's been blessed"],
+  [965.22, 970.1, "to walk as one who is kept all the days of the year"],
+  [970.1, 976.9, "don't just don't just amen and be glad that we read of God's Christmas blessing to you"],
+  [976.9, 983.24, "but live as one who experiences lives with the wonder of how God has blessed you"],
+  [983.24, 986.92, "and keeps you in his son Jesus what a gift"],
+  [989.96, 997.14, "verse 25 the blessing goes on the Lord make his face to shine upon you"],
+  [997.14, 1003.15, "and be gracious to you now God richly blessed Israel"],
+  [1003.15, 1009.51, "but God also for a season allowed Israel to be greatly oppressed right"],
+  [1010.37, 1016.87, "if any people knew oppression firsthand it was Israel under the Pharaoh"],
+  [1019.27, 1025.03, "now it goes without saying part of being an oppressed people is you have no means to help yourself"],
+  [1026.07, 1030.11, "if the Israelites had some means to help themselves it wouldn't really be oppression it would just be a war"],
+  [1031.01, 1033.03, "even if it was an underdog situation"],
+  [1033.75, 1037.89, "but Israel they have no means to put together an army"],
+  [1040.72, 1048.3, "Israel like any other people group on earth has no right to claim that God has to help them"],
+  [1048.3, 1050.34, "they deserve God's help"],
+  [1052.14, 1057.16, "and third if God were to help memorizing God has to recognize"],
+  [1057.96, 1063.56, "it has to be on his own divine initiative and he has to take care of the entire problem with no help from the Israelites"],
+  [1065.48, 1071.58, "that same word gracious you see in verse 25 littered all over the Hebrew Bible"],
+  [1071.58, 1075.74, "and that word gracious has the thrust of being rescued"],
+  [1076.4, 1081.92, "it has the thrust of being delivered and even so undeserving"],
+  [1082.98, 1087.12, "in 2 Kings chapter 13 verses 22 verse 23"],
+  [1088.86, 1091.88, "Israel is in apostasy"],
+  [1092.42, 1096.5, "King Jehoahaz leads the people to do evil"],
+  [1097.26, 1104.6, "it says this now Hazael the king of Syria oppressed Israel all the days, all the days of Jehoahaz"],
+  [1105.25, 1105.6, "but"],
+  [1106.39, 1109.1, "the Lord was gracious to them"],
+  [1109.1, 1111.74, "and had compassion on them"],
+  [1112.17, 1117.26, "and he turned toward them because of his covenant with Abraham and Isaac and Jacob"],
+  [1117.26, 1118.7, "and would not destroy them"],
+  [1119.56, 1123.56, "nor has he cast them from his presence until now"],
+  [1123.56, 1126.98, "Psalm 51 is translated as the word mercy in English"],
+  [1128.76, 1130.52, "have mercy on me"],
+  [1130.52, 1132.28, "what is Psalm 51 about?"],
+  [1132.42, 1135.02, "Psalm 51 is about David murdering"],
+  [1135.26, 1136.62, "it's about his adultery"],
+  [1137.56, 1139.5, "David does not deserve God's help"],
+  [1139.5, 1141.32, "David cannot help himself"],
+  [1141.32, 1144.68, "David relies entirely on God doing everything"],
+  [1144.68, 1148.46, "have mercy on me O God according to your steadfast love"],
+  [1148.46, 1150.1, "according to your abundant mercy"],
+  [1150.1, 1153.22, "blot out my transgressions"],
+  [1154.08, 1155.0, "so if you take"],
+  [1155.0, 1157.54, "both of those instances and you can find many more"],
+  [1157.54, 1161.14, "in the text of scripture"],
+  [1162.5, 1164.26, "those three things are present"],
+  [1165.04, 1167.18, "they're helpless to improve their situation"],
+  [1168.7, 1171.28, "the entirety of the help has to come from God"],
+  [1172.22, 1173.7, "and they're unworthy of it"],
+  [1175.59, 1178.87, "when we read this benediction in verse 25"],
+  [1179.59, 1185.79, "we're not reading about a general benevolence that's deserved"],
+  [1188.41, 1192.35, "I think too often we think about the word compassion as meaning"],
+  [1192.87, 1194.91, "helping someone who deserves help"],
+  [1195.85, 1198.35, "there may be someone in life who"],
+  [1198.73, 1201.17, "by no fault of their own came into poverty"],
+  [1201.17, 1202.59, "by no fault of their own"],
+  [1202.59, 1203.61, "or in a bad situation"],
+  [1203.61, 1206.53, "and such people may be received"],
+  [1206.53, 1207.73, "help from nonprofits"],
+  [1208.47, 1211.17, "that's not really biblical compassion and biblical mercy"],
+  [1211.17, 1213.19, "biblical compassion means"],
+  [1213.19, 1215.95, "helping people who especially don't deserve it"],
+  [1216.61, 1218.97, "that kind of compassion we struggle with don't we"],
+  [1219.61, 1221.19, "because we don't realize how"],
+  [1221.19, 1223.67, "we have been helped in such a way by God himself"],
+  [1224.69, 1226.63, "this kind of compassion"],
+  [1227.29, 1228.65, "shows us a God"],
+  [1229.61, 1230.55, "radically devoted"],
+  [1231.75, 1232.87, "to a people"],
+  [1232.87, 1234.69, "who can't help themselves"],
+  [1234.69, 1235.93, "who don't deserve it"],
+  [1235.93, 1238.33, "and where God has to do everything by himself"],
+  [1239.95, 1241.85, "you and I are worse than infants"],
+  [1242.63, 1245.21, "at least infants on some level deserve"],
+  [1245.21, 1247.95, "to be taken care of by their parents"],
+  [1249.39, 1251.43, "you and I deserve nothing from God"],
+  [1251.43, 1253.43, "Israel deserves nothing from God"],
+  [1253.43, 1255.97, "yet what is this benediction and blessing say"],
+  [1257.09, 1260.51, "the Lord make his face shine upon"],
+  [1260.51, 1265.12, "God be gracious to you"],
+  [1265.12, 1266.72, "it's saying God help you"],
+  [1266.72, 1268.62, "God be merciful to you"],
+  [1269.12, 1269.5, "why"],
+  [1270.38, 1273.42, "why would God be so gracious and merciful to you"],
+  [1277.11, 1278.16, "because he said he would"],
+  [1278.82, 1280.08, "out of his kindness"],
+  [1280.95, 1283.14, "out of his divine mercy"],
+  [1286.72, 1289.33, "so we rejoice that Jesus did not leave the everlasting"],
+  [1289.33, 1291.11, "to step down off of his throne"],
+  [1291.11, 1293.97, "because he saw a good and noble and righteous people"],
+  [1293.97, 1297.79, "Jesus looked down and saw people"],
+  [1297.79, 1298.69, "deserving of judgment"],
+  [1300.17, 1302.47, "Jesus did not observe an able people"],
+  [1302.47, 1304.61, "who could help themselves if they tried"],
+  [1305.53, 1308.33, "no he saw people enslaved to sin,"],
+  [1308.33, 1309.87, "hating righteousness"],
+  [1310.57, 1312.41, "murders and swindlers"],
+  [1312.41, 1314.05, "and liars and cheats"],
+  [1314.79, 1316.51, "idolaters, pleasure seekers"],
+  [1316.51, 1318.47, "warmongers oppressors, haters"],
+  [1318.47, 1321.77, "all manner of licentiousness and immorality"],
+  [1321.8, 1325.6, "only going from bad to worse. That's what God saw when he looked."],
+  [1327.4, 1331.3, "Jesus looked down and saw great work that only he could accomplish."],
+  [1333.3, 1342.0, "Jesus looked down and saw that he would have to walk the Via Dolorosa. Have you heard that phrase, Via Dolorosa? It's Latin for the way of suffering, way of pain."],
+  [1342.0, 1349.3, "It's the pathway that Jesus took through Jerusalem to reach Calvary. Nobody could walk that path for Jesus. He did it all by himself."],
+  [1353.54, 1354.84, "even from the manger"],
+  [1354.84, 1356.42, "no one could do it"],
+  [1356.42, 1359.0, "but Jesus from birth until his cross"],
+  [1359.76, 1362.46, "and it required Jesus to give up all"],
+  [1363.4, 1364.08, "for us"],
+  [1364.08, 1368.66, "so we rejoice"],
+  [1369.54, 1371.2, "for this reason"],
+  [1371.2, 1373.04, "Christ came into the world"],
+  [1374.02, 1375.96, "to save sinners"],
+  [1378.84, 1379.96, "single-handedly"],
+  [1381.68, 1383.7, "Jesus took on the powers of darkness"],
+  [1387.92, 1390.14, "he defeated the serpent"],
+  [1391.64, 1394.34, "he broke the fangs of the serpent"],
+  [1396.65, 1398.19, "he put death to death"],
+  [1399.7, 1400.56, "and the"],
+  [1400.56, 1402.9, "the oppression of God's people came to an end"],
+  [1402.9, 1406.12, "when Jesus fulfilled his mission"],
+  [1406.12, 1408.16, "that he had from the manger"],
+  [1408.16, 1409.62, "to set us free"],
+  [1409.62, 1414.25, "I love that Christmas song, O Holy night"],
+  [1414.25, 1415.71, "it's really good theology"],
+  [1415.71, 1417.51, "in a lot of those Christmas hymns"],
+  [1418.75, 1420.37, "with that line in O Holy Night"],
+  [1420.37, 1422.13, "that says, chains he shall break"],
+  [1422.13, 1424.41, "for the slave is our brother"],
+  [1425.05, 1426.45, "and in his name"],
+  [1427.13, 1430.01, "all oppression shall cease"],
+  [1432.74, 1435.2, "that's good news this Christmas for you"],
+  [1435.2, 1436.96, "that Jesus all by himself"],
+  [1438.78, 1440.06, "without your help"],
+  [1441.22, 1442.86, "without your worthiness"],
+  [1442.86, 1446.42, "all by himself Jesus saved you"],
+  [1446.42, 1447.2, "he saved us"],
+  [1450.78, 1452.43, "and the beautiful thing is the gift"],
+  [1452.43, 1454.59, "it gives us what we talked about last"],
+  [1454.59, 1455.55, "it gives us hope"],
+  [1456.29, 1457.93, "hope of a future day"],
+  [1457.93, 1459.61, "when Jesus comes again"],
+  [1459.61, 1462.21, "and all oppression among men ends"],
+  [1462.21, 1464.87, "all oppression of God's church will end"],
+  [1465.36, 1467.01, "Jesus then will cast the devil"],
+  [1467.01, 1470.07, "and death and Hades into the lake of fire forever"],
+  [1472.94, 1475.4, "it may seem as, as you look at your own life"],
+  [1475.4, 1477.62, "at times that sin is winning"],
+  [1477.62, 1480.12, "maybe it feels like Satan"],
+  [1480.12, 1481.8, "darkness has the upper hand"],
+  [1482.7, 1484.66, "maybe at times you feel like giving up"],
+  [1486.06, 1488.04, "you can certainly look around the world"],
+  [1488.04, 1489.56, "as evils multiply"],
+  [1489.56, 1491.8, "but friend don't forget this"],
+  [1491.8, 1493.92, "Jesus already, he already won the war"],
+  [1493.92, 1497.46, "Jesus has already given you the blessing"],
+  [1497.46, 1499.88, "his face has shone upon you"],
+  [1499.88, 1502.26, "Jesus has already been gracious to you"],
+  [1502.26, 1504.7, "and Jesus will come again some day"],
+  [1504.7, 1506.3, "to consummate it at his return"],
+  [1507.38, 1509.4, "that's yours this Christmas season"],
+  [1509.4, 1518.23, "it's the last bit of this blessing"],
+  [1518.23, 1518.93, "this benediction"],
+  [1522.4, 1524.84, "the Lord lift up his countenance upon upon you"],
+  [1526.74, 1527.9, "and give you peace"],
+  [1528.88, 1529.98, "give you peace"],
+  [1533.62, 1535.48, "the ultimate word for peace"],
+  [1535.48, 1536.8, "and we've talked about this in years past"],
+  [1536.8, 1538.32, "the ultimate word for peace"],
+  [1538.99, 1539.78, "in the scriptures"],
+  [1539.78, 1541.1, "I think in the Old Testament"],
+  [1541.1, 1542.6, "is the word shalom"],
+  [1543.38, 1545.34, "if you heard that word you know it's"],
+  [1545.34, 1547.24, "you know it's associated with the Far East"],
+  [1547.24, 1550.18, "you know Jews would use that word"],
+  [1550.18, 1551.3, "still shalom"],
+  [1551.93, 1553.04, "what is shalom"],
+  [1553.04, 1556.5, "shalom is this perfect state of peace"],
+  [1557.36, 1558.9, "it's all inclusive"],
+  [1558.9, 1560.6, "all inclusive"],
+  [1561.68, 1564.96, "shalom is you having inner peace"],
+  [1564.96, 1567.48, "it's you being in just a state"],
+  [1567.48, 1571.1, "of wellness, wholeness, prosperity"],
+  [1572.1, 1573.98, "shalom is you having harmony"],
+  [1573.98, 1576.16, "and peace with other people around you"],
+  [1577.18, 1579.32, "so it's a peace between man and man"],
+  [1579.32, 1582.14, "and ultimately for shalom to happen"],
+  [1582.14, 1584.02, "what you really need is peace with God"],
+  [1585.02, 1587.36, "that's the fullness of shalom"],
+  [1590.37, 1593.55, "we live in a world where everybody wants inner peace"],
+  [1594.63, 1596.37, "an age of self help"],
+  [1597.27, 1599.59, "people study"],
+  [1600.69, 1602.19, "people teach people"],
+  [1603.25, 1605.47, "attempt to help other people find peace"],
+  [1605.47, 1607.75, "you do a quick search online"],
+  [1607.75, 1609.57, "you'll find that people are attempting"],
+  [1610.09, 1612.25, "to get true inner peace through yoga"],
+  [1614.13, 1616.39, "through learning better breathing habits"],
+  [1618.05, 1619.37, "spiritual journeys"],
+  [1619.37, 1622.43, "people need to go on guided tours"],
+  [1624.67, 1625.89, "transcendental meditation"],
+  [1625.89, 1628.01, "that's very popular today"],
+  [1630.43, 1631.09, "nature"],
+  [1632.59, 1634.49, "best psychologist would tell you"],
+  [1634.49, 1636.41, "you don't spend enough time in nature"],
+  [1638.04, 1641.0, "or you just need to learn new thought patterns"],
+  [1641.72, 1644.32, "you need to learn how to push out negative thoughts"],
+  [1644.32, 1647.64, "you just need to control your mind with positive thinking"],
+  [1648.42, 1650.54, "positive thinking will get you a long way"],
+  [1654.57, 1657.37, "the thing about true and lasting peace though"],
+  [1657.37, 1660.21, "friends is it can't be found"],
+  [1660.21, 1661.65, "it can't be discovered"],
+  [1661.65, 1663.49, "it can't be created"],
+  [1664.81, 1667.97, "peace only comes from God as a gift to you"],
+  [1671.84, 1675.02, "peace with others only comes as a gift from God to you"],
+  [1677.86, 1679.32, "peace with him only comes"],
+  [1679.32, 1680.98, "as a gift to you"],
+  [1685.06, 1686.4, "maybe you're tired of hearing about"],
+  [1686.4, 1688.22, "wars in the Middle East"],
+  [1689.34, 1691.66, "or World War 3 is on its way"],
+  [1691.66, 1692.24, "what would"],
+  [1692.24, 1694.34, "what would have to happen for us to get to World War 3"],
+  [1695.36, 1698.12, "maybe what terrifies you more than World War 3"],
+  [1698.12, 1701.26, "is realizing you've got to go to a Christmas dinner this year"],
+  [1701.26, 1702.78, "and see certain family members"],
+  [1704.62, 1705.1, "right"],
+  [1705.78, 1707.72, "you're not looking forward to it at all"],
+  [1708.2, 1709.54, "you're thinking about somebody"],
+  [1709.54, 1715.92, "but from the blessedness of Christmas is this"],
+  [1716.86, 1720.16, "though there's been a great breakdown of peace in our world"],
+  [1722.11, 1723.97, "God sent Jesus"],
+  [1723.97, 1726.05, "to give you and I"],
+  [1726.05, 1728.71, "true lasting peace"],
+  [1729.04, 1731.81, "the glory of Christmas is God's initiative"],
+  [1731.81, 1733.91, "by his own tender mercy"],
+  [1733.91, 1736.67, "to send Jesus to make peace"],
+  [1736.67, 1737.99, "by the blood of his cross"],
+  [1737.99, 1742.09, "so that there would be true peace between God and man"],
+  [1742.09, 1744.01, "and when there's true peace between God and man"],
+  [1744.01, 1747.07, "all friends that's when inner peace truly comes"],
+  [1747.67, 1751.39, "when Jesus the Lord of peace reigns and rules in your heart"],
+  [1751.39, 1752.15, "and in your mind"],
+  [1753.31, 1756.67, "and you can have peace even though the world is falling apart"],
+  [1756.67, 1758.07, "and it's at odds with itself"],
+  [1758.07, 1761.15, "because you know Jesus is coming to make all things new some day"],
+  [1762.21, 1765.75, "you know that Jesus is coming to bring God's eternal peace"],
+  [1765.75, 1766.59, "some day"],
+  [1769.63, 1770.99, "soon the day will come"],
+  [1771.67, 1773.47, "and there will be peace on earth"],
+  [1774.97, 1776.43, "perfect good will toward men"],
+  [1777.65, 1781.25, "can you imagine a world where war is a non-word"],
+  [1783.07, 1784.75, "violence is a non-word"],
+  [1786.89, 1788.77, "estrangement is a non-word"],
+  [1791.74, 1793.5, "abortion is, is a non-word"],
+  [1796.22, 1798.08, "then God will dwell with his people"],
+  [1798.92, 1801.52, "then you and I will have peace that we can't even"],
+  [1802.08, 1803.12, "begin to imagine"],
+  [1804.12, 1805.14, "every moment"],
+  [1805.94, 1807.0, "in every moment"],
+  [1807.0, 1809.3, "in every moment forever"],
+  [1812.42, 1814.4, "church, we glory in Christ Jesus"],
+  [1815.02, 1816.44, "because he is our peace"],
+  [1817.36, 1818.78, "Jesus is our peace"],
+  [1820.2, 1822.66, "Jesus lifts up his hands and he blesses you"],
+  [1823.36, 1825.16, "and he promises to keep you"],
+  [1826.12, 1827.8, "Jesus is gracious to you"],
+  [1827.8, 1829.62, "because he saves you to the uttermost"],
+  [1830.6, 1833.6, "and Jesus is your true and everlasting peace"],
+  [1834.38, 1836.82, "and he'll never leave you and he'll never forsake you"],
+  [1838.06, 1840.1, "you need some peace in your life?"],
+  [1842.97, 1843.69, "turn to Jesus"],
+  [1844.47, 1845.69, "Jesus offers peace"],
+  [1847.07, 1847.77, "let's pray"]
  ]
 }

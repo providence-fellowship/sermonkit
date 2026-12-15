@@ -1,15 +1,62 @@
 {
  "id": "2026-06-14-life-in-the-spirit",
- "guid": "d751c705-0c4b-4f08-9391-3f36e9e352ae",
  "title": "Life in the Spirit",
  "date": "2026-06-14",
- "published": "2026-06-14T16:47:29+00:00",
  "speaker": "Chad Cronin",
  "passage": "Acts 10:44-48",
- "summary": "",
+ "summary": "In this sermon on Acts 10:44-48, Chad explains that the Christian life is not mere reduction of sin but being filled with the Holy Spirit, who fell on the Gentiles just as on the Jews. He lays out eight evidences of the Spirit in a believer, such as believing the gospel, conviction of sin, hope of heaven, unity with the church, and prayer. He encourages listeners to steward this gift and to remember their baptism.",
+ "topics": [
+  "The Holy Spirit",
+  "Assurance of Salvation"
+ ],
+ "sections": [
+  {"topic": "Unity", "start": 1329, "end": 1500, "note": "Spirit-filled believers fight for unity with the church"},
+  {"topic": "Prayer", "start": 1519, "end": 1694, "note": "The Spirit stirs desire for prayer and communion"},
+  {"topic": "Suffering and Trials", "start": 1694, "end": 1817, "note": "Suffering afflictions with joy by the Spirit"},
+  {"topic": "Baptism and the Lord's Supper", "start": 2097, "end": 2553, "note": "Baptism pictures death to self and new life"}
+ ],
  "duration": 2573,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/121465517/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-5-14%2F426122906-44100-2-c20f83750cb07.mp3",
- "audio_bytes": 41180681,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Life-in-the-Spirit-e3kpb7d",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2026-06-14T16:47:29+00:00",
+ "transcript": {
+  "file": "transcripts/2026-06-14-life-in-the-spirit.json",
+  "model": "large-v3-turbo",
+  "duration": 2573.72
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "d751c705-0c4b-4f08-9391-3f36e9e352ae",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Life-in-the-Spirit-e3kpb7d",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/121465517/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-5-14%2F426122906-44100-2-c20f83750cb07.mp3",
+   "bytes": 41180681,
+   "at": "2026-06-14T16:47:29+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

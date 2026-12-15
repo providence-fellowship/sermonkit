@@ -1,15 +1,63 @@
 {
  "id": "2019-12-22-love",
- "guid": "bbe87892-e813-4e29-a18e-707af298f519",
  "title": "Love",
  "date": "2019-12-22",
- "published": "2019-12-22T18:07:09+00:00",
  "speaker": "Chad Cronin",
  "passage": "John 3:16",
- "summary": "In this sermon on John 3:16, the point of Christmas is highlighted as the love of God. The proof of this love is seen in God giving His one and only Son, Jesus, to be received through faith. The sermon emphasizes the importance of receiving this gift and the eternal life it brings.",
+ "description": "In this sermon on John 3:16, the point of Christmas is highlighted as the love of God. The proof of this love is seen in God giving His one and only Son, Jesus, to be received through faith. The sermon emphasizes the importance of receiving this gift and the eternal life it brings.",
+ "summary": "In this Christmas sermon on John 3:16, Chad says the point of Christmas is God's love, and he gives two proofs of it. God gave His one and only Son, the Lord Jesus, whom the Father was pleased to crush so that sinners could be redeemed. And God asks nothing of us but simple faith, a free gift received by those who give up their own life. Chad urges listeners to receive that love before Christ returns.",
+ "topics": [
+  "God's Love and Mercy",
+  "Christmas"
+ ],
+ "sections": [
+  {"topic": "Who Jesus Is", "start": 242, "end": 557, "note": "God gave his one and only Son, fully God and man"},
+  {"topic": "The Cross", "start": 557, "end": 753, "note": "The Father's pleasure in crushing the Son to produce a people"},
+  {"topic": "Grace", "start": 753, "end": 1133, "note": "Salvation is free, received by faith alone, not earned"}
+ ],
  "duration": 1237,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/9210173/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-11-22%2F40226551-44100-1-9f7a5f11422c3.mp3",
- "audio_bytes": 15679868,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Love-e9nirt",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-12-22T18:07:09+00:00",
+ "transcript": {
+  "file": "transcripts/2019-12-22-love.json",
+  "model": "large-v3-turbo",
+  "duration": 1237.61
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "bbe87892-e813-4e29-a18e-707af298f519",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Love-e9nirt",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/9210173/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-11-22%2F40226551-44100-1-9f7a5f11422c3.mp3",
+   "bytes": 15679868,
+   "at": "2019-12-22T18:07:09+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

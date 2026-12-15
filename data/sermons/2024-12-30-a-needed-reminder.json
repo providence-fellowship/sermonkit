@@ -1,15 +1,61 @@
 {
  "id": "2024-12-30-a-needed-reminder",
- "guid": "12a8c04c-2b5b-44dd-a7c2-6e59d2d8b3fe",
  "title": "A Needed Reminder",
  "date": "2024-12-30",
- "published": "2024-12-31T00:22:58+00:00",
  "speaker": "Chase Comeaux",
  "passage": "2 Peter 3:1-13",
- "summary": "",
+ "summary": "In this sermon on 2 Peter 3:1-13, Chase explains that the remedy for scoffers and wavering faith is to remember the Word of God. It assures us that God sovereignly sustains all things and that His slowness to return is patient mercy. It warns that judgment will come like a thief and promises a new heaven and new earth. Chase calls listeners to trust God's timing, pursue holiness, share the gospel urgently, and endure for the sake of God's people.",
+ "topics": [
+  "Christ's Return",
+  "God's Sovereignty"
+ ],
+ "sections": [
+  {"topic": "God's Love and Mercy", "start": 1208, "end": 1382, "note": "God's delay is patient mercy toward the lost"},
+  {"topic": "Holiness", "start": 1669, "end": 1940, "note": "Pursue holiness and prepare for the day of the Lord"},
+  {"topic": "Heaven", "start": 2136, "end": 2293, "note": "The promised new heaven and new earth"}
+ ],
  "duration": 2461,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/96431163/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-11-31%2Fdacac65d-1dbc-0a47-5c18-dbb3834d5587.mp3",
- "audio_bytes": 19689453,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-Needed-Reminder-e2stbjr",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1735604566867-9cb0d90106486.jpg"
+ "published": "2024-12-31T00:22:58+00:00",
+ "transcript": {
+  "file": "transcripts/2024-12-30-a-needed-reminder.json",
+  "model": "large-v3-turbo",
+  "duration": 2461.13
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1735604566867-9cb0d90106486.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "12a8c04c-2b5b-44dd-a7c2-6e59d2d8b3fe",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-Needed-Reminder-e2stbjr",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/96431163/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-11-31%2Fdacac65d-1dbc-0a47-5c18-dbb3834d5587.mp3",
+   "bytes": 19689453,
+   "at": "2024-12-31T00:22:58+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

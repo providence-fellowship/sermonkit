@@ -1,15 +1,64 @@
 {
  "id": "2020-08-23-who-do-you-love",
- "guid": "53022c19-993f-4175-a412-361a13f98fa4",
  "title": "Who Do You Love",
  "date": "2020-08-23",
- "published": "2020-08-23T17:16:01+00:00",
  "speaker": "Chase Comeaux",
  "passage": "Matthew 10:26-42",
- "summary": "In this sermon, Pastor Chad explores the passage in Matthew 10:26-42, where Jesus sends out his apostles to proclaim the kingdom of God. He encourages listeners to do their job with awe, allegiance, and assurance, even in the face of persecution and opposition. The sermon emphasizes the importance of trusting in God and placing allegiance to Him above all else.",
+ "description": "In this sermon, Pastor Chad explores the passage in Matthew 10:26-42, where Jesus sends out his apostles to proclaim the kingdom of God. He encourages listeners to do their job with awe, allegiance, and assurance, even in the face of persecution and opposition. The sermon emphasizes the importance of trusting in God and placing allegiance to Him above all else.",
+ "summary": "In this sermon on Matthew 10, Chase teaches that Jesus' followers are to do their job with awe, allegiance and assurance as they proclaim the gospel in a hostile world. Believers are not to fear man but to revere God, confess Christ in word and deed, and choose Jesus above even family. Chase reminds listeners that the gospel will accomplish its purpose and that no service done for Christ is in vain.",
+ "topics": [
+  "Fear of the Lord",
+  "Following Jesus",
+  "Persecution"
+ ],
+ "sections": [
+  {"topic": "Judgment and Hell", "start": 832, "end": 968, "note": "Jesus warned of hell most; fear God, not man"},
+  {"topic": "Assurance of Salvation", "start": 1242, "end": 1369, "note": "Christ confesses before the Father those who confess him"},
+  {"topic": "Sharing the Gospel", "start": 1862, "end": 2012, "note": "Those who receive gospel messengers receive Jesus himself"}
+ ],
  "duration": 2554,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/18469147/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-7-23%2F100857999-44100-2-c923784202ee1.m4a",
- "audio_bytes": 41305884,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Who-Do-You-Love-eii4qr",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2020-08-23T17:16:01+00:00",
+ "transcript": {
+  "file": "transcripts/2020-08-23-who-do-you-love.json",
+  "model": "large-v3-turbo",
+  "duration": 2554.01
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "53022c19-993f-4175-a412-361a13f98fa4",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Who-Do-You-Love-eii4qr",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/18469147/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-7-23%2F100857999-44100-2-c923784202ee1.m4a",
+   "bytes": 41305884,
+   "at": "2020-08-23T17:16:01+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

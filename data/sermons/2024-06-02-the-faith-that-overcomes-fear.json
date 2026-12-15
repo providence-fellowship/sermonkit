@@ -1,15 +1,62 @@
 {
  "id": "2024-06-02-the-faith-that-overcomes-fear",
- "guid": "31572c12-73c3-4de7-a8b4-57af9d31e0aa",
  "title": "The Faith that Overcomes Fear",
  "date": "2024-06-02",
- "published": "2024-06-02T22:31:07+00:00",
  "speaker": "Chris Price",
  "passage": "Psalm 27",
- "summary": "In this sermon on Psalm 27, we discuss the importance of seeking the Lord's face and having a faith that overcomes fear.",
+ "description": "In this sermon on Psalm 27, we discuss the importance of seeking the Lord's face and having a faith that overcomes fear.",
+ "summary": "In this sermon on Psalm 27, Chris shows how David, on the run from Saul, meets fear with confidence in the Lord as his light, salvation and stronghold. He highlights David's one desire to dwell in God's presence, his earnest prayer to seek God's face and be taught His ways, and his call to wait with courage. Chris urges listeners to grow a rooted, seeking faith through consistent spiritual disciplines.",
+ "topics": [
+  "Anxiety and Peace",
+  "Seeking God"
+ ],
+ "sections": [
+  {"topic": "The Holy Spirit", "start": 1637, "end": 1781, "note": "Spirit teaches God's ways and leads us in them"},
+  {"topic": "Endurance", "start": 1821, "end": 2106, "note": "Waiting actively and courageously for the Lord, rooted faith"}
+ ],
  "duration": 2154,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/87531377/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-5-2%2Ffd32f766-f739-26c3-1537-19e39f957f26.mp3",
- "audio_bytes": 17235693,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Faith-that-Overcomes-Fear-e2kdodh",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1717367460809-7c263c9e994b3.jpg"
+ "published": "2024-06-02T22:31:07+00:00",
+ "transcript": {
+  "file": "transcripts/2024-06-02-the-faith-that-overcomes-fear.json",
+  "model": "large-v3-turbo",
+  "duration": 2154.4
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1717367460809-7c263c9e994b3.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "31572c12-73c3-4de7-a8b4-57af9d31e0aa",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Faith-that-Overcomes-Fear-e2kdodh",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/87531377/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-5-2%2Ffd32f766-f739-26c3-1537-19e39f957f26.mp3",
+   "bytes": 17235693,
+   "at": "2024-06-02T22:31:07+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

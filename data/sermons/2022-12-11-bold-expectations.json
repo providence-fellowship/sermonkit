@@ -1,15 +1,63 @@
 {
  "id": "2022-12-11-bold-expectations",
- "guid": "834e18d9-a379-45ab-938a-b2f4369a2663",
  "title": "Bold Expectations",
  "date": "2022-12-11",
- "published": "2022-12-11T23:43:28+00:00",
  "speaker": "Chase Comeaux",
  "passage": "2 Corinthians 1:20",
- "summary": "In this sermon, we are reminded of the importance of faith founded on the Word of God and the promises that come with it.",
+ "description": "In this sermon, we are reminded of the importance of faith founded on the Word of God and the promises that come with it.",
+ "summary": "In this sermon on 2 Corinthians 1:20, Chase teaches that Christmas, meaning the whole coming and work of Christ, ratifies our right to a bold expectation that God will fulfill all his promises. All the promises find their yes in Jesus, whether they concern our souls, our children, the nations, daily needs, or tomorrow's unknowns. He calls listeners to hold God to his promises with patient hope, give a hearty amen with their lives, and wait expectantly for Christ's return.",
+ "topics": [
+  "God's Promises",
+  "Hope",
+  "Christmas"
+ ],
+ "sections": [
+  {"topic": "Assurance of Salvation", "start": 1229, "end": 1480, "note": "Believing the promise of eternal life is for me"},
+  {"topic": "Family and Parenting", "start": 1480, "end": 1918, "note": "Promises for our children born into Christian homes"},
+  {"topic": "Anxiety and Peace", "start": 2047, "end": 2524, "note": "God's promises meet daily needs; cast cares on him"}
+ ],
  "duration": 3454,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/62040219/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-11-11%2F0bb7afdf-47ea-88d4-ae31-c4c83b5b5fd3.mp3",
- "audio_bytes": 44565570,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Bold-Expectations-e1s3qmr",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ "published": "2022-12-11T23:43:28+00:00",
+ "transcript": {
+  "file": "transcripts/2022-12-11-bold-expectations.json",
+  "model": "large-v3-turbo",
+  "duration": 3454.82
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "834e18d9-a379-45ab-938a-b2f4369a2663",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Bold-Expectations-e1s3qmr",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/62040219/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-11-11%2F0bb7afdf-47ea-88d4-ae31-c4c83b5b5fd3.mp3",
+   "bytes": 44565570,
+   "at": "2022-12-11T23:43:28+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

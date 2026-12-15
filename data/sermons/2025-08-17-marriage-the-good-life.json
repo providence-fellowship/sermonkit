@@ -1,15 +1,55 @@
 {
  "id": "2025-08-17-marriage-the-good-life",
- "guid": "d7a0dd26-7aca-43a2-9684-a67979cacbbb",
  "title": "Marriage: The Good Life",
  "date": "2025-08-17",
- "published": "2025-08-17T16:38:45+00:00",
  "speaker": "Chad Cronin",
  "passage": "Ephesians 5:22-33",
- "summary": "",
+ "summary": "In this sermon on Ephesians 5:22-33, Chad presents marriage as a gift through which God sanctifies us and pictures Christ's love for the church. Wives are called to submit to their husbands as to the Lord, and husbands to cherish and sacrificially lead their wives as Christ loved the church. Chad urges couples to honor Christ in their marriages, to talk and listen together, and to remember that sin, not marriage, makes it hard.",
+ "topics": [
+  "Marriage",
+  "The Gospel"
+ ],
  "duration": 2299,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/106977385/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-7-17%2F405806260-44100-2-1b521626d55fd.mp3",
- "audio_bytes": 36792528,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Marriage-The-Good-Life-e36v6l9",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2025-08-17T16:38:45+00:00",
+ "transcript": {
+  "file": "transcripts/2025-08-17-marriage-the-good-life.json",
+  "model": "large-v3-turbo",
+  "duration": 2299.48
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "d7a0dd26-7aca-43a2-9684-a67979cacbbb",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Marriage-The-Good-Life-e36v6l9",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/106977385/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-7-17%2F405806260-44100-2-1b521626d55fd.mp3",
+   "bytes": 36792528,
+   "at": "2025-08-17T16:38:45+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

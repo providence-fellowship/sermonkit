@@ -1,15 +1,60 @@
 {
  "id": "2025-02-23-the-story-of-the-spirit",
- "guid": "956e6cb4-6429-4e9b-afa8-71bb36092891",
  "title": "The Story of The Spirit",
  "date": "2025-02-23",
- "published": "2025-02-23T18:32:01+00:00",
  "speaker": "Chad Cronin",
  "passage": "Acts 1:1-4",
- "summary": "",
+ "summary": "In this sermon on Acts 1:1-4, Chad introduces Acts as the story of what God's Spirit did through the apostles, continuing the Spirit's work in Jesus' birth, ministry, and resurrection that Luke recounts. The early church had only the Spirit and the Word, and so do we. Chad calls listeners to trust the Spirit working through Scripture, to treat Acts as a mirror for the church, and to pursue unity, prayer, and uncomfortable gospel witness together.",
+ "topics": [
+  "The Holy Spirit"
+ ],
+ "sections": [
+  {"topic": "The Bible", "start": 863, "end": 1046, "note": "Spirit and Word testify; Scripture is living and active"},
+  {"topic": "The Local Church", "start": 1563, "end": 1802, "note": "Spirit-unified church: prayer, sacrificial love, thrill of belonging"},
+  {"topic": "Sharing the Gospel", "start": 1802, "end": 1954, "note": "Passion for Jesus' name; evangelizing together"}
+ ],
  "duration": 2051,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/98909887/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-1-23%2F395390886-44100-2-17baeafe5996f.mp3",
- "audio_bytes": 32824423,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Story-of-The-Spirit-e2v907v",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2025-02-23T18:32:01+00:00",
+ "transcript": {
+  "file": "transcripts/2025-02-23-the-story-of-the-spirit.json",
+  "model": "large-v3-turbo",
+  "duration": 2051.46
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "956e6cb4-6429-4e9b-afa8-71bb36092891",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Story-of-The-Spirit-e2v907v",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/98909887/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-1-23%2F395390886-44100-2-17baeafe5996f.mp3",
+   "bytes": 32824423,
+   "at": "2025-02-23T18:32:01+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

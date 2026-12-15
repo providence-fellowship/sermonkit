@@ -1,15 +1,63 @@
 {
  "id": "2024-03-17-love-your-enemies",
- "guid": "34937034-b505-4002-a9f6-b06bf8d60592",
  "title": "Love Your Enemies",
  "date": "2024-03-17",
- "published": "2024-03-17T22:14:22+00:00",
  "speaker": "Chad Cronin",
  "passage": "Romans 12:14-21",
- "summary": "In this sermon on Romans 12:14-21, Chad explores the challenging command to love our enemies, bless those who persecute us, and not repay evil for evil. He emphasizes that through the power of the cross, we can supernaturally love and forgive others, and that our response to mistreatment reflects the difference Christ has made in our lives.",
+ "description": "In this sermon on Romans 12:14-21, Chad explores the challenging command to love our enemies, bless those who persecute us, and not repay evil for evil. He emphasizes that through the power of the cross, we can supernaturally love and forgive others, and that our response to mistreatment reflects the difference Christ has made in our lives.",
+ "summary": "In this sermon on Romans 12:14-21, Chad teaches that blessing and loving our enemies is impossible in the flesh but made possible by the cross, where Christ paid for our sins and our enemies' sins. He calls listeners to be honest about their vengeful hearts, trust God to repay, and respond thoughtfully rather than react. He urges them to live at peace as far as it depends on them and overcome evil with good.",
+ "topics": [
+  "Love for Others",
+  "Forgiveness and Conflict"
+ ],
+ "sections": [
+  {"topic": "The Cross", "start": 632, "end": 788, "note": "The cross makes loving and blessing enemies possible"},
+  {"topic": "God's Sovereignty", "start": 1184, "end": 1368, "note": "God will judge every foe; trust him with outcomes"},
+  {"topic": "Easter", "start": 1963, "end": 2122, "note": "Easter gives both the model and power to love enemies"}
+ ],
  "duration": 2145,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/84167349/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-2-18%2F2faeb0d9-4039-bf2a-6e13-8005afc1c7e3.mp3",
- "audio_bytes": 17165904,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Love-Your-Enemies-e2h737l",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1710713637700-b6a4817908308.jpg"
+ "published": "2024-03-17T22:14:22+00:00",
+ "transcript": {
+  "file": "transcripts/2024-03-17-love-your-enemies.json",
+  "model": "large-v3-turbo",
+  "duration": 2145.66
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1710713637700-b6a4817908308.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "34937034-b505-4002-a9f6-b06bf8d60592",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Love-Your-Enemies-e2h737l",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/84167349/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-2-18%2F2faeb0d9-4039-bf2a-6e13-8005afc1c7e3.mp3",
+   "bytes": 17165904,
+   "at": "2024-03-17T22:14:22+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,59 @@
 {
  "id": "2025-10-12-the-gospel-according-to-abraham",
- "guid": "e7762ddb-99a2-4c36-80d7-9cf4b350cca4",
  "title": "The Gospel According to Abraham",
  "date": "2025-10-12",
- "published": "2025-10-12T16:38:38+00:00",
  "speaker": "Chris Price",
  "passage": "Acts 7:1-8",
- "summary": "",
+ "summary": "In this sermon on Acts 7:1-8, Chris explains that Stephen begins his defense with Abraham because the gospel starts in the Old Testament. God initiated the call and promise, and Abraham was counted righteous by faith, a promise ultimately fulfilled in Christ, the Lamb God provided. Chris calls listeners to understand the Old Testament rightly, trust God's timing and difficult purposes, and plead with the lost to hear God's Word about Christ.",
+ "topics": [
+  "The Gospel",
+  "God's Promises"
+ ],
+ "sections": [
+  {"topic": "The Cross", "start": 1652, "end": 1895, "note": "Isaac on the altar points to God's provided Lamb"}
+ ],
  "duration": 2130,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/109561853/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-9-12%2F409117681-44100-2-8f015b87808cb.mp3",
- "audio_bytes": 34081644,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Gospel-According-to-Abraham-e39e2ht",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2025-10-12T16:38:38+00:00",
+ "transcript": {
+  "file": "transcripts/2025-10-12-the-gospel-according-to-abraham.json",
+  "model": "large-v3-turbo",
+  "duration": 2130.05
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "e7762ddb-99a2-4c36-80d7-9cf4b350cca4",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Gospel-According-to-Abraham-e39e2ht",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/109561853/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-9-12%2F409117681-44100-2-8f015b87808cb.mp3",
+   "bytes": 34081644,
+   "at": "2025-10-12T16:38:38+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

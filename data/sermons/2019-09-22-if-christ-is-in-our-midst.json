@@ -1,15 +1,61 @@
 {
  "id": "2019-09-22-if-christ-is-in-our-midst",
- "guid": "f6739362-6647-a56b-ae48-539c71e5626f",
  "title": "If Christ Is In Our Midst",
  "date": "2019-09-22",
- "published": "2019-09-22T17:29:35+00:00",
  "speaker": "Chad Cronin",
  "passage": "Revelation 2:1-7",
- "summary": "In this sermon on Revelation 2:1-7, we are reminded that as a church, we must maintain zeal and obedience to Christ and not lose our first love. Jesus warns the church in Ephesus that they have abandoned their love for Him and calls them to repent and do the works they did at first. We are encouraged to live a life of holiness and love, fueled by our deep love for Jesus.",
+ "description": "In this sermon on Revelation 2:1-7, we are reminded that as a church, we must maintain zeal and obedience to Christ and not lose our first love. Jesus warns the church in Ephesus that they have abandoned their love for Him and calls them to repent and do the works they did at first. We are encouraged to live a life of holiness and love, fueled by our deep love for Jesus.",
+ "summary": "In this sermon on Revelation 2:1-7, Chad examines Jesus' words to the church at Ephesus, which was zealous and obedient but had abandoned its first love. Because Christ walks among His churches now, Chad calls listeners to maintain both zeal for holiness and genuine love for Jesus, rather than cold religion. He warns that Christ may remove a lampstand, and he points to Christ's conquering for us as the way to the tree of life.",
+ "topics": [
+  "Holiness",
+  "The Local Church"
+ ],
+ "sections": [
+  {"topic": "Grace", "start": 1632, "end": 1922, "note": "Obedience flows from Christ's love, not religious merit"}
+ ],
  "duration": 2667,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/4780243/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-8-22%2F24587479-44100-1-d88f8609e0b83.mp3",
- "audio_bytes": 33364726,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/If-Christ-Is-In-Our-Midst-e5gcoj",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-09-22T17:29:35+00:00",
+ "transcript": {
+  "file": "transcripts/2019-09-22-if-christ-is-in-our-midst.json",
+  "model": "large-v3-turbo",
+  "duration": 2667.16
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "f6739362-6647-a56b-ae48-539c71e5626f",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/If-Christ-Is-In-Our-Midst-e5gcoj",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/4780243/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-8-22%2F24587479-44100-1-d88f8609e0b83.mp3",
+   "bytes": 33364726,
+   "at": "2019-09-22T17:29:35+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

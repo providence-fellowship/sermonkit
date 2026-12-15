@@ -1,15 +1,61 @@
 {
  "id": "2019-05-19-enduring-discipleship",
- "guid": "f9ee467d-eebb-2775-4f87-773fce6ad467",
  "title": "Enduring Discipleship",
  "date": "2019-05-19",
- "published": "2019-05-19T17:18:28+00:00",
  "speaker": "Chad Cronin",
  "passage": "2 Corinthians 6:1-14",
- "summary": "In this sermon on 2 Corinthians 6:1-13, Chad emphasizes the importance of enduring Christian discipleship and living with a sense of urgency and future glory. He encourages the congregation to hold nothing back, to deny themselves, and to follow Christ wholeheartedly. The sermon also highlights the need for the church to fulfill its mission of making disciples and emphasizes the power and grace of God in enabling believers to endure in their faith.",
+ "description": "In this sermon on 2 Corinthians 6:1-13, Chad emphasizes the importance of enduring Christian discipleship and living with a sense of urgency and future glory. He encourages the congregation to hold nothing back, to deny themselves, and to follow Christ wholeheartedly. The sermon also highlights the need for the church to fulfill its mission of making disciples and emphasizes the power and grace of God in enabling believers to endure in their faith.",
+ "summary": "In this sermon on 2 Corinthians 6:1-14, Chad shows Paul appealing for genuine, enduring discipleship rather than a Christian life lived only sometimes. He names two marks of an enduring disciple: a sense of urgency about using our moments on God's agenda of being and making disciples, and a sense of the future glory that makes present suffering worth it. Chad calls the church to live in the moment for eternity, holding nothing back and following Christ in self-denial.",
+ "topics": [
+  "Endurance",
+  "Following Jesus"
+ ],
+ "sections": [
+  {"topic": "Hope", "start": 1538, "end": 1821, "note": "Eternal glory outweighs present affliction; live for future glory"}
+ ],
  "duration": 2213,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/3292501/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-4-19%2F15386550-44100-1-9dd2b7d31b531.mp3",
- "audio_bytes": 27095413,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Enduring-Discipleship-e42vsl",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-05-19T17:18:28+00:00",
+ "transcript": {
+  "file": "transcripts/2019-05-19-enduring-discipleship.json",
+  "model": "large-v3-turbo",
+  "duration": 2213.16
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "f9ee467d-eebb-2775-4f87-773fce6ad467",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Enduring-Discipleship-e42vsl",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/3292501/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-4-19%2F15386550-44100-1-9dd2b7d31b531.mp3",
+   "bytes": 27095413,
+   "at": "2019-05-19T17:18:28+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

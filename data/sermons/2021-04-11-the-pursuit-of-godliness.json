@@ -1,15 +1,62 @@
 {
  "id": "2021-04-11-the-pursuit-of-godliness",
- "guid": "fd7ee10f-e783-48ff-8ac8-7672faab749c",
  "title": "The Pursuit of Godliness",
  "date": "2021-04-11",
- "published": "2021-04-11T17:18:27+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 23:1-12",
- "summary": "In this sermon on Matthew 23, Jesus warns against following the example of the Pharisees in pursuing godliness for the sake of appearances rather than genuine transformation of the heart.",
+ "description": "In this sermon on Matthew 23, Jesus warns against following the example of the Pharisees in pursuing godliness for the sake of appearances rather than genuine transformation of the heart.",
+ "summary": "In this sermon on Matthew 23:1-12, Chad contrasts the Pharisees' show of godliness with true godliness, which is unconcerned with appearances. Godliness is first a person to know, Jesus, and we become like him by spending time with him rather than by our own rule keeping. Chad calls listeners to stop seeking praise, to serve one another as equals under one teacher, Christ, and to live by the humble culture of his kingdom.",
+ "topics": [
+  "Humility",
+  "Holiness"
+ ],
+ "sections": [
+  {"topic": "Grace", "start": 652, "end": 1049, "note": "Godliness comes from knowing Christ, not merit or appearances"},
+  {"topic": "Leadership", "start": 1248, "end": 1528, "note": "Pastors and teachers serve; no hierarchy among brothers"}
+ ],
  "duration": 1963,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/31202676/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-3-11%2F174463439-44100-2-01ffe2dd46558.m4a",
- "audio_bytes": 31750513,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Pursuit-of-Godliness-eumntk",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2021-04-11T17:18:27+00:00",
+ "transcript": {
+  "file": "transcripts/2021-04-11-the-pursuit-of-godliness.json",
+  "model": "large-v3-turbo",
+  "duration": 1963.15
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "fd7ee10f-e783-48ff-8ac8-7672faab749c",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Pursuit-of-Godliness-eumntk",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/31202676/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-3-11%2F174463439-44100-2-01ffe2dd46558.m4a",
+   "bytes": 31750513,
+   "at": "2021-04-11T17:18:27+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

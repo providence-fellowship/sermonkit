@@ -1,15 +1,64 @@
 {
  "id": "2020-09-27-the-rest-found-in-jesus",
- "guid": "0b544987-b0c5-4bfb-b141-1dfbea3b5e3e",
  "title": "The Rest Found in Jesus",
  "date": "2020-09-27",
- "published": "2020-09-27T17:05:08+00:00",
  "speaker": "Chase Comeaux",
  "passage": "Matthew 11:25",
- "summary": "In this sermon on Matthew 11:25-30, Chase discusses the importance of humility, dependence on God, and finding rest in Jesus.",
+ "description": "In this sermon on Matthew 11:25-30, Chase discusses the importance of humility, dependence on God, and finding rest in Jesus.",
+ "summary": "In this sermon on Matthew 11:25-30, Chase explains that the things of the kingdom are hidden from the proud and self-sufficient and revealed to the weak and childlike, according to the Father's good pleasure. Jesus invites all who are weary and burdened to come to him for rest. Chase urges listeners to pray for those they are burdened for, to receive free forgiveness, and to take up Jesus' gentle yoke and learn from him.",
+ "topics": [
+  "Grace",
+  "The Gospel"
+ ],
+ "sections": [
+  {"topic": "Humility", "start": 292, "end": 829, "note": "Gospel hidden from the proud, revealed to the weak"},
+  {"topic": "Sharing the Gospel", "start": 829, "end": 1012, "note": "Burden for the lost; the gospel needs no dressing up"},
+  {"topic": "Who Jesus Is", "start": 1153, "end": 1409, "note": "Jesus holds all knowledge and authority; reveals the Father"},
+  {"topic": "Following Jesus", "start": 1832, "end": 2192, "note": "Take Christ's yoke, learn from him, find rest"}
+ ],
  "duration": 2445,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/20243005/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-8-27%2F112470740-44100-2-c247e6661fde1.m4a",
- "audio_bytes": 39543216,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Rest-Found-in-Jesus-ek893t",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2020-09-27T17:05:08+00:00",
+ "transcript": {
+  "file": "transcripts/2020-09-27-the-rest-found-in-jesus.json",
+  "model": "large-v3-turbo",
+  "duration": 2445.01
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "0b544987-b0c5-4bfb-b141-1dfbea3b5e3e",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Rest-Found-in-Jesus-ek893t",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/20243005/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-8-27%2F112470740-44100-2-c247e6661fde1.m4a",
+   "bytes": 39543216,
+   "at": "2020-09-27T17:05:08+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

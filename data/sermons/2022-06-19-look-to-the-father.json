@@ -1,15 +1,62 @@
 {
  "id": "2022-06-19-look-to-the-father",
- "guid": "e9a52573-5d8d-47a2-a02c-bc38c2cd031f",
  "title": "Look to the Father",
  "date": "2022-06-19",
- "published": "2022-06-19T22:30:51+00:00",
  "speaker": "Chad Cronin",
  "passage": "Genesis 4:17-24",
- "summary": "In this sermon on Genesis 4:17-24, Chad discusses the importance of fatherhood and the role fathers play in shaping their children's lives. He emphasizes the need for fathers to be loving, gentle, and selfless, following the example of Jesus. He also encourages fathers to prioritize and invest in their children's spiritual growth through regular family worship and discipleship.",
+ "description": "In this sermon on Genesis 4:17-24, Chad discusses the importance of fatherhood and the role fathers play in shaping their children's lives. He emphasizes the need for fathers to be loving, gentle, and selfless, following the example of Jesus. He also encourages fathers to prioritize and invest in their children's spiritual growth through regular family worship and discipleship.",
+ "summary": "In this sermon on Genesis 4:17-24, Chad contrasts Lamech, a descendant of Cain marked by violence, self-serving pleasure and life away from God's presence, with Jesus, the true model of fatherhood. Children become what their fathers are, so fathers must look to Christ for gentleness, selflessness and leadership. Chad calls dads to repent of harshness, lead their homes spiritually, and practice daily family worship, teaching their children God's Word.",
+ "topics": [
+  "Family and Parenting"
+ ],
+ "sections": [
+  {"topic": "Sin and Temptation", "start": 525, "end": 1292, "note": "Lamech's violence versus Jesus' gentleness; fathers' anger and self-control"},
+  {"topic": "Marriage", "start": 1292, "end": 1668, "note": "Lamech's selfish polygamy versus God's design for marriage"},
+  {"topic": "Leadership", "start": 1668, "end": 1949, "note": "Fathers must lead and serve their homes like Jesus"}
+ ],
  "duration": 3095,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/53721835/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-5-19%2F877d06f6-93ef-19e1-41e9-9f826c350964.mp3",
- "audio_bytes": 39149655,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Look-to-the-Father-e1k5v9b",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2022-06-19T22:30:51+00:00",
+ "transcript": {
+  "file": "transcripts/2022-06-19-look-to-the-father.json",
+  "model": "large-v3-turbo",
+  "duration": 3095.34
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "e9a52573-5d8d-47a2-a02c-bc38c2cd031f",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Look-to-the-Father-e1k5v9b",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/53721835/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-5-19%2F877d06f6-93ef-19e1-41e9-9f826c350964.mp3",
+   "bytes": 39149655,
+   "at": "2022-06-19T22:30:51+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

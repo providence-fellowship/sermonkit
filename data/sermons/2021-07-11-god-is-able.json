@@ -1,15 +1,64 @@
 {
  "id": "2021-07-11-god-is-able",
- "guid": "6cf3efa2-d032-4c76-9b7f-638b8569055e",
  "title": "God Is Able",
  "date": "2021-07-11",
- "published": "2021-07-11T17:28:37+00:00",
  "speaker": "Richard Qwenorty",
  "passage": "Daniel 3:16-19",
- "summary": "In this sermon, Richard encourages the congregation to trust in God's ability to bring rest and deliverance in every area of their lives. They are reminded that God knows their situations and is able to provide an answer. The sermon also emphasizes the importance of taking on Jesus' yoke and engaging in active ministry with the help of the Holy Spirit.",
+ "description": "In this sermon, Richard encourages the congregation to trust in God's ability to bring rest and deliverance in every area of their lives. They are reminded that God knows their situations and is able to provide an answer. The sermon also emphasizes the importance of taking on Jesus' yoke and engaging in active ministry with the help of the Holy Spirit.",
+ "summary": "In this sermon on Daniel 3:16-19, Richard teaches that God is able, as Shadrach, Meshach, and Abednego trusted him even if he did not deliver them. God knows our circumstances and weaknesses, and Jesus sympathizes with us, so we can bring everything to him in prayer. Richard encourages listeners to stand firm, hold on to Christ as a treasure, come to Jesus for rest, and take up his yoke of ministry in the Spirit's power.",
+ "topics": [
+  "God's Greatness",
+  "Endurance"
+ ],
+ "sections": [
+  {"topic": "Prayer", "start": 723, "end": 937, "note": "Prayer expresses trust in an all-knowing God, for his glory"},
+  {"topic": "Rest and Priorities", "start": 1706, "end": 1921, "note": "Coming to Jesus for rest in every area of life"},
+  {"topic": "Sharing the Gospel", "start": 1921, "end": 2111, "note": "Taking up Christ's yoke by bringing others to him"},
+  {"topic": "The Holy Spirit", "start": 2111, "end": 2252, "note": "The Spirit empowers us for the work of ministry"}
+ ],
  "duration": 2951,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/37062425/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-6-11%2F204602010-44100-2-126bf1fdf2bf3.m4a",
- "audio_bytes": 47726237,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/God-Is-Able-e149iap",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2021-07-11T17:28:37+00:00",
+ "transcript": {
+  "file": "transcripts/2021-07-11-god-is-able.json",
+  "model": "large-v3-turbo",
+  "duration": 2951.0
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "6cf3efa2-d032-4c76-9b7f-638b8569055e",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/God-Is-Able-e149iap",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/37062425/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-6-11%2F204602010-44100-2-126bf1fdf2bf3.m4a",
+   "bytes": 47726237,
+   "at": "2021-07-11T17:28:37+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

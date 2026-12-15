@@ -1,15 +1,55 @@
 {
  "id": "2022-01-16-pro-abundant-life",
- "guid": "90618b95-6a1b-42b9-b39a-1e3fa1547c5a",
  "title": "Pro Abundant Life",
  "date": "2022-01-16",
- "published": "2022-01-16T17:45:56+00:00",
  "speaker": "Chad Cronin",
  "passage": "Genesis 1:26-27",
- "summary": "In this sermon, Chad emphasizes the importance of recognizing abortion as a gospel issue and standing against it, highlighting the value of every human life as created in the image of God. He encourages prayer and action in supporting pregnancy centers and loving children, making a difference for the kingdom of God.",
+ "description": "In this sermon, Chad emphasizes the importance of recognizing abortion as a gospel issue and standing against it, highlighting the value of every human life as created in the image of God. He encourages prayer and action in supporting pregnancy centers and loving children, making a difference for the kingdom of God.",
+ "summary": "In this sermon on Genesis 1:26-27, Chad teaches that every human being is made in the image of God, with a unique capacity to know God and be like him in character. Christians see the value of human life most clearly through the cross, so abortion is a gospel issue and not merely a political one. He calls listeners to pray, support the local pregnancy center, and stand for the unborn, aiming to be pro-abundant life through Christ.",
+ "topics": [
+  "Sanctity of Life"
+ ],
  "duration": 1060,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/46231550/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-16%2F242698339-44100-2-4756d29c9ae55.m4a",
- "audio_bytes": 17151597,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Pro-Abundant-Life-e1d1chu",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2022-01-16T17:45:56+00:00",
+ "transcript": {
+  "file": "transcripts/2022-01-16-pro-abundant-life.json",
+  "model": "large-v3-turbo",
+  "duration": 1060.46
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "90618b95-6a1b-42b9-b39a-1e3fa1547c5a",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Pro-Abundant-Life-e1d1chu",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/46231550/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-16%2F242698339-44100-2-4756d29c9ae55.m4a",
+   "bytes": 17151597,
+   "at": "2022-01-16T17:45:56+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

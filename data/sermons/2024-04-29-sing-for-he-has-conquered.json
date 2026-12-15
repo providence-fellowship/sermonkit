@@ -1,15 +1,63 @@
 {
  "id": "2024-04-29-sing-for-he-has-conquered",
- "guid": "290eb766-7811-4561-8ecd-32a447d89511",
  "title": "Sing, For He Has Conquered",
  "date": "2024-04-29",
- "published": "2024-04-29T16:57:13+00:00",
  "speaker": "Chad Cronin",
  "passage": "Revelation 15:2-4",
- "summary": "In this sermon, Chad discusses the victory of God's people and how they have conquered through faith in Jesus. They celebrate and worship God, giving Him all the glory for their triumph over the beast and its image. The sermon emphasizes the importance of trusting in God's power and relying on His strength, rather than relying on our own efforts. It encourages believers to have faith in the midst of trials and to sing praises to God, even before the victory is seen.",
+ "description": "In this sermon, Chad discusses the victory of God's people and how they have conquered through faith in Jesus. They celebrate and worship God, giving Him all the glory for their triumph over the beast and its image. The sermon emphasizes the importance of trusting in God's power and relying on His strength, rather than relying on our own efforts. It encourages believers to have faith in the midst of trials and to sing praises to God, even before the victory is seen.",
+ "summary": "In this sermon on Revelation 15:2-4, Chad shows that the saints standing by the sea of glass conquered not by their own merit but through the Lamb, as in the Exodus, where God overthrew Egypt through apparent weakness. He teaches that God the Almighty often appears weak, and that trials grow faith in the conquering one. He calls listeners to stop carrying the burden of saving themselves, trust God's ways, and sing even in the valley.",
+ "topics": [
+  "Endurance",
+  "God's Sovereignty"
+ ],
+ "sections": [
+  {"topic": "Grace", "start": 387, "end": 718, "note": "Saints conquer by the Lamb's work, not their merit"},
+  {"topic": "Suffering and Trials", "start": 1512, "end": 1791, "note": "God grows faith through trials and weakness"},
+  {"topic": "Anxiety and Peace", "start": 1791, "end": 1916, "note": "Rest from carrying our own salvation; Jesus will bring us home"}
+ ],
  "duration": 2009,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/86075267/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-3-29%2F6e6fa2d9-d579-e528-3e44-824cdc0f2fe8.mp3",
- "audio_bytes": 16074285,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Sing--For-He-Has-Conquered-e2j1ae3",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1714409825442-320ec81e58093.jpg"
+ "published": "2024-04-29T16:57:13+00:00",
+ "transcript": {
+  "file": "transcripts/2024-04-29-sing-for-he-has-conquered.json",
+  "model": "large-v3-turbo",
+  "duration": 2009.22
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1714409825442-320ec81e58093.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "290eb766-7811-4561-8ecd-32a447d89511",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Sing--For-He-Has-Conquered-e2j1ae3",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/86075267/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-3-29%2F6e6fa2d9-d579-e528-3e44-824cdc0f2fe8.mp3",
+   "bytes": 16074285,
+   "at": "2024-04-29T16:57:13+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

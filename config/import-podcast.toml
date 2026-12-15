@@ -1,0 +1,4 @@
+# This church's settings for the tool `import-podcast`. Anything left out takes the tool's default.
+# `uv run kit tool import-podcast` shows every setting, what it means and what is in force.
+
+feed = "https://anchor.fm/s/74aab30/podcast/rss"

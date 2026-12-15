@@ -1,15 +1,62 @@
 {
  "id": "2022-10-30-kingdom-devotion-the-letter-to-the-church-of-pergamum",
- "guid": "b2ecf66e-2915-40fd-a0f4-8b03ee18b924",
  "title": "Kingdom Devotion (The letter to the Church of Pergamum)",
  "date": "2022-10-30",
- "published": "2022-10-30T22:25:19+00:00",
  "speaker": "Chad Cronin",
  "passage": "Revelation 2:12-17",
- "summary": "In this sermon, the pastor discusses the importance of devotion to Jesus and His kingdom in the face of outward hostility and inward betrayal. He emphasizes the need for Christians to stand firm in their faith and defend the truth against false teachings. The pastor also encourages believers to develop a deep love for God's Word, to be in discipling relationships, and to know and defend sound doctrine. He concludes by reminding the congregation of the promises Jesus makes to those who remain faithful and conquer in their devotion to Him.",
+ "description": "In this sermon, the pastor discusses the importance of devotion to Jesus and His kingdom in the face of outward hostility and inward betrayal. He emphasizes the need for Christians to stand firm in their faith and defend the truth against false teachings. The pastor also encourages believers to develop a deep love for God's Word, to be in discipling relationships, and to know and defend sound doctrine. He concludes by reminding the congregation of the promises Jesus makes to those who remain faithful and conquer in their devotion to Him.",
+ "summary": "In this sermon on Revelation 2:12-17, Chad examines Jesus' letter to Pergamum, a church devoted to Christ under outward hostility but tolerating inward compromise like the teaching of Balaam. He teaches that there are only two kingdoms and that love must include truth, even confronting sin within the church. Chad calls listeners to full devotion to Christ's word, to love His body, to know Scripture, and to walk in discipling relationships.",
+ "topics": [
+  "Following Jesus",
+  "Persecution"
+ ],
+ "sections": [
+  {"topic": "The Local Church", "start": 1520, "end": 1876, "note": "Loving the body means confronting sin; no individualistic Christianity"},
+  {"topic": "Spiritual Growth", "start": 2131, "end": 2324, "note": "Discipling relationships, godly books, and doctrinal statements guard the church"}
+ ],
  "duration": 2779,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/59820747/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-9-30%2Fbd3f0434-95be-3699-1624-060f6f8ccec9.mp3",
- "audio_bytes": 34618434,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Kingdom-Devotion-The-letter-to-the-Church-of-Pergamum-e1q038b",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ "published": "2022-10-30T22:25:19+00:00",
+ "transcript": {
+  "file": "transcripts/2022-10-30-kingdom-devotion-the-letter-to-the-church-of-pergamum.json",
+  "model": "large-v3-turbo",
+  "duration": 2779.89
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "b2ecf66e-2915-40fd-a0f4-8b03ee18b924",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Kingdom-Devotion-The-letter-to-the-Church-of-Pergamum-e1q038b",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/59820747/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-9-30%2Fbd3f0434-95be-3699-1624-060f6f8ccec9.mp3",
+   "bytes": 34618434,
+   "at": "2022-10-30T22:25:19+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

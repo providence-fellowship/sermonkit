@@ -1,15 +1,60 @@
 {
  "id": "2018-11-25-wisdom-words",
- "guid": "8cea373f-d475-f572-7060-1991e3c4c56c",
  "title": "Wisdom & Words",
  "date": "2018-11-25",
- "published": "2018-11-25T18:29:02+00:00",
  "speaker": "Chad Cronin",
  "passage": "Proverbs 12:18",
- "summary": "In this sermon on Proverbs 12:18, Chad discusses the power of words and the responsibility of Christians to use their words wisely. He emphasizes the importance of speaking life-giving words and refraining from speaking life-taking words.",
+ "description": "In this sermon on Proverbs 12:18, Chad discusses the power of words and the responsibility of Christians to use their words wisely. He emphasizes the importance of speaking life-giving words and refraining from speaking life-taking words.",
+ "summary": "In this sermon on Proverbs 12:18, Chad explores the power of our words, contrasting rash words that pierce like swords with the wise tongue that brings healing. Our speech reveals the condition of our hearts, so life-taking words show a heart not yet surrendered to Jesus. Chad calls listeners to speak life-giving words to one another in the church and to those outside it, out of a heart changed by Christ.",
+ "topics": [
+  "Our Words"
+ ],
+ "sections": [
+  {"topic": "Sharing the Gospel", "start": 1238, "end": 1503, "note": "Speak life-giving gospel words to outsiders; don't hoard the gospel"}
+ ],
  "duration": 1824,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/1782707/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2018-10-25%2F6019103-44100-1-6bc0bbf95cd61.mp3",
- "audio_bytes": 22929382,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Wisdom--Words-e2ktfj",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2018-11-25T18:29:02+00:00",
+ "transcript": {
+  "file": "transcripts/2018-11-25-wisdom-words.json",
+  "model": "large-v3-turbo",
+  "duration": 1824.64
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "8cea373f-d475-f572-7060-1991e3c4c56c",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Wisdom--Words-e2ktfj",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/1782707/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2018-10-25%2F6019103-44100-1-6bc0bbf95cd61.mp3",
+   "bytes": 22929382,
+   "at": "2018-11-25T18:29:02+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

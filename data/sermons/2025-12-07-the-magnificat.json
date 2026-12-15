@@ -1,15 +1,61 @@
 {
  "id": "2025-12-07-the-magnificat",
- "guid": "89cf8cd7-a146-4881-9f37-9b9258e5d3c7",
  "title": "The Magnificat",
  "date": "2025-12-07",
- "published": "2025-12-07T17:41:31+00:00",
  "speaker": "Chad Cronin",
  "passage": "Luke 1:46-49",
- "summary": "",
+ "summary": "In this sermon on Luke 1:46-49, Chad walks through Mary's song, in which she magnifies God's greatness, his compassion in using the lowly, and his holiness. Mary is blessed because she was saved by grace and used by God, not because of special titles. Chad calls listeners to make Christ their treasure this Christmas, give God their best praise, and let soul-deep worship overflow into sharing the gospel.",
+ "topics": [
+  "Worship",
+  "Christmas"
+ ],
+ "sections": [
+  {"topic": "Humility", "start": 773, "end": 1098, "note": "God exalts the lowly and weak to display his greatness"},
+  {"topic": "Grace", "start": 1098, "end": 1375, "note": "Mary was blessed by grace, not special merit"},
+  {"topic": "God's Greatness", "start": 1375, "end": 1549, "note": "God's mighty, holy salvation deserves our magnifying"}
+ ],
  "duration": 1579,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/112271867/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-11-7%2F413921254-44100-2-a7b8ded4ffe64.mp3",
- "audio_bytes": 25274408,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Magnificat-e3c0p1r",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2025-12-07T17:41:31+00:00",
+ "transcript": {
+  "file": "transcripts/2025-12-07-the-magnificat.json",
+  "model": "large-v3-turbo",
+  "duration": 1579.58
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "89cf8cd7-a146-4881-9f37-9b9258e5d3c7",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Magnificat-e3c0p1r",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/112271867/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-11-7%2F413921254-44100-2-a7b8ded4ffe64.mp3",
+   "bytes": 25274408,
+   "at": "2025-12-07T17:41:31+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,62 @@
 {
  "id": "2021-06-27-the-scandal-of-the-gospel",
- "guid": "530e279a-d2b8-4356-a37d-89d4f2a26cbb",
  "title": "The Scandal of the Gospel",
  "date": "2021-06-27",
- "published": "2021-06-27T17:28:26+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 27:15-25",
- "summary": "In this sermon on Matthew 27, we explore the scandal of the cross and the redemption it offers to all people.",
+ "description": "In this sermon on Matthew 27, we explore the scandal of the cross and the redemption it offers to all people.",
+ "summary": "In this sermon on Matthew 27:15-25, Chad explores the scandal of the cross, in which the innocent Jesus was condemned in place of the notorious Barabbas, and in place of us. He warns against growing bored with the gospel or neglecting it, and urges listeners to cherish it daily and fight sin by gazing at Christ. Pilate's passivity and the fickle crowd lead Chad to call us to stand with Jesus as true disciples, even when his gospel offends.",
+ "topics": [
+  "The Cross",
+  "The Gospel"
+ ],
+ "sections": [
+  {"topic": "Spiritual Warfare", "start": 1062, "end": 1197, "note": "The cross put Satan and evil powers to open shame"},
+  {"topic": "Following Jesus", "start": 1514, "end": 2009, "note": "Disciples identify with Christ's offensive gospel, not the crowd"}
+ ],
  "duration": 2096,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/36277577/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-5-27%2F969cb259-b8a5-e0cd-188b-0c8c9174e672.mp3",
- "audio_bytes": 26562962,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Scandal-of-the-Gospel-e13hjs9",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2021-06-27T17:28:26+00:00",
+ "transcript": {
+  "file": "transcripts/2021-06-27-the-scandal-of-the-gospel.json",
+  "model": "large-v3-turbo",
+  "duration": 2096.48
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "530e279a-d2b8-4356-a37d-89d4f2a26cbb",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Scandal-of-the-Gospel-e13hjs9",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/36277577/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-5-27%2F969cb259-b8a5-e0cd-188b-0c8c9174e672.mp3",
+   "bytes": 26562962,
+   "at": "2021-06-27T17:28:26+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

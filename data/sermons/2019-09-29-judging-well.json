@@ -1,15 +1,61 @@
 {
  "id": "2019-09-29-judging-well",
- "guid": "d7261f35-5c2f-f71f-ea5e-ce57f86fc65a",
  "title": "Judging Well",
  "date": "2019-09-29",
- "published": "2019-09-29T17:25:16+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 7:1-6",
- "summary": "In this sermon on Matthew 7:1-6, we explore the concepts of self-judgment and judging others in the context of Christianity. We highlight the importance of self-awareness and recognition of one's own imperfections, along with the need to correct and help others overcome their sins in a humble and loving manner based on Jesus' teachings. It is underlined that, in order to escape God's judgement, we must learn how to judge ourselves and others rightly.",
+ "description": "In this sermon on Matthew 7:1-6, we explore the concepts of self-judgment and judging others in the context of Christianity. We highlight the importance of self-awareness and recognition of one's own imperfections, along with the need to correct and help others overcome their sins in a humble and loving manner based on Jesus' teachings. It is underlined that, in order to escape God's judgement, we must learn how to judge ourselves and others rightly.",
+ "summary": "In this sermon on Matthew 7:1-6, Chad explains that Jesus forbids the final, exhaustive judgment that belongs to God alone, but not the humble, corrective judgment Christians owe one another. We must first judge ourselves rightly, owning our sin as David did rather than blame-shifting as Adam did, since pride blinds us to the log in our own eye. Then we are called to lovingly help fellow believers turn from sin, because judging well is loving well.",
+ "topics": [
+  "Humility",
+  "Repentance"
+ ],
+ "sections": [
+  {"topic": "The Local Church", "start": 1219, "end": 1798, "note": "Christians lovingly correct one another within the church"}
+ ],
  "duration": 2069,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/4948185/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-8-29%2F25322295-44100-1-63b467b7dd324.mp3",
- "audio_bytes": 26147122,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Judging-Well-e5lgop",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-09-29T17:25:16+00:00",
+ "transcript": {
+  "file": "transcripts/2019-09-29-judging-well.json",
+  "model": "large-v3-turbo",
+  "duration": 2069.55
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "d7261f35-5c2f-f71f-ea5e-ce57f86fc65a",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Judging-Well-e5lgop",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/4948185/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-8-29%2F25322295-44100-1-63b467b7dd324.mp3",
+   "bytes": 26147122,
+   "at": "2019-09-29T17:25:16+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

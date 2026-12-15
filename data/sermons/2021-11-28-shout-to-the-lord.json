@@ -1,15 +1,61 @@
 {
  "id": "2021-11-28-shout-to-the-lord",
- "guid": "26d41251-d76c-465a-b974-67d67171d04f",
  "title": "Shout to the Lord!",
  "date": "2021-11-28",
- "published": "2021-11-28T18:13:55+00:00",
  "speaker": "Chad Cronin",
  "passage": "Psalm 33:1-4",
- "summary": "In this sermon, the psalmist urges believers to shout for joy and sing to the Lord because of the goodness and faithfulness of God. The psalmist also emphasizes the importance of music in worship and the role of joy in the Christian life.",
+ "description": "In this sermon, the psalmist urges believers to shout for joy and sing to the Lord because of the goodness and faithfulness of God. The psalmist also emphasizes the importance of music in worship and the role of joy in the Christian life.",
+ "summary": "In this sermon on Psalm 33:1-4, Chad teaches that Christian joy differs from fleeting happiness because it is anchored in the eternal, unchanging God and cannot be taken away. The righteous are called to sing and play with energy and skill because God's word is upright and his work faithful, in creation and especially in salvation through Jesus. Chad urges listeners to rejoice daily, stop doubting their salvation, and let that joy fuel evangelism.",
+ "topics": [
+  "Thankfulness and Joy",
+  "Worship"
+ ],
+ "sections": [
+  {"topic": "The Gospel", "start": 1325, "end": 1657, "note": "God's word of salvation: Jesus took our judgment"}
+ ],
  "duration": 1915,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/44040421/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-10-28%2F234028848-44100-2-83e946e0d15ae.m4a",
- "audio_bytes": 30982867,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Shout-to-the-Lord-e1augp5",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2021-11-28T18:13:55+00:00",
+ "transcript": {
+  "file": "transcripts/2021-11-28-shout-to-the-lord.json",
+  "model": "large-v3-turbo",
+  "duration": 1915.69
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "26d41251-d76c-465a-b974-67d67171d04f",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Shout-to-the-Lord-e1augp5",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/44040421/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-10-28%2F234028848-44100-2-83e946e0d15ae.m4a",
+   "bytes": 30982867,
+   "at": "2021-11-28T18:13:55+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

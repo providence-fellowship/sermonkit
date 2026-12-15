@@ -1,15 +1,61 @@
 {
  "id": "2024-06-11-psalm-22",
- "guid": "621fd6ec-5589-44d7-bc15-77197df98ef4",
  "title": "Psalm 22",
  "date": "2024-06-11",
- "published": "2024-06-11T17:35:32+00:00",
  "speaker": "Chad Cronin",
  "passage": "Psalm 22:1-2",
- "summary": "In this sermon on Psalm 22, we discuss the feeling of abandonment and forsakenness that believers sometimes experience. We are reminded that it is a normal Christian experience and that faith is a necessary reflex in times of trouble. The sermon encourages us to be honest in our prayers to God and to remember His past faithfulness in order to strengthen our faith.",
+ "description": "In this sermon on Psalm 22, we discuss the feeling of abandonment and forsakenness that believers sometimes experience. We are reminded that it is a normal Christian experience and that faith is a necessary reflex in times of trouble. The sermon encourages us to be honest in our prayers to God and to remember His past faithfulness in order to strengthen our faith.",
+ "summary": "In this sermon on Psalm 22:1-2, Chad explains that feeling forsaken is often a normal part of the Christian life, a trial of faith in which David still says \"my God.\" These words find their fullest meaning in Christ, who was truly forsaken on the cross so that we never will be. Chad calls listeners to hold fast their confession, keep praying honestly, not judge God's love by circumstances, and remember His past faithfulness.",
+ "topics": [
+  "Suffering and Trials",
+  "The Cross"
+ ],
+ "sections": [
+  {"topic": "Prayer", "start": 1564, "end": 1687, "note": "Prayer is indispensable; talking to God is faith moving"}
+ ],
  "duration": 2025,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/87902873/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-5-11%2F83f19dd1-3d5b-c603-135f-688576b1968f.mp3",
- "audio_bytes": 16206189,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Psalm-22-e2kp36p",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1718127321425-a719d08a8f2dc.jpg"
+ "published": "2024-06-11T17:35:32+00:00",
+ "transcript": {
+  "file": "transcripts/2024-06-11-psalm-22.json",
+  "model": "large-v3-turbo",
+  "duration": 2025.7
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1718127321425-a719d08a8f2dc.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "621fd6ec-5589-44d7-bc15-77197df98ef4",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Psalm-22-e2kp36p",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/87902873/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-5-11%2F83f19dd1-3d5b-c603-135f-688576b1968f.mp3",
+   "bytes": 16206189,
+   "at": "2024-06-11T17:35:32+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,63 @@
 {
  "id": "2023-12-03-the-gift-of-salvation",
- "guid": "0df2ff48-fadf-4953-8459-224860abc500",
  "title": "The Gift of Salvation",
  "date": "2023-12-03",
- "published": "2023-12-03T23:11:59+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 1:21",
- "summary": "In this sermon on Matthew 1:21, we explore the meaning and significance of the name Jesus and how his life is the means of salvation for sinners.",
+ "description": "In this sermon on Matthew 1:21, we explore the meaning and significance of the name Jesus and how his life is the means of salvation for sinners.",
+ "summary": "In this sermon on Matthew 1:21, Chad teaches that the gift of Christmas is not a thing but a person: God himself became flesh, and the name Jesus means God saves. Jesus saves his people from their sinfulness, so they must be made new in him rather than improved. Chad calls listeners to trust Christ's finished work instead of their own effort, to pursue holy living, and to share the gift with others.",
+ "topics": [
+  "Christmas",
+  "Who Jesus Is"
+ ],
+ "sections": [
+  {"topic": "Sanctity of Life", "start": 405, "end": 522, "note": "Christ became a vulnerable unborn child in the womb"},
+  {"topic": "Sin and Temptation", "start": 1186, "end": 1395, "note": "We need saving from sinfulness, not just from outward troubles"},
+  {"topic": "The Gospel", "start": 1568, "end": 1831, "note": "Christianity is Christ's work for us, not religion's rules"}
+ ],
  "duration": 2205,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/79509815/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-11-3%2Fb520dc46-68f2-1343-0eaa-0a4b13f80fc9.mp3",
- "audio_bytes": 35282541,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Gift-of-Salvation-e2courn",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1707171581106-d93f02a1c2a1a.jpg"
+ "published": "2023-12-03T23:11:59+00:00",
+ "transcript": {
+  "file": "transcripts/2023-12-03-the-gift-of-salvation.json",
+  "model": "large-v3-turbo",
+  "duration": 2205.12
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1707171581106-d93f02a1c2a1a.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "0df2ff48-fadf-4953-8459-224860abc500",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Gift-of-Salvation-e2courn",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/79509815/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-11-3%2Fb520dc46-68f2-1343-0eaa-0a4b13f80fc9.mp3",
+   "bytes": 35282541,
+   "at": "2023-12-03T23:11:59+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

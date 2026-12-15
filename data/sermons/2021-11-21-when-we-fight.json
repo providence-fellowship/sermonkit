@@ -1,15 +1,62 @@
 {
  "id": "2021-11-21-when-we-fight",
- "guid": "0911f298-0456-4087-98ef-e6e6e11221d5",
  "title": "When We Fight",
  "date": "2021-11-21",
- "published": "2021-11-21T18:45:42+00:00",
  "speaker": "Chad Cronin",
  "passage": "1 Corinthians 6:1-9",
- "summary": "In this sermon on 1 Corinthians 6, we learn about the importance of fighting and suffering with one another in the local church. The sermon emphasizes the need for unity and love among believers, even in the face of disagreements and conflicts.",
+ "description": "In this sermon on 1 Corinthians 6, we learn about the importance of fighting and suffering with one another in the local church. The sermon emphasizes the need for unity and love among believers, even in the face of disagreements and conflicts.",
+ "summary": "In this sermon on 1 Corinthians 6:1-9, Chad teaches that conflict among believers is a when, not an if, and Paul rebukes the Corinthians for taking their disputes to secular courts instead of resolving them within the church. Because we are one body in Christ, we should stay and work through conflict, pray for unity, and be willing to suffer wrong rather than retaliate, following Jesus. Chad calls listeners to be patient rather than petty.",
+ "topics": [
+  "Forgiveness and Conflict",
+  "The Local Church",
+  "Unity"
+ ],
+ "sections": [
+  {"topic": "Humility", "start": 1165, "end": 1904, "note": "Be willing to suffer wrong rather than get even"}
+ ],
  "duration": 2257,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/43697708/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-10-21%2Faad9061b-b1e5-31be-33f2-a4350cef24ca.mp3",
- "audio_bytes": 28468309,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/When-We-Fight-e1ak23c",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2021-11-21T18:45:42+00:00",
+ "transcript": {
+  "file": "transcripts/2021-11-21-when-we-fight.json",
+  "model": "large-v3-turbo",
+  "duration": 2257.46
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "0911f298-0456-4087-98ef-e6e6e11221d5",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/When-We-Fight-e1ak23c",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/43697708/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-10-21%2Faad9061b-b1e5-31be-33f2-a4350cef24ca.mp3",
+   "bytes": 28468309,
+   "at": "2021-11-21T18:45:42+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

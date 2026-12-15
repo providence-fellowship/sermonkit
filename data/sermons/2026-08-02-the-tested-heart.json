@@ -1,15 +1,59 @@
 {
  "id": "2026-08-02-the-tested-heart",
- "guid": "4b8f7992-a774-4aa3-ab2e-73310975fc12",
  "title": "The Tested Heart",
  "date": "2026-08-02",
- "published": "2026-08-02T16:36:50+00:00",
  "speaker": "Chris Price",
  "passage": "Acts 12:20-25",
- "summary": "",
+ "summary": "In this sermon on Acts 12:20-25, Chris shows how Herod's heart was tested by praise and exposed as proud when he accepted worship and was struck down. He explains that praise, money, position, and everyday moments all test our hearts, and that such tests help believers grow in Christlikeness. Chris calls listeners to humble themselves, confess sin, and live for God's glory while God's Word continues to spread.",
+ "topics": [
+  "Humility",
+  "Spiritual Growth"
+ ],
+ "sections": [
+  {"topic": "Judgment and Hell", "start": 1525, "end": 1701, "note": "Herod struck down; God shares his glory with no one"}
+ ],
  "duration": 1980,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/123655859/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-7-2%2F429069577-44100-2-08f5eb0d88e48.mp3",
- "audio_bytes": 31691754,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Tested-Heart-e3ms67j",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2026-08-02T16:36:50+00:00",
+ "transcript": {
+  "file": "transcripts/2026-08-02-the-tested-heart.json",
+  "model": "large-v3-turbo",
+  "duration": 1980.67
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "4b8f7992-a774-4aa3-ab2e-73310975fc12",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Tested-Heart-e3ms67j",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/123655859/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-7-2%2F429069577-44100-2-08f5eb0d88e48.mp3",
+   "bytes": 31691754,
+   "at": "2026-08-02T16:36:50+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

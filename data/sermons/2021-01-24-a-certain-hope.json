@@ -1,16 +1,40 @@
 {
  "id": "2021-01-24-a-certain-hope",
- "guid": "30617b10-230f-4f7f-aa21-b3a2547e7321",
  "title": "A Certain Hope",
  "date": "2021-01-24",
- "published": "2021-01-24T18:07:52+00:00",
  "speaker": "Chad Cronin",
  "passage": "Hebrews 6:9-12",
- "summary": "In this sermon, Chad challenges the audience to consider Jesus as their Apostle and High Priest, emphasizing His faithfulness and ability to sympathize with their weaknesses.",
+ "description": "In this sermon, Chad challenges the audience to consider Jesus as their Apostle and High Priest, emphasizing His faithfulness and ability to sympathize with their weaknesses.",
  "duration": 1904,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/25655072/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-0-24%2F148438796-44100-2-a8178f5ba139e.m4a",
- "audio_bytes": 30795910,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-Certain-Hope-epdeb0",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg",
- "hidden": true
+ "published": "2021-01-24T18:07:52+00:00",
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "30617b10-230f-4f7f-aa21-b3a2547e7321",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-Certain-Hope-epdeb0",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/25655072/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-0-24%2F148438796-44100-2-a8178f5ba139e.m4a",
+   "bytes": 30795910,
+   "at": "2021-01-24T18:07:52+00:00"
+  }
+ },
+ "hidden": true,
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"}
+  }
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

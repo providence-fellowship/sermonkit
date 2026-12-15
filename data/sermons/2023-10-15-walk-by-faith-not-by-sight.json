@@ -1,15 +1,60 @@
 {
  "id": "2023-10-15-walk-by-faith-not-by-sight",
- "guid": "4ba75d01-8c36-43f9-a566-1bd4c51f82bf",
  "title": "Walk By Faith Not By Sight",
  "date": "2023-10-15",
- "published": "2023-10-15T22:18:01+00:00",
  "speaker": "Chris Price",
  "passage": "1 Kings 19:1-18",
- "summary": "In this sermon on 1 Kings 19, we see Elijah's journey from fear and discouragement to restoration and renewed faith in God.",
+ "description": "In this sermon on 1 Kings 19, we see Elijah's journey from fear and discouragement to restoration and renewed faith in God.",
+ "summary": "In this sermon on 1 Kings 19, Chris traces Elijah's flight from Jezebel, from fear and discouragement to God's faithful provision and the still, small voice at Horeb. He shows how taking our eyes off the Lord and fixing them on circumstances leads us astray, even when we have known great victories. He calls listeners to trust God, to spend meaningful time in the Word, prayer and community, and to not walk through struggles alone.",
+ "topics": [
+  "Anxiety and Peace"
+ ],
+ "sections": [
+  {"topic": "The Local Church", "start": 2427, "end": 2557, "note": "Do not struggle alone; seek counsel in community"}
+ ],
  "duration": 2679,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/77256597/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-9-15%2Fa241dadb-f4b0-bbb1-7e62-58d89d139fd1.mp3",
- "audio_bytes": 42876525,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Walk-By-Faith-Not-By-Sight-e2ak6el",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2023-10-15T22:18:01+00:00",
+ "transcript": {
+  "file": "transcripts/2023-10-15-walk-by-faith-not-by-sight.json",
+  "model": "large-v3-turbo",
+  "duration": 2679.73
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "4ba75d01-8c36-43f9-a566-1bd4c51f82bf",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Walk-By-Faith-Not-By-Sight-e2ak6el",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/77256597/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-9-15%2Fa241dadb-f4b0-bbb1-7e62-58d89d139fd1.mp3",
+   "bytes": 42876525,
+   "at": "2023-10-15T22:18:01+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

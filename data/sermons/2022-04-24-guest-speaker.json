@@ -1,15 +1,63 @@
 {
  "id": "2022-04-24-guest-speaker",
- "guid": "a850dd30-2fdb-4917-843d-3caaed6fd888",
  "title": "Guest Speaker",
  "date": "2022-04-24",
- "published": "2022-04-24T22:47:16+00:00",
  "speaker": "Mike Stewart",
  "passage": "1 Peter 2:1-2",
- "summary": "In this sermon on 1 Peter chapter 2, Mike discusses the need for the gospel, trials, worship, the Word, and community to grow as believers.",
+ "description": "In this sermon on 1 Peter chapter 2, Mike discusses the need for the gospel, trials, worship, the Word, and community to grow as believers.",
+ "summary": "In this sermon on 1 Peter 2:1-2, guest preacher Mike teaches the things a church needs in order to grow in Christlikeness. These are the gospel, trials used by God to refine faith, worship that tastes and treasures Christ, the preached Word, and community. Mike calls listeners to lay aside malice, guile and envy, to prepare their hearts to hear the Word, and to stay connected, forgiving and serving one another as living stones.",
+ "topics": [
+  "Spiritual Growth"
+ ],
+ "sections": [
+  {"topic": "The Gospel", "start": 151, "end": 653, "note": "Growth depends on the gospel, not just conversion"},
+  {"topic": "Suffering and Trials", "start": 653, "end": 1179, "note": "God uses fiery trials to make us like Christ"},
+  {"topic": "Worship", "start": 1179, "end": 2023, "note": "Desiring and treasuring Christ; laying aside what spoils appetite"},
+  {"topic": "The Bible", "start": 2023, "end": 2399, "note": "Being fed by the preached Word"},
+  {"topic": "The Local Church", "start": 2399, "end": 2848, "note": "Living stones need community, prayer, love, hospitality, gifts"}
+ ],
  "duration": 2900,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/51038986/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-3-24%2Ffc694673-47cd-d60c-7e79-a6d4af60c141.mp3",
- "audio_bytes": 33223784,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Guest-Speaker-e1hk3aa",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2022-04-24T22:47:16+00:00",
+ "transcript": {
+  "file": "transcripts/2022-04-24-guest-speaker.json",
+  "model": "large-v3-turbo",
+  "duration": 2900.36
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "a850dd30-2fdb-4917-843d-3caaed6fd888",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Guest-Speaker-e1hk3aa",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/51038986/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-3-24%2Ffc694673-47cd-d60c-7e79-a6d4af60c141.mp3",
+   "bytes": 33223784,
+   "at": "2022-04-24T22:47:16+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,57 @@
 {
  "id": "2022-01-23-god-s-antidote",
- "guid": "01eb5f0f-1070-460b-ae1b-0d486e094d65",
  "title": "God's Antidote",
  "date": "2022-01-23",
- "published": "2022-01-23T18:13:50+00:00",
  "speaker": "Chase Comeaux",
  "passage": "1 Corinthians 7",
- "summary": "In this sermon on 1 Corinthians 7, the pastor discusses the importance of marriage as a remedy for sexual immorality.",
+ "description": "In this sermon on 1 Corinthians 7, the pastor discusses the importance of marriage as a remedy for sexual immorality.",
+ "summary": "In this sermon on 1 Corinthians 7, Chase teaches that God's antidote to the deadly disease of sexual immorality is marriage. Paul's instructions show marriage must be exclusive, guarded, mutually nurtured and complete, and that it is a lifelong covenant Christians should not break. Chase calls listeners to take sexual sin seriously, guard their minds and homes, marry if they cannot exercise self-control, and stay faithful, trusting God's prescription.",
+ "topics": [
+  "Marriage",
+  "Sexual Purity"
+ ],
  "duration": 2331,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/46565664/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-23%2F243923304-44100-2-575f7f55fabc3.m4a",
- "audio_bytes": 37712640,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Gods-Antidote-e1dbir0",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2022-01-23T18:13:50+00:00",
+ "transcript": {
+  "file": "transcripts/2022-01-23-god-s-antidote.json",
+  "model": "large-v3-turbo",
+  "duration": 2331.82
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "01eb5f0f-1070-460b-ae1b-0d486e094d65",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Gods-Antidote-e1dbir0",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/46565664/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-23%2F243923304-44100-2-575f7f55fabc3.m4a",
+   "bytes": 37712640,
+   "at": "2022-01-23T18:13:50+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

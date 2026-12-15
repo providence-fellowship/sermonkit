@@ -1,15 +1,62 @@
 {
  "id": "2023-05-14-the-seven-trumpets-part-2",
- "guid": "731a420f-f347-4338-a7ab-61092ea5a21b",
  "title": "The Seven Trumpets (Part 2)",
  "date": "2023-05-14",
- "published": "2023-05-14T22:17:00+00:00",
  "speaker": "Chad Cronin",
  "passage": "Revelation 9:1-21",
- "summary": "In this sermon on Revelation 9, Pastor Chad discusses the fifth and sixth trumpets, which bring unbearable judgments from God on the wicked. These trumpets reveal the severity of God's punishment and the urgency of repentance.",
+ "description": "In this sermon on Revelation 9, Pastor Chad discusses the fifth and sixth trumpets, which bring unbearable judgments from God on the wicked. These trumpets reveal the severity of God's punishment and the urgency of repentance.",
+ "summary": "In this sermon on Revelation 9, Chad walks through the fifth and sixth trumpets, the demonic locusts and the horsemen of the two woes, as God's judgment on an unrepentant world that remains under his control. Chad draws out several implications: there is a point of no return for hardened hearts, wickedness must be punished if God is good, and the spiritual realm is real. He calls listeners to stay tender to the Spirit, arm themselves with prayer and Scripture, and proclaim Christ, trusting that he who is in them is greater than he who is in the world.",
+ "topics": [
+  "Judgment and Hell",
+  "God's Sovereignty"
+ ],
+ "sections": [
+  {"topic": "Repentance", "start": 1194, "end": 1389, "note": "A point of no return; do not harden your heart against the Spirit"},
+  {"topic": "Spiritual Warfare", "start": 1638, "end": 1789, "note": "The spiritual realm is real; arm yourself with prayer and Scripture"}
+ ],
  "duration": 1978,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/70379813/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-4-14%2Fe9c30993-0a85-7b2c-99b7-18cda581d18e.mp3",
- "audio_bytes": 79130121,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Seven-Trumpets-Part-2-e242ar5",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2023-05-14T22:17:00+00:00",
+ "transcript": {
+  "file": "transcripts/2023-05-14-the-seven-trumpets-part-2.json",
+  "model": "large-v3-turbo",
+  "duration": 1978.2
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "731a420f-f347-4338-a7ab-61092ea5a21b",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Seven-Trumpets-Part-2-e242ar5",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/70379813/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-4-14%2Fe9c30993-0a85-7b2c-99b7-18cda581d18e.mp3",
+   "bytes": 79130121,
+   "at": "2023-05-14T22:17:00+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

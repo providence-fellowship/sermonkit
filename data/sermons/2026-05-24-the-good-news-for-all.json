@@ -1,15 +1,60 @@
 {
  "id": "2026-05-24-the-good-news-for-all",
- "guid": "3853936d-860d-49ef-9954-0ccf362da00b",
  "title": "The Good News For All",
  "date": "2026-05-24",
- "published": "2026-05-24T16:46:21+00:00",
  "speaker": "Chad Cronin",
  "passage": "Acts 10:17-36",
- "summary": "",
+ "summary": "In this sermon on Acts 10:17-36, Chad shows that the gospel is good news for all nations, as God brings Peter and the Gentile Cornelius together and opens God's house to both Jew and Gentile by faith. Those in Christ are secure and joined together as one family. Chad calls listeners to believe, to love and commit to the church in all its diversity, and to share the gospel boldly, trusting God to open ears.",
+ "topics": [
+  "The Gospel",
+  "Sharing the Gospel"
+ ],
+ "sections": [
+  {"topic": "Unity", "start": 951, "end": 1238, "note": "Jew and Gentile one family in Christ, bound together"},
+  {"topic": "Assurance of Salvation", "start": 1238, "end": 1441, "note": "Christ will never cast out those who come"}
+ ],
  "duration": 2297,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/120473307/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-24%2F424797753-44100-2-98fd9e18ab11b.mp3",
- "audio_bytes": 36757001,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Good-News-For-All-e3jr28r",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2026-05-24T16:46:21+00:00",
+ "transcript": {
+  "file": "transcripts/2026-05-24-the-good-news-for-all.json",
+  "model": "large-v3-turbo",
+  "duration": 2297.26
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "3853936d-860d-49ef-9954-0ccf362da00b",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Good-News-For-All-e3jr28r",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/120473307/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-24%2F424797753-44100-2-98fd9e18ab11b.mp3",
+   "bytes": 36757001,
+   "at": "2026-05-24T16:46:21+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

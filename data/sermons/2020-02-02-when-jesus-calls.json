@@ -1,15 +1,63 @@
 {
  "id": "2020-02-02-when-jesus-calls",
- "guid": "a65dd155-723a-4057-b335-a6fd89b504fb",
  "title": "When Jesus Calls",
  "date": "2020-02-02",
- "published": "2020-02-02T18:19:23+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 9:9-13",
- "summary": "In this sermon, we learn that Jesus calls unlikely followers to himself and expects a response from us. He desires for us to respond to his call with intimate companionship and obedience. We are reminded that the gospel is a call to discipleship and that our discipleship should reflect the love and compassion of God for sinners.",
+ "description": "In this sermon, we learn that Jesus calls unlikely followers to himself and expects a response from us. He desires for us to respond to his call with intimate companionship and obedience. We are reminded that the gospel is a call to discipleship and that our discipleship should reflect the love and compassion of God for sinners.",
+ "summary": "In this sermon on Matthew 9:9-13, Chad shows that Jesus calls unlikely followers like the tax collector Matthew. The call is a command, and the Spirit gives the power to believe and obey. Jesus also eats with sinners and desires mercy over sacrifice. Chad urges listeners to believe the gospel rather than live in shame, to obey the call to follow, and to love sinners and share the gospel as Christ's ambassadors.",
+ "topics": [
+  "Following Jesus",
+  "Grace"
+ ],
+ "sections": [
+  {"topic": "The Gospel", "start": 1131, "end": 1293, "note": "Believing the gospel defeats shame and sin excuses"},
+  {"topic": "God's Love and Mercy", "start": 1571, "end": 1850, "note": "Jesus befriends sinners; mercy pulses through Scripture"},
+  {"topic": "Sharing the Gospel", "start": 1850, "end": 2122, "note": "Ambassadors who walk patiently with people toward Christ"}
+ ],
  "duration": 2343,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/10124309/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-1-2%2F46396043-44100-1-afc68af3c014d.mp3",
- "audio_bytes": 29522095,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/When-Jesus-Calls-eajfil",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2020-02-02T18:19:23+00:00",
+ "transcript": {
+  "file": "transcripts/2020-02-02-when-jesus-calls.json",
+  "model": "large-v3-turbo",
+  "duration": 2343.71
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "a65dd155-723a-4057-b335-a6fd89b504fb",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/When-Jesus-Calls-eajfil",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/10124309/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-1-2%2F46396043-44100-1-afc68af3c014d.mp3",
+   "bytes": 29522095,
+   "at": "2020-02-02T18:19:23+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

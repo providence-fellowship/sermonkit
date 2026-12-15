@@ -1,15 +1,62 @@
 {
  "id": "2019-11-24-in-the-fellowship-of-christ",
- "guid": "0111e22f-8b16-4944-1df7-6b66b51eb76b",
  "title": "In The Fellowship of Christ",
  "date": "2019-11-24",
- "published": "2019-11-24T18:43:17+00:00",
  "speaker": "Chad Cronin",
  "passage": "Philippians 1:3-11",
- "summary": "In this sermon on Philippians 1:3-11, we discuss the importance of fellowship in the Christian faith and how it is a means of growing in love, knowledge, and discernment. The sermon emphasizes the deep affection and commitment that believers should have for one another in order to live as true disciples of Christ.",
+ "description": "In this sermon on Philippians 1:3-11, we discuss the importance of fellowship in the Christian faith and how it is a means of growing in love, knowledge, and discernment. The sermon emphasizes the deep affection and commitment that believers should have for one another in order to live as true disciples of Christ.",
+ "summary": "In this sermon on Philippians 1:3-11, Chad shows that Paul's deep affection for the Philippians flows from their shared fellowship in the gospel. True disciples have strong affection for other disciples, since God uses fellowship to bring us to completion, and a commitment to Christ means a commitment to His church. Paul also prays that their love would grow in knowledge and discernment, and Chad urges listeners to pray the same for one another.",
+ "topics": [
+  "The Local Church"
+ ],
+ "sections": [
+  {"topic": "Persecution", "start": 592, "end": 849, "note": "Early Christians faced Rome's demands; fellowship as lifeline in hostility"},
+  {"topic": "Spiritual Growth", "start": 1410, "end": 1798, "note": "Love grows through knowledge and discernment toward the day of Christ"},
+  {"topic": "Prayer", "start": 1798, "end": 2111, "note": "Praying for one another's knowledge, discernment and love"}
+ ],
  "duration": 2227,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/8633110/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-10-24%2F35496443-44100-1-7a572bb3b3ff7.mp3",
- "audio_bytes": 28454887,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/In-The-Fellowship-of-Christ-e95vam",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-11-24T18:43:17+00:00",
+ "transcript": {
+  "file": "transcripts/2019-11-24-in-the-fellowship-of-christ.json",
+  "model": "large-v3-turbo",
+  "duration": 2227.07
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "0111e22f-8b16-4944-1df7-6b66b51eb76b",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/In-The-Fellowship-of-Christ-e95vam",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/8633110/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-10-24%2F35496443-44100-1-7a572bb3b3ff7.mp3",
+   "bytes": 28454887,
+   "at": "2019-11-24T18:43:17+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,62 @@
 {
  "id": "2024-07-08-the-pilgrims-pursuit",
- "guid": "49e45aa1-26cd-44ab-8e07-c3541caf3b6d",
  "title": "The Pilgrims Pursuit",
  "date": "2024-07-08",
- "published": "2024-07-09T01:53:15+00:00",
  "speaker": "Chase Comeaux",
  "passage": "Psalm 84:5-7",
- "summary": "In this sermon titled 'A Pilgrim's Pursuit,' Chase discusses the idea of pursuing the presence of God. He emphasizes the importance of prayerful dependence, particular devotion, perseverance through difficulties, and principled determination in the Christian journey. The sermon concludes with the assurance that true worshipers will ultimately enjoy the presence of God in Zion.",
+ "description": "In this sermon titled 'A Pilgrim's Pursuit,' Chase discusses the idea of pursuing the presence of God. He emphasizes the importance of prayerful dependence, particular devotion, perseverance through difficulties, and principled determination in the Christian journey. The sermon concludes with the assurance that true worshipers will ultimately enjoy the presence of God in Zion.",
+ "summary": "In this sermon on Psalm 84:5-7, Chase teaches that true worshipers pursue the presence of God, and that the one whose strength is in Him is blessed. He calls listeners to pray in dependence on God, to stay devoted to the way to Zion, to persevere through valleys of suffering alongside the church, and to press on with determination using the means God gives, confident every pilgrim will arrive.",
+ "topics": [
+  "Seeking God",
+  "Endurance"
+ ],
+ "sections": [
+  {"topic": "Suffering and Trials", "start": 1398, "end": 1917, "note": "Persevering through the valley of Baca: temporary, shared, purposeful, graced"},
+  {"topic": "The Local Church", "start": 1535, "end": 1656, "note": "We need the caravan of saints; no lone Christians"}
+ ],
  "duration": 2467,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/88996738/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-6-9%2F2da9bcc4-c1fa-80f3-7aab-f16bb1e00c35.mp3",
- "audio_bytes": 19741293,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Pilgrims-Pursuit-e2lqfe2",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1720489989096-a5e35775d00b3.jpg"
+ "published": "2024-07-09T01:53:15+00:00",
+ "transcript": {
+  "file": "transcripts/2024-07-08-the-pilgrims-pursuit.json",
+  "model": "large-v3-turbo",
+  "duration": 2467.59
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1720489989096-a5e35775d00b3.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "49e45aa1-26cd-44ab-8e07-c3541caf3b6d",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Pilgrims-Pursuit-e2lqfe2",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/88996738/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-6-9%2F2da9bcc4-c1fa-80f3-7aab-f16bb1e00c35.mp3",
+   "bytes": 19741293,
+   "at": "2024-07-09T01:53:15+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

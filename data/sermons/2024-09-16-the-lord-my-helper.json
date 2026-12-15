@@ -1,15 +1,61 @@
 {
  "id": "2024-09-16-the-lord-my-helper",
- "guid": "e324ad90-c248-4bda-914d-84bc3f741fda",
  "title": "The Lord, My Helper",
  "date": "2024-09-16",
- "published": "2024-09-16T19:40:40+00:00",
  "speaker": "Chad Cronin",
  "passage": "Genesis 4:1-5",
- "summary": "In this sermon on Genesis 4, Chad discusses the importance of recognizing that God is our provider and that everything we have comes from Him. He emphasizes the need for gratitude and worship in response to God's provision, as well as the significance of trusting in God's faithfulness to meet our needs.",
+ "description": "In this sermon on Genesis 4, Chad discusses the importance of recognizing that God is our provider and that everything we have comes from Him. He emphasizes the need for gratitude and worship in response to God's provision, as well as the significance of trusting in God's faithfulness to meet our needs.",
+ "summary": "In this sermon on Genesis 4:1-5, Chad starts from Eve's words that she gained a child with the Lord's help and shows that God is both our sole creator and our sole provider. Abel gave his best in faith, trusting God to provide, while Cain clung to his own work. Chad calls listeners to a culture of generous giving, to steward money wisely, and to ask God to grow their faith in His provision.",
+ "topics": [
+  "Money and Generosity",
+  "God's Love and Mercy"
+ ],
+ "sections": [
+  {"topic": "Sanctity of Life", "start": 263, "end": 750, "note": "God creates every person; life is sacred, not a choice"}
+ ],
  "duration": 2894,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/91794345/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-8-19%2F3dea6be1-22b8-0335-075a-36b5888ba244.mp3",
- "audio_bytes": 23160045,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Lord--My-Helper-e2ofrf9",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1726515581359-b2298f0b0628.jpg"
+ "published": "2024-09-16T19:40:40+00:00",
+ "transcript": {
+  "file": "transcripts/2024-09-16-the-lord-my-helper.json",
+  "model": "large-v3-turbo",
+  "duration": 2894.93
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1726515581359-b2298f0b0628.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "e324ad90-c248-4bda-914d-84bc3f741fda",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Lord--My-Helper-e2ofrf9",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/91794345/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-8-19%2F3dea6be1-22b8-0335-075a-36b5888ba244.mp3",
+   "bytes": 23160045,
+   "at": "2024-09-16T19:40:40+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

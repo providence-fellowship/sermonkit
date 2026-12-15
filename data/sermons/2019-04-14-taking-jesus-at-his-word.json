@@ -1,15 +1,62 @@
 {
  "id": "2019-04-14-taking-jesus-at-his-word",
- "guid": "f88d9d3f-6bc6-3146-a1fb-0b20fcb088e1",
  "title": "Taking Jesus at His Word",
  "date": "2019-04-14",
- "published": "2019-04-14T17:26:50+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 28:16-20",
- "summary": "In this sermon on Matthew 28:16-20, Jesus reminds His disciples of His authority and power. He calls them to go and make disciples of all nations, baptizing them and teaching them to observe all He has commanded. Jesus assures them that He will be with them always.",
+ "description": "In this sermon on Matthew 28:16-20, Jesus reminds His disciples of His authority and power. He calls them to go and make disciples of all nations, baptizing them and teaching them to observe all He has commanded. Jesus assures them that He will be with them always.",
+ "summary": "In this sermon on Matthew 28:16-20, Chad looks at the end of the story and asks why Jesus' words can be trusted. The empty grave proves both his impeccable character and his authority over everything, so his command to make disciples of all nations is something we must do. Chad encourages listeners to take Jesus at his word despite their own imperfections, since he promises to be with his people always, and to follow him wholeheartedly.",
+ "topics": [
+  "Who Jesus Is",
+  "Following Jesus"
+ ],
+ "sections": [
+  {"topic": "God's Sovereignty", "start": 1215, "end": 1356, "note": "Jesus' authority over every season; trust him in hardship"},
+  {"topic": "Judgment and Hell", "start": 1650, "end": 1790, "note": "Great white throne; the book of life"}
+ ],
  "duration": 1959,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/2934674/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-3-14%2F12825224-44100-1-5154c7de9eee3.mp3",
- "audio_bytes": 24442176,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Taking-Jesus-at-His-Word-e3o2ei",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-04-14T17:26:50+00:00",
+ "transcript": {
+  "file": "transcripts/2019-04-14-taking-jesus-at-his-word.json",
+  "model": "large-v3-turbo",
+  "duration": 1959.72
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "f88d9d3f-6bc6-3146-a1fb-0b20fcb088e1",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Taking-Jesus-at-His-Word-e3o2ei",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/2934674/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-3-14%2F12825224-44100-1-5154c7de9eee3.mp3",
+   "bytes": 24442176,
+   "at": "2019-04-14T17:26:50+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

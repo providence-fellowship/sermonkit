@@ -1,15 +1,60 @@
 {
  "id": "2021-09-19-a-fool-s-errand",
- "guid": "9fcae2a5-d1e4-48e5-ab1a-c1fea0f99c6d",
  "title": "A Fool's Errand",
  "date": "2021-09-19",
- "published": "2021-09-19T17:12:39+00:00",
  "speaker": "Chase Comeaux",
  "passage": "1 Corinthians 2:1-9",
- "summary": "In this sermon on 1 Corinthians 2, Pastor Chad emphasizes the simplicity and sufficiency of the gospel, urging believers to imitate Paul's approach of relying solely on Jesus. He encourages listeners to go in simplicity, relying on the wisdom and power of God's Spirit. The sermon highlights the secret and hidden wisdom of God, which is revealed to believers through the Holy Spirit. Pastor Chad underscores the importance of knowing Christ personally and relying on the Spirit for guidance and power in sharing the gospel.",
+ "description": "In this sermon on 1 Corinthians 2, Pastor Chad emphasizes the simplicity and sufficiency of the gospel, urging believers to imitate Paul's approach of relying solely on Jesus. He encourages listeners to go in simplicity, relying on the wisdom and power of God's Spirit. The sermon highlights the secret and hidden wisdom of God, which is revealed to believers through the Holy Spirit. Pastor Chad underscores the importance of knowing Christ personally and relying on the Spirit for guidance and power in sharing the gospel.",
+ "summary": "In this sermon on 1 Corinthians 2:1-9, Chase looks at how Paul came to the Corinthians, resolved to know nothing but Jesus Christ and him crucified. He urges listeners, when they go to share the gospel, to go in simplicity with Jesus alone, to go with humble care and trembling rather than self-promotion, and to go in the power of the Spirit rather than human wisdom.",
+ "topics": [
+  "Sharing the Gospel"
+ ],
+ "sections": [
+  {"topic": "Who Jesus Is", "start": 257, "end": 775, "note": "The incomparable Christ: God-man, compassionate Savior"},
+  {"topic": "The Holy Spirit", "start": 1377, "end": 1620, "note": "Rely on the Spirit's power when going out"}
+ ],
  "duration": 2338,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/40515784/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-19%2F219317182-44100-2-d7a18becd33d5.m4a",
- "audio_bytes": 37820338,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-Fools-Errand-e17iuo8",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2021-09-19T17:12:39+00:00",
+ "transcript": {
+  "file": "transcripts/2021-09-19-a-fool-s-errand.json",
+  "model": "large-v3-turbo",
+  "duration": 2338.48
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "9fcae2a5-d1e4-48e5-ab1a-c1fea0f99c6d",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-Fools-Errand-e17iuo8",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/40515784/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-19%2F219317182-44100-2-d7a18becd33d5.m4a",
+   "bytes": 37820338,
+   "at": "2021-09-19T17:12:39+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,62 @@
 {
  "id": "2018-10-29-the-clash-of-the-kingdoms",
- "guid": "89d8b028-4575-b898-6748-9a868026ac84",
  "title": "The Clash of The Kingdoms",
  "date": "2018-10-29",
- "published": "2018-10-29T18:21:32+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 2:1-12",
- "summary": "In Matthew chapter 2, we explore the nature of God's kingdom versus man's kingdom through the story of King Herod and the wise men. We discuss two key ideas. Firstly, when God's kingdom comes close, it challenges our lesser lives and exposes the frailty of our little kingdoms. Secondly, it reminds us of the worthiness of God's king. The sermon introspects our allegiances and challenges us to offer our very best to Jesus, recognizing His worthiness and ultimate kingship.",
+ "description": "In Matthew chapter 2, we explore the nature of God's kingdom versus man's kingdom through the story of King Herod and the wise men. We discuss two key ideas. Firstly, when God's kingdom comes close, it challenges our lesser lives and exposes the frailty of our little kingdoms. Secondly, it reminds us of the worthiness of God's king. The sermon introspects our allegiances and challenges us to offer our very best to Jesus, recognizing His worthiness and ultimate kingship.",
+ "summary": "In this sermon on Matthew 2:1-12, Chad contrasts Herod and the unmoved religious leaders, who cling to their own little kingdoms, with the wise men who rejoice and worship Jesus with their very best. When God's kingdom comes close, it exposes the frailty of our kingdoms and reminds us of the king's worth. Chad asks which king has our allegiance and calls listeners to live with open hands, giving up what they cannot keep for Christ.",
+ "topics": [
+  "Following Jesus",
+  "Worship"
+ ],
+ "sections": [
+  {"topic": "Money and Generosity", "start": 1037, "end": 1166, "note": "Live with open hands, stewarding money, time, and relationships for God"},
+  {"topic": "God's Sovereignty", "start": 1712, "end": 1842, "note": "God intervenes; Psalm 2, no scheme can thwart his King"}
+ ],
  "duration": 1888,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/1635052/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2018-9-29%2F5459524-44100-1-e93af59a73722.mp3",
- "audio_bytes": 21038886,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Clash-of-The-Kingdoms-e2gd9c",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2018-10-29T18:21:32+00:00",
+ "transcript": {
+  "file": "transcripts/2018-10-29-the-clash-of-the-kingdoms.json",
+  "model": "large-v3-turbo",
+  "duration": 1888.78
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "89d8b028-4575-b898-6748-9a868026ac84",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Clash-of-The-Kingdoms-e2gd9c",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/1635052/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2018-9-29%2F5459524-44100-1-e93af59a73722.mp3",
+   "bytes": 21038886,
+   "at": "2018-10-29T18:21:32+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,60 @@
 {
  "id": "2021-02-07-power-of-the-blood",
- "guid": "8d989056-439e-4ea6-8700-7d413bc32dc4",
  "title": "Power of the Blood",
  "date": "2021-02-07",
- "published": "2021-02-07T18:00:20+00:00",
  "speaker": "Chase Comeaux",
  "passage": "Romans 5:18",
- "summary": "In this sermon on Romans 5:18, we explore the significance of Adam's transgression and how it resulted in condemnation for all men. However, the good news is that through the righteousness of Jesus Christ, there is justification and life for all believers.",
+ "description": "In this sermon on Romans 5:18, we explore the significance of Adam's transgression and how it resulted in condemnation for all men. However, the good news is that through the righteousness of Jesus Christ, there is justification and life for all believers.",
+ "summary": "In this sermon on Romans 5:18, Chase shows that Adam's one transgression brought condemnation on all people, and that this is the bad news needed to grasp the good news. By contrast, Christ's one act of righteousness brings justification and life to all who are in him. We are called to believe, without trusting our own works, that being in Christ is our righteousness and our security.",
+ "topics": [
+  "Sin and Temptation",
+  "The Gospel"
+ ],
+ "sections": [
+  {"topic": "Assurance of Salvation", "start": 1645, "end": 2018, "note": "Security in Christ as our head, not our performance"}
+ ],
  "duration": 2098,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/26356484/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-1-7%2F152938808-44100-2-0fb6bcc340b64.m4a",
- "audio_bytes": 33941963,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Power-of-the-Blood-eq2ra4",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2021-02-07T18:00:20+00:00",
+ "transcript": {
+  "file": "transcripts/2021-02-07-power-of-the-blood.json",
+  "model": "large-v3-turbo",
+  "duration": 2098.67
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "8d989056-439e-4ea6-8700-7d413bc32dc4",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Power-of-the-Blood-eq2ra4",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/26356484/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-1-7%2F152938808-44100-2-0fb6bcc340b64.m4a",
+   "bytes": 33941963,
+   "at": "2021-02-07T18:00:20+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

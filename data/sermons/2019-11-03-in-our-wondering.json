@@ -1,15 +1,63 @@
 {
  "id": "2019-11-03-in-our-wondering",
- "guid": "41ee40ab-387d-cea9-4855-cbc09b2f73d3",
  "title": "In Our Wondering",
  "date": "2019-11-03",
- "published": "2019-11-03T18:18:16+00:00",
  "speaker": "Chad Cronin",
  "passage": "Luke 15:11-32",
- "summary": "In this sermon, we learn that the world is not enough to satisfy us, but the love and compassion of God is more than enough. We should be humble and extend that love to others, regardless of their past.",
+ "description": "In this sermon, we learn that the world is not enough to satisfy us, but the love and compassion of God is more than enough. We should be humble and extend that love to others, regardless of their past.",
+ "summary": "In this sermon on Luke 15:11-32, Chad uses the parable of the prodigal son to show what Jesus does for ragamuffin wanderers. The world is never enough and only takes from us, while the Father's love and compassion, seen in the cross, is more than enough. That love reaches anyone who repents, including the unlovable. Chad calls listeners to live in repentance, resist worldliness, and rejoice over returning sinners rather than act like the older brother.",
+ "topics": [
+  "God's Love and Mercy",
+  "Grace"
+ ],
+ "sections": [
+  {"topic": "Sin and Temptation", "start": 644, "end": 1343, "note": "Worldliness promises everything, delivers nothing; guard your heart"},
+  {"topic": "Repentance", "start": 1343, "end": 1470, "note": "The prodigal comes to his senses and repents"},
+  {"topic": "Humility", "start": 2004, "end": 2425, "note": "The older brother's self-righteousness; rejoice when sinners return"}
+ ],
  "duration": 2593,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/8138968/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-10-3%2F32552901-44100-1-045bf24e77a2f.mp3",
- "audio_bytes": 32856422,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/In-Our-Wondering-e8msoo",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-11-03T18:18:16+00:00",
+ "transcript": {
+  "file": "transcripts/2019-11-03-in-our-wondering.json",
+  "model": "large-v3-turbo",
+  "duration": 2593.07
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "41ee40ab-387d-cea9-4855-cbc09b2f73d3",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/In-Our-Wondering-e8msoo",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/8138968/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-10-3%2F32552901-44100-1-045bf24e77a2f.mp3",
+   "bytes": 32856422,
+   "at": "2019-11-03T18:18:16+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

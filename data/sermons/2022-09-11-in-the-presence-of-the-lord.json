@@ -1,15 +1,62 @@
 {
  "id": "2022-09-11-in-the-presence-of-the-lord",
- "guid": "50e92162-8fe9-4c63-aa49-cea261296a54",
  "title": "In The Presence Of The Lord",
  "date": "2022-09-11",
- "published": "2022-09-11T22:24:41+00:00",
  "speaker": "Chad Cronin",
  "passage": "Psalm 16:1-11",
- "summary": "In this sermon on Psalm 16, Chad talks about the sureness of God's presence and love, the importance of Christian fellowship, and the future blessing that we have in Christ.",
+ "description": "In this sermon on Psalm 16, Chad talks about the sureness of God's presence and love, the importance of Christian fellowship, and the future blessing that we have in Christ.",
+ "summary": "In this sermon on Psalm 16, Chad shows that living in God's presence means having a sure refuge in Him, true fellowship with other believers, and a secure future blessing. He teaches that our preservation rests on God's unchanging character rather than our faith, and that David's words ultimately point to Jesus. Chad calls listeners to look to Christ instead of their feelings, to lean into Christian community, and to trust God's everlasting love.",
+ "topics": [
+  "God's Love and Mercy",
+  "Assurance of Salvation"
+ ],
+ "sections": [
+  {"topic": "The Local Church", "start": 1154, "end": 1771, "note": "Fellowship with God's people is necessary for staying in God's presence"},
+  {"topic": "Heaven", "start": 1771, "end": 2039, "note": "Future inheritance and pleasures forevermore in God's presence"}
+ ],
  "duration": 2454,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/57414703/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-8-11%2F25941dc9-a407-c565-7018-8bda0c9777c8.mp3",
- "audio_bytes": 30647953,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/In-The-Presence-Of-The-Lord-e1nmljf",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ "published": "2022-09-11T22:24:41+00:00",
+ "transcript": {
+  "file": "transcripts/2022-09-11-in-the-presence-of-the-lord.json",
+  "model": "large-v3-turbo",
+  "duration": 2454.75
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "50e92162-8fe9-4c63-aa49-cea261296a54",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/In-The-Presence-Of-The-Lord-e1nmljf",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/57414703/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-8-11%2F25941dc9-a407-c565-7018-8bda0c9777c8.mp3",
+   "bytes": 30647953,
+   "at": "2022-09-11T22:24:41+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

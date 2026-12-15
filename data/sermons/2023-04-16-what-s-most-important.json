@@ -1,15 +1,61 @@
 {
  "id": "2023-04-16-what-s-most-important",
- "guid": "59d44d82-ec67-4efb-8c9d-8219169fcf1c",
  "title": "What's Most Important",
  "date": "2023-04-16",
- "published": "2023-04-16T22:28:21+00:00",
  "speaker": "Bill Klein",
  "passage": "1 Corinthians 15:3-4",
- "summary": "In this sermon, Bill emphasizes the importance of our relationship with God through Jesus Christ and how it profoundly affects all aspects of our lives.",
+ "description": "In this sermon, Bill emphasizes the importance of our relationship with God through Jesus Christ and how it profoundly affects all aspects of our lives.",
+ "summary": "In this sermon on 1 Corinthians 15:3-4, Bill teaches that a relationship with God through Jesus is the most important thing in life, and that the cross is the heart of the gospel. At the cross our sins were forgiven, the power of sin was broken, and our enmity with God and with one another was abolished. Bill encourages listeners to preach this good news to themselves daily and to love unbelievers patiently, seeing them as victims of the enemy rather than as opponents.",
+ "topics": [
+  "The Cross"
+ ],
+ "sections": [
+  {"topic": "Sin and Temptation", "start": 944, "end": 1243, "note": "The power of sin over daily life is broken"},
+  {"topic": "Love for Others", "start": 1477, "end": 2121, "note": "Unbelievers are victims of the enemy, not our enemies"}
+ ],
  "duration": 2450,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/68733557/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-3-16%2F633833c2-75f9-7505-b63b-97b09eddcdc6.mp3",
- "audio_bytes": 47129352,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Whats-Most-Important-e22g35l",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2023-04-16T22:28:21+00:00",
+ "transcript": {
+  "file": "transcripts/2023-04-16-what-s-most-important.json",
+  "model": "large-v3-turbo",
+  "duration": 2450.07
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "59d44d82-ec67-4efb-8c9d-8219169fcf1c",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Whats-Most-Important-e22g35l",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/68733557/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-3-16%2F633833c2-75f9-7505-b63b-97b09eddcdc6.mp3",
+   "bytes": 47129352,
+   "at": "2023-04-16T22:28:21+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

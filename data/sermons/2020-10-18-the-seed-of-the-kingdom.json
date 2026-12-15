@@ -1,15 +1,63 @@
 {
  "id": "2020-10-18-the-seed-of-the-kingdom",
- "guid": "ec321d08-99e5-490d-bf98-d238872e678c",
  "title": "The Seed of the Kingdom",
  "date": "2020-10-18",
- "published": "2020-10-18T17:12:35+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 13:1-9",
- "summary": "In this sermon on Matthew chapter 13, Chad discusses the parable of the sower and the different types of soil that represent different responses to the gospel. He emphasizes the importance of having a heart prepared to receive the seed of the kingdom and warns against being hindered by the cares of the world and the deceitfulness of riches.",
+ "description": "In this sermon on Matthew chapter 13, Chad discusses the parable of the sower and the different types of soil that represent different responses to the gospel. He emphasizes the importance of having a heart prepared to receive the seed of the kingdom and warns against being hindered by the cares of the world and the deceitfulness of riches.",
+ "summary": "In this sermon on Matthew 13:1-9, Chad walks through the parable of the sower, showing that the gospel seed is good but hearts differ. The path, rocky ground, and thorns represent hardness, shallow commitment, and divided loyalty to the world's cares and riches. Chad calls listeners to move from the crowd to true discipleship, guard their hearts against the enemy, endure trials with joy, and pray to be good soil.",
+ "topics": [
+  "Following Jesus",
+  "The Gospel"
+ ],
+ "sections": [
+  {"topic": "Spiritual Warfare", "start": 874, "end": 1127, "note": "Guard the gospel seed against the enemy's attacks"},
+  {"topic": "Suffering and Trials", "start": 1265, "end": 1776, "note": "Trials expose shallow faith; joy and holiness over happiness"},
+  {"topic": "Money and Generosity", "start": 1890, "end": 2202, "note": "Cares and riches choke the word; uproot the thorns"}
+ ],
  "duration": 2487,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/21282749/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-9-18%2F119596046-44100-2-2d32d8120f8fc.m4a",
- "audio_bytes": 40223681,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Seed-of-the-Kingdom-el80ft",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2020-10-18T17:12:35+00:00",
+ "transcript": {
+  "file": "transcripts/2020-10-18-the-seed-of-the-kingdom.json",
+  "model": "large-v3-turbo",
+  "duration": 2487.09
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "ec321d08-99e5-490d-bf98-d238872e678c",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Seed-of-the-Kingdom-el80ft",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/21282749/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-9-18%2F119596046-44100-2-2d32d8120f8fc.m4a",
+   "bytes": 40223681,
+   "at": "2020-10-18T17:12:35+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

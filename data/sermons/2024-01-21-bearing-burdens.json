@@ -1,15 +1,61 @@
 {
  "id": "2024-01-21-bearing-burdens",
- "guid": "62e6dc62-60d8-4f54-821c-bad82dc74ee2",
  "title": "Bearing Burdens",
  "date": "2024-01-21",
- "published": "2024-01-21T23:08:19+00:00",
  "speaker": "Chris Price",
  "passage": "Galatians 6:1-5",
- "summary": "In this sermon on Galatians 6, Chris discusses the importance of bearing one another's burdens and restoring those caught in sin. They emphasize the need to have a humble and gentle attitude when helping others and to continually examine our own lives against the standard of Christ. The sermon highlights the importance of treating fellow believers like family and fulfilling the law of Christ through love and support.",
+ "description": "In this sermon on Galatians 6, Chris discusses the importance of bearing one another's burdens and restoring those caught in sin. They emphasize the need to have a humble and gentle attitude when helping others and to continually examine our own lives against the standard of Christ. The sermon highlights the importance of treating fellow believers like family and fulfilling the law of Christ through love and support.",
+ "summary": "In this sermon on Galatians 6, Chris teaches how believers, as a spiritual family, must both bear their own daily loads and carry one another's crushing burdens. He emphasizes gently restoring anyone caught in sin and avoiding pride by testing one's own work against Christ's standard rather than comparing oneself to others. Chris calls listeners to practice spiritual disciplines, take responsibility for their own duties, and humbly support fellow believers for the long haul.",
+ "topics": [
+  "Love for Others",
+  "Forgiveness and Conflict"
+ ],
+ "sections": [
+  {"topic": "Humility", "start": 1286, "end": 1640, "note": "Repenting of pride; testing ourselves against Christ's standard"}
+ ],
  "duration": 2232,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/81592349/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-0-21%2F34f870d4-0747-b973-19b3-67401ecc891b.mp3",
- "audio_bytes": 35724141,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Bearing-Burdens-e2eogit",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1707171489225-4d07b6922ac63.jpg"
+ "published": "2024-01-21T23:08:19+00:00",
+ "transcript": {
+  "file": "transcripts/2024-01-21-bearing-burdens.json",
+  "model": "large-v3-turbo",
+  "duration": 2232.7
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1707171489225-4d07b6922ac63.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "62e6dc62-60d8-4f54-821c-bad82dc74ee2",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Bearing-Burdens-e2eogit",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/81592349/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-0-21%2F34f870d4-0747-b973-19b3-67401ecc891b.mp3",
+   "bytes": 35724141,
+   "at": "2024-01-21T23:08:19+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "gemini-4-hydrogen"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "gemini-4-hydrogen"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "gemini-4-hydrogen"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

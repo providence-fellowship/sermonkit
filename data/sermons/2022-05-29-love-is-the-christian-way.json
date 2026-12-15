@@ -1,15 +1,62 @@
 {
  "id": "2022-05-29-love-is-the-christian-way",
- "guid": "deda8148-4df5-457e-93f6-6b25abe8fe3e",
  "title": "Love is the Christian Way",
  "date": "2022-05-29",
- "published": "2022-05-29T22:17:34+00:00",
  "speaker": "Chase Comeaux",
  "passage": "1 Corinthians 13:1-13",
- "summary": "In this sermon on 1 Corinthians 13, Pastor Chad discusses the importance of love as the Christian way and how it should govern our actions and relationships.",
+ "description": "In this sermon on 1 Corinthians 13, Pastor Chad discusses the importance of love as the Christian way and how it should govern our actions and relationships.",
+ "summary": "In this sermon on 1 Corinthians 13, Chase teaches that love is the Christian way and must govern everything a believer does. Without love, even great gifts and sacrifices leave us bankrupt before God and harmful to the church. Chase walks through what love does and does not look like, and notes that it never ends. He urges listeners to seek God's kind of love, modeled on the cross, until they have it.",
+ "topics": [
+  "Love for Others"
+ ],
+ "sections": [
+  {"topic": "Serving and Spiritual Gifts", "start": 359, "end": 829, "note": "Gifts and works are worthless without love; abuse harms the church"},
+  {"topic": "Forgiveness and Conflict", "start": 1535, "end": 1683, "note": "Love keeps no record of wrongs and forgives"},
+  {"topic": "God's Love and Mercy", "start": 2102, "end": 2327, "note": "God's never-ending love holds us and outlasts every gift"}
+ ],
  "duration": 2451,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/52741979/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-4-29%2F41f76583-bff9-3c0e-c528-71833d2ba4ca.mp3",
- "audio_bytes": 30666414,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Love-is-the-Christian-Way-e1j82cr",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2022-05-29T22:17:34+00:00",
+ "transcript": {
+  "file": "transcripts/2022-05-29-love-is-the-christian-way.json",
+  "model": "large-v3-turbo",
+  "duration": 2451.53
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "deda8148-4df5-457e-93f6-6b25abe8fe3e",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Love-is-the-Christian-Way-e1j82cr",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/52741979/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-4-29%2F41f76583-bff9-3c0e-c528-71833d2ba4ca.mp3",
+   "bytes": 30666414,
+   "at": "2022-05-29T22:17:34+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

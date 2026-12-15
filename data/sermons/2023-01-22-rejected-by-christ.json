@@ -1,15 +1,63 @@
 {
  "id": "2023-01-22-rejected-by-christ",
- "guid": "02383761-7e0c-48e4-b62b-ee833c0b1f3c",
  "title": "Rejected by Christ",
  "date": "2023-01-22",
- "published": "2023-01-22T23:28:25+00:00",
  "speaker": "Chad Cronin",
  "passage": "Revelation 3:14-22",
- "summary": "In this sermon on Revelation 3:14-22, we discuss the importance of wholehearted devotion to Christ and the dangers of spiritual lukewarmness.",
+ "description": "In this sermon on Revelation 3:14-22, we discuss the importance of wholehearted devotion to Christ and the dangers of spiritual lukewarmness.",
+ "summary": "In this sermon on Revelation 3:14-22, Chad shows how Jesus warns the wealthy, self-sufficient Laodicean church that lukewarm pride leaves them wretched, poor, blind, and naked. Jesus counsels them to find true riches in him. His sharp words are loving discipline meant to bring repentance, and he keeps knocking to share fellowship even with failing believers. Chad calls listeners to renounce the pride of life, repent, and believe that Christ has already conquered.",
+ "topics": [
+  "Humility",
+  "Repentance"
+ ],
+ "sections": [
+  {"topic": "Who Jesus Is", "start": 311, "end": 757, "note": "Jesus the Amen and firstborn of the new creation"},
+  {"topic": "Money and Generosity", "start": 1580, "end": 1767, "note": "Wealth is dangerous; Christ must be our treasure"},
+  {"topic": "Assurance of Salvation", "start": 2032, "end": 2206, "note": "Christ rejects only the unrepentant, never the struggling believer"}
+ ],
  "duration": 2760,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/63881944/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-0-22%2F50cb30b7-d69c-7ead-6a10-344f9d62ed2b.mp3",
- "audio_bytes": 33826596,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Rejected-by-Christ-e1ts18o",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ "published": "2023-01-22T23:28:25+00:00",
+ "transcript": {
+  "file": "transcripts/2023-01-22-rejected-by-christ.json",
+  "model": "large-v3-turbo",
+  "duration": 2760.86
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "02383761-7e0c-48e4-b62b-ee833c0b1f3c",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Rejected-by-Christ-e1ts18o",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/63881944/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-0-22%2F50cb30b7-d69c-7ead-6a10-344f9d62ed2b.mp3",
+   "bytes": 33826596,
+   "at": "2023-01-22T23:28:25+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

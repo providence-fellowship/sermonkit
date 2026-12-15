@@ -1,15 +1,60 @@
 {
  "id": "2026-10-18-disordered-love-of-money",
- "guid": "1f09b9bc-b32e-4725-868c-e89b592573f3",
  "title": "Disordered Love of Money",
  "date": "2026-10-18",
- "published": "2026-10-18T16:47:33+00:00",
  "speaker": "Chad Cronin",
  "passage": "Hebrews 13:5",
- "summary": "",
+ "summary": "In this sermon on Hebrews 13:5-6, Chad warns that it is the love of money, not money itself, that ruins us: it makes us idolaters, dulls our longing for heaven, saps our dependence on God, and hardens us against generosity. He calls listeners to live with loose hands and be content, since contentment is both commanded and possible by the Spirit. God's promise never to leave us is the greatest wealth we have.",
+ "topics": [
+  "Money and Generosity",
+  "Contentment"
+ ],
+ "sections": [
+  {"topic": "Sin and Temptation", "start": 514, "end": 1112, "note": "Covetousness as idolatry; nothing in this world satisfies"},
+  {"topic": "Heaven", "start": 1112, "end": 1560, "note": "Love of money dulls longing for our heavenly home"}
+ ],
  "duration": 2608,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/127671981/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-9-18%2F434434950-44100-2-b9e5e69ee6644.mp3",
- "audio_bytes": 41742836,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Disordered-Love-of-Money-e3qmo7d",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2026-10-18T16:47:33+00:00",
+ "transcript": {
+  "file": "transcripts/2026-10-18-disordered-love-of-money.json",
+  "model": "large-v3-turbo",
+  "duration": 2608.85
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "1f09b9bc-b32e-4725-868c-e89b592573f3",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Disordered-Love-of-Money-e3qmo7d",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/127671981/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-9-18%2F434434950-44100-2-b9e5e69ee6644.mp3",
+   "bytes": 41742836,
+   "at": "2026-10-18T16:47:33+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

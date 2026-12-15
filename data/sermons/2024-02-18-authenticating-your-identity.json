@@ -1,15 +1,57 @@
 {
  "id": "2024-02-18-authenticating-your-identity",
- "guid": "7dd12d45-cd9b-4e49-94f1-63b678f007c1",
  "title": "Authenticating Your Identity",
  "date": "2024-02-18",
- "published": "2024-02-18T23:20:34+00:00",
  "speaker": "Chad Cronin",
  "passage": "1 Peter 2:9-10",
- "summary": "In this sermon on 1 Peter 2:9-10, Chad emphasizes the importance of authenticating our faith in Christ. He highlights the contrast between ethnic and spiritual Israel, urging believers to have a genuine desire to follow and obey God. He also emphasizes the importance of proclaiming the excellencies of Christ and living a life that reflects our new identity in Him.",
+ "description": "In this sermon on 1 Peter 2:9-10, Chad emphasizes the importance of authenticating our faith in Christ. He highlights the contrast between ethnic and spiritual Israel, urging believers to have a genuine desire to follow and obey God. He also emphasizes the importance of proclaiming the excellencies of Christ and living a life that reflects our new identity in Him.",
+ "summary": "In this sermon on 1 Peter 2:9-10, Chad explains that the Old Testament titles for Israel, such as chosen race and holy nation, find their true meaning in those who have a new nature in Christ. He says this identity is authenticated by steadfast pursuit of God, faithfulness within God's people, and proclaiming his excellencies. He calls listeners to stay focused on Jesus, share the gospel together, and know God and make him known.",
+ "topics": [
+  "Assurance of Salvation",
+  "Sharing the Gospel"
+ ],
  "duration": 1800,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/82856807/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-1-18%2F180f72cc-7e95-8243-8819-b466628c715b.mp3",
- "audio_bytes": 72012276,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Authenticating-Your-Identity-e2fv3d7",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1708298406686-326ca147cce12.jpg"
+ "published": "2024-02-18T23:20:34+00:00",
+ "transcript": {
+  "file": "transcripts/2024-02-18-authenticating-your-identity.json",
+  "model": "large-v3-turbo",
+  "duration": 1800.25
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1708298406686-326ca147cce12.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "7dd12d45-cd9b-4e49-94f1-63b678f007c1",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Authenticating-Your-Identity-e2fv3d7",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/82856807/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-1-18%2F180f72cc-7e95-8243-8819-b466628c715b.mp3",
+   "bytes": 72012276,
+   "at": "2024-02-18T23:20:34+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

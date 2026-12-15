@@ -1,15 +1,62 @@
 {
  "id": "2019-05-12-what-you-see-is-what-you-get",
- "guid": "75798ea2-382c-1199-1fc2-63c1cf5ac68d",
  "title": "What You See Is What You Get",
  "date": "2019-05-12",
- "published": "2019-05-12T17:08:57+00:00",
  "speaker": "Richard Sprayberry",
  "passage": "2 Corinthians 5:11-21",
- "summary": "In this sermon on 2 Corinthians 5:11-21, Richard emphasizes the need for believers to focus on godly characteristics rather than superficial qualities. He reminds the congregation of their role as ambassadors for Christ and the importance of living sacrificially for God and for each other. The speaker highlights the message of reconciliation and urges the listeners to prioritize the mission of sharing the gospel with the world.",
+ "description": "In this sermon on 2 Corinthians 5:11-21, Richard emphasizes the need for believers to focus on godly characteristics rather than superficial qualities. He reminds the congregation of their role as ambassadors for Christ and the importance of living sacrificially for God and for each other. The speaker highlights the message of reconciliation and urges the listeners to prioritize the mission of sharing the gospel with the world.",
+ "summary": "In this sermon on 2 Corinthians 5:11-21, Richard shows Paul urging the Corinthians to stop valuing outward appearance and to see others as new creations in Christ. Because God has reconciled us to Himself, we are called to be reconciled to one another and to live sacrificially for each other in the church. Richard calls believers to act as faithful ambassadors of Christ, sharing the message of reconciliation with urgency and living out what they say they believe.",
+ "topics": [
+  "Sharing the Gospel",
+  "Unity"
+ ],
+ "sections": [
+  {"topic": "The Gospel", "start": 1015, "end": 1207, "note": "Sin blocked union with God; Christ reconciled us"},
+  {"topic": "Following Jesus", "start": 1816, "end": 2032, "note": "Real faith shows in urgent, sacrificial living"}
+ ],
  "duration": 2390,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/3217429/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-4-12%2F14631444-44100-1-61c413e34d715.mp3",
- "audio_bytes": 30668901,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/What-You-See-Is-What-You-Get-e40mil",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-05-12T17:08:57+00:00",
+ "transcript": {
+  "file": "transcripts/2019-05-12-what-you-see-is-what-you-get.json",
+  "model": "large-v3-turbo",
+  "duration": 2390.07
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "75798ea2-382c-1199-1fc2-63c1cf5ac68d",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/What-You-See-Is-What-You-Get-e40mil",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/3217429/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-4-12%2F14631444-44100-1-61c413e34d715.mp3",
+   "bytes": 30668901,
+   "at": "2019-05-12T17:08:57+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

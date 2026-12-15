@@ -1,15 +1,62 @@
 {
  "id": "2024-02-04-the-linchpin-of-love",
- "guid": "79cd9a9d-1abc-44d2-90bf-1ec4ce6d7052",
  "title": "The Linchpin of Love",
  "date": "2024-02-04",
- "published": "2024-02-04T23:20:32+00:00",
  "speaker": "Chad Cronin",
  "passage": "Romans 8:18-28",
- "summary": "In this sermon on Romans 8:18-28, the pastor discusses the linchpin of love, emphasizing that the love of God holds everything together in the Christian life. He highlights the promise of future glory, the intercessory prayer of the Holy Spirit, and God's ability to work all things together for the good of those who love Him.",
+ "description": "In this sermon on Romans 8:18-28, the pastor discusses the linchpin of love, emphasizing that the love of God holds everything together in the Christian life. He highlights the promise of future glory, the intercessory prayer of the Holy Spirit, and God's ability to work all things together for the good of those who love Him.",
+ "summary": "In this sermon on Romans 8, Chad teaches that God's love is the linchpin holding the Christian life together through suffering. He highlights three assurances from the passage: the promise of future glory, the Spirit's intercession in our weakness, and God's sovereign work in using all things for good. Chad encourages listeners to keep their focus on the glory to come, continue praying even when they lack the right words, and rest in God's love through every hardship.",
+ "topics": [
+  "God's Love and Mercy",
+  "Suffering and Trials"
+ ],
+ "sections": [
+  {"topic": "Prayer", "start": 1384, "end": 1860, "note": "The Spirit intercedes for us in our weak prayers"},
+  {"topic": "God's Sovereignty", "start": 1890, "end": 2145, "note": "God works all things together for our good"}
+ ],
  "duration": 2336,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/82235019/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-1-4%2Fbd7efb19-9b17-2bc0-0653-bb1ecd76a846.mp3",
- "audio_bytes": 37376493,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Linchpin-of-Love-e2fc46b",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1707171438455-46374f8a0b21a.jpg"
+ "published": "2024-02-04T23:20:32+00:00",
+ "transcript": {
+  "file": "transcripts/2024-02-04-the-linchpin-of-love.json",
+  "model": "large-v3-turbo",
+  "duration": 2335.98
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1707171438455-46374f8a0b21a.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "79cd9a9d-1abc-44d2-90bf-1ec4ce6d7052",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Linchpin-of-Love-e2fc46b",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/82235019/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-1-4%2Fbd7efb19-9b17-2bc0-0653-bb1ecd76a846.mp3",
+   "bytes": 37376493,
+   "at": "2024-02-04T23:20:32+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "gemini-4-hydrogen"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "gemini-4-hydrogen"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "gemini-4-hydrogen"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

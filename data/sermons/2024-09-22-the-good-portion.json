@@ -1,15 +1,61 @@
 {
  "id": "2024-09-22-the-good-portion",
- "guid": "15894d4d-a3bd-4fa8-aa14-a6e76b0b22eb",
  "title": "The Good Portion",
  "date": "2024-09-22",
- "published": "2024-09-23T01:47:36+00:00",
  "speaker": "Chad Cronin",
  "passage": "Luke 10:38-42",
- "summary": "In this sermon, we are reminded that true service to God begins with knowing Him and resting in Him. We are called to live a life of humility, trusting in God's goodness and provision. We must prioritize time with Jesus and not let distractions and busyness steal our focus from Him.",
+ "description": "In this sermon, we are reminded that true service to God begins with knowing Him and resting in Him. We are called to live a life of humility, trusting in God's goodness and provision. We must prioritize time with Jesus and not let distractions and busyness steal our focus from Him.",
+ "summary": "In this sermon on Luke 10:38-42, Chad shows that Martha's problem was not serving but being distracted by much serving and neglecting Christ. He calls listeners to serve God eagerly and wholeheartedly, yet never at the cost of knowing Him. God saved us to know Him, and service flows from sitting at Jesus' feet. Chad urges humility, resting in Christ, and keeping Him at the center of our lives.",
+ "topics": [
+  "Rest and Priorities",
+  "Serving and Spiritual Gifts"
+ ],
+ "sections": [
+  {"topic": "Work and Diligence", "start": 524, "end": 878, "note": "Laziness condemned; tireless service is a labor of love"}
+ ],
  "duration": 2877,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/92060359/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-8-23%2F056e2e0c-fb77-1f9c-915e-4667f676bded.mp3",
- "audio_bytes": 23021805,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Good-Portion-e2onv87",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1727056043685-0d25909dcdd3e.jpg"
+ "published": "2024-09-23T01:47:36+00:00",
+ "transcript": {
+  "file": "transcripts/2024-09-22-the-good-portion.json",
+  "model": "large-v3-turbo",
+  "duration": 2877.66
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1727056043685-0d25909dcdd3e.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "15894d4d-a3bd-4fa8-aa14-a6e76b0b22eb",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Good-Portion-e2onv87",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/92060359/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-8-23%2F056e2e0c-fb77-1f9c-915e-4667f676bded.mp3",
+   "bytes": 23021805,
+   "at": "2024-09-23T01:47:36+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

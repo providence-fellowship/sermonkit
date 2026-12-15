@@ -1,15 +1,61 @@
 {
  "id": "2025-05-04-look-out",
- "guid": "d549c8b1-6454-4e7a-a646-5a063fe4d6af",
  "title": "Look Out",
  "date": "2025-05-04",
- "published": "2025-05-04T16:35:58+00:00",
  "speaker": "Chad Cronin",
  "passage": "Philippians 2:4",
- "summary": "Listen in as Pastor Chad reminds us of the command of Philippians 2:4, that we should look out for each other.",
+ "description": "Listen in as Pastor Chad reminds us of the command of Philippians 2:4, that we should look out for each other.",
+ "summary": "In this sermon on Philippians 2:4, Chad teaches that Easter does more than save us personally; it gives us supernatural love to look out for the interests of others, which is the truest miracle. Looking to Christ, who went lowest for us, fills us with that love. Chad calls listeners to invest in the church over the long haul by praying for others, serving without being asked, being willing to be known, and forgiving quickly.",
+ "topics": [
+  "Love for Others",
+  "The Local Church"
+ ],
+ "sections": [
+  {"topic": "Easter", "start": 298, "end": 473, "note": "Resurrection story of salvation, and seeing God's love at the cross"}
+ ],
  "duration": 1566,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/102160556/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-4-4%2F399574443-44100-2-114deb3e2443c.mp3",
- "audio_bytes": 25067519,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Look-Out-e32c6nc",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2025-05-04T16:35:58+00:00",
+ "transcript": {
+  "file": "transcripts/2025-05-04-look-out.json",
+  "model": "large-v3-turbo",
+  "duration": 1566.64
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "d549c8b1-6454-4e7a-a646-5a063fe4d6af",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Look-Out-e32c6nc",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/102160556/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-4-4%2F399574443-44100-2-114deb3e2443c.mp3",
+   "bytes": 25067519,
+   "at": "2025-05-04T16:35:58+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

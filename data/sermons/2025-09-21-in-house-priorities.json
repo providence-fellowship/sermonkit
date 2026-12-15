@@ -1,15 +1,61 @@
 {
  "id": "2025-09-21-in-house-priorities",
- "guid": "232848f4-7b75-47a9-8e72-2d187699990a",
  "title": "In House Priorities",
  "date": "2025-09-21",
- "published": "2025-09-21T16:53:38+00:00",
  "speaker": "Chad Cronin",
  "passage": "Acts 6:1-7",
- "summary": "",
+ "summary": "In this sermon on Acts 6:1-7, Chad shows how the early church handled an in-house conflict over neglected Hellenist widows by appointing seven Spirit-filled men to serve, freeing the apostles for prayer and the ministry of the Word. He calls listeners to guard unity through long-suffering, avoiding murmuring and giving others the benefit of the doubt. He also urges them to serve one another and keep God's Word and prayer central.",
+ "topics": [
+  "The Local Church",
+  "The Bible"
+ ],
+ "sections": [
+  {"topic": "Unity", "start": 714, "end": 1183, "note": "Resist murmuring; long-suffering, benefit of the doubt, peacemaking"},
+  {"topic": "Serving and Spiritual Gifts", "start": 1183, "end": 1458, "note": "Serve all in the church; deacons arose from need"},
+  {"topic": "Prayer", "start": 2316, "end": 2567, "note": "Apostles devoted to prayer; dependence on God"}
+ ],
  "duration": 2737,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/108609454/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-8-21%2F407879897-44100-2-f9b5c301f0aff.mp3",
- "audio_bytes": 43802539,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/In-House-Priorities-e38h0fe",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2025-09-21T16:53:38+00:00",
+ "transcript": {
+  "file": "transcripts/2025-09-21-in-house-priorities.json",
+  "model": "large-v3-turbo",
+  "duration": 2737.6
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "232848f4-7b75-47a9-8e72-2d187699990a",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/In-House-Priorities-e38h0fe",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/108609454/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-8-21%2F407879897-44100-2-f9b5c301f0aff.mp3",
+   "bytes": 43802539,
+   "at": "2025-09-21T16:53:38+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

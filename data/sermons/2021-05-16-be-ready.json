@@ -1,15 +1,62 @@
 {
  "id": "2021-05-16-be-ready",
- "guid": "93640095-d7a5-4386-b164-044412869f0f",
  "title": "Be Ready!",
  "date": "2021-05-16",
- "published": "2021-05-16T17:06:50+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 24:32-51",
- "summary": "In this sermon on Matthew 24, we are reminded of the imminent return of Jesus and the need to be prepared and ready for His coming. We are encouraged to prioritize our lives in light of eternity and to live with loose ties to the things of this world. Self-denial and evangelism are highlighted as important responses to the Gospel.",
+ "description": "In this sermon on Matthew 24, we are reminded of the imminent return of Jesus and the need to be prepared and ready for His coming. We are encouraged to prioritize our lives in light of eternity and to live with loose ties to the things of this world. Self-denial and evangelism are highlighted as important responses to the Gospel.",
+ "summary": "In this sermon on Matthew 24:32-51, Chad shows that Christ's return is imminent and that no one can know the day, so we are to be ready rather than speculate. He asks whether we have misplaced pleasures, like the people in Noah's day, or misplaced priorities, like the wicked servant. Chad calls listeners to self-denial, evangelism, and faithful, wise discipleship, reminding us that readiness means living in grace and repentance, not perfection.",
+ "topics": [
+  "Christ's Return",
+  "Following Jesus"
+ ],
+ "sections": [
+  {"topic": "Heaven", "start": 719, "end": 888, "note": "Earthly pleasures are shadows; the new creation is better"},
+  {"topic": "Judgment and Hell", "start": 1880, "end": 1992, "note": "Unfaithful servant exposed and cast out at Christ's coming"}
+ ],
  "duration": 2183,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/33612660/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-4-16%2F186900928-44100-2-6c56686839d06.m4a",
- "audio_bytes": 35318972,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Be-Ready-e1109dk",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2021-05-16T17:06:50+00:00",
+ "transcript": {
+  "file": "transcripts/2021-05-16-be-ready.json",
+  "model": "large-v3-turbo",
+  "duration": 2183.81
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "93640095-d7a5-4386-b164-044412869f0f",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Be-Ready-e1109dk",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/33612660/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-4-16%2F186900928-44100-2-6c56686839d06.m4a",
+   "bytes": 35318972,
+   "at": "2021-05-16T17:06:50+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

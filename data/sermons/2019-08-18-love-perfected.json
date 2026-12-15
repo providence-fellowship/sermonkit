@@ -1,15 +1,61 @@
 {
  "id": "2019-08-18-love-perfected",
- "guid": "8a8253a7-adc4-1c8b-632b-f0932cb7a1f8",
  "title": "Love Perfected",
  "date": "2019-08-18",
- "published": "2019-08-18T17:07:03+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 5:38-48",
- "summary": "In this sermon on Matthew 5:38-48, Jesus teaches about perfect love and surrendering our rights. He challenges us to love our enemies, forgive those who wrong us, and give generously. He calls us to be perfect as our Heavenly Father is perfect.",
+ "description": "In this sermon on Matthew 5:38-48, Jesus teaches about perfect love and surrendering our rights. He challenges us to love our enemies, forgive those who wrong us, and give generously. He calls us to be perfect as our Heavenly Father is perfect.",
+ "summary": "In this sermon on Matthew 5:38-48, Chad explains that Jesus calls his followers to a perfected love that surrenders personal rights, gives freely, and loves enemies rather than seeking revenge. This is a matter of heart disposition, and it is impossible apart from Christ, who endured wrong and withheld retribution on the cross. Chad urges listeners to cling to the cross, forgive as they have been forgiven, and love the unlovable.",
+ "topics": [
+  "Love for Others",
+  "Forgiveness and Conflict"
+ ],
+ "sections": [
+  {"topic": "The Cross", "start": 814, "end": 927, "note": "Christ bore wrongs and withheld retribution on the cross"}
+ ],
  "duration": 2086,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/4265254/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-7-18%2F21193764-44100-1-55fef84991afa.mp3",
- "audio_bytes": 26646886,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Love-Perfected-e50lr6",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-08-18T17:07:03+00:00",
+ "transcript": {
+  "file": "transcripts/2019-08-18-love-perfected.json",
+  "model": "large-v3-turbo",
+  "duration": 2086.78
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "8a8253a7-adc4-1c8b-632b-f0932cb7a1f8",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Love-Perfected-e50lr6",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/4265254/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-7-18%2F21193764-44100-1-55fef84991afa.mp3",
+   "bytes": 26646886,
+   "at": "2019-08-18T17:07:03+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,62 @@
 {
  "id": "2019-06-23-the-better-covenant",
- "guid": "ab87b7fa-4df4-abc4-7d78-b2f714282448",
  "title": "The Better Covenant",
  "date": "2019-06-23",
- "published": "2019-06-23T17:09:30+00:00",
  "speaker": "Chad Cronin",
  "passage": "Hebrews 8:6-13",
- "summary": "In this sermon on Hebrews 8:16-13, Chad discusses the better ministry and covenant that Jesus offers. He emphasizes the importance of living an active life of obedience to God and reminds listeners that Jesus is with them in their struggles. The sermon encourages believers to savor and dwell on the truth of who Jesus is, find rest and security in Him, and live with joy and peace.",
+ "description": "In this sermon on Hebrews 8:16-13, Chad discusses the better ministry and covenant that Jesus offers. He emphasizes the importance of living an active life of obedience to God and reminds listeners that Jesus is with them in their struggles. The sermon encourages believers to savor and dwell on the truth of who Jesus is, find rest and security in Him, and live with joy and peace.",
+ "summary": "In this sermon on Hebrews 8:6-13, Chad shows that Jesus is a better minister under a better covenant. The old covenant could only condemn because it was external and the people could not keep it, but in the new covenant God writes His law on our hearts and gives us His Spirit. Jesus also gives believers a perfect record, since God remembers their sins no more. Chad calls listeners to rest in Christ, savor the gospel, and live in the power of His presence.",
+ "topics": [
+  "Who Jesus Is",
+  "The Gospel"
+ ],
+ "sections": [
+  {"topic": "Sin and Temptation", "start": 767, "end": 980, "note": "The law cannot change a sinful heart"},
+  {"topic": "Assurance of Salvation", "start": 1402, "end": 1906, "note": "Christ gives a perfect record; sins remembered no more"}
+ ],
  "duration": 2265,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/3652169/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-5-23%2F17452179-44100-1-6c809600bf558.mp3",
- "audio_bytes": 28336241,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Better-Covenant-e4dv49",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-06-23T17:09:30+00:00",
+ "transcript": {
+  "file": "transcripts/2019-06-23-the-better-covenant.json",
+  "model": "large-v3-turbo",
+  "duration": 2265.62
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "ab87b7fa-4df4-abc4-7d78-b2f714282448",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Better-Covenant-e4dv49",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/3652169/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-5-23%2F17452179-44100-1-6c809600bf558.mp3",
+   "bytes": 28336241,
+   "at": "2019-06-23T17:09:30+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

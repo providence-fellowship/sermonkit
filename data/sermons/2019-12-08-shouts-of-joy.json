@@ -1,15 +1,62 @@
 {
  "id": "2019-12-08-shouts-of-joy",
- "guid": "74e700b2-0c04-ca3a-7004-9546f2404e96",
  "title": "Shouts of Joy",
  "date": "2019-12-08",
- "published": "2019-12-08T18:06:52+00:00",
  "speaker": "Chad Cronin",
  "passage": "Psalm 126",
- "summary": "In this sermon on Psalm 126, Chad discusses the true joy that comes from knowing Jesus and how it should impact our lives.",
+ "description": "In this sermon on Psalm 126, Chad discusses the true joy that comes from knowing Jesus and how it should impact our lives.",
+ "summary": "In this sermon on Psalm 126, Chad contrasts fleeting happiness with joy, an intense pleasure in God that cannot be taken away. Israel's restoration from Babylon points to our far greater restoration in Christ, which should draw us to dream on the gospel and to show that joy to the nations. Chad also encourages listeners to keep sowing in tears through suffering, trusting that God will bring a harvest of joy.",
+ "topics": [
+  "Thankfulness and Joy",
+  "Christmas"
+ ],
+ "sections": [
+  {"topic": "Sharing the Gospel", "start": 1254, "end": 1635, "note": "Joy is contagious and drives us to share Christ"},
+  {"topic": "Suffering and Trials", "start": 1635, "end": 2100, "note": "Sowing in tears now, reaping a harvest of joy"}
+ ],
  "duration": 2150,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/8881272/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-11-8%2F37121802-44100-1-8c8817dd3e673.mp3",
- "audio_bytes": 27503456,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Shouts-of-Joy-e9dhlo",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-12-08T18:06:52+00:00",
+ "transcript": {
+  "file": "transcripts/2019-12-08-shouts-of-joy.json",
+  "model": "large-v3-turbo",
+  "duration": 2150.37
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "74e700b2-0c04-ca3a-7004-9546f2404e96",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Shouts-of-Joy-e9dhlo",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/8881272/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-11-8%2F37121802-44100-1-8c8817dd3e673.mp3",
+   "bytes": 27503456,
+   "at": "2019-12-08T18:06:52+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

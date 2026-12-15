@@ -1,15 +1,60 @@
 {
  "id": "2025-07-27-pseudo-church",
- "guid": "659528da-1a7c-488b-aab8-80e069c471d7",
  "title": "Pseudo-Church",
  "date": "2025-07-27",
- "published": "2025-07-27T16:50:26+00:00",
  "speaker": "Chad Cronin",
  "passage": "Acts 5:1-11",
- "summary": "",
+ "summary": "In this sermon on Acts 5:1-11, Chad examines Ananias and Sapphira as a warning against hypocrisy and a pseudo-church that looks right outwardly but lacks a heart united to God. Only the Holy Spirit produces genuine love, sincerity and generosity. Chad calls listeners to fear God, repent and confess sin to one another, trust the grace and holiness found in Christ, and be sanctified by God's Word.",
+ "topics": [
+  "Fear of the Lord",
+  "The Local Church"
+ ],
+ "sections": [
+  {"topic": "Seeking God", "start": 692, "end": 1187, "note": "Desire God above possessions; pray for an undivided heart"},
+  {"topic": "Holiness", "start": 2102, "end": 2277, "note": "Sanctified by God's truth, not pseudo-holiness"}
+ ],
  "duration": 2333,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/106069234/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-6-27%2F404639748-44100-2-3181642028c0e.mp3",
- "audio_bytes": 37342144,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Pseudo-Church-e363fpi",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2025-07-27T16:50:26+00:00",
+ "transcript": {
+  "file": "transcripts/2025-07-27-pseudo-church.json",
+  "model": "large-v3-turbo",
+  "duration": 2333.82
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "659528da-1a7c-488b-aab8-80e069c471d7",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Pseudo-Church-e363fpi",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/106069234/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-6-27%2F404639748-44100-2-3181642028c0e.mp3",
+   "bytes": 37342144,
+   "at": "2025-07-27T16:50:26+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

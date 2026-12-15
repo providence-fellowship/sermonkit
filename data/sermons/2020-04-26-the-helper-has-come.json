@@ -1,15 +1,60 @@
 {
  "id": "2020-04-26-the-helper-has-come",
- "guid": "8c6b72b6-ec42-44c6-96c4-08b96a2c535c",
  "title": "The Helper Has Come",
  "date": "2020-04-26",
- "published": "2020-04-26T06:56:27+00:00",
  "speaker": "Chase Comeaux",
  "passage": "John 14:15-18",
- "summary": "In this sermon, Chase discusses the presence and work of the Holy Spirit in the lives of believers. He emphasizes that the Spirit comforts, contends, and counsels followers of Jesus, providing them with strength, defense, and guidance.",
+ "description": "In this sermon, Chase discusses the presence and work of the Holy Spirit in the lives of believers. He emphasizes that the Spirit comforts, contends, and counsels followers of Jesus, providing them with strength, defense, and guidance.",
+ "summary": "In this sermon on John 14:15-18, Chase explains that Jesus has not left his followers as orphans but sent the Holy Spirit, the Helper. He describes three roles of the Spirit: he comforts and strengthens believers, contends for them against the flesh and the devil, and counsels them by teaching and recalling the truth. Chase encourages listeners to keep Christ's commands by leaning on the Spirit's power and not on their own.",
+ "topics": [
+  "The Holy Spirit"
+ ],
+ "sections": [
+  {"topic": "Spiritual Warfare", "start": 1265, "end": 1515, "note": "The Spirit contends for us against the flesh and Satan"}
+ ],
  "duration": 2216,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/12924138/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-3-26%2F67710519-44100-2-47eeda8db94ae.mp3",
- "audio_bytes": 44511542,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Helper-Has-Come-ed8tpa",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2020-04-26T06:56:27+00:00",
+ "transcript": {
+  "file": "transcripts/2020-04-26-the-helper-has-come.json",
+  "model": "large-v3-turbo",
+  "duration": 2216.0
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "8c6b72b6-ec42-44c6-96c4-08b96a2c535c",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Helper-Has-Come-ed8tpa",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/12924138/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-3-26%2F67710519-44100-2-47eeda8db94ae.mp3",
+   "bytes": 44511542,
+   "at": "2020-04-26T06:56:27+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

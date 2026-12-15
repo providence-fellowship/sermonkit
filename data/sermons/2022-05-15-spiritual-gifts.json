@@ -1,15 +1,61 @@
 {
  "id": "2022-05-15-spiritual-gifts",
- "guid": "867b1fa4-fda9-4861-8fc6-440a018e8690",
  "title": "Spiritual Gifts",
  "date": "2022-05-15",
- "published": "2022-05-15T22:40:16+00:00",
  "speaker": "Chad Cronin",
  "passage": "1 Corinthians 12:1-11",
- "summary": "In this sermon on 1 Corinthians 12:1-11, we discuss the purpose of spiritual gifts in the church and how they should be used for the common good and the glory of God.",
+ "description": "In this sermon on 1 Corinthians 12:1-11, we discuss the purpose of spiritual gifts in the church and how they should be used for the common good and the glory of God.",
+ "summary": "In this sermon on 1 Corinthians 12:1-11, Chad explains that the Spirit gives a variety of gifts, not for self-display but for the common good and God's glory. He walks through the listed gifts and urges listeners to see gifts as seasonal and responsive to the church's needs. Chad calls believers to stay correctable and amazed at the Spirit's work, and to give themselves to serving one another in the local church.",
+ "topics": [
+  "Serving and Spiritual Gifts",
+  "The Holy Spirit"
+ ],
+ "sections": [
+  {"topic": "Spiritual Growth", "start": 353, "end": 1107, "note": "Spirit changes us; staying correctable, growing, never settling"}
+ ],
  "duration": 3263,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/52046507/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-4-15%2Ff33c7ba9-9481-e925-0e58-047f7db46952.mp3",
- "audio_bytes": 42611640,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Spiritual-Gifts-e1iir7b",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2022-05-15T22:40:16+00:00",
+ "transcript": {
+  "file": "transcripts/2022-05-15-spiritual-gifts.json",
+  "model": "large-v3-turbo",
+  "duration": 3263.03
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "867b1fa4-fda9-4861-8fc6-440a018e8690",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Spiritual-Gifts-e1iir7b",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/52046507/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-4-15%2Ff33c7ba9-9481-e925-0e58-047f7db46952.mp3",
+   "bytes": 42611640,
+   "at": "2022-05-15T22:40:16+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

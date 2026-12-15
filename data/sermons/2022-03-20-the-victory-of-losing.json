@@ -1,15 +1,61 @@
 {
  "id": "2022-03-20-the-victory-of-losing",
- "guid": "a59a7a14-e960-42d9-971a-f8f9af77df91",
  "title": "The Victory of Losing",
  "date": "2022-03-20",
- "published": "2022-03-20T22:37:46+00:00",
  "speaker": "Chad Cronin",
  "passage": "1 Corinthians 9:15-27",
- "summary": "In this sermon, Paul discusses the concept of winning by losing and being a happy servant of God and others. He emphasizes the importance of being willing to give up our rights and preferences for the sake of the gospel and loving others.",
+ "description": "In this sermon, Paul discusses the concept of winning by losing and being a happy servant of God and others. He emphasizes the importance of being willing to give up our rights and preferences for the sake of the gospel and loving others.",
+ "summary": "In this sermon on 1 Corinthians 9:15-27, Chad shows that in God's kingdom we win by losing, as Paul gladly gave up his rights for the sake of the gospel. He teaches that radical discipleship means being a happy servant of God and of all people, flexible on preferences but never on morals, as Jesus served. Chad calls listeners to die to self, love even enemies, and run the race without aim for the imperishable prize.",
+ "topics": [
+  "Following Jesus",
+  "Sharing the Gospel"
+ ],
+ "sections": [
+  {"topic": "Love for Others", "start": 2167, "end": 2334, "note": "Serving even enemies, humility, loving as Christ loved us"}
+ ],
  "duration": 2655,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/49347859/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-2-20%2F57f24971-446f-c515-e676-27d440fea241.mp3",
- "audio_bytes": 31714190,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Victory-of-Losing-e1g0fqj",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2022-03-20T22:37:46+00:00",
+ "transcript": {
+  "file": "transcripts/2022-03-20-the-victory-of-losing.json",
+  "model": "large-v3-turbo",
+  "duration": 2655.13
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "a59a7a14-e960-42d9-971a-f8f9af77df91",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Victory-of-Losing-e1g0fqj",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/49347859/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-2-20%2F57f24971-446f-c515-e676-27d440fea241.mp3",
+   "bytes": 31714190,
+   "at": "2022-03-20T22:37:46+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

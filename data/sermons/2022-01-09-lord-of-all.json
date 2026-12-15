@@ -1,15 +1,57 @@
 {
  "id": "2022-01-09-lord-of-all",
- "guid": "82dfe787-cea4-434b-a95e-743aa682e81d",
  "title": "Lord of All",
  "date": "2022-01-09",
- "published": "2022-01-09T18:15:32+00:00",
  "speaker": "Chad Cronin",
  "passage": "1 Corinthians 6:12-20",
- "summary": "In this sermon, Chad discusses the importance of giving Jesus lordship over every aspect of our lives, from the small everyday things to the bigger, more serious issues like sexual immorality. The speaker emphasizes the need for obedience and loyalty to Christ in all areas of life.",
+ "description": "In this sermon, Chad discusses the importance of giving Jesus lordship over every aspect of our lives, from the small everyday things to the bigger, more serious issues like sexual immorality. The speaker emphasizes the need for obedience and loyalty to Christ in all areas of life.",
+ "summary": "In this sermon on 1 Corinthians 6:12-20, Chad shows that Christ is Lord of all of life, both the small things and the serious ones. Freedom in Christ is no license, since even good things can master us. Believers are joined to Christ, their bodies are temples of the Holy Spirit, and they were bought with a price. Chad calls listeners to repent rather than make resolutions, flee sexual immorality, and glorify God in their bodies.",
+ "topics": [
+  "Following Jesus",
+  "Sexual Purity"
+ ],
  "duration": 2601,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/45908410/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-9%2F241520702-44100-2-d9d6e36b1576.m4a",
- "audio_bytes": 42081007,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Lord-of-All-e1cngvq",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2022-01-09T18:15:32+00:00",
+ "transcript": {
+  "file": "transcripts/2022-01-09-lord-of-all.json",
+  "model": "large-v3-turbo",
+  "duration": 2601.94
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "82dfe787-cea4-434b-a95e-743aa682e81d",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Lord-of-All-e1cngvq",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/45908410/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-9%2F241520702-44100-2-d9d6e36b1576.m4a",
+   "bytes": 42081007,
+   "at": "2022-01-09T18:15:32+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

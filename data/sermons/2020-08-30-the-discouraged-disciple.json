@@ -1,15 +1,63 @@
 {
  "id": "2020-08-30-the-discouraged-disciple",
- "guid": "aec0482e-c25e-48b1-a314-4f23091c687a",
  "title": "The Discouraged Disciple",
  "date": "2020-08-30",
- "published": "2020-08-30T17:08:14+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 11:1-6",
- "summary": "In this sermon, Chad discusses the discouragement that can come when things don't go the way we expect or hope in our Christian journey. He reminds us that the advancement of the kingdom of heaven does not always happen in the way we would like, but it is still accomplished according to God's plans and promises. The speaker encourages us to rest in the grace and goodness of God and trust that He is working in His own perfect way to grow His kingdom. He concludes by reminding us that blessed are those who do not stumble over or doubt Jesus, but instead submit to Him and His upside-down kingdom.",
+ "description": "In this sermon, Chad discusses the discouragement that can come when things don't go the way we expect or hope in our Christian journey. He reminds us that the advancement of the kingdom of heaven does not always happen in the way we would like, but it is still accomplished according to God's plans and promises. The speaker encourages us to rest in the grace and goodness of God and trust that He is working in His own perfect way to grow His kingdom. He concludes by reminding us that blessed are those who do not stumble over or doubt Jesus, but instead submit to Him and His upside-down kingdom.",
+ "summary": "In this sermon on Matthew 11, Chad looks at John the Baptist's discouragement in prison and Jesus' reply. Discouragement is a normal part of following Jesus, because the kingdom advances by the Spirit and in ways that often look foolish to us. Chad calls listeners to rest in grace, leave kingdom growth to God, and trust that Christ works according to his word and character, so that they are not offended by him.",
+ "topics": [
+  "God's Sovereignty",
+  "Suffering and Trials"
+ ],
+ "sections": [
+  {"topic": "The Cross", "start": 918, "end": 1087, "note": "God's foolish wisdom displayed in the cross"},
+  {"topic": "Who Jesus Is", "start": 1510, "end": 1702, "note": "Jesus' works answer John and fulfill Isaiah's prophecies"},
+  {"topic": "The Bible", "start": 2025, "end": 2201, "note": "God's Word is sufficient to build the church"}
+ ],
  "duration": 2542,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/18811288/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-7-30%2F102867245-44100-2-27b0be18ab08b.m4a",
- "audio_bytes": 41126536,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Discouraged-Disciple-eisiuo",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2020-08-30T17:08:14+00:00",
+ "transcript": {
+  "file": "transcripts/2020-08-30-the-discouraged-disciple.json",
+  "model": "large-v3-turbo",
+  "duration": 2542.91
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "aec0482e-c25e-48b1-a314-4f23091c687a",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Discouraged-Disciple-eisiuo",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/18811288/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-7-30%2F102867245-44100-2-27b0be18ab08b.m4a",
+   "bytes": 41126536,
+   "at": "2020-08-30T17:08:14+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

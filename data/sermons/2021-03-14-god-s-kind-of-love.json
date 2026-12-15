@@ -1,15 +1,61 @@
 {
  "id": "2021-03-14-god-s-kind-of-love",
- "guid": "bf63442c-80de-4b85-933e-4bd2a9ab2078",
  "title": "God's Kind of Love",
  "date": "2021-03-14",
- "published": "2021-03-14T17:06:29+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 18:10-14",
- "summary": "In this sermon on Matthew 18:10-14, Chad discusses the importance of seeing one another in the church with God's kind of love. He emphasizes that God is a longing Father, Jesus is a devoted Son, and we should be devoted to one another as well. The sermon encourages believers to love and honor one another and to reject the worldly standards of judgment and division.",
+ "description": "In this sermon on Matthew 18:10-14, Chad discusses the importance of seeing one another in the church with God's kind of love. He emphasizes that God is a longing Father, Jesus is a devoted Son, and we should be devoted to one another as well. The sermon encourages believers to love and honor one another and to reject the worldly standards of judgment and division.",
+ "summary": "In this sermon on Matthew 18:10-14, Chad describes God's kind of love through the longing Father and the devoted Son who seeks the lost sheep at great cost. Because God so values each of his little ones, we must not despise anyone in the church. Chad calls listeners to honor and encourage one another, to move toward people they do not know, and to love others as Christ has loved us.",
+ "topics": [
+  "God's Love and Mercy",
+  "Love for Others"
+ ],
+ "sections": [
+  {"topic": "The Cross", "start": 1184, "end": 1478, "note": "Jesus the devoted shepherd who bore our sin to retrieve us"}
+ ],
  "duration": 2028,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/28944756/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-2-14%2F164996810-44100-2-9fa10605e2a29.m4a",
- "audio_bytes": 32798802,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Gods-Kind-of-Love-eshqtk",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2021-03-14T17:06:29+00:00",
+ "transcript": {
+  "file": "transcripts/2021-03-14-god-s-kind-of-love.json",
+  "model": "large-v3-turbo",
+  "duration": 2027.98
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "bf63442c-80de-4b85-933e-4bd2a9ab2078",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Gods-Kind-of-Love-eshqtk",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/28944756/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-2-14%2F164996810-44100-2-9fa10605e2a29.m4a",
+   "bytes": 32798802,
+   "at": "2021-03-14T17:06:29+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

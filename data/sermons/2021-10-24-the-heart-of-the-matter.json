@@ -1,15 +1,61 @@
 {
  "id": "2021-10-24-the-heart-of-the-matter",
- "guid": "449d969a-5d6f-4a87-a17e-3ea1db174c4f",
  "title": "The Heart of the Matter",
  "date": "2021-10-24",
- "published": "2021-10-24T17:21:12+00:00",
  "speaker": "Chase Comeaux",
  "passage": "1 Corinthians 2:14",
- "summary": "In this sermon on 1 Corinthians 2:14, we discuss the importance of possessing the Spirit of God and walking in the Spirit in order to grow in Christian maturity.",
+ "description": "In this sermon on 1 Corinthians 2:14, we discuss the importance of possessing the Spirit of God and walking in the Spirit in order to grow in Christian maturity.",
+ "summary": "In this sermon on 1 Corinthians 2:14, Chase teaches that the heart of the matter is that a person needs the Spirit of God to know God and His gospel. Those who have the Spirit can stand with confidence and should be thankful, since it was God's gift. Chase also calls believers to move from milk to solid food by walking in the Spirit, examining their hearts, and growing in love for God and neighbor.",
+ "topics": [
+  "The Holy Spirit",
+  "Spiritual Growth"
+ ],
+ "sections": [
+  {"topic": "Forgiveness and Conflict", "start": 2197, "end": 2407, "note": "Grudges, jealousy and strife as symptoms of not walking in the Spirit"}
+ ],
  "duration": 2813,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/42261134/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-9-24%2Fb4d09511-f208-7404-a1c4-d4166b47cd09.mp3",
- "audio_bytes": 38213766,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Heart-of-the-Matter-e19876e",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2021-10-24T17:21:12+00:00",
+ "transcript": {
+  "file": "transcripts/2021-10-24-the-heart-of-the-matter.json",
+  "model": "large-v3-turbo",
+  "duration": 2813.9
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "449d969a-5d6f-4a87-a17e-3ea1db174c4f",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Heart-of-the-Matter-e19876e",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/42261134/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-9-24%2Fb4d09511-f208-7404-a1c4-d4166b47cd09.mp3",
+   "bytes": 38213766,
+   "at": "2021-10-24T17:21:12+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

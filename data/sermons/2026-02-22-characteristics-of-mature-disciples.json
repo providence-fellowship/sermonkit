@@ -1,15 +1,61 @@
 {
  "id": "2026-02-22-characteristics-of-mature-disciples",
- "guid": "c3f993fd-6b9b-41c0-8454-c0c1a21b772d",
  "title": "Characteristics of Mature Disciples",
  "date": "2026-02-22",
- "published": "2026-02-22T17:37:11+00:00",
  "speaker": "Chris Price",
  "passage": "Colossians 1:24-29",
- "summary": "",
+ "summary": "In this sermon on Colossians 1:24-29, Chris describes the difference between merely professing Christ and being a mature disciple. Mature disciples serve the church with their gifts, even through suffering, want to know God's Word, and proclaim Christ, the mystery of \"Christ in you, the hope of glory,\" to everyone. Chris reminds listeners that maturity is a lifelong struggle carried out in Christ's strength, not our own.",
+ "topics": [
+  "Spiritual Growth"
+ ],
+ "sections": [
+  {"topic": "Serving and Spiritual Gifts", "start": 230, "end": 391, "note": "Mature disciples use their gifts to serve the church"},
+  {"topic": "Suffering and Trials", "start": 391, "end": 772, "note": "Paul's suffering for the church and Christ's afflictions"},
+  {"topic": "The Bible", "start": 772, "end": 997, "note": "Mature disciples want to know and steward God's Word"},
+  {"topic": "Sharing the Gospel", "start": 1171, "end": 1357, "note": "Proclaiming Christ to everyone in many ways"}
+ ],
  "duration": 1673,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/115875394/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-1-22%2F418597144-44100-2-b8ed05e8a9391.mp3",
- "audio_bytes": 26778226,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Characteristics-of-Mature-Disciples-e3feo42",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2026-02-22T17:37:11+00:00",
+ "transcript": {
+  "file": "transcripts/2026-02-22-characteristics-of-mature-disciples.json",
+  "model": "large-v3-turbo",
+  "duration": 1673.58
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "c3f993fd-6b9b-41c0-8454-c0c1a21b772d",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Characteristics-of-Mature-Disciples-e3feo42",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/115875394/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-1-22%2F418597144-44100-2-b8ed05e8a9391.mp3",
+   "bytes": 26778226,
+   "at": "2026-02-22T17:37:11+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

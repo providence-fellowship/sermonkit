@@ -1,15 +1,63 @@
 {
  "id": "2023-02-12-servants-and-sacrifice",
- "guid": "f5c1cd92-4187-40fd-a10b-d7009ecd0f86",
  "title": "Servants and Sacrifice",
  "date": "2023-02-12",
- "published": "2023-02-12T23:27:54+00:00",
  "speaker": "Chase Comeaux",
  "passage": "Zechariah 3:1-7",
- "summary": "In this sermon, Chase explores Zechariah chapter 3 and discusses the themes of repentance, being clothed in the righteousness of Christ, and serving as a priest. The speaker emphasizes the importance of walking in God's ways and keeping His charge, and encourages listeners to offer sacrifices that are pleasing to God in various areas of their lives.",
+ "description": "In this sermon, Chase explores Zechariah chapter 3 and discusses the themes of repentance, being clothed in the righteousness of Christ, and serving as a priest. The speaker emphasizes the importance of walking in God's ways and keeping His charge, and encourages listeners to offer sacrifices that are pleasing to God in various areas of their lives.",
+ "summary": "In this sermon on Zechariah 3:1-7, Chase explains that Joshua the high priest represents God's people, whom Christ defends against Satan, cleanses of their filth, and clothes in his righteousness. He calls God's servants to repent of fear and laziness and to serve with clean hearts and hands, walking in God's ways by the Spirit and through Jesus. As a royal priesthood, we offer sacrifices of prayer, thanksgiving, sharing, and giving.",
+ "topics": [
+  "Grace",
+  "Serving and Spiritual Gifts"
+ ],
+ "sections": [
+  {"topic": "Spiritual Warfare", "start": 449, "end": 685, "note": "Satan accuses; Christ rebukes him and champions us"},
+  {"topic": "Holiness", "start": 1251, "end": 1612, "note": "Serving God requires a clean heart and clean hands"},
+  {"topic": "Who Jesus Is", "start": 1657, "end": 1862, "note": "Jesus the great high priest who enables our obedience"}
+ ],
  "duration": 2733,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/64939738/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-1-12%2F35a0287b-790d-02e1-35b7-20eccd76a9e9.mp3",
- "audio_bytes": 33381613,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Servants-and-Sacrifice-e1usa8q",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ "published": "2023-02-12T23:27:54+00:00",
+ "transcript": {
+  "file": "transcripts/2023-02-12-servants-and-sacrifice.json",
+  "model": "large-v3-turbo",
+  "duration": 2733.13
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "f5c1cd92-4187-40fd-a10b-d7009ecd0f86",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Servants-and-Sacrifice-e1usa8q",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/64939738/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-1-12%2F35a0287b-790d-02e1-35b7-20eccd76a9e9.mp3",
+   "bytes": 33381613,
+   "at": "2023-02-12T23:27:54+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

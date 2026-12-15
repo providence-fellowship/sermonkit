@@ -1,15 +1,62 @@
 {
  "id": "2021-04-04-the-call-of-the-kingdom",
- "guid": "e4a78726-2e3e-4c24-8c36-f5220219a4ed",
  "title": "The Call of the Kingdom",
  "date": "2021-04-04",
- "published": "2021-04-04T17:15:56+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 22:1-14",
- "summary": "In this sermon on Easter Sunday, we are reminded of the invitation and call to celebrate Jesus and respond to His kingdom. The parable of the wedding feast teaches us that we must come to God empty-handed and rely on His grace to be clothed in righteousness. God desires for us to leave behind our earthly desires and surrender to Him, finding true joy in Christ.",
+ "description": "In this sermon on Easter Sunday, we are reminded of the invitation and call to celebrate Jesus and respond to His kingdom. The parable of the wedding feast teaches us that we must come to God empty-handed and rely on His grace to be clothed in righteousness. God desires for us to leave behind our earthly desires and surrender to Him, finding true joy in Christ.",
+ "summary": "In this Easter sermon on Matthew 22:1-14, Chad shows that the parable of the wedding feast is God's invitation to all into his kingdom through the risen Christ. Those who refuse do so because they cling to their own good things, and the man without a wedding garment shows we cannot come on our own terms. Chad calls listeners to come empty-handed, be clothed in Christ's righteousness, and respond to the invitation today.",
+ "topics": [
+  "Easter",
+  "The Gospel"
+ ],
+ "sections": [
+  {"topic": "Seeking God", "start": 711, "end": 1241, "note": "Loving God above our good things and idols"},
+  {"topic": "Grace", "start": 1241, "end": 1456, "note": "Unworthy people invited by the king's kindness alone"}
+ ],
  "duration": 1967,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/30696421/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-3-4%2Fcdf80464-c2ca-f62a-6328-3e8b4a7d3ecd.mp3",
- "audio_bytes": 24747490,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Call-of-the-Kingdom-eu79h5",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2021-04-04T17:15:56+00:00",
+ "transcript": {
+  "file": "transcripts/2021-04-04-the-call-of-the-kingdom.json",
+  "model": "large-v3-turbo",
+  "duration": 1967.01
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "e4a78726-2e3e-4c24-8c36-f5220219a4ed",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Call-of-the-Kingdom-eu79h5",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/30696421/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-3-4%2Fcdf80464-c2ca-f62a-6328-3e8b4a7d3ecd.mp3",
+   "bytes": 24747490,
+   "at": "2021-04-04T17:15:56+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

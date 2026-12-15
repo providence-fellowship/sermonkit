@@ -1,15 +1,61 @@
 {
  "id": "2021-06-06-baptism",
- "guid": "b003b976-7b59-44a6-b97c-9a4cda186265",
  "title": "Baptism",
  "date": "2021-06-06",
- "published": "2021-06-06T17:17:42+00:00",
  "speaker": "Chad Cronin",
  "passage": "Acts 2:36-41",
- "summary": "In this sermon on Acts 2:36-41, Peter preaches about the importance of genuine conviction, repentance, and baptism in experiencing the miracle of salvation.",
+ "description": "In this sermon on Acts 2:36-41, Peter preaches about the importance of genuine conviction, repentance, and baptism in experiencing the miracle of salvation.",
+ "summary": "In this sermon on Acts 2:36-41, Chad shows that the crowd's response at Pentecost was a miracle of the Spirit, who brought genuine conviction that led to repentance and baptism. Repentance means becoming a new creation, not merely feeling bad, and it is a lifestyle rather than a one-time act. Baptism is a declaration to ourselves, to the church, and to the world, and Chad calls listeners to stay sensitive to the Spirit and obedient.",
+ "topics": [
+  "Baptism and the Lord's Supper"
+ ],
+ "sections": [
+  {"topic": "The Holy Spirit", "start": 490, "end": 1265, "note": "Spirit gives new birth and conviction of sin"},
+  {"topic": "Repentance", "start": 1265, "end": 1465, "note": "True repentance is becoming new, not merely feeling bad"}
+ ],
  "duration": 2185,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/34952992/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-5-6%2F194094438-44100-2-253a290f836df.m4a",
- "audio_bytes": 35344483,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Baptism-e1296b0",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2021-06-06T17:17:42+00:00",
+ "transcript": {
+  "file": "transcripts/2021-06-06-baptism.json",
+  "model": "large-v3-turbo",
+  "duration": 2185.39
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "b003b976-7b59-44a6-b97c-9a4cda186265",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Baptism-e1296b0",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/34952992/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-5-6%2F194094438-44100-2-253a290f836df.m4a",
+   "bytes": 35344483,
+   "at": "2021-06-06T17:17:42+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,63 @@
 {
  "id": "2024-05-28-the-marriage-supper-of-the-lamb",
- "guid": "0dd17926-a743-4726-b645-e3fbb34d4284",
  "title": "The Marriage Supper of The Lamb",
  "date": "2024-05-28",
- "published": "2024-05-28T17:24:34+00:00",
  "speaker": "Chad Cronin",
  "passage": "Revelation 19:6-10",
- "summary": "In this sermon on Revelation 19:6-10, Chad discusses the marriage of the Lamb and the reign of God. He highlights the joy and anticipation of this event and emphasizes the importance of believing that God is in control, even in the midst of suffering and evil. The sermon also emphasizes the preparation needed to be part of the wedding feast, which involves putting on the righteousness of Christ and having faith in the gospel. The speaker concludes by reminding the audience to worship God and hold to the testimony of Jesus.",
+ "description": "In this sermon on Revelation 19:6-10, Chad discusses the marriage of the Lamb and the reign of God. He highlights the joy and anticipation of this event and emphasizes the importance of believing that God is in control, even in the midst of suffering and evil. The sermon also emphasizes the preparation needed to be part of the wedding feast, which involves putting on the righteousness of Christ and having faith in the gospel. The speaker concludes by reminding the audience to worship God and hold to the testimony of Jesus.",
+ "summary": "In this sermon on Revelation 19:6-10, Chad explains the third hallelujah: the Almighty reigns, and the marriage of the Lamb to His bride, the church, is coming. Believers are made ready by being clothed in Christ's righteousness, not their own works. Chad encourages listeners to trust that God reigns even through suffering, to be still and not fear, to keep longing for that day, and to worship God alone.",
+ "topics": [
+  "Christ's Return",
+  "God's Sovereignty"
+ ],
+ "sections": [
+  {"topic": "Suffering and Trials", "start": 674, "end": 971, "note": "God tests faith; evil does not mean God lacks control"},
+  {"topic": "Marriage", "start": 1371, "end": 1807, "note": "Marriage as one flesh, picturing Christ and his church"},
+  {"topic": "The Gospel", "start": 1857, "end": 2119, "note": "Wedding garment is Christ's righteousness, not our works"}
+ ],
  "duration": 2373,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/87320819/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-4-28%2F53cce669-3ee2-69b5-a94d-e473fb60a38e.mp3",
- "audio_bytes": 18989421,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Marriage-Supper-of-The-Lamb-e2k7apj",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1716917070827-45c7a0065771e.jpg"
+ "published": "2024-05-28T17:24:34+00:00",
+ "transcript": {
+  "file": "transcripts/2024-05-28-the-marriage-supper-of-the-lamb.json",
+  "model": "large-v3-turbo",
+  "duration": 2373.62
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1716917070827-45c7a0065771e.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "0dd17926-a743-4726-b645-e3fbb34d4284",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Marriage-Supper-of-The-Lamb-e2k7apj",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/87320819/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-4-28%2F53cce669-3ee2-69b5-a94d-e473fb60a38e.mp3",
+   "bytes": 18989421,
+   "at": "2024-05-28T17:24:34+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

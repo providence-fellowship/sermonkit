@@ -1,15 +1,61 @@
 {
  "id": "2021-02-21-the-suffering-messiah",
- "guid": "ff3e3925-c0a5-4296-8d80-17ad1683d37e",
  "title": "The Suffering Messiah",
  "date": "2021-02-21",
- "published": "2021-02-21T18:05:15+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 16:21-28",
- "summary": "In this sermon, Chad discusses the paradox of a suffering Messiah and the importance of carrying our own cross and following Jesus. The speaker emphasizes that Jesus lived to die for our sins and that we need to fully submit our lives to Him. He also reminds us of the power and preciousness of the gospel and encourages us to never stop being amazed by the atonement. The sermon concludes with a challenge to be cross-bearing disciples and to prioritize the eternal over the temporary.",
+ "description": "In this sermon, Chad discusses the paradox of a suffering Messiah and the importance of carrying our own cross and following Jesus. The speaker emphasizes that Jesus lived to die for our sins and that we need to fully submit our lives to Him. He also reminds us of the power and preciousness of the gospel and encourages us to never stop being amazed by the atonement. The sermon concludes with a challenge to be cross-bearing disciples and to prioritize the eternal over the temporary.",
+ "summary": "In this sermon on Matthew 16:21-28, Chad explains why Jesus, the suffering Messiah, had to go to Jerusalem and die. We do not merely need a moral example; we have a sin problem and need a blood sacrifice. Chad calls listeners to humble their pride, keep marveling at the atonement, and daily take up their cross, seeking the Spirit's leading about what dying to self looks like.",
+ "topics": [
+  "The Cross",
+  "Following Jesus"
+ ],
+ "sections": [
+  {"topic": "Who Jesus Is", "start": 1345, "end": 1522, "note": "Jesus' real humanity and human will, tempted by Peter"}
+ ],
  "duration": 2171,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/27039352/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-1-21%2F157465278-44100-2-4d2925177ab17.m4a",
- "audio_bytes": 35113950,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Suffering-Messiah-eqnm5o",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2021-02-21T18:05:15+00:00",
+ "transcript": {
+  "file": "transcripts/2021-02-21-the-suffering-messiah.json",
+  "model": "large-v3-turbo",
+  "duration": 2171.14
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "ff3e3925-c0a5-4296-8d80-17ad1683d37e",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Suffering-Messiah-eqnm5o",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/27039352/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-1-21%2F157465278-44100-2-4d2925177ab17.m4a",
+   "bytes": 35113950,
+   "at": "2021-02-21T18:05:15+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

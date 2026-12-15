@@ -1,15 +1,61 @@
 {
  "id": "2019-08-04-the-consequence-of-desire",
- "guid": "03ba3f89-2a66-2ed9-724c-ee55be66b0bf",
  "title": "The Consequence of Desire",
  "date": "2019-08-04",
- "published": "2019-08-04T17:13:49+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 5:27-32",
- "summary": "In this sermon on Matthew 5:27-32, Jesus talks about the consequences of sinful desire, particularly in relation to sexual sin. He challenges his followers to take sin seriously and to take drastic measures to avoid it, even going so far as to say it is better to cut off a body part than to allow sin to lead to hell. He also addresses the issue of divorce, emphasizing that God's intention for marriage is a lifelong commitment and that divorce should only be considered in cases of sexual immorality. Overall, Jesus calls his followers to a higher standard of devotion and purity in their relationships.",
+ "description": "In this sermon on Matthew 5:27-32, Jesus talks about the consequences of sinful desire, particularly in relation to sexual sin. He challenges his followers to take sin seriously and to take drastic measures to avoid it, even going so far as to say it is better to cut off a body part than to allow sin to lead to hell. He also addresses the issue of divorce, emphasizing that God's intention for marriage is a lifelong commitment and that divorce should only be considered in cases of sexual immorality. Overall, Jesus calls his followers to a higher standard of devotion and purity in their relationships.",
+ "summary": "In this sermon on Matthew 5:27-32, Chad shows Jesus taking the commands on adultery and divorce deeper, to lustful desire in the heart. He explains Jesus' call to cut off whatever causes sin as hyperbole urging drastic, practical vigilance against sexual sin. Chad also teaches that marriage pictures Christ's devotion to the church, and he points to Christ, who bore the consequences of our sin and is perfectly faithful to us.",
+ "topics": [
+  "Sexual Purity",
+  "Marriage"
+ ],
+ "sections": [
+  {"topic": "Sin and Temptation", "start": 956, "end": 1206, "note": "We are weak; godliness is knowing we need Christ"}
+ ],
  "duration": 2635,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/4093888/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-7-4%2F20184986-44100-1-d2945e395d53a.mp3",
- "audio_bytes": 32737124,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Consequence-of-Desire-e4reg0",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-08-04T17:13:49+00:00",
+ "transcript": {
+  "file": "transcripts/2019-08-04-the-consequence-of-desire.json",
+  "model": "large-v3-turbo",
+  "duration": 2635.43
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "03ba3f89-2a66-2ed9-724c-ee55be66b0bf",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Consequence-of-Desire-e4reg0",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/4093888/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-7-4%2F20184986-44100-1-d2945e395d53a.mp3",
+   "bytes": 32737124,
+   "at": "2019-08-04T17:13:49+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

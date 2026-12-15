@@ -1,15 +1,60 @@
 {
  "id": "2020-05-03-serve-him",
- "guid": "4b071858-5bf6-413b-a5fa-8a44f4b7b97a",
  "title": "Serve Him",
  "date": "2020-05-03",
- "published": "2020-05-03T05:10:22+00:00",
  "speaker": "Chase Comeaux",
  "passage": "Romans 12:1-8",
- "summary": "In this sermon on Romans 12, we discuss how we serve the Lord in serving the church and using our gifts for the betterment of the body as a whole.",
+ "description": "In this sermon on Romans 12, we discuss how we serve the Lord in serving the church and using our gifts for the betterment of the body as a whole.",
+ "summary": "In this short devotion on Romans 12:1-8, Chase explains that those saved by grace are called to serve the Lord by serving the church. Every believer is a member of Christ's body with a gift and a function, so we should avoid both pride and coveting others' gifts, and false humility that does nothing. Chase encourages listeners to discover how God has gifted them, offer it cheerfully as a living sacrifice, and serve out of love.",
+ "topics": [
+  "Serving and Spiritual Gifts"
+ ],
+ "sections": [
+  {"topic": "Humility", "start": 277, "end": 569, "note": "Avoid coveting others' gifts or false humility"}
+ ],
  "duration": 1064,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/13224133/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-4-3%2F69724599-44100-2-b98ed3e2bdc26.mp3",
- "audio_bytes": 21297846,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Serve-Him-edi2o5",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2020-05-03T05:10:22+00:00",
+ "transcript": {
+  "file": "transcripts/2020-05-03-serve-him.json",
+  "model": "large-v3-turbo",
+  "duration": 1063.97
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "4b071858-5bf6-413b-a5fa-8a44f4b7b97a",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Serve-Him-edi2o5",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/13224133/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-4-3%2F69724599-44100-2-b98ed3e2bdc26.mp3",
+   "bytes": 21297846,
+   "at": "2020-05-03T05:10:22+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

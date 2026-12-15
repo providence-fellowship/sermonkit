@@ -1,15 +1,62 @@
 {
  "id": "2020-04-18-the-blessed-life",
- "guid": "57546193-52d8-42d6-9d25-74600eaa20a5",
  "title": "The Blessed Life",
  "date": "2020-04-18",
- "published": "2020-04-19T03:59:04+00:00",
  "speaker": "Chad Cronin",
  "passage": "Psalm 1:1-6",
- "summary": "The Psalmist in Psalm 1 contrasts the way of the wicked with the way of the righteous. The blessed life is found in delighting in the law of the Lord and meditating on it day and night. Those who follow the way of wickedness will face God's judgment, while those who know and obey the Lord will be known by Him and live a life of blessing.",
+ "description": "The Psalmist in Psalm 1 contrasts the way of the wicked with the way of the righteous. The blessed life is found in delighting in the law of the Lord and meditating on it day and night. Those who follow the way of wickedness will face God's judgment, while those who know and obey the Lord will be known by Him and live a life of blessing.",
+ "summary": "In this sermon on Psalm 1, Chad teaches that the truly blessed life comes from knowing God's Word. It keeps us from the counsel of the wicked, since we are made to be shaped by whatever influences us. It also makes us like a tree planted by streams of water, delighting in and meditating on Scripture. Chad calls listeners to guard what they watch and whom they befriend, to hunger for the Word, and to come to Christ, who knows his own.",
+ "topics": [
+  "The Bible"
+ ],
+ "sections": [
+  {"topic": "Sin and Temptation", "start": 1098, "end": 1390, "note": "Guarding against wicked influences: media and friendships"},
+  {"topic": "Judgment and Hell", "start": 1925, "end": 2109, "note": "The wicked are like chaff, ending in judgment"},
+  {"topic": "The Gospel", "start": 2501, "end": 2642, "note": "Jesus the living Word brings us to be known by God"}
+ ],
  "duration": 2685,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/12612207/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-3-19%2F65728294-44100-2-b61867813ea3c.mp3",
- "audio_bytes": 66004627,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Blessed-Life-ecvd5f",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2020-04-19T03:59:04+00:00",
+ "transcript": {
+  "file": "transcripts/2020-04-18-the-blessed-life.json",
+  "model": "large-v3-turbo",
+  "duration": 2685.5
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "57546193-52d8-42d6-9d25-74600eaa20a5",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Blessed-Life-ecvd5f",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/12612207/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-3-19%2F65728294-44100-2-b61867813ea3c.mp3",
+   "bytes": 66004627,
+   "at": "2020-04-19T03:59:04+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

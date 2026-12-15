@@ -1,15 +1,58 @@
 {
  "id": "2025-03-09-waiting-for-the-lord-s-promise",
- "guid": "0da36b82-e24f-48b9-8019-3492475f2606",
  "title": "Waiting For The Lord's Promise",
  "date": "2025-03-09",
- "published": "2025-03-09T16:43:11+00:00",
  "speaker": "Chris Price",
  "passage": "Acts 1:12-15",
- "summary": "Elder Chris walks us through acts as we discuss how to wait for God's promises with unity and patience.",
+ "description": "Elder Chris walks us through acts as we discuss how to wait for God's promises with unity and patience.",
+ "summary": "In this sermon on Acts 1:12-15, Chris looks at how the disciples waited for the promised Spirit: in obedience to Jesus' command, in unity, and in devoted prayer. He calls listeners to wait the same way, obeying the Lord promptly, pursuing unity through humility, confession, and forgiveness, and making room for prayer. All of this is done while looking for Christ's return.",
+ "topics": [
+  "Following Jesus",
+  "Unity",
+  "Prayer"
+ ],
  "duration": 1902,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/99591795/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-2-9%2F396244108-44100-2-fc6c63e024ad9.mp3",
- "audio_bytes": 30444563,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Waiting-For-The-Lords-Promise-e2vtq5j",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2025-03-09T16:43:11+00:00",
+ "transcript": {
+  "file": "transcripts/2025-03-09-waiting-for-the-lord-s-promise.json",
+  "model": "large-v3-turbo",
+  "duration": 1902.71
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "0da36b82-e24f-48b9-8019-3492475f2606",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Waiting-For-The-Lords-Promise-e2vtq5j",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/99591795/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-2-9%2F396244108-44100-2-fc6c63e024ad9.mp3",
+   "bytes": 30444563,
+   "at": "2025-03-09T16:43:11+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

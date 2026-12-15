@@ -1,15 +1,61 @@
 {
  "id": "2019-06-02-holy-reverence",
- "guid": "1afb7f29-202f-413e-05df-c2bc073d2b5b",
  "title": "Holy Reverence",
  "date": "2019-06-02",
- "published": "2019-06-02T17:14:09+00:00",
  "speaker": "Chad Cronin",
  "passage": "Ecclesiastes 5:1-3",
- "summary": "In this sermon on Ecclesiastes chapter 5, Chad emphasizes the importance of living in a holy reverence of God. He encourages the congregation to listen to God's word, speak few words before Him, and align their desires with His will. The sermon highlights the need to be mindful of God's greatness and to approach Him with awe and humility.",
+ "description": "In this sermon on Ecclesiastes chapter 5, Chad emphasizes the importance of living in a holy reverence of God. He encourages the congregation to listen to God's word, speak few words before Him, and align their desires with His will. The sermon highlights the need to be mindful of God's greatness and to approach Him with awe and humility.",
+ "summary": "In this sermon on Ecclesiastes 5:1-3, Chad asks how we live with holy reverence and the fear of the Lord. He explains that we must listen much to God's Word, and he shows from Scripture what happens when God's holiness is taken lightly. Because believers are now God's house, every day is an opportunity for worship, and our prayers should be shaped by who God is, with few and considered words. He calls listeners to repent of apathy toward the Word and to fear God and obey.",
+ "topics": [
+  "Fear of the Lord"
+ ],
+ "sections": [
+  {"topic": "Worship", "start": 999, "end": 1245, "note": "We are God's temple; all of life is worship"},
+  {"topic": "Prayer", "start": 1442, "end": 1974, "note": "Let who God is shape what we pray"}
+ ],
  "duration": 2218,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/3439918/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-5-2%2F16307412-44100-1-9ed549b2abdbf.mp3",
- "audio_bytes": 27645869,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Holy-Reverence-e47fre",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-06-02T17:14:09+00:00",
+ "transcript": {
+  "file": "transcripts/2019-06-02-holy-reverence.json",
+  "model": "large-v3-turbo",
+  "duration": 2218.29
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "1afb7f29-202f-413e-05df-c2bc073d2b5b",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Holy-Reverence-e47fre",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/3439918/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-5-2%2F16307412-44100-1-9ed549b2abdbf.mp3",
+   "bytes": 27645869,
+   "at": "2019-06-02T17:14:09+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

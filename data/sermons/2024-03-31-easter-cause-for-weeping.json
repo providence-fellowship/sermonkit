@@ -1,15 +1,64 @@
 {
  "id": "2024-03-31-easter-cause-for-weeping",
- "guid": "66794b52-a376-40ab-bd1b-0fa171fdc27d",
  "title": "Easter: Cause for Weeping",
  "date": "2024-03-31",
- "published": "2024-03-31T22:21:55+00:00",
  "speaker": "Chad Cronin",
  "passage": "Luke 23:26-31",
- "summary": "In this sermon on Luke 23, we are reminded of the true significance of Easter and the power of the cross and resurrection to save and transform our lives. Jesus' suffering and death on the cross were a choice he made to save sinners and destroy the power of sin and death. Easter is a celebration of God's grace and our salvation through the finished work of Jesus. We are called to weep for our sin and repentance, but also to rejoice in the comfort and new life found in Christ.",
+ "description": "In this sermon on Luke 23, we are reminded of the true significance of Easter and the power of the cross and resurrection to save and transform our lives. Jesus' suffering and death on the cross were a choice he made to save sinners and destroy the power of sin and death. Easter is a celebration of God's grace and our salvation through the finished work of Jesus. We are called to weep for our sin and repentance, but also to rejoice in the comfort and new life found in Christ.",
+ "summary": "In this Easter sermon on Luke 23:26-31, Chad shows that Jesus tells the weeping women not to mourn for Him, since He chose the cross to defeat sin and death for the Father's glory, but to weep for themselves and their children. He calls listeners to worship Christ rather than make Easter about themselves, and to weep over any nominal faith. He urges them to carry their cross and follow Jesus, who comforts those who mourn.",
+ "topics": [
+  "Easter",
+  "The Cross",
+  "Repentance"
+ ],
+ "sections": [
+  {"topic": "Worship", "start": 1016, "end": 1183, "note": "Worship Jesus and glory in the cross, not ourselves"},
+  {"topic": "Judgment and Hell", "start": 1380, "end": 1589, "note": "Jesus warns of Jerusalem's coming destruction for rejecting Messiah"},
+  {"topic": "Following Jesus", "start": 1589, "end": 1772, "note": "Are we watching Jesus or carrying a cross after him"}
+ ],
  "duration": 2153,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/84791720/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-3-1%2F45df16cb-5e5c-4115-562d-ecc4a836f98c.mp3",
- "audio_bytes": 17226384,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Easter-Cause-for-Weeping-e2hq4v8",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1711933691760-d5f8c023f2bde.jpg"
+ "published": "2024-03-31T22:21:55+00:00",
+ "transcript": {
+  "file": "transcripts/2024-03-31-easter-cause-for-weeping.json",
+  "model": "large-v3-turbo",
+  "duration": 2153.21
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1711933691760-d5f8c023f2bde.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "66794b52-a376-40ab-bd1b-0fa171fdc27d",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Easter-Cause-for-Weeping-e2hq4v8",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/84791720/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-3-1%2F45df16cb-5e5c-4115-562d-ecc4a836f98c.mp3",
+   "bytes": 17226384,
+   "at": "2024-03-31T22:21:55+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

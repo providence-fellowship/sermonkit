@@ -1,15 +1,58 @@
 {
  "id": "2023-10-29-happy-is-the-man",
- "guid": "4ee5d7d3-1802-4291-9cc1-a6bad1415c4e",
  "title": "Happy Is The Man",
  "date": "2023-10-29",
- "published": "2023-10-29T22:14:01+00:00",
  "speaker": "Chase Comeaux",
  "passage": "Psalm 32:1",
- "summary": "In this sermon on Psalm 32, Chase discusses the blessedness of those whose sins are forgiven and who are justified by God. They emphasize the importance of understanding our need for forgiveness and the significance of faith in Christ for salvation.",
+ "description": "In this sermon on Psalm 32, Chase discusses the blessedness of those whose sins are forgiven and who are justified by God. They emphasize the importance of understanding our need for forgiveness and the significance of faith in Christ for salvation.",
+ "summary": "In this sermon on Psalm 32, Chase asks whether we are the blessed man David describes, whose sin is forgiven and not counted against him. Using Romans 4 and the five solas, he shows that justification comes by Scripture alone, grace alone, faith alone, and Christ alone, never by our works. He calls listeners to rest in this foundation, revisit it often, and glorify God for it.",
+ "topics": [
+  "The Gospel",
+  "Grace",
+  "Assurance of Salvation"
+ ],
  "duration": 1703,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/77890670/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-9-29%2F4d567cde-d53c-dd17-1c05-47dc4b651cb9.mp3",
- "audio_bytes": 27262317,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Happy-Is-The-Man-e2b7hle",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1698617730651-07055741b093e.jpg"
+ "published": "2023-10-29T22:14:01+00:00",
+ "transcript": {
+  "file": "transcripts/2023-10-29-happy-is-the-man.json",
+  "model": "large-v3-turbo",
+  "duration": 1703.84
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1698617730651-07055741b093e.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "4ee5d7d3-1802-4291-9cc1-a6bad1415c4e",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Happy-Is-The-Man-e2b7hle",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/77890670/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-9-29%2F4d567cde-d53c-dd17-1c05-47dc4b651cb9.mp3",
+   "bytes": 27262317,
+   "at": "2023-10-29T22:14:01+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

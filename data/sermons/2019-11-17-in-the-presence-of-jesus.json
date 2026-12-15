@@ -1,15 +1,61 @@
 {
  "id": "2019-11-17-in-the-presence-of-jesus",
- "guid": "f7d483e2-47fd-b9b7-b45d-8d4263d9d619",
  "title": "In The Presence Of Jesus",
  "date": "2019-11-17",
- "published": "2019-11-17T18:28:02+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 8:1-4",
- "summary": "In this sermon on Matthew 8:1-4, Chad discusses the importance of true discipleship and being convinced of Jesus' lordship. The sermon emphasizes the power and willingness of Jesus to save and restore us back to God, calling us to have a single-minded devotion to Him.",
+ "description": "In this sermon on Matthew 8:1-4, Chad discusses the importance of true discipleship and being convinced of Jesus' lordship. The sermon emphasizes the power and willingness of Jesus to save and restore us back to God, calling us to have a single-minded devotion to Him.",
+ "summary": "In this sermon on Matthew 8:1-4, Chad uses Jesus' healing of the leper to contrast the crowds with true disciples. A true disciple is convinced of Jesus' lordship, trusting Him in everyday life and not only in emergencies, and is devoted to Him alone. Jesus is both powerful and willing to consecrate us fully to God. Chad asks listeners what they really want from Jesus and calls them to single-minded devotion to Him.",
+ "topics": [
+  "Who Jesus Is",
+  "Following Jesus"
+ ],
+ "sections": [
+  {"topic": "The Cross", "start": 1491, "end": 1661, "note": "Jesus became unclean to consecrate us wholly to God"}
+ ],
  "duration": 2269,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/8500045/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-10-17%2F34542585-44100-1-ddc85b5d7d4f.mp3",
- "audio_bytes": 28609058,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/In-The-Presence-Of-Jesus-e91tcd",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-11-17T18:28:02+00:00",
+ "transcript": {
+  "file": "transcripts/2019-11-17-in-the-presence-of-jesus.json",
+  "model": "large-v3-turbo",
+  "duration": 2269.85
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "f7d483e2-47fd-b9b7-b45d-8d4263d9d619",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/In-The-Presence-Of-Jesus-e91tcd",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/8500045/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-10-17%2F34542585-44100-1-ddc85b5d7d4f.mp3",
+   "bytes": 28609058,
+   "at": "2019-11-17T18:28:02+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

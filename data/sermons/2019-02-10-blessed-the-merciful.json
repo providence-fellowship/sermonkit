@@ -1,15 +1,63 @@
 {
  "id": "2019-02-10-blessed-the-merciful",
- "guid": "cfc277eb-9b2a-1c8b-c1c6-c8419396f3b0",
  "title": "Blessed: The Merciful",
  "date": "2019-02-10",
- "published": "2019-02-10T18:14:15+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 5:7",
- "summary": "In this sermon on Matthew 5:7, we discuss the importance of showing mercy to others, even our enemies, as Jesus did for us.",
+ "description": "In this sermon on Matthew 5:7, we discuss the importance of showing mercy to others, even our enemies, as Jesus did for us.",
+ "summary": "In this sermon on Matthew 5:7, Chad defines mercy as costly compassion that acts for the good of others, and shows it must be extended to family, to the church, to strangers and even to enemies, as Jonah failed to do toward Nineveh. Because Christ showed mercy to us undeservedly and sealed it with His blood, we can be sure of receiving mercy. Chad calls listeners to show that mercy now, pairing practical care with the gospel.",
+ "topics": [
+  "Love for Others"
+ ],
+ "sections": [
+  {"topic": "Family and Parenting", "start": 369, "end": 577, "note": "Showing compassion first within marriage and family"},
+  {"topic": "The Local Church", "start": 577, "end": 821, "note": "The church as spiritual family showing mercy to one another"},
+  {"topic": "Sharing the Gospel", "start": 821, "end": 1058, "note": "Mercy ministry that cares for souls and preaches the gospel"},
+  {"topic": "Forgiveness and Conflict", "start": 1462, "end": 1908, "note": "Showing mercy to enemies, as Christ did for us"}
+ ],
  "duration": 2195,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/2340260/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-1-10%2F9808101-44100-1-3e362cede8b87.mp3",
- "audio_bytes": 27479762,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Blessed-The-Merciful-e35tv4",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-02-10T18:14:15+00:00",
+ "transcript": {
+  "file": "transcripts/2019-02-10-blessed-the-merciful.json",
+  "model": "large-v3-turbo",
+  "duration": 2195.34
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "cfc277eb-9b2a-1c8b-c1c6-c8419396f3b0",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Blessed-The-Merciful-e35tv4",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/2340260/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-1-10%2F9808101-44100-1-3e362cede8b87.mp3",
+   "bytes": 27479762,
+   "at": "2019-02-10T18:14:15+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

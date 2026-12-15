@@ -1,15 +1,61 @@
 {
  "id": "2022-11-27-planning-life-wisely",
- "guid": "9f9b9e9c-8191-4164-bf8d-1ccf536a72af",
  "title": "Planning Life Wisely",
  "date": "2022-11-27",
- "published": "2022-11-27T23:39:52+00:00",
  "speaker": "Chris Price",
  "passage": "James 4:13-17",
- "summary": "In this sermon on James 4, we discuss the importance of seeking God's guidance in our plans and acknowledging that our lives belong to Him.",
+ "description": "In this sermon on James 4, we discuss the importance of seeking God's guidance in our plans and acknowledging that our lives belong to Him.",
+ "summary": "In this sermon on James 4:13-17, Chris teaches that God wants his people to make plans, but planning apart from him is foolish and arrogant. Life is uncertain and brief, and it belongs to God, so we should say \"if the Lord wills\" and seek his guidance before, during, and after making plans. Chris calls listeners to examine their plans, repent of pride, and make wise plans for Bible reading, prayer, stewardship, marriage, family, and service.",
+ "topics": [
+  "God's Sovereignty",
+  "Humility"
+ ],
+ "sections": [
+  {"topic": "Spiritual Growth", "start": 1677, "end": 2054, "note": "Practical plans for Bible, prayer, stewardship, marriage, family, service"}
+ ],
  "duration": 2287,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/61297213/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-10-27%2Ff4c7207c-bb84-7227-18dd-fd239bfd6a90.mp3",
- "audio_bytes": 28493336,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Planning-Life-Wisely-e1rd53t",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ "published": "2022-11-27T23:39:52+00:00",
+ "transcript": {
+  "file": "transcripts/2022-11-27-planning-life-wisely.json",
+  "model": "large-v3-turbo",
+  "duration": 2287.12
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "9f9b9e9c-8191-4164-bf8d-1ccf536a72af",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Planning-Life-Wisely-e1rd53t",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/61297213/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-10-27%2Ff4c7207c-bb84-7227-18dd-fd239bfd6a90.mp3",
+   "bytes": 28493336,
+   "at": "2022-11-27T23:39:52+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

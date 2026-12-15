@@ -1,15 +1,61 @@
 {
  "id": "2021-12-26-jesus-wept",
- "guid": "5daa1136-43ac-48a4-9654-78f4833a95e5",
  "title": "Jesus Wept",
  "date": "2021-12-26",
- "published": "2021-12-26T18:04:39+00:00",
  "speaker": "Chad Cronin",
  "passage": "John 11:35",
- "summary": "In this sermon, the pastor explores the significance of Jesus weeping in John 11:35 and how it shows His deep love and understanding for humanity's suffering. He emphasizes that Jesus came not only to comfort us in our times of sorrow, but to ultimately defeat sin and death through His sacrifice on the cross.",
+ "description": "In this sermon, the pastor explores the significance of Jesus weeping in John 11:35 and how it shows His deep love and understanding for humanity's suffering. He emphasizes that Jesus came not only to comfort us in our times of sorrow, but to ultimately defeat sin and death through His sacrifice on the cross.",
+ "summary": "In this sermon on John 11:35, Chad reflects on why Jesus wept at the death of his friend Lazarus. It shows that Jesus is fully human and sympathizes with our suffering, and that he went to the grave as a champion who would defeat sin and death on the cross. Chad encourages listeners to walk daily with Jesus, the great comforter, and to share his comfort with others in their afflictions.",
+ "topics": [
+  "Who Jesus Is",
+  "Suffering and Trials"
+ ],
+ "sections": [
+  {"topic": "The Cross", "start": 757, "end": 1011, "note": "Jesus as champion who carried sin and suffering to the cross"}
+ ],
  "duration": 1215,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/45341226/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-11-26%2F43cce82f-b6bd-a1ef-af2e-f4db0df31e12.mp3",
- "audio_bytes": 15629329,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Jesus-Wept-e1c673a",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2021-12-26T18:04:39+00:00",
+ "transcript": {
+  "file": "transcripts/2021-12-26-jesus-wept.json",
+  "model": "large-v3-turbo",
+  "duration": 1215.54
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "5daa1136-43ac-48a4-9654-78f4833a95e5",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Jesus-Wept-e1c673a",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/45341226/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-11-26%2F43cce82f-b6bd-a1ef-af2e-f4db0df31e12.mp3",
+   "bytes": 15629329,
+   "at": "2021-12-26T18:04:39+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

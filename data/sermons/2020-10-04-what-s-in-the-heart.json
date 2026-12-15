@@ -1,15 +1,63 @@
 {
  "id": "2020-10-04-what-s-in-the-heart",
- "guid": "377b3e4a-be81-482b-a551-82953da5bf16",
  "title": "What's In The Heart",
  "date": "2020-10-04",
- "published": "2020-10-04T17:07:42+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 12:33-37",
- "summary": "In this sermon, we discuss the importance of the fruit of our lives reflecting what is in our hearts. Jesus warns against living a life of self-righteousness and emphasizes the need for true repentance and faith in Him for salvation. He also highlights the role of the Holy Spirit in our lives and the importance of being filled with the Spirit.",
+ "description": "In this sermon, we discuss the importance of the fruit of our lives reflecting what is in our hearts. Jesus warns against living a life of self-righteousness and emphasizes the need for true repentance and faith in Him for salvation. He also highlights the role of the Holy Spirit in our lives and the importance of being filled with the Spirit.",
+ "summary": "In this sermon on Matthew 12, Chad draws on Jesus' confrontations with the Pharisees to ask what is really in our hearts, since the heart eventually shows itself in what we say and do. The Pharisees twisted the Sabbath into a weapon and blasphemed the Spirit, while Jesus offers rest and His own righteousness. Chad calls listeners to stop trusting rule-keeping, repent of relying on their own strength, and be filled with the Spirit.",
+ "topics": [
+  "Grace",
+  "The Holy Spirit"
+ ],
+ "sections": [
+  {"topic": "Rest and Priorities", "start": 290, "end": 584, "note": "Sabbath was God's gift of rest, twisted by Pharisees"},
+  {"topic": "Repentance", "start": 914, "end": 1102, "note": "Do not just apologize; repent of self-effort and rest in Christ"},
+  {"topic": "Sin and Temptation", "start": 1357, "end": 1561, "note": "Blasphemy against the Spirit and the searing of conscience"}
+ ],
  "duration": 1931,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/20602784/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-9-4%2F114945872-44100-2-84ce54874a165.m4a",
- "audio_bytes": 31244172,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Whats-In-The-Heart-ekj8f0",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2020-10-04T17:07:42+00:00",
+ "transcript": {
+  "file": "transcripts/2020-10-04-what-s-in-the-heart.json",
+  "model": "large-v3-turbo",
+  "duration": 1931.85
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "377b3e4a-be81-482b-a551-82953da5bf16",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Whats-In-The-Heart-ekj8f0",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/20602784/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-9-4%2F114945872-44100-2-84ce54874a165.m4a",
+   "bytes": 31244172,
+   "at": "2020-10-04T17:07:42+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

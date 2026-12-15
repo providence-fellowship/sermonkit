@@ -1,15 +1,57 @@
 {
  "id": "2023-04-23-silence-in-the-heavens",
- "guid": "89603545-feb7-4489-9882-1def087c8d8a",
  "title": "Silence in the Heavens",
  "date": "2023-04-23",
- "published": "2023-04-23T22:14:15+00:00",
  "speaker": "Chad Cronin",
  "passage": "Revelation 8:1-5",
- "summary": "In this sermon on Revelation 8:1-5, Chad discusses the significance of the silence in heaven after the opening of the seventh seal. He emphasizes the reverence and awe that should be felt when encountering the presence of God. The sermon also highlights the power of prayer and the effectiveness of prayers offered with a heart that seeks God's glory.",
+ "description": "In this sermon on Revelation 8:1-5, Chad discusses the significance of the silence in heaven after the opening of the seventh seal. He emphasizes the reverence and awe that should be felt when encountering the presence of God. The sermon also highlights the power of prayer and the effectiveness of prayers offered with a heart that seeks God's glory.",
+ "summary": "In this sermon on Revelation 8:1-5, Chad explains that the half hour of silence after the seventh seal is the calm before the storm, a hush before God and the Lamb pour out judgment. The silence calls us to reverence for a holy God rather than casual, distracted religion. It also calls us to prayer, since the saints' prayers rise with the incense before the trumpets sound. Chad urges listeners to pray fervently and believe that God hears and acts.",
+ "topics": [
+  "Fear of the Lord",
+  "Prayer"
+ ],
  "duration": 2111,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/69161760/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-3-23%2Fd99637f6-212a-6bde-b432-33d2e674f6b9.mp3",
- "audio_bytes": 84454921,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Silence-in-the-Heavens-e22t5b0",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2023-04-23T22:14:15+00:00",
+ "transcript": {
+  "file": "transcripts/2023-04-23-silence-in-the-heavens.json",
+  "model": "large-v3-turbo",
+  "duration": 2111.3
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "89603545-feb7-4489-9882-1def087c8d8a",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Silence-in-the-Heavens-e22t5b0",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/69161760/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-3-23%2Fd99637f6-212a-6bde-b432-33d2e674f6b9.mp3",
+   "bytes": 84454921,
+   "at": "2023-04-23T22:14:15+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

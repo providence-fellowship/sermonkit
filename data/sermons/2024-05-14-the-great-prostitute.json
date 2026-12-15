@@ -1,15 +1,62 @@
 {
  "id": "2024-05-14-the-great-prostitute",
- "guid": "58ca4323-28de-48fe-843e-bf399cbbf877",
  "title": "The Great Prostitute",
  "date": "2024-05-14",
- "published": "2024-05-14T14:37:16+00:00",
  "speaker": "Chad Cronin",
  "passage": "Revelation 17",
- "summary": "In this sermon on Revelation 17, the distinction between the kingdom of Satan and the kingdom of Heaven is emphasized, highlighting the need for Christians to stand firm in their faith and not compromise with evil.",
+ "description": "In this sermon on Revelation 17, the distinction between the kingdom of Satan and the kingdom of Heaven is emphasized, highlighting the need for Christians to stand firm in their faith and not compromise with evil.",
+ "summary": "In this sermon on Revelation 17, Chad shows that Babylon, the great prostitute, stands for the world's evil spirit, which demands conformity and hates the saints, yet is ultimately self-destructive under God's purposes. He warns against compromise with the world and calls listeners to be fiercely biblical, to take rejection as a compliment, and to pray for the persecuted church. The Lamb who was slain has already conquered, so those called, chosen and faithful with Him can walk in victory.",
+ "topics": [
+  "Spiritual Warfare",
+  "Persecution"
+ ],
+ "sections": [
+  {"topic": "False Teaching", "start": 1268, "end": 1436, "note": "Seeker-sensitive compromise and soft-selling the Bible"},
+  {"topic": "Who Jesus Is", "start": 2196, "end": 2417, "note": "The Lamb conquers as King of kings and Lord of lords"}
+ ],
  "duration": 2869,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/86725989/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-4-14%2F1d3e08d5-559b-8f6e-4474-d69906847cb3.mp3",
- "audio_bytes": 22955181,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Great-Prostitute-e2jl5t5",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1715697431947-3fbeced78bba3.jpg"
+ "published": "2024-05-14T14:37:16+00:00",
+ "transcript": {
+  "file": "transcripts/2024-05-14-the-great-prostitute.json",
+  "model": "large-v3-turbo",
+  "duration": 2869.34
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1715697431947-3fbeced78bba3.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "58ca4323-28de-48fe-843e-bf399cbbf877",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Great-Prostitute-e2jl5t5",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/86725989/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-4-14%2F1d3e08d5-559b-8f6e-4474-d69906847cb3.mp3",
+   "bytes": 22955181,
+   "at": "2024-05-14T14:37:16+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,56 @@
 {
  "id": "2020-06-21-christian-families",
- "guid": "0b11d9c0-973b-4675-add0-1937da2c1ce4",
  "title": "Christian Families",
  "date": "2020-06-21",
- "published": "2020-06-22T03:42:14+00:00",
  "speaker": "Chad Cronin",
  "passage": "Ephesians 6:1-4",
- "summary": "In this sermon on Ephesians 6:1-4, Chad emphasizes the importance of applying the gospel to the everyday aspects of family life. He urges parents to raise their children in the discipline and instruction of the Lord, while also encouraging children to obey and honor their parents. He highlights the significance of these relationships and the powerful impact they can have on the world.",
+ "description": "In this sermon on Ephesians 6:1-4, Chad emphasizes the importance of applying the gospel to the everyday aspects of family life. He urges parents to raise their children in the discipline and instruction of the Lord, while also encouraging children to obey and honor their parents. He highlights the significance of these relationships and the powerful impact they can have on the world.",
+ "summary": "In this sermon on Ephesians 6, Chad teaches that the gospel must shape ordinary home life. Children are called to honor and obey their parents, since rejecting parental authority rejects God's order. Fathers are called not to provoke their children but to raise them in the discipline and instruction of the Lord, with a godly disposition and a plan for prayer and Scripture. Chad urges families to make Christ the center of the home.",
+ "topics": [
+  "Family and Parenting"
+ ],
  "duration": 2352,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/15529876/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-5-22%2F84285403-44100-1-e48c9e4ec63c.mp3",
- "audio_bytes": 35410715,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Christian-Families-efoeek",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2020-06-22T03:42:14+00:00",
+ "transcript": {
+  "file": "transcripts/2020-06-21-christian-families.json",
+  "model": "large-v3-turbo",
+  "duration": 2352.17
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "0b11d9c0-973b-4675-add0-1937da2c1ce4",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Christian-Families-efoeek",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/15529876/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2020-5-22%2F84285403-44100-1-e48c9e4ec63c.mp3",
+   "bytes": 35410715,
+   "at": "2020-06-22T03:42:14+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

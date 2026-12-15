@@ -1,15 +1,62 @@
 {
  "id": "2024-03-24-a-king-like-no-other",
- "guid": "0fef2573-d165-4f97-acd0-9fda912e9bea",
  "title": "A King Like No Other",
  "date": "2024-03-24",
- "published": "2024-03-25T01:13:13+00:00",
  "speaker": "Chris Price",
  "passage": "Mark 11:1-11",
- "summary": "In this sermon on Palm Sunday, Chris discusses the triumphal entry of Jesus into Jerusalem, focusing on the account in Mark. Jesus enters the city on a donkey, fulfilling prophecy, and is greeted with shouts of praise and honor. However, the people's understanding of the kingdom Jesus came to establish was different from what Jesus had in mind. The sermon concludes with a call to repent, believe in the gospel, and live lives of sacrificial obedience as followers of the King.",
+ "description": "In this sermon on Palm Sunday, Chris discusses the triumphal entry of Jesus into Jerusalem, focusing on the account in Mark. Jesus enters the city on a donkey, fulfilling prophecy, and is greeted with shouts of praise and honor. However, the people's understanding of the kingdom Jesus came to establish was different from what Jesus had in mind. The sermon concludes with a call to repent, believe in the gospel, and live lives of sacrificial obedience as followers of the King.",
+ "summary": "In this Palm Sunday sermon on Mark 11:1-11, Chris shows that Jesus entered Jerusalem humbly on a borrowed donkey, fulfilling Zechariah's prophecy, as a king who left His throne to die for His people. The crowd hailed Him but expected a different kingdom. Chris calls those who have not trusted Christ to repent and believe, and calls believers to take up their cross daily, live sacrificially in obedience to their King, and be found faithful.",
+ "topics": [
+  "Easter",
+  "Who Jesus Is"
+ ],
+ "sections": [
+  {"topic": "The Gospel", "start": 1687, "end": 1953, "note": "Jesus' kingdom, sin, hell, and the call to repent and believe"},
+  {"topic": "Following Jesus", "start": 1953, "end": 2203, "note": "Living sacrificially in obedience to our King"}
+ ],
  "duration": 2224,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/84497595/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-2-25%2F74d3f5b1-8928-922e-4275-216e40b5a749.mp3",
- "audio_bytes": 17792685,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-King-Like-No-Other-e2hh5nr",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1711329160783-8820db8103733.jpg"
+ "published": "2024-03-25T01:13:13+00:00",
+ "transcript": {
+  "file": "transcripts/2024-03-24-a-king-like-no-other.json",
+  "model": "large-v3-turbo",
+  "duration": 2224.03
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1711329160783-8820db8103733.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "0fef2573-d165-4f97-acd0-9fda912e9bea",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-King-Like-No-Other-e2hh5nr",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/84497595/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-2-25%2F74d3f5b1-8928-922e-4275-216e40b5a749.mp3",
+   "bytes": 17792685,
+   "at": "2024-03-25T01:13:13+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

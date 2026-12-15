@@ -1,15 +1,60 @@
 {
  "id": "2025-08-03-the-gap",
- "guid": "8d5bcc70-b2d5-465d-adb6-74508c87f81e",
  "title": "The Gap",
  "date": "2025-08-03",
- "published": "2025-08-03T16:38:30+00:00",
  "speaker": "Bill Klein",
  "passage": "Romans 7:14-25",
- "summary": "",
+ "summary": "In this sermon on Romans 7:14-25, Bill explains that every believer lives with a gap between what we say we believe and how we actually live, as Paul's own struggle shows. He encourages listeners that a troubled longing to see the gap close is evidence of genuine faith. God began a good work in us and will finish it, so we should trust the gospel's transforming power and keep growing in grace.",
+ "topics": [
+  "Sin and Temptation",
+  "Spiritual Growth"
+ ],
+ "sections": [
+  {"topic": "Sharing the Gospel", "start": 100, "end": 321, "note": "Our spiritual lineage through generations of disciples"},
+  {"topic": "Assurance of Salvation", "start": 1130, "end": 1346, "note": "God will finish the good work he began"}
+ ],
  "duration": 2029,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/106380539/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-7-3%2F405039020-44100-2-ee50ea1473d24.mp3",
- "audio_bytes": 32475427,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Gap-e36cvpr",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2025-08-03T16:38:30+00:00",
+ "transcript": {
+  "file": "transcripts/2025-08-03-the-gap.json",
+  "model": "large-v3-turbo",
+  "duration": 2029.65
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "8d5bcc70-b2d5-465d-adb6-74508c87f81e",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Gap-e36cvpr",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/106380539/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-7-3%2F405039020-44100-2-ee50ea1473d24.mp3",
+   "bytes": 32475427,
+   "at": "2025-08-03T16:38:30+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

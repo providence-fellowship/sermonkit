@@ -1,15 +1,61 @@
 {
  "id": "2019-10-27-vision-of-glory",
- "guid": "1db153f6-736b-531d-4f04-279e97e1989c",
  "title": "Vision of Glory",
  "date": "2019-10-27",
- "published": "2019-10-27T17:29:19+00:00",
  "speaker": "Chad Cronin",
  "passage": "Isaiah 6:1-8",
- "summary": "In this sermon on Isaiah 6, we learn the importance of having a clear vision of God's holiness and the transformative power of experiencing His grace and freedom.",
+ "description": "In this sermon on Isaiah 6, we learn the importance of having a clear vision of God's holiness and the transformative power of experiencing His grace and freedom.",
+ "summary": "In this sermon on Isaiah 6:1-8, Chad shows how Isaiah's vision of the holy Lord exposed his own sin and then brought him grace through the burning coal. He warns that when we lose sight of God's holiness, sin becomes trivial and the world ends up shaping us instead. Chad calls listeners to keep their eyes on Jesus, to marvel at undeserved grace, and to answer as Isaiah did, \"Here I am, send me.",
+ "topics": [
+  "God's Greatness"
+ ],
+ "sections": [
+  {"topic": "Grace", "start": 1143, "end": 1313, "note": "The burning coal: undeserved cleansing for Isaiah"},
+  {"topic": "Following Jesus", "start": 1425, "end": 1654, "note": "Here I am, send me: costly, freed living"}
+ ],
  "duration": 1898,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/7681973/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-9-27%2F31194211-44100-1-bef154b91c33e.mp3",
- "audio_bytes": 23935610,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Vision-of-Glory-e88ufl",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-10-27T17:29:19+00:00",
+ "transcript": {
+  "file": "transcripts/2019-10-27-vision-of-glory.json",
+  "model": "large-v3-turbo",
+  "duration": 1897.98
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "1db153f6-736b-531d-4f04-279e97e1989c",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Vision-of-Glory-e88ufl",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/7681973/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-9-27%2F31194211-44100-1-bef154b91c33e.mp3",
+   "bytes": 23935610,
+   "at": "2019-10-27T17:29:19+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

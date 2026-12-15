@@ -1,15 +1,59 @@
 {
  "id": "2026-03-29-the-faithfull-overseer",
- "guid": "f12d4280-496e-415d-b5a3-6552ee9d7175",
  "title": "The Faithfull Overseer",
  "date": "2026-03-29",
- "published": "2026-03-29T16:46:46+00:00",
  "speaker": "Chad Cronin",
  "passage": "Acts 9:32-35",
- "summary": "",
+ "summary": "In this sermon on Acts 9:32-35, Chad shows Peter as a faithful overseer who walks to Lydda to serve fellow saints, following Jesus' example of self-denial. Peter heals Aeneas in Jesus' name, not his own, showing that real ministry depends on God's Spirit. Chad calls listeners to give their best effort for God's kingdom while depending fully on Christ, and he points to Jesus as the perfect overseer of our souls.",
+ "topics": [
+  "Leadership",
+  "Humility"
+ ],
+ "sections": [
+  {"topic": "The Holy Spirit", "start": 1119, "end": 1835, "note": "Depending on God's Spirit while working hard for his kingdom"}
+ ],
  "duration": 2042,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/117643923/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-2-29%2F420990463-44100-2-9f41f17b4301d.mp3",
- "audio_bytes": 32688168,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Faithfull-Overseer-e3h4n6j",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2026-03-29T16:46:46+00:00",
+ "transcript": {
+  "file": "transcripts/2026-03-29-the-faithfull-overseer.json",
+  "model": "large-v3-turbo",
+  "duration": 2042.94
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "f12d4280-496e-415d-b5a3-6552ee9d7175",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Faithfull-Overseer-e3h4n6j",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/117643923/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-2-29%2F420990463-44100-2-9f41f17b4301d.mp3",
+   "bytes": 32688168,
+   "at": "2026-03-29T16:46:46+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

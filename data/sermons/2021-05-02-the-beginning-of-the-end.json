@@ -1,15 +1,62 @@
 {
  "id": "2021-05-02-the-beginning-of-the-end",
- "guid": "77e4ea82-ef1a-4903-982b-e7d9002f68ee",
  "title": "The Beginning of The End",
  "date": "2021-05-02",
- "published": "2021-05-02T17:12:37+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 24:1-14",
- "summary": "In this sermon on Matthew 24:1-14, Pastor discusses the beginning of the end times and encourages listeners to be prepared and faithful. He reminds them to guard against being led astray and to not fear the unrest in the world. The sermon emphasizes the importance of staying in the truth of Christ and enduring until the end.",
+ "description": "In this sermon on Matthew 24:1-14, Pastor discusses the beginning of the end times and encourages listeners to be prepared and faithful. He reminds them to guard against being led astray and to not fear the unrest in the world. The sermon emphasizes the importance of staying in the truth of Christ and enduring until the end.",
+ "summary": "In this sermon on Matthew 24:1-14, Chad explains that Jesus speaks of the end times to prepare us, not to feed curiosity about signs and numbers. In a world of unrest we are always in the beginning of the end, so we must guard ourselves against false christs, refuse to fear wars and disasters, and trust that God is working all things for his glory. Chad calls listeners to stay close to the church, meditate on Christ, endure, and faithfully proclaim the gospel.",
+ "topics": [
+  "Christ's Return",
+  "False Teaching"
+ ],
+ "sections": [
+  {"topic": "Anxiety and Peace", "start": 1042, "end": 1427, "note": "Do not be alarmed by wars; God's purposes bring peace"},
+  {"topic": "Suffering and Trials", "start": 1795, "end": 1983, "note": "Following Jesus means suffering before glory"}
+ ],
  "duration": 2216,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/32681044/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-4-2%2F17bb112d-2b09-8403-8601-b8cfd9c4150c.mp3",
- "audio_bytes": 29433025,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Beginning-of-The-End-e103rkk",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2021-05-02T17:12:37+00:00",
+ "transcript": {
+  "file": "transcripts/2021-05-02-the-beginning-of-the-end.json",
+  "model": "large-v3-turbo",
+  "duration": 2216.57
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "77e4ea82-ef1a-4903-982b-e7d9002f68ee",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Beginning-of-The-End-e103rkk",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/32681044/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-4-2%2F17bb112d-2b09-8403-8601-b8cfd9c4150c.mp3",
+   "bytes": 29433025,
+   "at": "2021-05-02T17:12:37+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

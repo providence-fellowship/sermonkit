@@ -1,15 +1,62 @@
 {
  "id": "2024-08-01-when-surrounded-by-evil",
- "guid": "2daea46f-7c97-4b89-9eda-bb5c42fe4ec4",
  "title": "When Surrounded By Evil",
  "date": "2024-08-01",
- "published": "2024-08-01T16:35:06+00:00",
  "speaker": "Chad Cronin",
  "passage": "Psalm 37",
- "summary": "In this sermon on Psalm 37, we are reminded not to fret or envy in the face of evil. We are called to trust in the Lord, serve Him faithfully, and delight in Him.",
+ "description": "In this sermon on Psalm 37, we are reminded not to fret or envy in the face of evil. We are called to trust in the Lord, serve Him faithfully, and delight in Him.",
+ "summary": "In this sermon on Psalm 37, Chad shows how David, a man surrounded by enemies, tells believers not to fret or envy when evil seems to thrive. Because God is sovereign over every detail and will judge in His time, Chad calls listeners to respond with faith and prayer, to stop comparing themselves to others, and to delight in the Lord, seeking and serving Him whatever their circumstances.",
+ "topics": [
+  "Anxiety and Peace",
+  "God's Sovereignty"
+ ],
+ "sections": [
+  {"topic": "Contentment", "start": 1627, "end": 2361, "note": "Do not envy the wicked who prosper; be content"},
+  {"topic": "Seeking God", "start": 2361, "end": 2863, "note": "Trust, serve and delight in the Lord above all"}
+ ],
  "duration": 3147,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/89941525/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-7-1%2F298e6ec0-4b1b-a4c2-a377-657ebf28ab8c.mp3",
- "audio_bytes": 25182765,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/When-Surrounded-By-Evil-e2mna2l",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1722530096883-596ddf1a6c2d.jpg"
+ "published": "2024-08-01T16:35:06+00:00",
+ "transcript": {
+  "file": "transcripts/2024-08-01-when-surrounded-by-evil.json",
+  "model": "large-v3-turbo",
+  "duration": 3147.79
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1722530096883-596ddf1a6c2d.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "2daea46f-7c97-4b89-9eda-bb5c42fe4ec4",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/When-Surrounded-By-Evil-e2mna2l",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/89941525/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-7-1%2F298e6ec0-4b1b-a4c2-a377-657ebf28ab8c.mp3",
+   "bytes": 25182765,
+   "at": "2024-08-01T16:35:06+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

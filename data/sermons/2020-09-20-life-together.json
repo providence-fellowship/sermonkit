@@ -1,16 +1,63 @@
 {
  "id": "2020-09-20-life-together",
- "guid": "e3ff82b7-d660-4a5e-a572-aa79a5f5898e",
  "title": "Life Together",
  "date": "2020-09-20",
- "published": "2020-09-20T17:27:43+00:00",
  "speaker": "Chad Cronin",
  "passage": "Psalm 133",
- "summary": "In this sermon on Psalm 133, Chad discusses the importance and beauty of living in unity with other believers.",
+ "description": "In this sermon on Psalm 133, Chad discusses the importance and beauty of living in unity with other believers.",
+ "summary": "In this sermon on Psalm 133, Chad shows that life together among God's people is as sacred as the anointing oil poured on Aaron and as nurturing as the dew falling on Zion. Sin broke our unity with God and with one another, but Jesus restored the gift of true fellowship. Chad calls listeners to treasure the church, to stay in the messiness of community, and to grow in Christ together rather than alone.",
+ "topics": [
+  "Unity",
+  "The Local Church"
+ ],
+ "sections": [
+  {"topic": "Sin and Temptation", "start": 658, "end": 1159, "note": "The fall broke unity with God and one another"},
+  {"topic": "Spiritual Growth", "start": 1592, "end": 1884, "note": "Life together in the church nurtures and sanctifies believers"}
+ ],
  "duration": 2630,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/19900955/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-8-20%2F109635344-44100-2-b1403870762d7.m4a",
- "audio_bytes": 31614283,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Life-Together-ejtr2r",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg",
- "transcript_note": "Ended early due to recording failure"
+ "published": "2020-09-20T17:27:43+00:00",
+ "transcript": {
+  "file": "transcripts/2020-09-20-life-together.json",
+  "model": "large-v3-turbo",
+  "duration": 1954.73
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "e3ff82b7-d660-4a5e-a572-aa79a5f5898e",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Life-Together-ejtr2r",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/19900955/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-8-20%2F109635344-44100-2-b1403870762d7.m4a",
+   "bytes": 31614283,
+   "at": "2020-09-20T17:27:43+00:00"
+  }
+ },
+ "note": "Ended early due to recording failure",
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

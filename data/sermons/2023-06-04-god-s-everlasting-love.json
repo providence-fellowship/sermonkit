@@ -1,15 +1,63 @@
 {
  "id": "2023-06-04-god-s-everlasting-love",
- "guid": "cc52a3b4-71e1-462b-872a-4ca347cd46fd",
  "title": "God's Everlasting Love",
  "date": "2023-06-04",
- "published": "2023-06-04T22:32:52+00:00",
  "speaker": "Chase Comeaux",
  "passage": "Judges 10:6-11:1",
- "summary": "In this sermon on Judges chapter 10, we learn that God loves His children even though they are guilty of repeated sin and compromise.",
+ "description": "In this sermon on Judges chapter 10, we learn that God loves His children even though they are guilty of repeated sin and compromise.",
+ "summary": "In this sermon on Judges 10:6-11:1, Chase shows that God loves His children even though Israel repeatedly turned to other gods. God's love disciplines them for their good, produces repentance, and is moved by compassion to deliver them, finally through Jesus rather than a flawed judge like Jephthah. Chase calls listeners to take God's correction as a Father's love, to repent in prayer, and to rest in His everlasting love.",
+ "topics": [
+  "God's Love and Mercy",
+  "Repentance"
+ ],
+ "sections": [
+  {"topic": "Sin and Temptation", "start": 330, "end": 648, "note": "Israel's repeated idolatry and our own compromise"},
+  {"topic": "Suffering and Trials", "start": 867, "end": 1376, "note": "God's loving discipline corrects us and produces holiness"},
+  {"topic": "Prayer", "start": 1785, "end": 1974, "note": "Seeking God's mercy in prayer, per Calvin"}
+ ],
  "duration": 2871,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/71603952/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-5-4%2F1754cc5f-5bc0-9155-2427-70af37c027bb.mp3",
- "audio_bytes": 114844733,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Gods-Everlasting-Love-e257m9g",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2023-06-04T22:32:52+00:00",
+ "transcript": {
+  "file": "transcripts/2023-06-04-god-s-everlasting-love.json",
+  "model": "large-v3-turbo",
+  "duration": 2871.04
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "cc52a3b4-71e1-462b-872a-4ca347cd46fd",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Gods-Everlasting-Love-e257m9g",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/71603952/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-5-4%2F1754cc5f-5bc0-9155-2427-70af37c027bb.mp3",
+   "bytes": 114844733,
+   "at": "2023-06-04T22:32:52+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

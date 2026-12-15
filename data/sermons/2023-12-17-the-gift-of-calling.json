@@ -1,15 +1,62 @@
 {
  "id": "2023-12-17-the-gift-of-calling",
- "guid": "54c0efdf-2af1-4bc1-bde4-f5e936d94c46",
  "title": "The Gift of Calling",
  "date": "2023-12-17",
- "published": "2023-12-17T23:05:33+00:00",
  "speaker": "Chad Cronin",
  "passage": "Mark 1:16-20",
- "summary": "In this sermon on following Jesus, we are reminded of the gift of salvation and the gift of calling that Christmas brings. We are called to be fishers of men and to share the gospel with others, relying on God's power and being dependent on Him in prayer.",
+ "description": "In this sermon on following Jesus, we are reminded of the gift of salvation and the gift of calling that Christmas brings. We are called to be fishers of men and to share the gospel with others, relying on God's power and being dependent on Him in prayer.",
+ "summary": "In this sermon on Mark 1:16-20, Chad shows that Christmas brings the gift of calling. Jesus came to lowly places and calls common fishermen, which reveals a humble, approachable God who equips weak people by his own power. He urges listeners to depend on Christ and prayer, to keep reforming wrong ideas of God by the Word, and to fish for men faithfully, starting in their own homes.",
+ "topics": [
+  "Following Jesus",
+  "Sharing the Gospel",
+  "Christmas"
+ ],
+ "sections": [
+  {"topic": "God's Love and Mercy", "start": 573, "end": 936, "note": "Jesus came to lowly places; God is approachable"}
+ ],
  "duration": 2020,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/80146378/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-11-17%2F0ac4046e-7f01-e487-fa51-4e22858ca99a.mp3",
- "audio_bytes": 32322285,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Gift-of-Calling-e2dccga",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1707171554244-469dc2a91580f.jpg"
+ "published": "2023-12-17T23:05:33+00:00",
+ "transcript": {
+  "file": "transcripts/2023-12-17-the-gift-of-calling.json",
+  "model": "large-v3-turbo",
+  "duration": 2020.1
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1707171554244-469dc2a91580f.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "54c0efdf-2af1-4bc1-bde4-f5e936d94c46",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Gift-of-Calling-e2dccga",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/80146378/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-11-17%2F0ac4046e-7f01-e487-fa51-4e22858ca99a.mp3",
+   "bytes": 32322285,
+   "at": "2023-12-17T23:05:33+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

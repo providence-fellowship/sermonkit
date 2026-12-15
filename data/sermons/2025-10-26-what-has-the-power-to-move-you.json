@@ -1,15 +1,59 @@
 {
  "id": "2025-10-26-what-has-the-power-to-move-you",
- "guid": "10cbbb9b-390a-461e-aaa6-20edb8dba69d",
  "title": "What Has The Power to Move You?",
  "date": "2025-10-26",
- "published": "2025-10-26T16:47:00+00:00",
  "speaker": "Chad Cronin",
  "passage": "Psalm 125:1",
- "summary": "",
+ "summary": "In this sermon on Psalm 125:1, Chad teaches that those who trust in the Lord are like Mount Zion, immovable, because faith rests on Christ, the immovable King of the heavenly Zion. Enemies, circumstances, fears and self-discouragement only shake us when we give them that power. Chad calls listeners to look to the object of their faith by hearing and treasuring God's Word and its promises, and simply to take God at His word.",
+ "topics": [
+  "God's Promises",
+  "The Bible"
+ ],
+ "sections": [
+  {"topic": "Who Jesus Is", "start": 1080, "end": 1324, "note": "Christ the immovable King of the heavenly Zion"}
+ ],
  "duration": 2182,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/110234002/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-9-26%2F409998095-44100-2-528446c2cc1d7.mp3",
- "audio_bytes": 34926758,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/What-Has-The-Power-to-Move-You-e3a2iui",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2025-10-26T16:47:00+00:00",
+ "transcript": {
+  "file": "transcripts/2025-10-26-what-has-the-power-to-move-you.json",
+  "model": "large-v3-turbo",
+  "duration": 2182.85
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "10cbbb9b-390a-461e-aaa6-20edb8dba69d",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/What-Has-The-Power-to-Move-You-e3a2iui",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/110234002/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-9-26%2F409998095-44100-2-528446c2cc1d7.mp3",
+   "bytes": 34926758,
+   "at": "2025-10-26T16:47:00+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

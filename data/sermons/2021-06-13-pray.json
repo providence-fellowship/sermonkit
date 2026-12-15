@@ -1,15 +1,62 @@
 {
  "id": "2021-06-13-pray",
- "guid": "60efd0ab-6303-455c-89eb-ca7ad1d079b2",
  "title": "Pray!",
  "date": "2021-06-13",
- "published": "2021-06-13T17:24:57+00:00",
  "speaker": "Chase Comeaux",
  "passage": "Matthew 26:36-46",
- "summary": "In this sermon on Matthew 26, we explore Jesus' prayer in Gethsemane and the importance of truth, trust, and tenacity in prayer.",
+ "description": "In this sermon on Matthew 26, we explore Jesus' prayer in Gethsemane and the importance of truth, trust, and tenacity in prayer.",
+ "summary": "In this sermon on Matthew 26:36-46, Chase looks at Jesus in Gethsemane, fully God and fully man, sorrowful as he faced the cup of God's wrath. In the hour of darkness Jesus shows truth, trust, and tenacity, praying honestly to his Father and submitting to his will while the disciples slept. Chase calls listeners to stay awake and pray, trusting God through bitter trials, and to be trained in prayer before temptation comes.",
+ "topics": [
+  "Prayer"
+ ],
+ "sections": [
+  {"topic": "Who Jesus Is", "start": 250, "end": 389, "note": "Jesus fully God and fully man, sorrowful in Gethsemane"},
+  {"topic": "The Cross", "start": 675, "end": 845, "note": "The cup of God's wrath Christ drank in our place"},
+  {"topic": "Suffering and Trials", "start": 845, "end": 985, "note": "Trusting God's will even when the cup is bitter"}
+ ],
  "duration": 1839,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/35395982/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-5-13%2Fd04cd18a-53d7-3d31-839c-bcd62917f7b5.mp3",
- "audio_bytes": 23387720,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Pray-e12mmue",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2021-06-13T17:24:57+00:00",
+ "transcript": {
+  "file": "transcripts/2021-06-13-pray.json",
+  "model": "large-v3-turbo",
+  "duration": 1839.1
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "60efd0ab-6303-455c-89eb-ca7ad1d079b2",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Pray-e12mmue",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/35395982/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-5-13%2Fd04cd18a-53d7-3d31-839c-bcd62917f7b5.mp3",
+   "bytes": 23387720,
+   "at": "2021-06-13T17:24:57+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

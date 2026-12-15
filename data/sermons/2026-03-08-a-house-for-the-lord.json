@@ -1,15 +1,59 @@
 {
  "id": "2026-03-08-a-house-for-the-lord",
- "guid": "7f10dddc-2034-417a-9b27-c1aa04dd7d70",
  "title": "A House for the LORD",
  "date": "2026-03-08",
- "published": "2026-03-08T16:31:33+00:00",
  "speaker": "Chase Comeaux",
  "passage": "1 Chronicles 22:17-19",
- "summary": "",
+ "summary": "In this sermon on 1 Chronicles 22:17-19, Chase explains how David charged Solomon and Israel's leaders to build a house for the Lord. Believers are now God's house, so we should take the condition of our hearts seriously. Chase gives three reasons to take up the work: God is with us, Christ has established peace for us, and God has provided everything we need, including gifted people in the church. He calls listeners to confess sin and serve.",
+ "topics": [
+  "Holiness"
+ ],
+ "sections": [
+  {"topic": "The Cross", "start": 971, "end": 1225, "note": "Christ established peace by his blood; be motivated"},
+  {"topic": "Serving and Spiritual Gifts", "start": 1367, "end": 1580, "note": "God gave the church skilled workers; be available"}
+ ],
  "duration": 1845,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/116581966/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-2-8%2F419548549-44100-2-a66176af0e57f.mp3",
- "audio_bytes": 29527561,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-House-for-the-LORD-e3g4a4e",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2026-03-08T16:31:33+00:00",
+ "transcript": {
+  "file": "transcripts/2026-03-08-a-house-for-the-lord.json",
+  "model": "large-v3-turbo",
+  "duration": 1845.4
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "7f10dddc-2034-417a-9b27-c1aa04dd7d70",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-House-for-the-LORD-e3g4a4e",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/116581966/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-2-8%2F419548549-44100-2-a66176af0e57f.mp3",
+   "bytes": 29527561,
+   "at": "2026-03-08T16:31:33+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

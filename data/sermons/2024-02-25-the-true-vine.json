@@ -1,15 +1,63 @@
 {
  "id": "2024-02-25-the-true-vine",
- "guid": "96860065-2860-4104-834a-9bf90e21fd5c",
  "title": "The True Vine",
  "date": "2024-02-25",
- "published": "2024-02-25T23:29:10+00:00",
  "speaker": "Chad Cronin",
  "passage": "John 15:1-12",
- "summary": "In this sermon on John 15, we are called to abide in Jesus, the true vine, and bear fruit. The sermon emphasizes the importance of repentance, the fruit of the Spirit, and good works as evidence of our connection to Jesus. It reminds us to stay in the Word and cultivate word ministry in our lives.",
+ "description": "In this sermon on John 15, we are called to abide in Jesus, the true vine, and bear fruit. The sermon emphasizes the importance of repentance, the fruit of the Spirit, and good works as evidence of our connection to Jesus. It reminds us to stay in the Word and cultivate word ministry in our lives.",
+ "summary": "In this sermon on John 15:1-12, Chad shows that Jesus is the true vine and the Father is the vinedresser who prunes fruitful branches and removes lifeless ones. The fruit to expect includes ongoing repentance, the fruit of the Spirit, and good works, especially toward the church. He calls listeners to abide in Christ by staying in the Word, slowing down, and seeking help, so that Jesus' joy may be in them.",
+ "topics": [
+  "Spiritual Growth",
+  "Following Jesus"
+ ],
+ "sections": [
+  {"topic": "Repentance", "start": 619, "end": 801, "note": "Repentance as the chief, ongoing fruit of abiding"},
+  {"topic": "The Bible", "start": 1695, "end": 1995, "note": "Word ministry versus Bible study as obligation"},
+  {"topic": "Judgment and Hell", "start": 2117, "end": 2451, "note": "Branches removed and burned; free grace offered"}
+ ],
  "duration": 2820,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/83180670/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-1-26%2F5102af1e-b8da-f63b-9003-e119647be26c.mp3",
- "audio_bytes": 22566480,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-True-Vine-e2g8vlu",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1708991114551-5d920bf38ea3a.jpg"
+ "published": "2024-02-25T23:29:10+00:00",
+ "transcript": {
+  "file": "transcripts/2024-02-25-the-true-vine.json",
+  "model": "large-v3-turbo",
+  "duration": 2820.74
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1708991114551-5d920bf38ea3a.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "96860065-2860-4104-834a-9bf90e21fd5c",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-True-Vine-e2g8vlu",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/83180670/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-1-26%2F5102af1e-b8da-f63b-9003-e119647be26c.mp3",
+   "bytes": 22566480,
+   "at": "2024-02-25T23:29:10+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,61 @@
 {
  "id": "2021-10-03-church-leaders",
- "guid": "1e095b82-38f6-4ef2-8093-2e68a6c47bff",
  "title": "Church Leaders",
  "date": "2021-10-03",
- "published": "2021-10-03T17:36:25+00:00",
  "speaker": "Chad Cronin",
  "passage": "Hebrews 13:7",
- "summary": "In this sermon, the Hebrew writer reminds the church of the critical importance of leadership and the need for leaders to guide and point the way. He encourages the church to remember and imitate the faith of their leaders. Church leaders are called to care for the souls of the congregation and should be supported and submitted to by the church. Their ministry should be a joy and not a burden.",
+ "description": "In this sermon, the Hebrew writer reminds the church of the critical importance of leadership and the need for leaders to guide and point the way. He encourages the church to remember and imitate the faith of their leaders. Church leaders are called to care for the souls of the congregation and should be supported and submitted to by the church. Their ministry should be a joy and not a burden.",
+ "summary": "In this sermon on Hebrews 13:7 and 17, Chad explains that church leaders are a gift: ordinary men whose faith is worth imitating, who equip the saints for ministry, and who watch over souls and will give account. He calls listeners to imitate Christ in their leaders, to keep growing and live openly, and to submit gladly so that their leaders serve with joy and pray for them.",
+ "topics": [
+  "Leadership",
+  "The Local Church"
+ ],
+ "sections": [
+  {"topic": "Serving and Spiritual Gifts", "start": 867, "end": 1119, "note": "Pastors equip all saints for ministry; reject the 90-10 rule"}
+ ],
  "duration": 2561,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/41223890/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-9-3%2F222134361-44100-2-5038f9188c3fa.m4a",
- "audio_bytes": 41432450,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Church-Leaders-e188i8i",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2021-10-03T17:36:25+00:00",
+ "transcript": {
+  "file": "transcripts/2021-10-03-church-leaders.json",
+  "model": "large-v3-turbo",
+  "duration": 2561.83
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "1e095b82-38f6-4ef2-8093-2e68a6c47bff",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Church-Leaders-e188i8i",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/41223890/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-9-3%2F222134361-44100-2-5038f9188c3fa.m4a",
+   "bytes": 41432450,
+   "at": "2021-10-03T17:36:25+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

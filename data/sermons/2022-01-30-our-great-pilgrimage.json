@@ -1,15 +1,61 @@
 {
  "id": "2022-01-30-our-great-pilgrimage",
- "guid": "2cbc0c87-13e7-47d4-b452-38d4462275ea",
  "title": "Our Great Pilgrimage",
  "date": "2022-01-30",
- "published": "2022-01-30T18:25:58+00:00",
  "speaker": "Chad Cronin",
  "passage": "Hebrews 11:13-16",
- "summary": "In this sermon on Hebrews 11, Chad encourages the congregation to value the concept of place and acknowledge that God works in place and time. He emphasizes that as Christians, we are on a pilgrimage towards a heavenly city. The sermon highlights the importance of faith and the examples of faithful individuals like Abel, Enoch, Noah, and Abraham. The speaker urges the listeners to keep believing, to let go of worldly attachments, and to fix their minds on Jesus and the eternal glory that awaits them.",
+ "description": "In this sermon on Hebrews 11, Chad encourages the congregation to value the concept of place and acknowledge that God works in place and time. He emphasizes that as Christians, we are on a pilgrimage towards a heavenly city. The sermon highlights the importance of faith and the examples of faithful individuals like Abel, Enoch, Noah, and Abraham. The speaker urges the listeners to keep believing, to let go of worldly attachments, and to fix their minds on Jesus and the eternal glory that awaits them.",
+ "summary": "In this sermon on Hebrews 11:13-16, Chad shows that Abel, Enoch, Noah and Abraham died in faith as strangers and exiles, openly seeking a better, heavenly country. He calls listeners to acknowledge in word and life that they are pilgrims, to let go of the comforts and burdens that weigh them down, and to keep believing for the long haul. God's power guards their faith, and suffering prepares them for the city he has prepared.",
+ "topics": [
+  "Heaven",
+  "Endurance"
+ ],
+ "sections": [
+  {"topic": "Suffering and Trials", "start": 1439, "end": 1617, "note": "God uses suffering to prepare us for glory"}
+ ],
  "duration": 2216,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/46911077/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-30%2Ff9c7b2ab-1684-9f7a-0502-0584fd56907f.mp3",
- "audio_bytes": 28481937,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Our-Great-Pilgrimage-e1dm455",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2022-01-30T18:25:58+00:00",
+ "transcript": {
+  "file": "transcripts/2022-01-30-our-great-pilgrimage.json",
+  "model": "large-v3-turbo",
+  "duration": 2216.03
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "2cbc0c87-13e7-47d4-b452-38d4462275ea",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Our-Great-Pilgrimage-e1dm455",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/46911077/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-0-30%2Ff9c7b2ab-1684-9f7a-0502-0584fd56907f.mp3",
+   "bytes": 28481937,
+   "at": "2022-01-30T18:25:58+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

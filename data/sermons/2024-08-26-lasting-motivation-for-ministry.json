@@ -1,15 +1,57 @@
 {
  "id": "2024-08-26-lasting-motivation-for-ministry",
- "guid": "5e9f4497-6e4b-44f6-8159-e775bbe402b9",
  "title": "Lasting Motivation for Ministry",
  "date": "2024-08-26",
- "published": "2024-08-26T16:11:12+00:00",
  "speaker": "Chad Cronin",
  "passage": "John 17:24-26",
- "summary": "In this sermon, we are reminded of the unconditional and perfect love that God has for us. We are encouraged to find our motivation for serving God in His love for us, rather than trying to earn His love through our own efforts.",
+ "description": "In this sermon, we are reminded of the unconditional and perfect love that God has for us. We are encouraged to find our motivation for serving God in His love for us, rather than trying to earn His love through our own efforts.",
+ "summary": "In this sermon on John 17:24-26, Chad explains that the only lasting motivation for ministry and the Christian life is God's perfect love for us in Jesus, shown at the cross. Without confidence in that love, sacrifice, prayer, evangelism and unity eventually unravel. Chad calls listeners to receive Christ's love by repentance and faith, and to give their time, money and energy, not to earn God's love but because He already loves them.",
+ "topics": [
+  "God's Love and Mercy",
+  "The Gospel"
+ ],
  "duration": 1475,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/90903669/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-7-26%2Fad58f6e7-08e3-c88a-8cc3-43b5eca5f562.mp3",
- "audio_bytes": 11806317,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Lasting-Motivation-for-Ministry-e2nklll",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1724688629286-3b452f49063af.jpg"
+ "published": "2024-08-26T16:11:12+00:00",
+ "transcript": {
+  "file": "transcripts/2024-08-26-lasting-motivation-for-ministry.json",
+  "model": "large-v3-turbo",
+  "duration": 1475.73
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1724688629286-3b452f49063af.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "5e9f4497-6e4b-44f6-8159-e775bbe402b9",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Lasting-Motivation-for-Ministry-e2nklll",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/90903669/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-7-26%2Fad58f6e7-08e3-c88a-8cc3-43b5eca5f562.mp3",
+   "bytes": 11806317,
+   "at": "2024-08-26T16:11:12+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

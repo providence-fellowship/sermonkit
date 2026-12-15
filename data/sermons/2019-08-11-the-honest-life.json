@@ -1,15 +1,60 @@
 {
  "id": "2019-08-11-the-honest-life",
- "guid": "891ef428-6a36-5b10-22cb-76a92e4a9c47",
  "title": "The Honest Life",
  "date": "2019-08-11",
- "published": "2019-08-11T17:01:24+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 5:33-37",
- "summary": "In this sermon on Matthew 5:33-37, Jesus emphasizes the importance of living an honest life before God and others. He warns against making vows and oaths lightly, reminding us that our words carry weight and should reflect God's truth. Jesus calls us to deal in truth with all people and to seek the welfare of others above personal gain. Ultimately, an honest life can only be lived in and through the person of Jesus Christ, who is the embodiment of truth.",
+ "description": "In this sermon on Matthew 5:33-37, Jesus emphasizes the importance of living an honest life before God and others. He warns against making vows and oaths lightly, reminding us that our words carry weight and should reflect God's truth. Jesus calls us to deal in truth with all people and to seek the welfare of others above personal gain. Ultimately, an honest life can only be lived in and through the person of Jesus Christ, who is the embodiment of truth.",
+ "summary": "In this sermon on Matthew 5:33-37, Chad shows Jesus taking vows and oaths to the deeper issue of living honestly before God and others. Because God sees the heart and delights in truth, the whole Christian life is a vow to Him. Chad calls listeners to ask God to sift out dishonesty in them and to speak plain truth with everyone, finding the honest life only in Jesus, who is the truth.",
+ "topics": [
+  "Honesty"
+ ],
+ "sections": [
+  {"topic": "Holiness", "start": 1042, "end": 1169, "note": "Asking God to sift our hearts and purify us"}
+ ],
  "duration": 1940,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/4177738/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-7-11%2F20702954-44100-1-847f1b35316ef.mp3",
- "audio_bytes": 24967258,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Honest-Life-e4u0ca",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2019-08-11T17:01:24+00:00",
+ "transcript": {
+  "file": "transcripts/2019-08-11-the-honest-life.json",
+  "model": "large-v3-turbo",
+  "duration": 1939.99
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "891ef428-6a36-5b10-22cb-76a92e4a9c47",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Honest-Life-e4u0ca",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/4177738/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2019-7-11%2F20702954-44100-1-847f1b35316ef.mp3",
+   "bytes": 24967258,
+   "at": "2019-08-11T17:01:24+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

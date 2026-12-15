@@ -1,15 +1,61 @@
 {
  "id": "2021-01-17-undeniable-faith",
- "guid": "596f313f-37aa-4755-b574-7455c2dee6b3",
  "title": "Undeniable Faith",
  "date": "2021-01-17",
- "published": "2021-01-17T18:06:47+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 15:21-28",
- "summary": "In this sermon on Matthew 15:21-28, we explore the topic of having an undeniable faith in Jesus. The sermon emphasizes the importance of recognizing the severity of our sin and our great need for Christ.",
+ "description": "In this sermon on Matthew 15:21-28, we explore the topic of having an undeniable faith in Jesus. The sermon emphasizes the importance of recognizing the severity of our sin and our great need for Christ.",
+ "summary": "In this sermon on Matthew 15:21-28, Chad looks at the Canaanite woman who kept pleading with Jesus despite his silence and seeming refusal. Her undeniable faith saw the severity of her need and who Jesus is, and would not let go. Chad calls listeners to see their own deep need for Christ, to pray with persistent dependence, and to trust Jesus's goodness even when he seems distant.",
+ "topics": [
+  "Assurance of Salvation",
+  "Suffering and Trials"
+ ],
+ "sections": [
+  {"topic": "Sin and Temptation", "start": 498, "end": 787, "note": "Seeing the severity of our sin and need"}
+ ],
  "duration": 1992,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/25326642/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-0-17%2F146324071-44100-2-ab2634aa4a85b.m4a",
- "audio_bytes": 32221992,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Undeniable-Faith-ep3dji",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2021-01-17T18:06:47+00:00",
+ "transcript": {
+  "file": "transcripts/2021-01-17-undeniable-faith.json",
+  "model": "large-v3-turbo",
+  "duration": 1992.32
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "596f313f-37aa-4755-b574-7455c2dee6b3",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Undeniable-Faith-ep3dji",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/25326642/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-0-17%2F146324071-44100-2-ab2634aa4a85b.m4a",
+   "bytes": 32221992,
+   "at": "2021-01-17T18:06:47+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

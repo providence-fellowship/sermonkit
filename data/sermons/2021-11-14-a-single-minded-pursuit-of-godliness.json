@@ -1,15 +1,62 @@
 {
  "id": "2021-11-14-a-single-minded-pursuit-of-godliness",
- "guid": "cd0c2b93-b530-448a-8632-a024e6d1deec",
  "title": "A Single-Minded Pursuit of Godliness",
  "date": "2021-11-14",
- "published": "2021-11-14T18:21:05+00:00",
  "speaker": "Chad Cronin",
  "passage": "1 Corinthians 5:1-13",
- "summary": "In this sermon, Paul discusses the importance of being sensitive to sin and dealing severely with it. He emphasizes the need for a single-minded devotion to godliness and the importance of living in community and accountability with other believers.",
+ "description": "In this sermon, Paul discusses the importance of being sensitive to sin and dealing severely with it. He emphasizes the need for a single-minded devotion to godliness and the importance of living in community and accountability with other believers.",
+ "summary": "In this sermon on 1 Corinthians 5, Chad shows how Paul rebukes the Corinthians for tolerating and boasting over flagrant sexual sin. A single-minded pursuit of godliness means being sensitive to sin as God is, and dealing with it severely, including removing someone who will not repent, for the good of the body and the offender. Chad calls listeners to stay steadfast, resting in Christ's perfect righteousness and the Spirit's power.",
+ "topics": [
+  "Holiness",
+  "Sin and Temptation"
+ ],
+ "sections": [
+  {"topic": "Sexual Purity", "start": 352, "end": 612, "note": "God's design for sex and the Corinthian immorality"},
+  {"topic": "The Local Church", "start": 1446, "end": 2082, "note": "Church discipline: removing unrepentant sin for the body's and sinner's good"}
+ ],
  "duration": 2624,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/43337254/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-10-14%2F231003337-44100-2-95c74c29662b.m4a",
- "audio_bytes": 42451261,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-Single-Minded-Pursuit-of-Godliness-e1a9236",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2021-11-14T18:21:05+00:00",
+ "transcript": {
+  "file": "transcripts/2021-11-14-a-single-minded-pursuit-of-godliness.json",
+  "model": "large-v3-turbo",
+  "duration": 2624.83
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "cd0c2b93-b530-448a-8632-a024e6d1deec",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-Single-Minded-Pursuit-of-Godliness-e1a9236",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/43337254/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-10-14%2F231003337-44100-2-95c74c29662b.m4a",
+   "bytes": 42451261,
+   "at": "2021-11-14T18:21:05+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

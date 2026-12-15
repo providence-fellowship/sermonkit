@@ -1,15 +1,60 @@
 {
  "id": "2026-06-28-people-of-the-promises",
- "guid": "3467ff97-2df9-49af-980b-68348e5e64d0",
  "title": "People of the Promises",
  "date": "2026-06-28",
- "published": "2026-06-28T16:43:23+00:00",
  "speaker": "Chase Comeaux",
  "passage": "Jeremiah 33:23-26",
- "summary": "",
+ "summary": "In this sermon on Jeremiah 33:23-26, Chase shows that even when Judah despaired in exile, God's promises stood firm: the new covenant, a people for himself, a king from David's line, and an eternal priesthood, all fulfilled in Christ. Because the promises are as permanent as the fixed order of creation, Chase calls listeners not to let circumstances speak louder than God's Word, and to believe his mercy for themselves and proclaim it to others.",
+ "topics": [
+  "God's Promises",
+  "Hope"
+ ],
+ "sections": [
+  {"topic": "Grace", "start": 967, "end": 1198, "note": "God forgives rebels and makes them his people"},
+  {"topic": "Who Jesus Is", "start": 1221, "end": 1702, "note": "Christ as promised King and priest, interceding for us"}
+ ],
  "duration": 2078,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/122103865/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-5-28%2F426978205-44100-2-116ddef7b1932.mp3",
- "audio_bytes": 33260354,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/People-of-the-Promises-e3lcqjp",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2026-06-28T16:43:23+00:00",
+ "transcript": {
+  "file": "transcripts/2026-06-28-people-of-the-promises.json",
+  "model": "large-v3-turbo",
+  "duration": 2078.7
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "3467ff97-2df9-49af-980b-68348e5e64d0",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/People-of-the-Promises-e3lcqjp",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/122103865/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-5-28%2F426978205-44100-2-116ddef7b1932.mp3",
+   "bytes": 33260354,
+   "at": "2026-06-28T16:43:23+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

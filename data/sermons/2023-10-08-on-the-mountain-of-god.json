@@ -1,15 +1,61 @@
 {
  "id": "2023-10-08-on-the-mountain-of-god",
- "guid": "ff499751-8802-4a25-abc3-958daedd9e8f",
  "title": "On the Mountain of God",
  "date": "2023-10-08",
- "published": "2023-10-08T22:29:45+00:00",
  "speaker": "Chad Cronin",
  "passage": "Revelation 14:1-5",
- "summary": "In this sermon on Revelation 14:1-5, the pastor discusses the song of God's people and the final outcome of their lives. He emphasizes the importance of passionately worshiping God and living a life of holiness as those who have been redeemed by the blood of the Lamb.",
+ "description": "In this sermon on Revelation 14:1-5, the pastor discusses the song of God's people and the final outcome of their lives. He emphasizes the importance of passionately worshiping God and living a life of holiness as those who have been redeemed by the blood of the Lamb.",
+ "summary": "In this sermon on Revelation 14:1-5, Chad shows the Lamb standing on Mount Zion with the redeemed, assuring believers they will certainly stand victorious with him. Because they have been redeemed, they sing a new song, and passionate worship should mark our lives. They are also called to follow the Lamb wherever he leads, in holiness and truthfulness, in a wicked world. He urges listeners to cry out to Jesus for redemption and rely on his power to be kept.",
+ "topics": [
+  "Worship",
+  "Holiness"
+ ],
+ "sections": [
+  {"topic": "Sexual Purity", "start": 1691, "end": 2104, "note": "Sexual immorality in society; only Christ keeps us pure"}
+ ],
  "duration": 2929,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/76948883/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-9-8%2Fa4996e71-8897-407c-6766-c776d80b5c5a.mp3",
- "audio_bytes": 46871277,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/On-the-Mountain-of-God-e2aapuj",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1696804224414-dfad381aacee4.jpg"
+ "published": "2023-10-08T22:29:45+00:00",
+ "transcript": {
+  "file": "transcripts/2023-10-08-on-the-mountain-of-god.json",
+  "model": "large-v3-turbo",
+  "duration": 2929.39
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1696804224414-dfad381aacee4.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "ff499751-8802-4a25-abc3-958daedd9e8f",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/On-the-Mountain-of-God-e2aapuj",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/76948883/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-9-8%2Fa4996e71-8897-407c-6766-c776d80b5c5a.mp3",
+   "bytes": 46871277,
+   "at": "2023-10-08T22:29:45+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

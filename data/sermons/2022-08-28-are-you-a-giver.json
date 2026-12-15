@@ -1,15 +1,61 @@
 {
  "id": "2022-08-28-are-you-a-giver",
- "guid": "ed7f3fcd-a91e-4bce-bfca-392075abca0b",
  "title": "Are You a Giver?",
  "date": "2022-08-28",
- "published": "2022-08-28T22:27:38+00:00",
  "speaker": "Chad Cronin",
  "passage": "1 Corinthians 16:1-4",
- "summary": "In this sermon, Chad discusses the importance of being a generous giver and how it reflects our faith in Jesus. They emphasize that giving is a gospel issue and that it reveals the disposition of our hearts.",
+ "description": "In this sermon, Chad discusses the importance of being a generous giver and how it reflects our faith in Jesus. They emphasize that giving is a gospel issue and that it reveals the disposition of our hearts.",
+ "summary": "In this sermon on 1 Corinthians 16:1-4, Chad asks whether we are givers, showing from Paul's collection for the saints that Jesus is Lord of our wallets as much as our doctrine. Everything we have comes from God, so we can give cheerfully, intentionally and within our means, out of trust in our generous Father. Chad calls listeners to give with a \"get to\" rather than \"have to\" attitude, to get their finances in order, and to prioritize supporting fellow believers in need, locally and globally.",
+ "topics": [
+  "Money and Generosity"
+ ],
+ "sections": [
+  {"topic": "The Gospel", "start": 1108, "end": 1268, "note": "Generosity reflects the Father's heart revealed in the gospel"},
+  {"topic": "Love for Others", "start": 1818, "end": 2413, "note": "Prioritize giving to Christians in need, local and global"}
+ ],
  "duration": 2668,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/56773061/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-7-28%2Fc1157e7b-e47d-02be-220c-3d5528ad35dd.mp3",
- "audio_bytes": 34299537,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Are-You-a-Giver-e1n3305",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ "published": "2022-08-28T22:27:38+00:00",
+ "transcript": {
+  "file": "transcripts/2022-08-28-are-you-a-giver.json",
+  "model": "large-v3-turbo",
+  "duration": 2668.39
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "ed7f3fcd-a91e-4bce-bfca-392075abca0b",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Are-You-a-Giver-e1n3305",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/56773061/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-7-28%2Fc1157e7b-e47d-02be-220c-3d5528ad35dd.mp3",
+   "bytes": 34299537,
+   "at": "2022-08-28T22:27:38+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

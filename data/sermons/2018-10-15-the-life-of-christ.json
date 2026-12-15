@@ -1,15 +1,62 @@
 {
  "id": "2018-10-15-the-life-of-christ",
- "guid": "efb20eb0-eaf4-05de-4432-93b3c8806e22",
  "title": "The Life of Christ",
  "date": "2018-10-15",
- "published": "2018-10-16T02:11:16+00:00",
  "speaker": "Chad Cronin",
  "passage": "Matthew 1:1",
- "summary": "In this sermon, we explore the genealogy of Jesus Christ and the significance of Abraham and David in his lineage. Jesus is the fulfillment of God's promise and the promised king who brings life and redemption to all who believe in him.",
+ "description": "In this sermon, we explore the genealogy of Jesus Christ and the significance of Abraham and David in his lineage. Jesus is the fulfillment of God's promise and the promised king who brings life and redemption to all who believe in him.",
+ "summary": "In this sermon on Matthew 1:1, Chad shows why Jesus' genealogy matters by tracing the promise from the garden through Abraham and David. Jesus is the promised son of Abraham who blesses all nations and the son of David who is the righteous King that sinful people need. Chad calls listeners to let Jesus' life shape how they live, with the joy and rest of those who follow their King and share Him with the world.",
+ "topics": [
+  "Who Jesus Is",
+  "God's Promises"
+ ],
+ "sections": [
+  {"topic": "Sin and Temptation", "start": 301, "end": 433, "note": "The fall of Adam and Eve and its ruin"},
+  {"topic": "Thankfulness and Joy", "start": 796, "end": 921, "note": "Christians should carry the aroma of joy and peace"}
+ ],
  "duration": 1801,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/1543998/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-2-4%2F369699922-44100-2-238ec0f4afa2d.mp3",
- "audio_bytes": 28824554,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Life-of-Christ-e2dkbu",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1709569319963-59feed3760d4f.jpg"
+ "published": "2018-10-16T02:11:16+00:00",
+ "transcript": {
+  "file": "transcripts/2018-10-15-the-life-of-christ.json",
+  "model": "large-v3-turbo",
+  "duration": 1801.46
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1709569319963-59feed3760d4f.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "efb20eb0-eaf4-05de-4432-93b3c8806e22",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/The-Life-of-Christ-e2dkbu",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/1543998/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-2-4%2F369699922-44100-2-238ec0f4afa2d.mp3",
+   "bytes": 28824554,
+   "at": "2018-10-16T02:11:16+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,60 @@
 {
  "id": "2026-01-18-speaking-the-truth",
- "guid": "02546eef-18e0-49a8-a89c-22478fe604f2",
  "title": "Speaking the Truth",
  "date": "2026-01-18",
- "published": "2026-01-18T17:45:05+00:00",
  "speaker": "Chad Cronin",
  "passage": "Acts 7:51-60",
- "summary": "",
+ "summary": "In this sermon on Acts 7:51-60, Chad presents Stephen as a model of speaking the truth with Spirit-given conviction and plainness, even when it brings rejection and death. Stephen sees Jesus at God's right hand and prays for his killers. Chad calls listeners to proclaim Christ boldly, pray for fresh courage, accept suffering for the eternal reward, and keep loving their enemies as God loved them.",
+ "topics": [
+  "Sharing the Gospel",
+  "Persecution"
+ ],
+ "sections": [
+  {"topic": "The Holy Spirit", "start": 594, "end": 774, "note": "Spirit's conviction and unction empower bold proclamation"},
+  {"topic": "Love for Others", "start": 1661, "end": 1837, "note": "Loving and praying for enemies as Stephen did"}
+ ],
  "duration": 1837,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/114182432/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-0-18%2F416354420-44100-2-bf041f76d2a9f.mp3",
- "audio_bytes": 29398412,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Speaking-the-Truth-e3dr2r0",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ "published": "2026-01-18T17:45:05+00:00",
+ "transcript": {
+  "file": "transcripts/2026-01-18-speaking-the-truth.json",
+  "model": "large-v3-turbo",
+  "duration": 1837.33
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "02546eef-18e0-49a8-a89c-22478fe604f2",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Speaking-the-Truth-e3dr2r0",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/114182432/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-0-18%2F416354420-44100-2-bf041f76d2a9f.mp3",
+   "bytes": 29398412,
+   "at": "2026-01-18T17:45:05+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

@@ -1,15 +1,62 @@
 {
  "id": "2022-06-12-be-reminded",
- "guid": "ff6f0feb-b695-4ce5-92e9-9d820c4fe40a",
  "title": "Be Reminded",
  "date": "2022-06-12",
- "published": "2022-06-12T22:34:48+00:00",
  "speaker": "Chad Cronin",
  "passage": "1 Corinthians 15:1-11",
- "summary": "In this sermon, Paul reminds the Corinthians of the enduring, simple, and personal nature of the gospel.",
+ "description": "In this sermon, Paul reminds the Corinthians of the enduring, simple, and personal nature of the gospel.",
+ "summary": "In this sermon on 1 Corinthians 15:1-11, Chad shows Paul reminding the church of the gospel that is of first importance. It is an enduring gospel that saves and keeps us, a simple gospel of Christ's death and resurrection meant for everyone, and a personal gospel that Paul held as pure grace. Chad urges listeners to hold fast, to keep growing in the truth, to run to the cross in hard times, to share the gospel simply, and to love it as their own.",
+ "topics": [
+  "The Gospel"
+ ],
+ "sections": [
+  {"topic": "False Teaching", "start": 347, "end": 725, "note": "Need reminding; danger of drifting to different gospels and deviations"},
+  {"topic": "Assurance of Salvation", "start": 725, "end": 944, "note": "God gives power to hold on; failure is not proof you are lost"},
+  {"topic": "Grace", "start": 2006, "end": 2256, "note": "By the grace of God I am what I am; working hard in response"}
+ ],
  "duration": 2478,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/53395811/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-5-12%2F60868725-5e63-0eb2-8b5a-fdfdaa6c99b4.mp3",
- "audio_bytes": 30948806,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Be-Reminded-e1js0t3",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ "published": "2022-06-12T22:34:48+00:00",
+ "transcript": {
+  "file": "transcripts/2022-06-12-be-reminded.json",
+  "model": "large-v3-turbo",
+  "duration": 2478.05
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "ff6f0feb-b695-4ce5-92e9-9d820c4fe40a",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/Be-Reminded-e1js0t3",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/53395811/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-5-12%2F60868725-5e63-0eb2-8b5a-fdfdaa6c99b4.mp3",
+   "bytes": 30948806,
+   "at": "2022-06-12T22:34:48+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }

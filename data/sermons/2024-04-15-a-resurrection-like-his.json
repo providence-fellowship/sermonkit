@@ -1,15 +1,63 @@
 {
  "id": "2024-04-15-a-resurrection-like-his",
- "guid": "1c003680-2293-4839-b70c-febb9092792a",
  "title": "A Resurrection Like His",
  "date": "2024-04-15",
- "published": "2024-04-15T15:11:06+00:00",
  "speaker": "Chad Cronin",
  "passage": "Romans 6:1-5",
- "summary": "In this sermon on Romans 6:1-5, Paul addresses the misconception that grace gives license to sin. He emphasizes that baptism signifies death to sin and resurrection to new life in Christ. He urges believers to fight against sin and keep watch over their souls, relying on the power of the Holy Spirit. The sermon also highlights the importance of community and being open to correction from fellow believers.",
+ "description": "In this sermon on Romans 6:1-5, Paul addresses the misconception that grace gives license to sin. He emphasizes that baptism signifies death to sin and resurrection to new life in Christ. He urges believers to fight against sin and keep watch over their souls, relying on the power of the Holy Spirit. The sermon also highlights the importance of community and being open to correction from fellow believers.",
+ "summary": "In this sermon on Romans 6:1-5, preached on a Baptism Sunday, Chad explains that being baptized into Christ means dying to sin, since the cross deals with the heart that loves sin, and rising to newness of life with Jesus. He calls believers to watch over their own souls, to be open to correction from fellow saints, and to keep fighting sin by the Spirit. The promise of a resurrection like His rests on repenting and believing, not earning.",
+ "topics": [
+  "Baptism and the Lord's Supper",
+  "Resurrection"
+ ],
+ "sections": [
+  {"topic": "Sin and Temptation", "start": 272, "end": 603, "note": "Why continuing in sin that grace may abound is absurd"},
+  {"topic": "Spiritual Warfare", "start": 867, "end": 1047, "note": "Baptism as declaration of war against Satan's kingdom"},
+  {"topic": "Assurance of Salvation", "start": 1047, "end": 1180, "note": "Fighting sin is evidence of the Spirit at work"}
+ ],
  "duration": 1783,
- "audio_url": "https://anchor.fm/s/74aab30/podcast/play/85447692/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-3-15%2F424c2c6a-bd3b-4d37-6e7c-c263cd537d6f.mp3",
- "audio_bytes": 14265837,
- "link": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-Resurrection-Like-His-e2ie5ic",
- "image": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1713193859091-8bfde4a3ce911.jpg"
+ "published": "2024-04-15T15:11:06+00:00",
+ "transcript": {
+  "file": "transcripts/2024-04-15-a-resurrection-like-his.json",
+  "model": "large-v3-turbo",
+  "duration": 1783.15
+ },
+ "picture": {
+  "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1713193859091-8bfde4a3ce911.jpg"
+ },
+ "places": {
+  "podcast": {
+   "id": "1c003680-2293-4839-b70c-febb9092792a",
+   "url": "https://podcasters.spotify.com/pod/show/providence-fellowship/episodes/A-Resurrection-Like-His-e2ie5ic",
+   "audio": "https://anchor.fm/s/74aab30/podcast/play/85447692/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2024-3-15%2F424c2c6a-bd3b-4d37-6e7c-c263cd537d6f.mp3",
+   "bytes": 14265837,
+   "at": "2024-04-15T15:11:06+00:00"
+  }
+ },
+ "flow": {
+  "name": "website",
+  "steps": {
+   "import": {"at": "2026-12-15T15:02:47+00:00", "tool": "import-podcast", "by": "tool", "note": "done before the move to data format 2"},
+   "fetch": {"at": "2026-12-15T15:02:47+00:00", "tool": "fetch-recording", "by": "tool", "note": "done before the move to data format 2"},
+   "transcribe": {"at": "2026-12-15T15:02:47+00:00", "tool": "transcribe", "by": "tool", "note": "done before the move to data format 2"},
+   "read": {"at": "2026-12-15T15:02:47+00:00", "tool": "read-transcript", "by": "agent", "note": "done before the move to data format 2"},
+   "publish": {"at": "2026-12-15T15:02:47+00:00", "tool": "push-to-github", "by": "tool", "note": "done before the move to data format 2"}
+  },
+  "finished": "2026-12-15T15:02:47+00:00"
+ },
+ "filled": {
+  "title": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "date": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "speaker": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "passage": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "description": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "duration": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "published": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "picture": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
+  "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+ }
 }
