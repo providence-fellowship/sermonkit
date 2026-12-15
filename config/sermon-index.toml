@@ -5,7 +5,6 @@ title = "Providence Fellowship Sermons"
 url = "https://sermons.providencefellowship.org"
 listen_label = "Spotify"
 listen_url = "https://open.spotify.com/show/4oSofM43XAo7ybS8xSE9Eh"
-credit = false
 
 [bible.link]
 label = "ESV"

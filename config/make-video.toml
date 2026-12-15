@@ -1,0 +1,4 @@
+# This church's settings for the tool `make-video`.
+
+# Spotify refuses a video whose whole frames are more than 15 seconds apart.
+keyframe_seconds = 10

@@ -1,0 +1,7 @@
+# Turns on the kit's check `posted-everywhere` (docs/checks.md): every sermon on the
+# website since the weekly flow began has its passage and speaker, and is posted to all
+# three places. A warning; write level = "error" to have it hold the website back.
+
+on = true
+since = "2026-12-14"
+places = ["youtube", "podcast", "facebook"]
