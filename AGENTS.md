@@ -197,6 +197,48 @@ update replaces those files, and your change would be lost or would block the up
   `config/sermon-index.toml`.
 - If a tool is wrong, tell a person, with the command you ran and what it printed.
 
+## Use a tool. Do nothing by hand twice
+
+This is how all work here is done, and it comes before speed.
+
+**Every action you take for this church goes through a tool.** If the kit has a tool
+for it, use that. If the church has one in `custom/`, use that. If there is none,
+**write the tool, and do the action with it**, the first time. Do not do it by hand
+now and mean to write the tool later.
+
+"By hand" means anything you work out afresh and carry out yourself: clicking through
+a website, typing a string of commands, calling a service from a script you keep
+somewhere else, editing a file directly, moving or renaming a file. If you have done
+it that way once to learn how it is done, the next thing you do is turn what you
+learned into a tool. The second time is always the tool.
+
+- **Make it a program wherever the steps do not need judgement:** uploading, moving,
+  renaming, converting, sending, calling a service. A program does the same thing every
+  week, costs nothing to run, and can be read by a person.
+- **Where it needs judgement** (reading a transcript, writing words, looking at a
+  picture) the tool is a job for you, with its instructions in the tool's `prompt.md`
+  or its `how` setting. What you were told to do then lives in the repository, not in
+  your memory.
+- **Where a tool has you click through a website each week** because that was the only
+  way found, look for a way a program could do it, and build that. Work that depends on
+  you finding the same buttons again is the first thing to break.
+- **When a tool falls short, improve the tool.** It failed, it was slow, it missed a
+  case, a site changed: fix the tool, or its settings, and run it again. Do not finish
+  the job by hand around it. Each week the tools should be a little better than the
+  week before. Say what changed and why in `agent/decisions.md`.
+- **A tool of the kit's that falls short** is not yours to edit ("Leave the kit
+  alone"). Use its settings; failing that, copy what you need into a tool of the
+  church's own in `custom/tools/`, and tell the church, so the kit can be put right.
+
+Why it matters this much: a tool runs the same way with nobody watching; the kit
+checks what it hands back; the flow names it, so the church can see how its work is
+done; the next agent finds it in the repository and not in your memory; and what one
+church's agent builds well can be given back to the kit for every church.
+
+What is not a tool's work: a correction to one sermon (`uv run kit set` and the other
+commands are the tools for that, `docs/fixing-things.md`), and the things under "When
+to stop and ask a person".
+
 ## Build what the church needs, in `custom/`
 
 When the church needs something the kit does not do, or needs it done another way,
