@@ -239,7 +239,7 @@ Say plainly what you did, what you checked and what you did not check.
 ## Updating the kit
 
 See `docs/updating.md` and `CHANGELOG.md`. When a merge has conflicts: `church.toml`,
-`config/`, the church's own flows in `flows/`, `data/`, `resources/`, `branding/`, the
+`config/`, the church's own flows in `flows/`, `data/`, `resources/`, `branding/`,
 everything in `custom/`, any workflow the church added, and everything in `agent/`
 except `agent/README.md`, are the church's. Everything else is the project's.
 
