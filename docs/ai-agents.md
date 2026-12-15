@@ -46,6 +46,7 @@ Useful things to ask of it:
 - "Do this week's sermon. The recording is at ..."
 - "The speaker on last Sunday's sermon is wrong. It was Daniel Okafor."
 - "We want to start posting to Facebook as well. Change the flow and show me its page."
+- "You did that by hand. Make it a tool and use the tool from now on."
 - "Tell me what you checked and what you did not."
 
 ## How an agent does one of the kit's jobs
@@ -173,6 +174,29 @@ a program can do, and `uv run kit go` runs them with nobody there.
 
 An agent can use this too, to save its own effort on long transcripts. That is the
 church's choice; write it in `agent/decisions.md`.
+
+## An agent uses tools, and builds the ones that are missing
+
+An agent working in the kit does not do the church's work by hand. Every action goes
+through a tool: one of the kit's, one the church already has in `custom/`, or one the
+agent writes then and there, in the kit's own format, and uses from that day on
+([Make your own](custom.md)). If it had to work something out by hand once, to learn
+how a site or a service behaves, it turns what it learned into a tool before the next
+time. When a tool falls short the agent improves the tool; it does not finish the job
+around it.
+
+That is a rule in `AGENTS.md`, not a preference, and it is worth holding an agent to:
+
+- A tool does the same thing every week, with nobody watching. An agent working by
+  hand does it a little differently each time.
+- The kit checks what a tool hands back, and the flow names it, so the church can see
+  how its work is done.
+- The work survives a change of agent. It is in the repository, not in one agent's
+  memory.
+- What one church's agent builds well can be given back to the kit for every church.
+
+If you see an agent click through the same website every week, or run the same string
+of commands, ask it: "Make that a tool, name it in the flow, and use it from now on."
 
 ## What an agent writes down
 

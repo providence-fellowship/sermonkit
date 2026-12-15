@@ -25,6 +25,9 @@ to it (`docs/updating.md`, "Moving from 0.3 to 0.4").
 - A check, the kit's or a church's own, can name `places` each sermon must be posted to.
 - `uv run kit checks` lists the kit's checks beside the church's, and says which are
   off.
+- `AGENTS.md` has a new section, "Use a tool. Do nothing by hand twice": an agent does
+  every action through a tool, writes the tool when there is none, and improves it when
+  it falls short. `docs/ai-agents.md` says the same to the person working with one.
 - Fixed: `push-to-github` did not send `custom/`. Its `paths` named `tools/`, where a
   church's own tools lived before 0.3.
 

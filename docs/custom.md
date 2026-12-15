@@ -6,6 +6,11 @@ makes for itself is built in the same formats as the kit's own, lives in one fol
 `custom/`, and is as much a part of the church's kit as anything that came with it: a
 flow names it, `uv run kit check` checks it, and an update never touches it.
 
+For an AI agent this is how work is done, not a last resort. An agent does nothing for
+the church by hand twice: where no tool exists for an action, it writes one here and
+uses it, and when that tool falls short it improves the tool
+([Working with an AI agent](ai-agents.md#an-agent-uses-tools-and-builds-the-ones-that-are-missing)).
+
 This page is written for whoever makes the thing: a person who programs a little, or the
 church's AI agent. Look first at what exists ([The tools](tools.md),
 [Pieces and tasks](tasks.md)). A setting on an existing tool is often all that is
