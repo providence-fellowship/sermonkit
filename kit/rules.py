@@ -1,7 +1,8 @@
-"""Checks of the church's own: rules `uv run kit check` holds every sermon to, beside the
-kit's.
+"""Checks: rules `uv run kit check` holds every sermon to, beside what the kit always
+checks.
 
-A check is a file in custom/checks/, <name>.toml, and is called custom-<name>:
+A check of the church's own is a file in custom/checks/, <name>.toml, and is called
+custom-<name>:
 
     title = "Every sermon has a passage"
     about = "We preach through books, so a sermon with no passage is a mistake."
@@ -9,6 +10,7 @@ A check is a file in custom/checks/, <name>.toml, and is called custom-<name>:
     sermons = "public"         # "public": those on the website. "all": every record
     since = "2026-01-01"       # optional: only sermons dated on or after this day
     needs = ["passage"]        # pieces each sermon must have
+    places = ["youtube"]       # optional: places each sermon must be posted to
 
     [shape.title]              # optional: more that a piece must fit, as JSON Schema
     maxLength = 60
@@ -16,6 +18,15 @@ A check is a file in custom/checks/, <name>.toml, and is called custom-<name>:
 For a rule those cannot say, a <name>.py beside it with `def check(record) -> list[str]`
 returns a line for each thing wrong with one sermon. A check reads; it never changes a
 record.
+
+The kit ships checks too, in checks/ beside tools/, in the same format and called by
+their plain names. Those are off until a church turns one on, in config/<name>.toml:
+
+    on = true
+    since = "2026-01-01"
+    places = ["youtube", "podcast"]
+
+That file may also set level, sermons and needs, in place of what the check came with.
 """
 
 from __future__ import annotations
@@ -28,11 +39,15 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from . import CUSTOM, CUSTOM_PREFIX
+from . import CONFIG, CUSTOM, CUSTOM_PREFIX, KIT
 from . import contracts, records
 
 FOLDER = CUSTOM / "checks"
-KEYS = ("name", "title", "about", "level", "sermons", "since", "needs", "shape")
+KIT_FOLDER = KIT / "checks"
+KEYS = ("name", "title", "about", "level", "sermons", "since", "needs", "places", "shape")
+KIT_KEYS = (*KEYS, "asks")  # asks: what a church must say in config/ before the check works
+# What a church may say about one of the kit's checks, in config/<name>.toml.
+CHURCH_KEYS = ("on", "level", "sermons", "since", "needs", "places")
 
 
 @dataclass
@@ -45,26 +60,53 @@ class Check:
     sermons: str = "public"
     since: str = ""
     needs: tuple[str, ...] = ()
+    places: tuple[str, ...] = ()
+    kit: bool = False
+    on: bool = True
     shape: dict = field(default_factory=dict)
     code: Path | None = None
     problems: list = field(default_factory=list)
 
     @property
     def where(self) -> str:
-        return f"custom/checks/{self.path.name}"
+        return f"checks/{self.path.name}" if self.kit else f"custom/checks/{self.path.name}"
 
 
-def _read(path: Path) -> Check:
-    check = Check(name=CUSTOM_PREFIX + path.stem, path=path)
+def _church(check: Check, raw: dict) -> dict:
+    """One of the kit's checks with what the church says of it, from config/<name>.toml,
+    laid over what it came with."""
+    path = CONFIG / f"{check.name}.toml"
+    check.on = False
+    if not path.exists():
+        return raw
+    where = f"config/{path.name}"
+    try:
+        said = tomllib.loads(path.read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError) as err:
+        check.problems.append(f"{where} cannot be read ({err}).")
+        return raw
+    for key in said:
+        if key not in CHURCH_KEYS:
+            check.problems.append(f"{where} has '{key}', which a church does not set for a check. It sets: {', '.join(CHURCH_KEYS)}.")
+    if not isinstance(said.get("on", False), bool):
+        check.problems.append(f"{where}: 'on' is true or false.")
+    check.on = said.get("on") is True
+    return {**raw, **{k: v for k, v in said.items() if k in CHURCH_KEYS and k != "on"}}
+
+
+def _read(path: Path, kit: bool = False) -> Check:
+    check = Check(name=path.stem if kit else CUSTOM_PREFIX + path.stem, path=path, kit=kit)
     try:
         raw = tomllib.loads(path.read_text(encoding="utf-8"))
     except (OSError, tomllib.TOMLDecodeError) as err:
         check.problems.append(f"cannot be read ({err}).")
         return check
     if raw.get("name", path.stem) != path.stem:
-        check.problems.append(f"'name' should be {path.stem!r}, the file's name. The kit puts {CUSTOM_PREFIX!r} in front itself.")
+        check.problems.append(f"'name' should be {path.stem!r}, the file's name." + ("" if kit else f" The kit puts {CUSTOM_PREFIX!r} in front itself."))
+    if kit:
+        raw = _church(check, raw)
     for key in raw:
-        if key not in KEYS:
+        if key not in (KIT_KEYS if kit else KEYS):
             check.problems.append(f"has '{key}', which a check does not have. It has: {', '.join(KEYS[1:])}.")
     check.title, check.about = str(raw.get("title", "")), str(raw.get("about", ""))
     if not check.title:
@@ -79,6 +121,11 @@ def _read(path: Path) -> Check:
     if check.since and not contracts._is_date(check.since):
         check.problems.append(f"'since' is {check.since!r}. It is a day, written like 2026-01-31.")
     check.needs = tuple(raw.get("needs", ()))
+    places = raw.get("places", ())
+    if not isinstance(places, (list, tuple)) or not all(isinstance(p, str) and p for p in places):
+        check.problems.append("'places' is a list of the names of places, like [\"youtube\", \"podcast\"].")
+        places = ()
+    check.places = tuple(places)
     check.shape = dict(raw.get("shape", {}))
     for piece in (*check.needs, *check.shape):
         if piece not in contracts.pieces():
@@ -90,16 +137,29 @@ def _read(path: Path) -> Check:
             check.problems.append(f"[shape.{piece}] is not a valid JSON Schema ({err}).")
     code = path.with_suffix(".py")
     check.code = code if code.exists() else None
-    if not (check.needs or check.shape or check.code):
-        check.problems.append("has no rule: give it 'needs', a [shape.<piece>], or a .py file beside it with a check(record) function.")
+    if not (check.needs or check.places or check.shape or check.code):
+        check.problems.append("has no rule: give it 'needs', 'places', a [shape.<piece>], or a .py file beside it with a check(record) function.")
+    if kit and check.on and "places" in raw.get("asks", ()) and not check.places:
+        check.problems.append(f"is on, but config/{check.name}.toml does not say where the church posts. "
+                              "Add a line like: places = [\"youtube\", \"podcast\"]")
+    if kit and not check.on:
+        check.problems = [p for p in check.problems if p.startswith("config/")]
     return check
 
 
 @lru_cache(maxsize=1)
 def every() -> dict[str, Check]:
-    if not FOLDER.is_dir():
-        return {}
-    return {CUSTOM_PREFIX + p.stem: _read(p) for p in sorted(FOLDER.glob("*.toml"))}
+    """Every check there is: the kit's, on or off, then the church's own."""
+    found = {p.stem: _read(p, kit=True) for p in sorted(KIT_FOLDER.glob("*.toml"))} if KIT_FOLDER.is_dir() else {}
+    if FOLDER.is_dir():
+        found.update({CUSTOM_PREFIX + p.stem: _read(p) for p in sorted(FOLDER.glob("*.toml"))})
+    return found
+
+
+def in_force() -> dict[str, Check]:
+    """The checks every sermon is held to: the church's own, and those of the kit's it has
+    turned on."""
+    return {name: check for name, check in every().items() if check.on}
 
 
 def _code(check: Check):
@@ -112,13 +172,16 @@ def _code(check: Check):
 def run(check: Check, record: dict) -> list[str]:
     """What one check finds wrong with one sermon. Empty when the sermon passes, or when
     the check is not for it."""
-    if check.problems:
+    if check.problems or not check.on:
         return []
     if check.sermons == "public" and not records.is_public(record):
         return []
     if check.since and str(record.get("date", "")) < check.since:
         return []
     found = [f"has no {contracts.pieces()[p].title.lower()}" for p in check.needs if not records.has(record, p)]
+    posted = record.get("places") or {}
+    found += [f"is not posted to {place}" for place in check.places
+              if not any(posted.get(place, {}).get(k) for k in ("id", "url", "audio"))]
     for piece, schema in check.shape.items():
         if piece in record:
             found += [f"{piece}: {contracts._plain(e)}" for e in Draft202012Validator(schema).iter_errors(record[piece])]

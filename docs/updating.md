@@ -94,6 +94,20 @@ what is in force for your church. [The tools](tools.md) lists them all. When a s
 tool cannot work without is missing, `uv run kit check` says which, and where to write
 it.
 
+## Moving from 0.3 to 0.4
+
+Nothing has to be done. Merge, `uv sync`, `uv run kit flows write`, `uv run kit check`.
+
+Two things are worth knowing:
+
+- `push-to-github` now sends `custom/` and no longer sends `tools/`, which holds only
+  the kit's since 0.3. A church that wrote its own `paths` in
+  `config/push-to-github.toml` should add `"custom"` to it.
+- A church whose agent wrote a tool of its own to save without `git push` can use the
+  kit's `send-to-github` in its place ([Posting to places](publishing.md#without-git-push)).
+  Change the tool's name in the flow, run its `--check`, and delete the church's own
+  once a real send has worked.
+
 ## Moving from 0.2 to 0.3
 
 Version 0.3 gave a church a folder of its own, `custom/`, for the tools and other things

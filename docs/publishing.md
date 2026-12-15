@@ -258,12 +258,23 @@ shows it in a flow.
 
 ## Getting the data to GitHub
 
-The last step of most flows is `push-to-github`. It commits what changed in the church's
-folder and runs `git push`; GitHub then checks the data and rebuilds the website. Before
-it sends anything it reads the public folders for private details, and sends nothing if
-it finds one.
+The last step of most flows sends what changed in the church's folder to its repository;
+GitHub then checks the data and rebuilds the website. Two tools do it, and a flow names
+one of them:
 
-It needs a machine where `git push` works for the church's repository with nobody there:
+| Tool | How it sends | Use it when |
+| --- | --- | --- |
+| `push-to-github` | Commits and runs `git push`. | `git push` works on the machine. This is the usual one. |
+| `send-to-github` | Sends the changed files to GitHub's own web address with a token, as one saved change. | `git push` cannot be made to work: the agent keeps its token in a secure store git cannot reach, or cannot sign in to git at all. |
+
+Both send the same folders, text and pictures, removals and renames. Before either
+sends anything it reads the public folders for private details, and sends nothing if it
+finds one.
+
+### With `git push`
+
+`push-to-github` needs a machine where `git push` works for the church's repository
+with nobody there:
 
 - **On a person's own computer,** git is usually signed in already. Run `git push` once
   to see.
@@ -271,9 +282,7 @@ It needs a machine where `git push` works for the church's repository with nobod
   repository, with **Contents: Read and write**, and give it to git as the password for
   github.com. [Start here](start.md), stage 3, has the steps. Write them, as you
   actually did them, in `agent/setup.md`.
-- **Where `git push` cannot be made to work,** write a tool of the church's own for the
-  task `publish-the-data` that sends the changed files another way, and name it in the
-  flow in place of `push-to-github`.
+- **Where `git push` cannot be made to work,** use `send-to-github`, below.
 
 When a push from this machine works unattended, confirm it:
 
@@ -282,3 +291,56 @@ When a push from this machine works unattended, confirm it:
 [setup]
 can_push = true
 ```
+
+### Without `git push`
+
+`send-to-github` needs the same fine-grained token (the church's repository alone,
+**Contents: Read and write**; [Start here](start.md), stage 3), and git installed, which
+it uses only on the machine itself, to see what has changed. Name it in the flow's last
+step in place of `push-to-github`:
+
+```toml
+[steps.publish]
+tool = "send-to-github"
+```
+
+Where the token is kept decides one setting:
+
+- **In the machine's environment,** as `GITHUB_TOKEN`. Nothing to set. Never write the
+  token in the repository.
+- **In an agent's secure store** that puts the token on a request itself (Muse's does):
+  write the name the token has in the store.
+
+  ```toml
+  # config/send-to-github.toml
+  credential = "custom.github-sermons"
+  ```
+
+Then read the repository back. This changes nothing, and says whether the token may
+write:
+
+```
+uv run python tools/send-to-github/tool.py --check
+```
+
+```
+repository: grace-chapel/sermons (public)
+can write:  yes
+branch:     main at 3f2a91c
+waiting:    2 file(s) to send, 0 to remove
+```
+
+When a real send has worked with nobody there, confirm it:
+
+```toml
+# config/send-to-github.toml
+[setup]
+can_send = true
+```
+
+Two things to know:
+
+- It sends only when the folder is level with GitHub. If something else has changed the
+  repository, it says so and sends nothing; run `git pull` and send again.
+- After a send it brings git on the machine level with GitHub without touching a file,
+  so `git status` is clean and the next `git pull` has nothing to argue with.

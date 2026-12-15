@@ -61,8 +61,8 @@ PUBLIC_FOLDERS = ("agent", "config", "custom", "flows", "resources")
 KIT_TOOLS = (
     "cut-recording", "fetch-recording", "grab-frame", "hide-stream", "import-archive", "import-podcast",
     "import-youtube", "level-audio", "make-subtitles", "make-video", "post-facebook", "post-podcast",
-    "post-youtube", "push-to-github", "read-picture", "read-transcript", "slide-designed", "slide-plain",
-    "take-in", "transcribe", "write-posts",
+    "post-youtube", "push-to-github", "read-picture", "read-transcript", "send-to-github", "slide-designed",
+    "slide-plain", "take-in", "transcribe", "write-posts",
 )
 
 
@@ -272,6 +272,7 @@ def check_tools(report: Report) -> None:
         for problem in product.problems:
             report.error(f"{product.where}/product.toml", problem)
     known = {**tools.every(), **products.every()}
+    kit_checks = {name for name, rule in rules.every().items() if rule.kit}
     if (ROOT / "tools").is_dir():
         for folder in sorted(p for p in (ROOT / "tools").iterdir() if p.is_dir() and p.name not in KIT_TOOLS and p.name not in WAS_A_TOOL and p.name != "__pycache__"):
             if all("__pycache__" in f.parts for f in folder.rglob("*") if f.is_file()):
@@ -281,10 +282,12 @@ def check_tools(report: Report) -> None:
     if CONFIG.is_dir():
         for path in sorted(CONFIG.glob("*.toml")):
             tool = known.get(path.stem)
+            if tool is None and path.stem in kit_checks:
+                continue  # what the church says of one of the kit's checks; rules.py reads it
             if tool is None:
                 hint = (f" A tool of the church's own is called {CUSTOM_PREFIX}{path.stem}, so its settings are in "
                         f"config/{CUSTOM_PREFIX}{path.stem}.toml." if (CUSTOM_PREFIX + path.stem) in known else "")
-                report.error(path, f"is named for {path.stem!r}, which is not a tool or a product. `uv run kit tools` lists the tools.{hint}")
+                report.error(path, f"is named for {path.stem!r}, which is not a tool or a product. `uv run kit tools` lists the tools, and `uv run kit checks` the checks.{hint}")
                 continue
             for problem in tools.settings_problems(tool, tools.config(tool.name), _name(path)):
                 report.errors.append(problem)
@@ -303,10 +306,13 @@ def check_tools(report: Report) -> None:
 
 
 def check_rules(found: dict[str, dict], report: Report) -> None:
-    """Hold every sermon to the church's own checks."""
+    """Hold every sermon to the church's own checks, and to those of the kit's it has
+    turned on."""
     for rule in rules.every().values():
         for problem in rule.problems:
             report.error(rule.where, problem)
+        if not rule.on:
+            continue
         say = report.error if rule.level == "error" else report.warn
         for sermon_id, record in found.items():
             for line in rules.run(rule, record):
@@ -398,7 +404,7 @@ def main() -> int:
     print(
         f"checked {counted} sermons{shown}, {len(list(TRANSCRIPT_DIR.glob('*.json')))} transcripts, "
         f"{len(flows.every())} flows, {len(tools.every())} tools"
-        + (f", {len(rules.every())} checks of its own" if rules.every() else "") + ": "
+        + (f", {len(rules.in_force())} checks of its own" if rules.in_force() else "") + ": "
         f"{len(report.errors)} errors, {len(report.warnings)} warnings"
     )
     return 1 if report.errors else 0

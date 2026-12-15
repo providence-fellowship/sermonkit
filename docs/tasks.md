@@ -142,7 +142,7 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 
 - **Works on:** every sermon it is run for, at once.
 - **Uses when the sermon has them:** [title](#title).
-- **Tools that do it:** [push-to-github](tools.md#push-to-github).
+- **Tools that do it:** [push-to-github](tools.md#push-to-github), [send-to-github](tools.md#send-to-github).
 
 ### Read details from a picture
 

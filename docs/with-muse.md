@@ -28,22 +28,24 @@ not on a Sunday: stage 9 of Start here says how, and what to do about each.
 
 ## Saving to the repository
 
-The kit's own step for saving is the tool `push-to-github`, which runs `git push`. That
-has not worked from Muse. What we found:
+The kit has two tools for saving. `push-to-github` runs `git push`, which has not worked
+from Muse. **Use `send-to-github`**, which sends the changed files to GitHub's own web
+address with a token from your secure store
+([Posting to places](publishing.md#without-git-push)). What we found:
 
 - Your GitHub connection sends text files only, and the person approves each save. That
   is enough while the person is with you, and it stops unattended work.
 - The connection must be installed on the church's organisation with the repository
   selected, or saving fails with "Resource not accessible by integration".
 - For work with nobody watching you need a fine-grained access token limited to the
-  church's repository (stage 3 of Start here), and a way to use it that is not
-  `git push`. Write a tool of the church's own for the task `publish-the-data` that
-  sends the changed files through GitHub's programming interface with that token, and
-  name it in the flow's last step in place of `push-to-github`
-  ([Make your own](custom.md#a-program-that-posts-or-sends-the-data)). Treat this as a
-  required part of setting up.
-- Make sure your way of saving can also delete and rename a file, not only add one, and
-  that it sends pictures (`data/pictures/`), which are not text.
+  church's repository (stage 3 of Start here), kept in your secure store. Name the
+  flow's last step `send-to-github`, and write the name the token has in your store as
+  `credential` in `config/send-to-github.toml`. The tool hands each request to your
+  store's own code, which puts the token on it for `api.github.com` alone; the token is
+  never read by the tool. Treat this as a required part of setting up, and run the
+  tool's `--check` before the first real send.
+- It sends pictures (`data/pictures/`) as well as text, and removes and renames files,
+  none of which your GitHub connection can do.
 - `git push` cannot be given a token that is kept in your secure store: the store hands
   a script a stand-in, and git needs the real value. So `git push` works only where the
   token is somewhere git itself can read it. If it does work for you, use the kit's

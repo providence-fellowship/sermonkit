@@ -234,3 +234,47 @@ def test_a_church_makes_a_product_of_its_own(church, capsys):
     assert code == 0 and (church.home / "dist/index.html").exists() and (church.home / "dist/list.txt").exists()
     record = church.records.read("2026-03-08-the-good-shepherd")
     assert "flow" not in record  # building is not a step of any flow
+
+
+# The kit's own checks ----------------------------------------------------------------
+
+
+def test_a_check_that_comes_with_the_kit_is_off_until_the_church_turns_it_on(church, capsys):
+    import conftest
+
+    def say(text):  # each run of the kit reads the church's files afresh
+        church.write("config/posted-everywhere.toml", text)
+        conftest._forget_the_kit()
+
+    church.sermon(speaker="John Smith", places={"youtube": {"url": "https://youtu.be/abc"}})
+    assert church.check.check().warnings == []
+    assert "posted-everywhere            off" in church.kit("checks", capsys=capsys)[1]
+
+    say("on = true\n")
+    assert any("checks/posted-everywhere.toml: is on, but config/posted-everywhere.toml does not say where" in e for e in church.check.check().errors)
+
+    say('on = true\nsermons = "all"\nplaces = ["youtube", "podcast"]\n')
+    report = church.check.check()
+    said = "\n".join(report.warnings)
+    assert report.errors == []
+    assert "the-good-shepherd.json: has no passage (posted-everywhere:" in said
+    assert "the-good-shepherd.json: is not posted to podcast (posted-everywhere:" in said
+    assert "not posted to youtube" not in said and "has no speaker" not in said
+    assert "posted-everywhere            warning" in church.kit("checks", capsys=capsys)[1]
+
+    # The church may make it stop the website, and begin it on a day.
+    say('on = true\nsermons = "all"\nlevel = "error"\nsince = "2026-06-01"\nplaces = ["youtube", "podcast"]\n')
+    assert church.check.check().errors == [] and church.check.check().warnings == []
+    church.sermon("2026-06-07-later", date="2026-06-07", speaker="John Smith", passage="John 1:1", places={"youtube": {"url": "https://youtu.be/def"}, "podcast": {"id": "ep-1"}})
+    assert church.check.check().errors == []
+    church.sermon("2026-06-14-half", date="2026-06-14", speaker="John Smith", passage="John 1:2", places={"youtube": {"url": "https://youtu.be/ghi"}})
+    assert any("2026-06-14-half.json: is not posted to podcast" in e for e in church.check.check().errors)
+
+    say('on = true\nplaces = ["youtube"]\nshape = 1\n')
+    assert any("config/posted-everywhere.toml has 'shape'" in e for e in church.check.check().errors)
+
+
+def test_a_check_of_the_church_s_own_can_name_places(church):
+    church.write("custom/checks/on-youtube.toml", 'title = "On YouTube"\nsermons = "all"\nplaces = ["youtube"]\n')
+    church.sermon()
+    assert any("is not posted to youtube (custom-on-youtube" in e for e in church.check.check().errors)

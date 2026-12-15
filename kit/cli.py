@@ -123,13 +123,13 @@ def cmd_products(args) -> int:
 def cmd_checks(args) -> int:
     from . import rules
 
-    if not rules.every():
-        print("This church has no checks of its own. One is a file in custom/checks/. See docs/custom.md.")
     for rule in rules.every().values():
-        state = "has problems" if rule.problems else rule.level
+        state = "has problems" if rule.problems else rule.level if rule.on else "off"
         print(f"{rule.name:28} {state:13} {rule.title}")
         for problem in rule.problems:
             print(f"    {problem}")
+    print("\nA check that is off comes with the kit; `on = true` in config/<name>.toml turns it on (docs/checks.md).\n"
+          "A check of the church's own is a file in custom/checks/ (docs/custom.md).")
     return 0
 
 
