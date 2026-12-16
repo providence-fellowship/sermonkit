@@ -326,7 +326,10 @@ is a different one, `uv run kit next` and `uv run kit check` say so. When they d
 to it before the week's work:
 
 1. Run `uv run kit version`. It prints every entry of the changelog since the version
-   the church took in.
+   the church took in. When no version is recorded it can print only the newest, and
+   says so, with the entries before it listed: find the last version the church's work
+   was looked over against (`agent/decisions.md`, the git log) and run
+   `uv run kit version --since VERSION`. Read every entry you have not read.
 2. Do what each entry says under "What a church has to do".
 3. Read the guides each entry names. Run `uv run kit tools` and `uv run kit checks`
    and look at what is new.
@@ -337,7 +340,9 @@ to it before the week's work:
 5. Tell the church, in a few plain sentences, what changed, and offer what would
    improve its work, with what you recommend ("Where more than one tool can do a job").
    Change how the work is done only when they say yes. Write what was offered and what
-   was chosen in `agent/decisions.md`.
+   was chosen in `agent/decisions.md`. A change someone else already made for the
+   church is in `agent/decisions.md` with who decided it. It stands; say if you see
+   something wrong with it, and do not ask for it to be approved again.
 6. Run `uv run kit version --read`, and save. That records the version as taken in.
 
 Do not run `uv run kit version --read` to quiet the notice. It means the six steps

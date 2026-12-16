@@ -291,6 +291,18 @@ def test_a_church_with_no_version_recorded(church):
     add(church)
     assert "nothing records which version" in church.version.notice()
     assert [v for v, _ in church.version.unread()] == [church.version.current()]
+    assert [v for v, _ in church.version.unread("0.3.0")][-1] == "0.4.0"
+
+
+def test_with_no_version_recorded_the_earlier_entries_are_named(church, capsys):
+    """Only the newest entry is printed in full, so the command says so, lists the ones
+    before it, and `--since` prints from any of them."""
+    (church.home / "agent" / "kit-version").unlink()
+    code, said = church.kit("version", capsys=capsys)
+    assert "only the newest entry is shown" in said and "    0.4.0: " in said and "## 0.4.0" not in said
+    assert "uv run kit version --since VERSION" in said
+    code, said = church.kit("version", "--since", "0.3.0", capsys=capsys)
+    assert "## 0.4.0" in said and "## 0.3.0" not in said and "only the newest entry" not in said
 
 
 def test_every_version_has_an_entry_in_the_changelog():

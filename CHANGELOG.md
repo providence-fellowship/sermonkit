@@ -3,6 +3,26 @@
 What changed in each version of Sermon Kit, newest first, and what a church has to do
 when updating. See `docs/updating.md` for how to update.
 
+## 0.4.2: every version a church has missed (December 2026)
+
+### What a church has to do
+
+A church with no version recorded yet (`uv run kit version` says "nothing is
+recorded") has been shown the 0.4.1 entry alone. Read the 0.4.0 entry below as well, or
+run `uv run kit version --since 0.3.0`, before `uv run kit version --read`. Otherwise
+nothing.
+
+### What changed
+
+- Fixed: with no version recorded, `uv run kit version` printed the newest entry and
+  did not say that earlier ones might also be unread. It now says so, lists every
+  earlier entry, and takes `--since VERSION` to print everything after a version.
+- `AGENTS.md`, "Know which version you are on": what to do when no version is
+  recorded, and that a change already made for the church and written in
+  `agent/decisions.md` stands and is not offered again.
+- `docs/publishing.md`, "Without `git push`": the check of `send-to-github` needs the
+  token, so the setting comes first.
+
 ## 0.4.1: the kit says when it has changed (December 2026)
 
 ### What a church has to do
@@ -15,7 +35,8 @@ Run `uv run kit version`, go through what it prints, and then run
 ### What changed
 
 - **`uv run kit version`** prints the kit's version, the version the church has taken
-  in, and every entry of this changelog between the two. `uv run kit version --read`
+  in, and every entry of this changelog between the two (the newest alone when no
+  version is recorded; see 0.4.2). `uv run kit version --read`
   records the kit's version as taken in, in `agent/kit-version`. When the two differ,
   `uv run kit next` and `uv run kit check` say so. A church's agent therefore notices
   an update it was not told about, the next time it works (`docs/updating.md`, "After

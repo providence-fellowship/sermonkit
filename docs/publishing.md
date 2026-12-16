@@ -317,7 +317,8 @@ Where the token is kept decides one setting:
   ```
 
 Then read the repository back. This changes nothing, and says whether the token may
-write:
+write. It needs the token: run it before `GITHUB_TOKEN` is set or `credential` is
+written and it stops with "There is no token", having read nothing.
 
 ```
 uv run python tools/send-to-github/tool.py --check

@@ -44,12 +44,18 @@ def entries() -> list[tuple[str, str]]:
             for n, m in enumerate(found)]
 
 
-def unread() -> list[tuple[str, str]]:
-    """The entries the church has not taken in. With nothing recorded, this version's."""
-    was = seen()
+def unread(since: str | None = None) -> list[tuple[str, str]]:
+    """The entries newer than `since`, or than the version the church has taken in. With
+    neither, this version's alone: nothing says how far back the church has read."""
+    was = since or seen()
     if was is None:
         return [entry for entry in entries() if entry[0] == current()]
     return [entry for entry in entries() if _order(was) < _order(entry[0]) <= _order(current())]
+
+
+def earlier() -> list[str]:
+    """The heading of every entry before this version's, newest first."""
+    return [text.splitlines()[0].removeprefix("## ") for number, text in entries() if _order(number) < _order(current())]
 
 
 def notice() -> str | None:
