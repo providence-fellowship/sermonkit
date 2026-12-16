@@ -151,3 +151,27 @@ publish tool sends `custom/` where it sent `tools/`. This supersedes the
 0.2 entry's paths and its "filing is not a step".
 Changed: `custom/`, `config/custom-*.toml`, `flows/weekly.toml`,
 `agent/setup.md`, `agent/hurdles.md`.
+
+## 2026-12-15: Moved to Sermon Kit 0.4; the agent's four suggestions made as settings
+
+Decided by: the owner. Written by the people who maintain Sermon Kit, not
+by the church's agent; the agent has not yet confirmed any of it.
+Why: the agent suggested these after the move to 0.3 and was told to build
+none. The owner chose to have them made as settings, and to have the check
+come with the kit.
+What changes:
+- `config/write-posts.toml`: the one long `voice` is now a short voice for
+  every place, with a table for each place (`[per_place.youtube]`,
+  `[per_place.podcast]`, `[per_place.facebook]`) holding that place's title
+  pattern and rules. The words are the agent's own, moved.
+- `config/post-podcast.toml`: `send = "video"`.
+- `config/make-video.toml`: `keyframe_seconds = 10`.
+- `config/posted-everywhere.toml`: turns on the kit's check
+  `posted-everywhere` for sermons dated 2026-12-14 or later, at youtube,
+  podcast and facebook. It is a warning.
+- `config/sermon-index.toml`: `credit = false` removed, so the website's
+  footer credits the Sermon Indexer.
+Not changed: the weekly flow still ends with `custom-publish-github-api`.
+The kit now has `send-to-github` for the same job (`CHANGELOG.md`, 0.4.0).
+Whether to move to it is open, and is the agent's to try and recommend.
+Changed: the five files above, `flows/website.md`.
