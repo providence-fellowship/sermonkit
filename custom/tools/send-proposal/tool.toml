@@ -1,0 +1,7 @@
+name = "send-proposal"
+task = "custom-send-the-proposal"
+kind = "agent"
+title = "Email the proposal to the owner"
+about = "The agent emails one proposal from its own mailbox to the church mailbox: the trim point with the sentences around it, the slide options attached, the summary, every post's wording, and any uncertain words. The owner approves by replying in that thread; no reply means nothing is posted and one reminder goes the next morning."
+best = "This church, with Muse: the proposal goes through the agent's own mailbox, which no program here can use. Another agent sends the same email from its own mailbox, following prompt.md."
+cost = "Free. Minutes."

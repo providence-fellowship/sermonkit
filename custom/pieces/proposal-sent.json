@@ -1,0 +1,10 @@
+{
+  "title": "Proposal sent",
+  "about": "When the proposal email for this sermon was sent to the owner for approval.",
+  "schema": {
+    "type": "object",
+    "required": ["at"],
+    "properties": {"at": {"type": "string", "format": "date-time"}},
+    "additionalProperties": false
+  }
+}

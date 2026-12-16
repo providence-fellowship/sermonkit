@@ -4,15 +4,16 @@
 
 The owner hands over the raw recording through the private upload form (or by email). It is transcribed and read, slide options and post wording are prepared, the owner approves by email, and only then is it cut, levelled, made into a video and posted to YouTube, Spotify and Facebook, and onto the sermon website.
 
-**What starts it:** The form script emails the agent on submission; an hourly Sunday/Monday backstop check catches a missed email. Fetch the recording and details, then run `uv run kit start weekly --file PATH --title TITLE --speaker SPEAKER --passage PASSAGE`. Never run `uv run kit go --start` without `--flow`: it would also run the website flow's podcast import.
+**What starts it:** The form script emails the agent on submission; an hourly Sunday/Monday backstop check catches a missed email. The agent fetches the submission with custom-fetch-submission (its prompt.md), then runs `uv run kit start weekly`. Never run `uv run kit go --start` without `--flow`: it would also run the website flow's podcast import.
 
 ```mermaid
 flowchart TD
-  take_in["Take in a recording"]:::person
+  take_in["Fetch the owner's submission"]:::agent
   transcribe["Transcribe with Whisper"]:::code
   read["Read the transcript"]:::agent
   slide["Make the church slide"]:::code
   posts["Write the posts"]:::agent
+  propose["Email the proposal to the owner"]:::agent
   approve{{"Pause: The owner approves by replying to the proposal email from..."}}:::person
   cut["Cut the recording to the sermon"]:::code
   level["Level the audio"]:::code
@@ -27,8 +28,9 @@ flowchart TD
   transcribe --> read
   read --> slide
   read --> posts
-  slide --> approve
-  posts --> approve
+  slide --> propose
+  posts --> propose
+  propose --> approve
   approve --> cut
   cut --> level
   cut --> subtitles
@@ -57,10 +59,10 @@ Blue steps are done by code. Yellow steps are done by the agent. Green steps wai
 
 ## The steps
 
-### 1. Take in a recording
+### 1. Fetch the owner's submission
 
-- **Tool:** `take-in`. Someone hands over a recording, and the kit begins the sermon's record with it. Only the file is needed. The date, title, speaker and passage can be given at the same time, or found later by other steps.
-- **Who:** a person hands something over, and the kit files it.
+- **Tool:** `custom-fetch-submission`. The agent fetches the newest unprocessed submission from the church's private upload form (or the owner's email with the recording attached), downloads the recording, writes work/submission/submission.json with the details exactly as given, and this tool's code then begins the sermon from it. Details are the person's word and are never guessed.
+- **Who:** the agent does it, following the tool's description.
 - **Needs:** nothing.
 - **Gives:** recording.
 - **Gives when it is there to be found:** date, title, speaker, passage.
@@ -74,7 +76,7 @@ Details come from the upload form or the owner's email and are the person's word
 - **Who:** code runs it.
 - **Needs:** recording (and uses, when there: title, speaker, passage).
 - **Gives:** transcript.
-- **Comes after:** Take in a recording.
+- **Comes after:** Fetch the owner's submission.
 
 ### 3. Read the transcript
 
@@ -107,14 +109,24 @@ Renders a few options; the first choice becomes the sermon's picture and the oth
 - **Set for this step:** `places` = `['youtube', 'podcast', 'facebook']`.
 - **Comes after:** Read the transcript.
 
-### 6. Pause: The owner approves by replying to the proposal email from...
+### 6. Email the proposal to the owner
+
+- **Tool:** `custom-send-proposal`. The agent emails one proposal from its own mailbox to the church mailbox: the trim point with the sentences around it, the slide options attached, the summary, every post's wording, and any uncertain words. The owner approves by replying in that thread; no reply means nothing is posted and one reminder goes the next morning.
+- **Who:** the agent does it, following the tool's description.
+- **Needs:** title, wording, picture (and uses, when there: date, speaker, passage, summary, where the sermon is).
+- **Gives:** proposal sent.
+- **Comes after:** Make the church slide, Write the posts.
+
+One proposal email to the church mailbox, slide options attached. No reply means nothing is posted; one reminder the next morning.
+
+### 7. Pause: The owner approves by replying to the proposal email from...
 
 The owner approves by replying to the proposal email from the church mailbox: the trim point with the sentences around it, the slide options, the summary, every post's wording, and any uncertain words. No reply means nothing is posted; send one reminder the next morning.
 
 - **Who:** a person. Nothing after this step happens until someone records that it is done.
-- **Comes after:** Make the church slide, Write the posts.
+- **Comes after:** Email the proposal to the owner.
 
-### 7. Cut the recording to the sermon
+### 8. Cut the recording to the sermon
 
 - **Tool:** `cut-recording`. Trims a recording of a whole service down to the sermon, using the start and stop that were found in the transcript. The transcript and the topic sections are moved to match, so nothing has to be transcribed again, and each place that still holds the whole service is given the offset that keeps the website's times right there.
 - **Who:** code runs it.
@@ -122,7 +134,7 @@ The owner approves by replying to the proposal email from the church mailbox: th
 - **Changes:** recording, transcript, where the sermon is, sections, places.
 - **Comes after:** Pause: The owner approves by replying to the proposal email from....
 
-### 8. Level the audio
+### 9. Level the audio
 
 - **Tool:** `level-audio`. Brings the recording's loudness to a steady, standard level, so quiet and loud sermons play alike. Measures first, then corrects in a second pass. A video keeps its picture untouched.
 - **Who:** code runs it.
@@ -131,7 +143,7 @@ The owner approves by replying to the proposal email from the church mailbox: th
 - **Changes:** recording.
 - **Comes after:** Cut the recording to the sermon.
 
-### 9. Make subtitles from the transcript
+### 10. Make subtitles from the transcript
 
 - **Tool:** `make-subtitles`. Writes a subtitle file from the transcript's timed sentences, with long sentences split into captions short enough to read.
 - **Who:** code runs it.
@@ -139,7 +151,7 @@ The owner approves by replying to the proposal email from the church mailbox: th
 - **Gives:** subtitles.
 - **Comes after:** Cut the recording to the sermon.
 
-### 10. Make a video from the audio and the picture
+### 11. Make a video from the audio and the picture
 
 - **Tool:** `make-video`. Makes a video that shows the sermon's picture for the length of its audio, for places that only take video. The audio recording is kept as it is. A recording that is already a video becomes the sermon's video as it stands.
 - **Who:** code runs it.
@@ -149,7 +161,7 @@ The owner approves by replying to the proposal email from the church mailbox: th
 
 One still-slide video file for YouTube, Spotify and Facebook: 30 frames a second, a keyframe every 10 seconds.
 
-### 11. Post to YouTube
+### 12. Post to YouTube
 
 - **Tool:** `post-youtube`. The agent puts the video up on YouTube with the title and words written for it, in the way this church posts there, and brings back the link. The kit does not hold the account: the agent uses the connection or the tool the church gave it.
 - **Who:** the agent does it, following the tool's description.
@@ -157,7 +169,7 @@ One still-slide video file for YouTube, Spotify and Facebook: 30 frames a second
 - **Gives:** places.
 - **Comes after:** Pause: The owner approves by replying to the proposal email from..., Make a video from the audio and the picture, Make subtitles from the transcript.
 
-### 12. Post to the podcast
+### 13. Post to the podcast
 
 - **Tool:** `post-podcast`. The agent puts the sermon up on the podcast with the title and words written for it, in the way this church posts there, and brings back the link. The kit does not hold the account: the agent uses the connection or the tool the church gave it.
 - **Who:** the agent does it, following the tool's description.
@@ -167,7 +179,7 @@ One still-slide video file for YouTube, Spotify and Facebook: 30 frames a second
 
 Spotify takes the video file, not audio alone.
 
-### 13. Post to the Facebook Page
+### 14. Post to the Facebook Page
 
 - **Tool:** `custom-post-facebook-page`. Posts the sermon video to the church Facebook Page through the Meta Graph API (Page videos edge, chunked upload), waits for processing, and brings back the link. Refuses if the sermon is already on Facebook. The caption is the facebook wording exactly; public.
 - **Who:** code runs it.
@@ -175,7 +187,7 @@ Spotify takes the video file, not audio alone.
 - **Gives:** places.
 - **Comes after:** Pause: The owner approves by replying to the proposal email from..., Make a video from the audio and the picture.
 
-### 14. Move the recording to the done folder
+### 15. Move the recording to the done folder
 
 - **Tool:** `custom-drive-mover`. The agent asks the church's own Apps Script endpoint to move the original recording from the upload folder to the done folder in the church's Drive. The endpoint can move a file between those two folders and do nothing else. README.md in this folder says why it exists and how to rebuild it.
 - **Who:** the agent does it, following the tool's description.
@@ -185,7 +197,7 @@ Spotify takes the video file, not audio alone.
 
 The original recording is moved from the upload folder to the done folder, never deleted. Do this before `publish`, so that the note of it is sent with the rest. If the move fails, publish anyway; this step is tried again on the next run.
 
-### 15. Send to GitHub without git push
+### 16. Send to GitHub without git push
 
 - **Tool:** `send-to-github`. Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository through GitHub's own web address, as one saved change: text, pictures, removals and renames. GitHub then rebuilds the website. It does the same job as push-to-github for a machine where `git push` cannot be made to work.
 - **Who:** code runs it.

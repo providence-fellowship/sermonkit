@@ -23,8 +23,9 @@ in words. Started 2026-12-13; moved here from `agent/log/` the same day.
   SSH is reset by the network proxy on both the standard port and the HTTPS
   port. Do not spend time on SSH.
 - Works instead: a fine-grained token limited to this repository only
-  (Contents read/write), kept in the agent's secure store, used by the
-  `custom/tools/publish-github-api`. It sends changed files (pictures, deletions
+  (Contents read/write), kept in the agent's secure store, used by the kit's
+  `send-to-github` (the church's own publish tool was retired 2026-12-15
+  after a real send through the kit's worked). It sends changed files (pictures, deletions
   and renames included) onto the current remote head with
   no approval card. After pushing, pull the local clone fast-forward; remove
   an untracked local copy of a just-pushed new file first or the pull
@@ -137,3 +138,7 @@ in words. Started 2026-12-13; moved here from `agent/log/` the same day.
   ("could not read Username"): no credential is available to git, because
   the token lives in the secure store as a header stand-in. The API tool
   above is the way; do not ask the owner to paste the token anywhere.
+- 2026-12-15. `uv run kit version` with nothing recorded prints only the
+  newest changelog entry, not every entry since the church last took one
+  in. Read CHANGELOG.md itself as well, or a version's main change (for
+  0.4.0, `send-to-github`) is missed.

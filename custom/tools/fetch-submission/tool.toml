@@ -1,0 +1,17 @@
+name = "fetch-submission"
+task = "take-in-a-recording"
+kind = "agent"
+title = "Fetch the owner's submission"
+about = "The agent fetches the newest unprocessed submission from the church's private upload form (or the owner's email with the recording attached), downloads the recording, writes work/submission/submission.json with the details exactly as given, and this tool's code then begins the sermon from it. Details are the person's word and are never guessed."
+best = "This church, with Muse: the form, Drive and mailbox are reached through the agent's own connections, which no program here can use. Another agent does the same fetching with its own connections, following prompt.md."
+cost = "Free. Minutes, mostly the download."
+
+[settings.date_when_missing]
+about = "What the sermon's date is when the submission gives none: \"ask\" leaves it empty, \"last-sunday\" takes the Sunday on or before the day it is fetched, \"today\" takes that day."
+default = "last-sunday"
+choices = ["ask", "last-sunday", "today"]
+
+[[setup]]
+what = "ffmpeg is installed (it tells the kit what kind of file was fetched)"
+check = "program:ffprobe"
+how = "Install ffmpeg from ffmpeg.org, or with the machine's package manager."

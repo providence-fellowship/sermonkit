@@ -1,9 +1,9 @@
 title = "The weekly sermon, from recording to everywhere"
 about = "The owner hands over the raw recording through the private upload form (or by email). It is transcribed and read, slide options and post wording are prepared, the owner approves by email, and only then is it cut, levelled, made into a video and posted to YouTube, Spotify and Facebook, and onto the sermon website."
-starts = "The form script emails the agent on submission; an hourly Sunday/Monday backstop check catches a missed email. Fetch the recording and details, then run `uv run kit start weekly --file PATH --title TITLE --speaker SPEAKER --passage PASSAGE`. Never run `uv run kit go --start` without `--flow`: it would also run the website flow's podcast import."
+starts = "The form script emails the agent on submission; an hourly Sunday/Monday backstop check catches a missed email. The agent fetches the submission with custom-fetch-submission (its prompt.md), then runs `uv run kit start weekly`. Never run `uv run kit go --start` without `--flow`: it would also run the website flow's podcast import."
 
 [steps.take-in]
-tool = "take-in"
+tool = "custom-fetch-submission"
 with = { date_when_missing = "last-sunday" }
 note = "Details come from the upload form or the owner's email and are the person's word: anchor verse as passage, preacher as speaker, sermon title as title. Never guess them."
 
@@ -27,9 +27,14 @@ tool = "write-posts"
 after = ["read"]
 with = { places = ["youtube", "podcast", "facebook"] }
 
+[steps.propose]
+tool = "custom-send-proposal"
+after = ["slide", "posts"]
+note = "One proposal email to the church mailbox, slide options attached. No reply means nothing is posted; one reminder the next morning."
+
 [steps.approve]
 pause = "The owner approves by replying to the proposal email from the church mailbox: the trim point with the sentences around it, the slide options, the summary, every post's wording, and any uncertain words. No reply means nothing is posted; send one reminder the next morning."
-after = ["slide", "posts"]
+after = ["propose"]
 
 [steps.cut]
 tool = "cut-recording"

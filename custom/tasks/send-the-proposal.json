@@ -1,0 +1,7 @@
+{
+  "title": "Send the proposal",
+  "about": "Email the owner everything prepared for this sermon - the trim point, the slide options, the summary and every post's wording - and wait for the reply that approves it. Nothing is posted before that reply.",
+  "needs": ["title", "wording", "picture"],
+  "uses": ["date", "speaker", "passage", "summary", "bounds"],
+  "gives": ["custom-proposal-sent"]
+}

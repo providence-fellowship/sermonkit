@@ -175,3 +175,29 @@ Not changed: the weekly flow still ends with `custom-publish-github-api`.
 The kit now has `send-to-github` for the same job (`CHANGELOG.md`, 0.4.0).
 Whether to move to it is open, and is the agent's to try and recommend.
 Changed: the five files above, `flows/website.md`.
+
+## 2026-12-15: Sermon Kit 0.4.1 taken in; the five offers chosen
+
+Decided by: the owner, one by one, including the footer credit line in the
+entry above.
+What changes:
+- Publishing moved to the kit's `send-to-github` (credential setting names
+  the token in the agent's secure store; `--check` read the repository and
+  a real send worked before the switch). The weekly and website flows both
+  name it; the church's own `custom-publish-github-api` and its settings
+  are deleted. The same fine-grained token is used; no new token was made.
+- `posted-everywhere` stays a warning. Raise it to `level = "error"` after
+  the first live weekly sermon has passed it; remind the owner then.
+- The church's own Facebook and slide tools stay; the kit's alternatives
+  would ask approval cards or change the design.
+- The two by-hand actions are now tools named in the weekly flow:
+  `custom-fetch-submission` (take-in step; agent fetches the form/email
+  submission and downloads the recording, its code begins the sermon) and
+  `custom-send-proposal` (new `propose` step before the approval pause;
+  task `custom-send-the-proposal`, piece `custom-proposal-sent`).
+Changed: `config/send-to-github.toml`, `flows/weekly.toml`,
+`flows/website.toml`, `custom/tools/fetch-submission/`,
+`custom/tools/send-proposal/`, `custom/tasks/send-the-proposal.json`,
+`custom/pieces/proposal-sent.json`, `agent/setup.md`, `agent/hurdles.md`;
+deleted `custom/tools/publish-github-api/` and
+`config/custom-publish-github-api.toml`.

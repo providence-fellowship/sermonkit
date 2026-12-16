@@ -1,6 +1,6 @@
 # What this work depends on
 
-Last checked: 2026-12-15, by the move to Sermon Kit 0.3.
+Last checked: 2026-12-15, taking in Sermon Kit 0.4.1.
 
 ## The agent
 
@@ -23,11 +23,11 @@ replies from that mailbox. Only replies from the church mailbox count.
 
 ## Connections and keys
 
-### Repository token (publish-github-api)
+### Repository token (send-to-github)
 
 - What it can do: save files to this repository, and nothing else.
 - Ends: within a year of 2026-12-13; renew when sends start failing with 401.
-- Used by: `custom/tools/publish-github-api`, the weekly flow's `publish` step.
+- Used by: `send-to-github`, both flows' `publish` step.
   `git push` does not work from the agent's machine (no credential, SSH
   blocked) and the built-in GitHub connection asks for approval every save.
 - Where it lives: the agent's secure store (`custom.github-sermonkit`),
@@ -110,7 +110,9 @@ submission (fixed text, no answers copied in). An hourly check on Sundays
 and Mondays is the backstop, and sends one next-morning reminder if a
 proposal is waiting (any day, at or after 8:00 AM church time). The agent
 then starts the weekly flow itself: fetch the recording and details, then
-`uv run kit start weekly --file PATH --title ... --speaker ... --passage ...`.
+`uv run kit start weekly` after fetching the submission with
+`custom-fetch-submission` (see its prompt.md). The proposal email is the
+flow's `propose` step (`custom-send-proposal`).
 Never run `uv run kit go --start` without `--flow`: it would also run the
 website flow's podcast import.
 
@@ -122,7 +124,7 @@ the note of it is sent with the rest; if the move fails, publish anyway
 and the step is tried again next run. After `publish`, the agent opens
 the sermon's page and checks it plays, writes the run log in
 `agent/log/`, and saves any log/notes change with
-`custom/tools/publish-github-api` after `uv run kit check` reports
+`send-to-github` after `uv run kit check` reports
 0 errors. Every push rebuilds the live website.
 
 ## Starting again from nothing
