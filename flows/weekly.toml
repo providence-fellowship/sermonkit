@@ -67,6 +67,6 @@ after = ["youtube", "podcast", "facebook"]
 note = "The original recording is moved from the upload folder to the done folder, never deleted. Do this before `publish`, so that the note of it is sent with the rest. If the move fails, publish anyway; this step is tried again on the next run."
 
 [steps.publish]
-tool = "custom-publish-github-api"
+tool = "send-to-github"
 after = ["youtube", "podcast", "facebook"]
 note = "After this step the agent opens the sermon's page and checks it plays, and writes the run log."

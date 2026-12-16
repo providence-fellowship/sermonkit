@@ -2,3 +2,6 @@
 
 # The token's name in the agent's secure store; the agent never sees the token.
 credential = "custom.github-sermonkit"
+
+[setup]
+can_send = true

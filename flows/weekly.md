@@ -22,7 +22,7 @@ flowchart TD
   podcast["Post to the podcast"]:::agent
   facebook["Post to the Facebook Page"]:::code
   file["Move the recording to the done folder"]:::agent
-  publish["Publish through GitHub's API"]:::code
+  publish["Send to GitHub without git push"]:::code
   take_in --> transcribe
   transcribe --> read
   read --> slide
@@ -185,9 +185,9 @@ Spotify takes the video file, not audio alone.
 
 The original recording is moved from the upload folder to the done folder, never deleted. Do this before `publish`, so that the note of it is sent with the rest. If the move fails, publish anyway; this step is tried again on the next run.
 
-### 15. Publish through GitHub's API
+### 15. Send to GitHub without git push
 
-- **Tool:** `custom-publish-github-api`. Sends every changed file in the church folder (data, flows, settings, resources, agent notes, branding, the church's own tools, church.toml), pictures included, deletions and renames included, to the church repository through GitHub's Git Data API. GitHub then rebuilds the website.
+- **Tool:** `send-to-github`. Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository through GitHub's own web address, as one saved change: text, pictures, removals and renames. GitHub then rebuilds the website. It does the same job as push-to-github for a machine where `git push` cannot be made to work.
 - **Who:** code runs it.
 - **Needs:** nothing (and uses, when there: title).
 - **Comes after:** Post to YouTube, Post to the podcast, Post to the Facebook Page.

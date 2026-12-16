@@ -12,7 +12,7 @@ flowchart TD
   fetch["Fetch the recording"]:::code
   transcribe["Transcribe with Whisper"]:::code
   read["Read the transcript"]:::agent
-  publish["Push to GitHub"]:::code
+  publish["Send to GitHub without git push"]:::code
   import --> fetch
   fetch --> transcribe
   transcribe --> read
@@ -59,9 +59,9 @@ Blue steps are done by code. Yellow steps are done by the agent. Green steps wai
 - **Gives when it is there to be found:** topics, sections, passage, topical, title, where the sermon is.
 - **Comes after:** Transcribe with Whisper.
 
-### 5. Push to GitHub
+### 5. Send to GitHub without git push
 
-- **Tool:** `push-to-github`. Commits what has changed in the church's folder (the sermon data, flows, settings, branding, the agent's notes and everything in custom/) and pushes it to the church's repository with git. GitHub then rebuilds the website.
+- **Tool:** `send-to-github`. Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository through GitHub's own web address, as one saved change: text, pictures, removals and renames. GitHub then rebuilds the website. It does the same job as push-to-github for a machine where `git push` cannot be made to work.
 - **Who:** code runs it.
 - **Needs:** nothing (and uses, when there: title).
 - **Comes after:** Read the transcript.
