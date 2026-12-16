@@ -66,7 +66,8 @@ the website into `dist/`; open `dist/index.html` and look at it. If the check sa
 run `uv run kit migrate`, see "Moving from 0.2 to 0.3" or "Moving from the earlier
 layout" below.
 
-Then `git push`. The push rebuilds the website. If the run's `publish` job fails,
+Then see what changed ("After an update: what changed", below), and `git push`. The
+push rebuilds the website. If the run's `publish` job fails,
 choose **Re-run failed jobs**
 ([Putting it online](../products/sermon-index/docs/online.md#how-it-gets-published)).
 
@@ -86,6 +87,31 @@ so the commands above are the way to update.
 A copy made with "Use this template" instead of Fork shares no history with the project,
 and needs `git merge upstream/main --allow-unrelated-histories` the first time.
 
+## After an update: what changed
+
+Every version of the kit has an entry in `CHANGELOG.md`: what changed, and what a church
+has to do. The kit also keeps track of which version your church has taken in, in
+`agent/kit-version`, so that nobody has to remember.
+
+```sh
+uv run kit version           # the kit's version, and every entry since the one you took in
+uv run kit version --read    # record that you have taken this version in
+```
+
+When the kit's version is not the one recorded, `uv run kit next` and
+`uv run kit check` say so until `uv run kit version --read` is run. Before running it:
+
+1. Do what each entry says under "What a church has to do".
+2. Look at what is new: `uv run kit tools`, `uv run kit checks`, and the guides the
+   entries name.
+3. Ask whether any of it would improve how your church's sermons are handled: a new
+   tool for a step in one of your flows, a check to turn on, a setting.
+
+An agent does all of this unasked. It notices the change the next time it works, even
+when someone else did the update, reads the entries, and comes to the church with what
+changed and what it would recommend
+([Working with an AI agent](ai-agents.md#when-the-kit-is-updated)).
+
 ## New settings
 
 A new setting always has a default in its tool, so your `config/` files keep working as
@@ -96,7 +122,9 @@ it.
 
 ## Moving from 0.3 to 0.4
 
-Nothing has to be done. Merge, `uv sync`, `uv run kit flows write`, `uv run kit check`.
+Merge, `uv sync`, `uv run kit flows write`, `uv run kit check`. Then
+`uv run kit version`, and `uv run kit version --read` when you have been through what it
+prints ("After an update: what changed", above).
 
 Two things are worth knowing:
 

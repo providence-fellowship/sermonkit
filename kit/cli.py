@@ -19,6 +19,7 @@
     uv run kit tasks | pieces         the contracts
     uv run kit plan ...               draft a flow from what the church wants
     uv run kit migrate                bring a church from the earlier layout to this one
+    uv run kit version                the kit's version, and what changed since the church last took one in
 """
 
 from __future__ import annotations
@@ -93,6 +94,34 @@ def _print_result(result: dict) -> int:
 
 
 # Commands ----------------------------------------------------------------------------
+
+
+def cmd_version(args) -> int:
+    from . import version
+
+    now = version.current()
+    if args.read:
+        version.mark()
+        print(f"Recorded in agent/kit-version: this church has taken in version {now}. Save it with the church's other files.")
+        return 0
+    was = version.seen()
+    print(f"Sermon Kit {now}")
+    print(f"This church has taken in: {was or 'nothing is recorded'}")
+    if was == now:
+        print("Nothing has changed since.")
+        return 0
+    new = version.unread()
+    if new:
+        print("\nNot yet taken in, from CHANGELOG.md:\n")
+        print("\n\n".join(text for _, text in new))
+    print(
+        "\nWhat to do now (AGENTS.md, \"Know which version you are on\"): do what each entry says a church\n"
+        "has to do; read the guides it names; look at `uv run kit tools` and `uv run kit checks` for what is\n"
+        "new; go through the church's flows and settings for anything that could now be done better, and\n"
+        "offer that to the church. Then record it:\n"
+        "    uv run kit version --read"
+    )
+    return 0
 
 
 def cmd_check(args) -> int:
@@ -293,6 +322,10 @@ def cmd_next(args) -> int:
     else:
         chosen = [r for r in records.every(include_hidden=False)
                   if (r.get("flow") or {}).get("name") and (not args.flow or r["flow"]["name"] == args.flow)]
+    from . import version
+
+    if version.notice():
+        print(version.notice() + "\n")
     shown = 0
     for record in sorted(chosen, key=records.sort_key, reverse=True):
         name = (record.get("flow") or {}).get("name")
@@ -530,6 +563,9 @@ def commands() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True, metavar="COMMAND")
 
     sub.add_parser("check", help="check the settings, data, tools and flows").set_defaults(run=cmd_check)
+    p = sub.add_parser("version", help="the kit's version, and what changed since the church last took one in")
+    p.add_argument("--read", action="store_true", help="record that the church has taken this version in")
+    p.set_defaults(run=cmd_version)
     p = sub.add_parser("build", help="build the website, and any other product, into dist/")
     p.add_argument("product", nargs="?", help="one product's name; every product when left out")
     p.add_argument("--base", default="/", help="URL path the site is served from, e.g. /sermons/")

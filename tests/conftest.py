@@ -14,6 +14,7 @@ import importlib
 import json
 import shutil
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -131,6 +132,9 @@ def church(tmp_path, monkeypatch):
     (home / "church.toml").write_text(CHURCH_TOML, encoding="utf-8")
     (home / "data" / "topics.json").write_text(json.dumps(TOPICS), encoding="utf-8")
     (home / "data" / "kit.json").write_text('{"format": 2}', encoding="utf-8")
+    (home / "agent").mkdir()
+    version = tomllib.loads((REPO / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+    (home / "agent" / "kit-version").write_text(version + "\n", encoding="utf-8")
     monkeypatch.setenv("KIT_HOME", str(home))
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     _forget_the_kit()

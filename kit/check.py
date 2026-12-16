@@ -22,7 +22,7 @@ import re
 from pathlib import Path
 
 from . import CONFIG, CUSTOM_PREFIX, DATA, FLOWS, FORMAT, KIT, PICTURE_DIR, RESOURCES, ROOT, SERMON_DIR, TRANSCRIPT_DIR
-from . import contracts, flows, products, records, rules, tools
+from . import contracts, flows, products, records, rules, tools, version
 from .settings import settings
 
 # Pieces that sit on the record under their own name, in the shape the contract gives.
@@ -388,6 +388,8 @@ def check(report: Report | None = None) -> Report:
                 report.error(path, f"is larger than {records.PICTURE_BYTES // 1000} KB. A sermon's picture is kept as a compressed copy.")
     for name in PUBLIC_FOLDERS:
         check_private(ROOT / name, report)
+    if version.notice():
+        report.warnings.append(version.notice())
     return report
 
 

@@ -259,3 +259,43 @@ def test_ordinary_notes_pass(church):
     (church.home / "agent" / "tools").mkdir()
     (church.home / "agent" / "tools" / "slide.png").write_bytes(b"\x89PNG\xff\xfe\x00")  # not text: skipped
     assert church.check.check().errors == []
+
+
+def test_a_kit_that_changed_under_the_church_is_noticed(church, capsys):
+    """The church records the version it has taken in. When the kit's differs, `kit check`
+    and `kit next` say so, `kit version` shows the changelog's entries since, and
+    `kit version --read` records the new one."""
+    now = church.version.current()
+    assert church.version.notice() is None
+
+    church.write("agent/kit-version", "0.3.0\n")
+    assert "this church last took in 0.3.0" in church.version.notice()
+    assert [v for v, _ in church.version.unread()][-1] == "0.4.0" and church.version.unread()[0][0] == now
+    assert any("uv run kit version" in line for line in church.check.check().warnings)
+    code, said = church.kit("next", capsys=capsys)
+    assert code == 0 and f"The kit is now version {now}" in said
+    code, said = church.kit("version", capsys=capsys)
+    assert code == 0 and "This church has taken in: 0.3.0" in said and "## 0.4.0" in said and "## 0.3.0" not in said
+
+    code, said = church.kit("version", "--read", capsys=capsys)
+    assert code == 0 and (church.home / "agent" / "kit-version").read_text(encoding="utf-8").strip() == now
+    assert church.version.notice() is None and church.check.check().warnings == []
+    code, said = church.kit("version", capsys=capsys)
+    assert "Nothing has changed since." in said
+
+
+def test_a_church_with_no_version_recorded(church):
+    """A church that has not begun is told nothing; one with sermons is told to look."""
+    (church.home / "agent" / "kit-version").unlink()
+    assert church.version.notice() is None
+    add(church)
+    assert "nothing records which version" in church.version.notice()
+    assert [v for v, _ in church.version.unread()] == [church.version.current()]
+
+
+def test_every_version_has_an_entry_in_the_changelog():
+    """An agent learns what changed from CHANGELOG.md alone, so the version in
+    pyproject.toml always has an entry there, and it is the newest."""
+    from kit import version
+
+    assert version.entries()[0][0] == version.current()
