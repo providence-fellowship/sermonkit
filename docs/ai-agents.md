@@ -195,8 +195,32 @@ That is a rule in `AGENTS.md`, not a preference, and it is worth holding an agen
   memory.
 - What one church's agent builds well can be given back to the kit for every church.
 
-If you see an agent click through the same website every week, or run the same string
-of commands, ask it: "Make that a tool, name it in the flow, and use it from now on."
+If you see an agent work something out afresh every week, or run the same string of
+commands, ask it: "Make that a tool, name it in the flow, and use it from now on."
+
+**A tool is not always a program.** Posting to a place can be done by a tool that has
+the agent work through the place's website, or by a program that uses a key. The
+program is steadier week to week. The website needs nothing set up but a sign-in. An
+agent weighs the two for your church, and a program is only the better choice when the
+agent can make the key itself, or walk you through it with little for you to do.
+
+**Where more than one tool can do a job, the choice is yours.** At set-up, when a flow
+changes, and when an update brings a new tool, the agent tells you what the choices
+are, what each would ask of you, and which it recommends. It asks only where you would
+feel the difference. If it has chosen something for you that you were not asked about,
+ask it what the other ways were.
+
+## When the kit is updated
+
+Each version of the kit has an entry in `CHANGELOG.md`, and the church's copy records
+the version it has taken in. An agent is told by the kit itself when the two differ,
+the next time it works, whoever did the update. It then reads what changed, does
+anything the entry says a church has to do, looks over the church's flows for what the
+new version could improve, and comes to you with a short account and its
+recommendations. Nothing about how your sermons are handled changes until you say yes.
+
+You should not have to explain a new version to your agent. If it has not mentioned
+one, ask: "Run `uv run kit version` and tell me what is new for us."
 
 ## What an agent writes down
 

@@ -60,7 +60,10 @@ tool = "slide-designed"      # was "slide-plain"
 after = ["read"]
 ```
 
-`uv run kit tasks` lists each task with the tools that do it.
+`uv run kit tasks` lists each task with the tools that do it, and `uv run kit tool NAME`
+says what a tool needs set up. An agent that finds more than one tool for a step weighs
+them for the church and gives the church the choice
+([Working with an AI agent](ai-agents.md#an-agent-uses-tools-and-builds-the-ones-that-are-missing)).
 
 ### Set a tool differently for one step
 

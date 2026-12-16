@@ -278,6 +278,14 @@ who says yes. Each of those is a setting of a tool, and you write their answer t
    agreed in stage 5. Each way's guide has the steps, and
    [Your own flow](your-own-flow.md) has how to change them. Put a pause before anything
    the public will see.
+   - Where more than one tool can do a step (`uv run kit tasks` lists them, and you may
+     be able to build another), weigh them for this church and give the person the
+     choice: what each would ask of them to set up and each week, which you recommend,
+     and why. `AGENTS.md`, "Where more than one tool can do a job", has what to weigh.
+     Posting is the usual case: a tool that works through the place's website needs
+     nothing set up but a sign-in; one that is a program is steadier but needs a key,
+     and is only worth offering if you can make that key yourself or walk them through
+     it with little for them to do.
 4. **Each tool's set-up.** Run `uv run kit flows`. It lists what every step of the flow
    still needs: a program to install, a setting only the church can give, something to
    confirm. Do each one. `uv run kit tool NAME` shows a tool's settings and what each
@@ -289,7 +297,9 @@ who says yes. Each of those is a setting of a tool, and you write their answer t
    - A posting tool's `how` is written when you do its trial post
      ([Posting to places](publishing.md)).
 5. **Check and save.** `uv run kit flows write` writes the flow's page.
-   `uv run kit check` must report 0 errors. Commit and push.
+   `uv run kit version --read` records the version of the kit the church is starting
+   on, so that you are told when it changes. `uv run kit check` must report 0 errors.
+   Commit and push.
 6. **Read it back.** Tell the person, in plain words and in order, what will now happen
    to each sermon, from the flow's page. Ask if it is right. Record each choice in
    `agent/decisions.md` with who made it.

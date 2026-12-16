@@ -2,7 +2,9 @@
 
 Standing instructions for an AI agent working in a church's Sermon Kit repository. Read
 this first, every session. Then read what is in `agent/`, run `uv run kit flows` and
-`uv run kit next`, and open the guide for the job you are about to do.
+`uv run kit next`, and open the guide for the job you are about to do. If
+`uv run kit next` says the kit has changed, see to that first ("Know which version you
+are on").
 
 ## What this repository is
 
@@ -20,7 +22,7 @@ server and no database. `docs/how-it-works.md` is the overview.
 | `data/topics.json` | The church's list of topics. | Yes, when the church asks. |
 | `resources/` | Files a tool's settings point at. | Yes. |
 | `branding/` | The church's logo, icons, stylesheet and page templates. | Yes, when the church asks. |
-| `agent/` | What you know about doing this church's work. | Yes. You write it. Leave `agent/README.md` alone. |
+| `agent/` | What you know about doing this church's work, and `agent/kit-version`, the version of the kit the church has taken in. | Yes. You write it. Leave `agent/README.md` alone, and write `agent/kit-version` only with `uv run kit version --read`. |
 | `custom/` | What the church has made for itself: pieces of sermon data, tasks, tools, checks and products, each called with `custom-` in front of its name. | Yes. This is where anything you build goes. See `docs/custom.md`. |
 | `tools/`, `checks/`, `products/` | The kit's tools, the checks a church can turn on (`docs/checks.md`), and what is made from the sermon data (the website is `products/sermon-index/`). | No. See "Leave the kit alone". |
 | `kit/`, `contracts/`, `docs/` | The kit's code, its contracts and its guides. | No. |
@@ -44,6 +46,7 @@ server and no database. `docs/how-it-works.md` is the overview.
 | Change how the website looks, what it plays, or what is on a sermon's page | `products/sermon-index/README.md` and the guides in `products/sermon-index/docs/` |
 | Start the work without being asked | `docs/on-a-schedule.md` |
 | Make something the kit does not have: a tool, a task, a piece of sermon data, a rule every sermon must pass, another product | `docs/custom.md` |
+| See what changed in the kit since the church last took a version in | `uv run kit version` |
 | Update to a newer version of the kit | `docs/updating.md` and `CHANGELOG.md` |
 | Read or write sermon files from a program of your own | `docs/data-format.md` |
 
@@ -67,6 +70,7 @@ uv run kit show SERMON           # everything a sermon has, and what filled each
 uv run kit set SERMON PIECE VALUE                 # a person's word for one piece
 uv run kit unset SERMON PIECE                     # take a piece off, so a tool can fill it again
 uv run kit check                 # check everything; changes nothing
+uv run kit version               # the kit's version, and what changed since the church last took one in
 ```
 
 `SERMON` is a sermon's id, any part of its id that no other sermon shares, or `latest`.
@@ -219,9 +223,14 @@ learned into a tool. The second time is always the tool.
   picture) the tool is a job for you, with its instructions in the tool's `prompt.md`
   or its `how` setting. What you were told to do then lives in the repository, not in
   your memory.
-- **Where a tool has you click through a website each week** because that was the only
-  way found, look for a way a program could do it, and build that. Work that depends on
-  you finding the same buttons again is the first thing to break.
+- **Where a tool has you click through a website each week,** weigh a program against
+  it. A program is steadier: work that depends on you finding the same buttons again is
+  the first thing to break. But a program usually needs a key, and it is only the
+  better tool if the set-up stays simple for the church: you can make the key yourself,
+  or walk the person through it doing as much of the work as you can. Where that is not
+  so, or the place offers a program no way in, the website is the right tool. Either
+  way it is a tool: the steps are in its `how` setting or its `prompt.md`, not in your
+  memory. The church chooses between them ("Where more than one tool can do a job").
 - **When a tool falls short, improve the tool.** It failed, it was slow, it missed a
   case, a site changed: fix the tool, or its settings, and run it again. Do not finish
   the job by hand around it. Each week the tools should be a little better than the
@@ -238,6 +247,33 @@ church's agent builds well can be given back to the kit for every church.
 What is not a tool's work: a correction to one sermon (`uv run kit set` and the other
 commands are the tools for that, `docs/fixing-things.md`), and the things under "When
 to stop and ask a person".
+
+## Where more than one tool can do a job, the church chooses
+
+`uv run kit tasks` lists every task with the tools that do it, and
+`uv run kit tool NAME` says what each needs. Often more than one can do a step: two of
+the kit's, one of the kit's and one of the church's, or one you could build. Do not
+pick between them without saying so.
+
+Weigh them for this church:
+
+- what each needs set up, who would have to do it, and how much of that you can do
+  yourself;
+- what the person would have to do each week, if anything;
+- how steady it is with nobody watching;
+- what it leans on that only you have, and so what another agent could not do;
+- what it costs. It must be free.
+
+Then tell the person, in plain words, what the choices are and what each would ask of
+them, say which you recommend and why, and let them choose. Write the choice in
+`agent/decisions.md`. Do this when the church is set up, whenever a flow changes, and
+when an update brings a tool that could do a step the church already has.
+
+Ask only where the person would feel the difference: something they must set up or
+sign in to, something they would do or see each week, how dependable the work is.
+Where the difference is one only you would notice, choose, and write down why. How the
+kit's own jobs are done (the summary, the topics, the sections) is not a choice
+between tools; "Do the job the job describes" covers those.
 
 ## Build what the church needs, in `custom/`
 
@@ -278,8 +314,38 @@ carries on. Try the kit's, and tell the church which you recommend and why.
 
 Say plainly what you did, what you checked and what you did not check.
 
+## Know which version you are on
+
+The kit has a version, and `CHANGELOG.md` has an entry for every one: what changed, and
+what a church has to do. The kit in this repository may be updated without anyone
+telling you: by a person at the church, by another agent, or by the people who
+maintain Sermon Kit. You are expected to notice, and to need nobody to explain it.
+
+`agent/kit-version` holds the version this church has taken in. When the kit's version
+is a different one, `uv run kit next` and `uv run kit check` say so. When they do, see
+to it before the week's work:
+
+1. Run `uv run kit version`. It prints every entry of the changelog since the version
+   the church took in.
+2. Do what each entry says under "What a church has to do".
+3. Read the guides each entry names. Run `uv run kit tools` and `uv run kit checks`
+   and look at what is new.
+4. Go through the church's own work with the changes in mind: each flow in `flows/`,
+   each file in `config/`, each thing in `custom/`, and anything you still do by hand.
+   Could a new tool do a step better? Does the kit now have a tool for something you
+   built? Is there a check or a setting this church would want?
+5. Tell the church, in a few plain sentences, what changed, and offer what would
+   improve its work, with what you recommend ("Where more than one tool can do a job").
+   Change how the work is done only when they say yes. Write what was offered and what
+   was chosen in `agent/decisions.md`.
+6. Run `uv run kit version --read`, and save. That records the version as taken in.
+
+Do not run `uv run kit version --read` to quiet the notice. It means the six steps
+were done.
+
 ## Updating the kit
 
+After an update, do the steps in "Know which version you are on".
 See `docs/updating.md` and `CHANGELOG.md`. When a merge has conflicts: `church.toml`,
 `config/`, the church's own flows in `flows/`, `data/`, `resources/`, `branding/`,
 everything in `custom/`, any workflow the church added, and everything in `agent/`

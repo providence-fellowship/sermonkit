@@ -3,6 +3,36 @@
 What changed in each version of Sermon Kit, newest first, and what a church has to do
 when updating. See `docs/updating.md` for how to update.
 
+## 0.4.1: the kit says when it has changed (December 2026)
+
+### What a church has to do
+
+Run `uv run kit version`, go through what it prints, and then run
+`uv run kit version --read`. An agent does this unasked, as `AGENTS.md` says under
+"Know which version you are on". Until it is done, `uv run kit next` and
+`uv run kit check` carry a one-line notice.
+
+### What changed
+
+- **`uv run kit version`** prints the kit's version, the version the church has taken
+  in, and every entry of this changelog between the two. `uv run kit version --read`
+  records the kit's version as taken in, in `agent/kit-version`. When the two differ,
+  `uv run kit next` and `uv run kit check` say so. A church's agent therefore notices
+  an update it was not told about, the next time it works (`docs/updating.md`, "After
+  an update: what changed").
+- `AGENTS.md` has a new section, "Know which version you are on": what an agent does
+  when the kit has changed. It reads the entries, does what a church has to do, looks
+  over the church's flows, settings and own tools for what the new version could
+  improve, offers that to the church, and only then records the version.
+- `AGENTS.md` has a new section, "Where more than one tool can do a job, the church
+  chooses": an agent weighs the tools for the church (set-up, weekly effort,
+  steadiness, cost), says what it recommends, and gives the church the choice, at
+  set-up and whenever a flow changes. `docs/start.md` asks for this at set-up.
+- "Use a tool. Do nothing by hand twice" no longer tells an agent to replace every
+  tool that works through a website with a program. It weighs the two: a program is
+  steadier, but is the better tool only when its set-up stays simple for the church.
+  A tool that works through a website is still a tool.
+
 ## 0.4.0: saving without git push, and checks to turn on (December 2026)
 
 ### What a church has to do
