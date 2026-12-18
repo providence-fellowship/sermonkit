@@ -13,13 +13,13 @@ A church can make tools of its own in `custom/tools/`, called with `custom-` in 
 | Tool | Does | Who does it |
 | --- | --- | --- |
 | [cut-recording](#cut-recording) | Cut the recording to the sermon | code |
-| [fetch-recording](#fetch-recording) | Fetch the recording | code |
+| [fetch-recording](#fetch-recording) | Fetch the recording | code or the agent, by the provider's way in |
 | [grab-frame](#grab-frame) | Grab a frame from the video | code |
 | [hand-over](#hand-over) | Hand over the recording | a person |
 | [hide-stream](#hide-stream) | Hide the live stream | the agent |
 | [import-archive](#import-archive) | Import a folder of old recordings | code |
-| [import-podcast](#import-podcast) | Import from a podcast feed | code |
-| [import-youtube](#import-youtube) | Import from a YouTube playlist | code |
+| [import-podcast](#import-podcast) | Import from a podcast feed | code or the agent, by the provider's way in |
+| [import-youtube](#import-youtube) | Import from YouTube | code or the agent, by the provider's way in |
 | [level-audio](#level-audio) | Level the audio | code |
 | [make-subtitles](#make-subtitles) | Make subtitles from the transcript | code |
 | [make-video](#make-video) | Make a video from the audio and the picture | code |
@@ -57,22 +57,6 @@ Settings (the church's go in `config/cut-recording.toml`):
 Set-up:
 
 - ffmpeg is installed. Install ffmpeg from ffmpeg.org, or with the machine's package manager (`winget install ffmpeg`, `brew install ffmpeg`, `apt install ffmpeg`).
-
-### <a id="fetch-recording"></a>Fetch the recording
-
-`fetch-recording`. Downloads a sermon's recording from a place it is already posted (a podcast's audio file, or a YouTube video) into the working folder, so other steps can work on it.
-
-- **Task:** [Fetch the recording](tasks.md#fetch-the-recording).
-- **Works best for:** A church whose sermons are already posted somewhere. Podcast audio downloads anywhere. YouTube needs a home or office connection: it refuses downloads from GitHub and other hosted servers.
-- **Cost:** Free. Downloads one file: tens of megabytes for audio, up to a few gigabytes for a long video.
-
-Settings (the church's go in `config/fetch-recording.toml`):
-
-| Setting | What it is | Default |
-| --- | --- | --- |
-| `want` | What to fetch from a place that has both: "audio" (smaller, enough for a transcript) or "video" (needed to cut a sermon's video out of a stream). | `"audio"` |
-| `place` | The place to fetch from, by the name it has in the record. Leave empty for the first place that plays. | `""` |
-| `height` | For video, the tallest picture to fetch, in lines. | `1080` |
 
 ### <a id="grab-frame"></a>Grab a frame from the video
 
@@ -117,54 +101,6 @@ Settings (the church's go in `config/import-archive.toml`):
 Set-up:
 
 - ffmpeg is installed (it tells the kit what kind of file each recording is). Install ffmpeg from ffmpeg.org, or with the machine's package manager (`winget install ffmpeg`, `brew install ffmpeg`, `apt install ffmpeg`).
-
-### <a id="import-podcast"></a>Import from a podcast feed
-
-`import-podcast`. Reads the church's podcast feed and begins a record for each episode: its title, date, speaker and passage (read from the episode's description), its picture, and where it plays. It works with any podcast host, because every host publishes a feed. Run again, it adds what is new and fills in what the feed has since gained, such as the audio file of an episode the agent posted to Spotify.
-
-- **Task:** [Import what is already posted](tasks.md#import-what-is-already-posted).
-- **Works best for:** A church that already posts each sermon to a podcast. Runs anywhere, GitHub included.
-- **Cost:** Free. One request to the feed each run.
-
-Given when a sermon is begun (`uv run kit start FLOW --name value`):
-
-- `--limit`: Add at most this many new sermons, the newest first. A way to start with part of a large back catalogue.
-- `--feed_file`: Read the feed from a file on this machine instead of the address.
-
-Settings (the church's go in `config/import-podcast.toml`):
-
-| Setting | What it is | Default |
-| --- | --- | --- |
-| `feed` | The podcast feed's address. | none: the church gives it |
-| `place` | The name this place has in a sermon's record. | `"podcast"` |
-| `speaker` | Who preached, for an episode whose description names no one. For a church with one regular preacher. Leave empty for none. | `""` |
-| `since` | Leave out anything posted before this day, written like "2026-12-01". For a church that wants this done only for what it posts from now on. Leave empty to bring in everything that is there. | `""` |
-
-### <a id="import-youtube"></a>Import from a YouTube playlist
-
-`import-youtube`. Reads a YouTube playlist and begins a record for each video: its title, date, the passage named in its title or description, its thumbnail, and where it plays. Private, deleted, upcoming and live videos are left for a later run.
-
-- **Task:** [Import what is already posted](tasks.md#import-what-is-already-posted).
-- **Works best for:** A church that already posts each sermon, or streams each service, to YouTube. Needs a home or office connection: YouTube refuses requests for a video's details from GitHub and other hosted servers.
-- **Cost:** Free. One request for the playlist, then one for each new video, two seconds apart.
-
-Given when a sermon is begun (`uv run kit start FLOW --name value`):
-
-- `--limit`: Look up at most this many new videos, in playlist order.
-
-Settings (the church's go in `config/import-youtube.toml`):
-
-| Setting | What it is | Default |
-| --- | --- | --- |
-| `playlist` | The playlist's address, or its id. | none: the church gives it |
-| `place` | The name this place has in a sermon's record. | `"youtube"` |
-| `speaker` | Who preached, for a video whose description names no one. For a church with one regular preacher. Leave empty for none. | `""` |
-| `pause` | Seconds to wait between requests for videos, so YouTube does not refuse them. | `2.0` |
-| `since` | Leave out anything posted before this day, written like "2026-12-01". For a church that wants this done only for what it posts from now on. Leave empty to bring in everything that is there. | `""` |
-
-Set-up:
-
-- The program that reads YouTube (yt-dlp) is installed. Run `uv sync --extra youtube` in the church's folder.
 
 ### <a id="level-audio"></a>Level the audio
 
@@ -439,6 +375,69 @@ Set-up:
 ## Tools that work through a provider
 
 What they do is the same for every church; how they get in to the outside system is the provider's, by the way in the church chose. Where that way is a program, code runs the step. Where it is instructions, the agent does it. [Providers](providers.md) lists them.
+
+### <a id="fetch-recording"></a>Fetch the recording
+
+`fetch-recording`. Downloads a sermon's recording from a place it is already posted into the working folder, so other steps can work on it. A YouTube video is fetched through the provider `youtube` (by the program yt-dlp, with no account), a podcast episode's audio through `podcast`, and any other place through the provider named like it. An address that belongs to no provider, such as an audio file on the church's own site, is downloaded directly. It says which it did.
+
+- **Task:** [Fetch the recording](tasks.md#fetch-the-recording).
+- **Works best for:** A church whose sermons are already posted somewhere. Podcast audio downloads anywhere. YouTube needs a home or office connection: it refuses downloads from GitHub and other hosted servers.
+- **Cost:** Free. Downloads one file: tens of megabytes for audio, up to a few gigabytes for a long video.
+
+Settings (the church's go in `config/fetch-recording.toml`):
+
+| Setting | What it is | Default |
+| --- | --- | --- |
+| `provider` | The provider to fetch through. Left empty, it is chosen for each sermon from where it plays: the provider named like the place, `youtube` for a YouTube video, or none for an address that belongs to no provider. | `""` |
+| `want` | What to fetch from a place that has both: "audio" (smaller, enough for a transcript) or "video" (needed to cut a sermon's video out of a stream). | `"audio"` |
+| `place` | The place to fetch from, by the name it has in the record. Leave empty for the first place that plays. | `""` |
+| `height` | For video, the tallest picture to fetch, in lines. | `1080` |
+| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
+
+### <a id="import-podcast"></a>Import from a podcast feed
+
+`import-podcast`. Reads the church's podcast feed and begins a record for each episode: its title, date, speaker and passage (read from the episode's description), its picture, and where it plays. It works with any podcast host, because every host publishes a feed. Run again, it adds what is new and fills in what the feed has since gained, such as the audio file of an episode the agent posted to Spotify. The feed's address is the `podcast` provider's setting `feed`, in config/podcast.toml.
+
+- **Task:** [Import what is already posted](tasks.md#import-what-is-already-posted).
+- **Works best for:** A church that already posts each sermon to a podcast. Runs anywhere, GitHub included.
+- **Cost:** Free. One request to the feed each run.
+
+Given when a sermon is begun (`uv run kit start FLOW --name value`):
+
+- `--limit`: Add at most this many new sermons, the newest first. A way to start with part of a large back catalogue.
+- `--feed_file`: Read the feed from a file on this machine instead of the address.
+
+Settings (the church's go in `config/import-podcast.toml`):
+
+| Setting | What it is | Default |
+| --- | --- | --- |
+| `provider` | The provider the feed is read through. | `"podcast"` |
+| `place` | The name this place has in a sermon's record. | `"podcast"` |
+| `speaker` | Who preached, for an episode whose description names no one. For a church with one regular preacher. Leave empty for none. | `""` |
+| `since` | Leave out anything posted before this day, written like "2026-12-01". For a church that wants this done only for what it posts from now on. Leave empty to bring in everything that is there. | `""` |
+| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
+
+### <a id="import-youtube"></a>Import from YouTube
+
+`import-youtube`. Reads the church's YouTube playlist or channel and begins a record for each video: its title, date, the passage named in its title or description, its thumbnail, and where it plays. Private, deleted, upcoming and live videos are left for a later run. What it reads from is the `youtube` provider's setting `import_from`; reading YouTube is the provider's, by the program yt-dlp, with no account.
+
+- **Task:** [Import what is already posted](tasks.md#import-what-is-already-posted).
+- **Works best for:** A church that already posts each sermon, or streams each service, to YouTube. Needs a home or office connection: YouTube refuses requests for a video's details from GitHub and other hosted servers.
+- **Cost:** Free. One request for the list, then one for each new video, two seconds apart.
+
+Given when a sermon is begun (`uv run kit start FLOW --name value`):
+
+- `--limit`: Look up at most this many new videos, in the order they are listed.
+
+Settings (the church's go in `config/import-youtube.toml`):
+
+| Setting | What it is | Default |
+| --- | --- | --- |
+| `provider` | The provider YouTube is read through. | `"youtube"` |
+| `place` | The name this place has in a sermon's record. | `"youtube"` |
+| `speaker` | Who preached, for a video whose description names no one. For a church with one regular preacher. Leave empty for none. | `""` |
+| `since` | Leave out anything posted before this day, written like "2026-12-01". For a church that wants this done only for what it posts from now on. Leave empty to bring in everything that is there. | `""` |
+| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
 
 ### <a id="post"></a>Post the sermon to a place
 

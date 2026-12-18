@@ -44,7 +44,7 @@ Before step 1, open **Episodes** and look for this title. If it is there, do not
 again: hand back that one.
 
 **The feed.** The setting `also_feed` is `$also_feed`. When it is true: the show's feed
-is `$feed`. After publishing, fetch the feed and find the item with this title. Hand back a second entry,
+is `$podcast_feed` (the `podcast` provider's `feed`, in config/podcast.toml). After publishing, fetch the feed and find the item with this title. Hand back a second entry,
 under the place `podcast`: `id` (the item's guid), `url` (the item's link), `audio` (the
 address in its enclosure, beginning https://) and `at`. The feed can take up to an hour
 to show a new episode. If it is not there after a few minutes, hand back the `spotify`

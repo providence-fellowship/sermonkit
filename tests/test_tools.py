@@ -579,7 +579,8 @@ def test_a_posting_job_is_the_sermon_side_then_the_providers_way_in_then_the_chu
     """One `post` tool for every place. What is to be done is the tool's; how the place
     is reached is its provider's, by the way the church chose; what the agent has learned
     there is the church's own notes."""
-    church.write("config/spotify.toml", 'show = "Grace Chapel Sermons"\nsend = "video"\nfeed = "https://example.org/feed.xml"\n')
+    church.write("config/spotify.toml", 'show = "Grace Chapel Sermons"\nsend = "video"\n')
+    church.write("config/podcast.toml", 'feed = "https://example.org/feed.xml"\n')  # the feed is held once, by the podcast provider
     church.write("resources/spotify/notes.md", "The upload button is under Episodes, not Home.\n")
     flow = church.flow("post", '''title = "Post"
 expects = ["title", "recording", "wording"]

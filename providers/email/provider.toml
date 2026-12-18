@@ -3,6 +3,7 @@ title = "Email"
 about = "Email between the agent and the church's people. It reaches a person wherever they are, and the thread is a record of what was asked and what was answered. An email's sender can be faked, so who may ask for what is the church's rule, not the email's word."
 
 [services.notify]
+title = "Notifying"
 about = "Telling the church something, asking it something and waiting for the answer, and taking requests from its people."
 
 [services.notify.actions.tell]

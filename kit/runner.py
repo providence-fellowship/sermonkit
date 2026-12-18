@@ -102,6 +102,19 @@ class Job:
     def log(self, message: str) -> None:
         print(f"  {message}", flush=True)
 
+    def use(self, name: str):
+        """For a tool that chooses its provider sermon by sermon: go through this one, by
+        the way the church chose for the tool's service. Stops when it is not set up."""
+        from . import providers
+
+        service = self.tool.through.split(".", 1)[0]
+        self.provider = providers.get(name)
+        self.way = providers.chosen(self.provider, service)
+        lacking = providers.lacking(self.provider, self.way, service, self.tool.through)
+        if lacking:
+            raise SystemExit(f"{self.provider.title} is not set up: " + " ".join(lacking))
+        return self.provider
+
     def through(self, **what):
         """Have the provider do this tool's action by the way in the church chose, which
         is a program. Returns what the provider hands back."""
@@ -137,7 +150,7 @@ def make_job(step: flows.Step, record: dict | None, args: dict | None = None) ->
         from . import providers
 
         job.provider = tools.provider_of(tool, settings)
-        job.way = providers.chosen(job.provider) if job.provider else None
+        job.way = providers.chosen(job.provider, tool.through.split(".", 1)[0]) if job.provider else None
     return job
 
 
@@ -489,7 +502,23 @@ def start(flow: flows.Flow, step: flows.Step, args: dict | None = None) -> dict:
         reasons += [f"{tool.name} is not set up."] + unset
     if reasons:
         raise Refused(reasons)
-    found = tools.module(tool).start(job)
+    if tool.kind == "provider" and tools.does(tool, job.settings) != "program":
+        raise Refused([f"{tool.name} begins sermons, so its way in to {job.provider.title} must be a program. The way "
+                       f"chosen, {job.way.name if job.way else 'none'}, is not: `uv run kit provider {job.provider.name}` lists the ways."])
+    try:
+        found = tools.module(tool).start(job)
+    except WayFailed as failure:
+        # The work still has to be done: the agent is told what failed, how to repair it,
+        # and the next way the church set up.
+        job.failure = str(failure)
+        asked = prepare(job)
+        path = job.folder / "job.md"
+        path.write_text(
+            f"# {tool.title}: the way in failed\n\n"
+            f"Nothing was brought in. When it works again, run `uv run kit start {flow.name}`: it brings in what is new.\n\n"
+            f"## What to do\n\n{asked['instructions'].strip()}\n", encoding="utf-8", newline="\n")
+        raise Refused([f"{job.provider.title}, the way \"{job.way.name}\", failed: {job.failure}",
+                       f"so this is now the agent's. What to do is written in {path}"]) from None
     used = {r["id"] for r in job.records}
     added = updated = 0
     touched: list[dict] = []

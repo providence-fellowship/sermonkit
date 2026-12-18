@@ -664,6 +664,132 @@ def to_providers(dry_run: bool) -> bool:
     return did
 
 
+# Sermons come in through providers (0.6) ----------------------------------------------
+
+# A tool's settings that are now its provider's: (tool, setting) -> (provider, setting).
+WAS_SOURCE = {
+    ("import-youtube", "playlist"): ("youtube", "import_from"),
+    ("import-youtube", "pause"): ("youtube", "pause"),
+    ("import-podcast", "feed"): ("podcast", "feed"),
+    ("spotify", "feed"): ("podcast", "feed"),
+}
+
+
+def _drop_keys(text: str, keys) -> str:
+    """A TOML file's text without these top-level keys (each written on one line)."""
+    out, top = [], True
+    for line in text.splitlines(keepends=True):
+        if re.match(r"^\s*\[", line):
+            top = False
+        if top and any(re.match(rf"^\s*{re.escape(k)}\s*=", line) for k in keys):
+            continue
+        out.append(line)
+    return "".join(out)
+
+
+def _add_keys(path: Path, values: dict, why: str) -> None:
+    """Write top-level keys into a settings file, above its first table, or begin one."""
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(_provider_text(path.stem, values, why), encoding="utf-8", newline="\n")
+        return
+    text = path.read_text(encoding="utf-8")
+    lines = [f"{k} = {_toml(v)}" for k, v in values.items()]
+    found = re.search(r"^\s*\[", text, re.M)
+    at = found.start() if found else len(text)
+    before = text[:at]
+    if before and not before.endswith("\n"):
+        before += "\n"
+    block = f"# {why}\n" + "\n".join(lines) + "\n" + ("\n" if found else "")
+    path.write_text(before + block + text[at:], encoding="utf-8", newline="\n")
+
+
+def to_sources(dry_run: bool) -> bool:
+    """Move the settings of the tools that bring sermons in to their providers: the
+    playlist import-youtube read becomes `import_from` in config/youtube.toml (beside the
+    `playlist` a posted video goes into), its pause goes with it, and the podcast feed's
+    address, which import-podcast and Spotify each kept, is held once, as `feed` in
+    config/podcast.toml. A flow step that gave one of these is moved too. Returns
+    whether there was anything to do."""
+    def say(line: str) -> None:
+        print(("would: " if dry_run else "") + line)
+
+    moving: dict[str, dict] = {}  # provider -> {setting: (value, where it came from)}
+    dropping: dict[Path, list[str]] = {}
+    notes = []
+
+    def take(provider: str, key: str, value, where: str) -> None:
+        held = moving.setdefault(provider, {})
+        if key in held and held[key][0] != value:
+            notes.append(f"note: {where} gave `{key}` as {_toml(value)}, and {held[key][1]} as {_toml(held[key][0])}. "
+                         f"config/{provider}.toml keeps the second. Check it is the right one.")
+            return
+        held.setdefault(key, (value, where))
+
+    for (tool, key), (provider, setting) in WAS_SOURCE.items():
+        path = CONFIG / f"{tool}.toml"
+        if not path.exists():
+            continue
+        given = tomllib.loads(path.read_text(encoding="utf-8"))
+        if key in given:
+            if str(given[key]).strip():
+                take(provider, setting, given[key], f"config/{tool}.toml")
+            dropping.setdefault(path, []).append(key)
+    for path in sorted(FLOWS.glob("*.toml")):
+        text = path.read_text(encoding="utf-8")
+        try:
+            steps = tomllib.loads(text).get("steps", {})
+        except tomllib.TOMLDecodeError:
+            continue
+        new_text = text
+        for start, end, step_id in reversed(_step_blocks(new_text)):
+            step = steps.get(step_id) or {}
+            given = dict(step.get("with") or {})
+            moved = {k: given.pop(k) for k in list(given) if (step.get("tool"), k) in WAS_SOURCE}
+            if not moved:
+                continue
+            for key, value in moved.items():
+                provider, setting = WAS_SOURCE[(step["tool"], key)]
+                take(provider, setting, value, f"flows/{path.name}, the step {step_id}")
+            block = new_text[start:end]
+            line = re.search(r"^(\s*with\s*=\s*)\{[^\n]*\}[ \t]*\n?", block, re.M)
+            if line:
+                rest = ", ".join(f"{k} = {_toml(v)}" for k, v in given.items())
+                block = block[:line.start()] + (f"{line.group(1)}{{ {rest} }}\n" if rest else "") + block[line.end():]
+                new_text = new_text[:start] + block + new_text[end:]
+        if new_text != text:
+            say(f"flows/{path.name}: what a step gave about where sermons come from moves to the provider's settings")
+            if not dry_run:
+                path.write_text(new_text, encoding="utf-8", newline="\n")
+    did = bool(moving or dropping)
+    for provider, values in moving.items():
+        target = CONFIG / f"{provider}.toml"
+        have = tomllib.loads(target.read_text(encoding="utf-8")) if target.exists() else {}
+        fresh = {k: v for k, (v, _) in values.items() if k not in have}
+        for key, (value, where) in values.items():
+            if key in have and have[key] != value:
+                notes.append(f"note: config/{provider}.toml already has `{key}` as {_toml(have[key])}; {where} gave "
+                             f"{_toml(value)}, which is dropped. Check which is right.")
+        if fresh:
+            say(f"config/{provider}.toml: " + ", ".join(f"`{k}` (from {values[k][1]})" for k in fresh))
+            if not dry_run:
+                _add_keys(target, fresh, "Moved here by `uv run kit migrate`: sermons come in through providers now.")
+    for path, keys in dropping.items():
+        say(f"config/{path.name}: take out {', '.join(f'`{k}`' for k in keys)}, which the provider holds now")
+        if not dry_run:
+            text = _drop_keys(path.read_text(encoding="utf-8"), keys)
+            if tomllib.loads(text):
+                path.write_text(text, encoding="utf-8", newline="\n")
+            else:
+                path.unlink()
+    for line in notes:
+        print(line)
+    if did:
+        print("note: sermons now come in through providers: import-youtube and fetch-recording through `youtube` "
+              "(by yt-dlp), import-podcast and fetch-recording through `podcast`. Read docs/providers-and-ways-in.md.")
+    return did
+
+
 # The whole move ----------------------------------------------------------------------
 
 
@@ -680,6 +806,7 @@ def main(dry_run: bool = False) -> int:
     if not old_settings and not old_data:
         did = move_custom(dry_run)
         did = to_providers(dry_run) or did
+        did = to_sources(dry_run) or did
         if records.data_format() is None:
             if not dry_run:
                 records.mark_format()
@@ -803,6 +930,7 @@ def main(dry_run: bool = False) -> int:
               "each in a folder with a tool.toml (docs/custom.md). Move them there.")
     move_custom(dry_run)
     to_providers(dry_run)
+    to_sources(dry_run)
 
     if dry_run:
         print("Nothing was changed. Run `uv run kit migrate` to do it.")

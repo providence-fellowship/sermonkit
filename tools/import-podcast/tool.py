@@ -1,4 +1,9 @@
-"""Begin sermons from a podcast feed."""
+"""Begin sermons from a podcast feed, through the provider `podcast`.
+
+This is the sermon side: reading each episode of the feed as a sermon. Fetching the feed
+is the provider's (`importing.list`), from the address in config/podcast.toml. If that
+fails, the runner gives the agent a job: repair the way in, or fall back.
+"""
 
 from __future__ import annotations
 
@@ -19,14 +24,6 @@ def _duration(value: str | None) -> int:
     for part in value.split(":"):
         seconds = seconds * 60 + int(float(part))
     return seconds
-
-
-def fetch_feed(url: str) -> bytes:
-    """The feed as it stands, through the provider that reads feeds."""
-    from kit import providers
-
-    podcast = providers.get("podcast")
-    return providers.call(podcast, providers.chosen(podcast), "feed", "read", feed=url)
 
 
 def parse_feed(xml: bytes, timezone: str, place: str = "podcast", speaker: str = "") -> list[dict]:
@@ -69,7 +66,7 @@ def parse_feed(xml: bytes, timezone: str, place: str = "podcast", speaker: str =
 def start(job) -> list[dict]:
     settings, args = job.settings, job.args
     place = settings["place"]
-    xml = Path(args["feed_file"]).read_bytes() if args.get("feed_file") else fetch_feed(settings["feed"])
+    xml = Path(args["feed_file"]).read_bytes() if args.get("feed_file") else job.through()
     found = parse_feed(xml, job.church["church"]["timezone"], place, settings["speaker"])
     known = {(r.get("places") or {}).get(place, {}).get("id") for r in job.records}
     if since := since_day(settings["since"], "config/import-podcast.toml"):

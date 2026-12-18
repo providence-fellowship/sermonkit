@@ -4,17 +4,49 @@ A provider is one outside system the church's work reaches: where its files are 
 
 This page is written from the files in `providers/`. `uv run kit providers` prints the same list with the way in this church chose, and `uv run kit provider NAME` everything about one. A church can make providers of its own in `custom/providers/`, called with `custom-` in front of their names: [make your own](custom.md).
 
-| Provider | What it is | Offers |
+## By what they give
+
+Each provider offers one or more **services**, and a service is the same thing whichever provider gives it: a tool asks for the service, and the church's settings say which provider that is.
+
+### Importing
+
+`importing`. Bringing in sermons that are already posted somewhere: the list of what is there, and each one's recording. Its actions: `fetch`, `list`.
+
+| Provider | What it is | Its actions here |
+| --- | --- | --- |
+| [podcast](#podcast) | A podcast's feed | `importing.list`, `importing.fetch` |
+| [youtube](#youtube) | YouTube | `importing.list`, `importing.fetch` |
+
+### Notifying
+
+`notify`. Telling the church something, asking it something and waiting for the answer, and taking requests from its people. Its actions: `ask`, `requests`, `tell`.
+
+| Provider | What it is | Its actions here |
 | --- | --- | --- |
 | [chat](#chat) | The agent's own chat | `notify.tell`, `notify.ask`, `notify.requests` |
 | [email](#email) | Email | `notify.tell`, `notify.ask`, `notify.requests` |
+
+### Posting
+
+`posting`. Putting a sermon up where people watch or listen, and bringing back its link. Its actions: `post`.
+
+| Provider | What it is | Its actions here |
+| --- | --- | --- |
 | [facebook](#facebook) | Facebook | `posting.post` |
-| [github](#github) | GitHub | `repository.send` |
-| [podcast](#podcast) | A podcast's feed | `feed.read` |
 | [spotify](#spotify) | Spotify | `posting.post` |
 | [youtube](#youtube) | YouTube | `posting.post` |
 
-## <a id="chat"></a>The agent's own chat
+### Repository
+
+`repository`. The church's own copy of its files, kept where others can read it and where its history is held. Its actions: `send`.
+
+| Provider | What it is | Its actions here |
+| --- | --- | --- |
+| [github](#github) | GitHub | `repository.send` |
+
+## Each provider
+
+### <a id="chat"></a>The agent's own chat
 
 `chat`. The conversation the church already has with its agent. The simplest way to tell the church something or to ask it something, and the one every agent has. It only reaches a person when they next open the chat.
 
@@ -26,7 +58,7 @@ Ways in, in the order they are preferred:
 
 - **`chat`** (instructions for the agent, in `providers/chat/chat.md`). The agent writes in its chat with the church, and reads the answer there. *Needs:* Nothing to set up. It is slow when nobody is looking at the chat.
 
-## <a id="email"></a>Email
+### <a id="email"></a>Email
 
 `email`. Email between the agent and the church's people. It reaches a person wherever they are, and the thread is a record of what was asked and what was answered. An email's sender can be faked, so who may ask for what is the church's rule, not the email's word.
 
@@ -47,7 +79,7 @@ Settings, in `config/email.toml` beside `way` and `fallback`:
 | `answers_from` | Whose reply counts as the church's answer, in words and by role. Never an address. | `""` |
 | `subject` | How the subject line begins, so the church can find these emails. | `"Sermons"` |
 
-## <a id="facebook"></a>Facebook
+### <a id="facebook"></a>Facebook
 
 `facebook`. The church's Facebook Page, where a sermon's video is put up as a post.
 
@@ -72,7 +104,7 @@ Settings, in `config/facebook.toml` beside `way` and `fallback`:
 | `credential` | For the way "token", on an agent that keeps the token in a secure store of its own: the name the token has there. On Muse it is written like custom.facebook-page, and Muse puts the token on each request itself. Left empty, the token is read from FACEBOOK_PAGE_TOKEN in the machine's environment. | `""` |
 | `captions_locale` | For the way "token": the language the sermon's subtitle file is in, as Facebook names languages. | `"en_US"` |
 
-## <a id="github"></a>GitHub
+### <a id="github"></a>GitHub
 
 `github`. Where the church's repository is kept: its sermon data, flows, settings and the agent's notes. Sending a change there is what saves the church's work, and GitHub then rebuilds the website.
 
@@ -98,17 +130,24 @@ Settings, in `config/github.toml` beside `way` and `fallback`:
 | `branch` | The branch the website is built from. | `"main"` |
 | `credential` | For the way "token", on an agent that keeps the token in a secure store of its own: the name the token has there. On Muse it is written like custom.github-sermons, and Muse puts the token on each request itself. Left empty, the token is read from GITHUB_TOKEN in the machine's environment. | `""` |
 
-## <a id="podcast"></a>A podcast's feed
+### <a id="podcast"></a>A podcast's feed
 
-`podcast`. Any podcast, read through its feed: the public address every podcast host publishes, which lists each episode with its audio file. It is how sermons that are already posted are brought in, whichever host the church uses. Nothing can be posted through a feed; posting is the host's own provider (Spotify has one).
+`podcast`. Any podcast, read through its feed: the public address every podcast host publishes, which lists each episode with its audio file. It is how sermons that are already posted to a podcast are brought in, whichever host the church uses. Nothing can be posted through a feed; posting is the host's own provider (Spotify has one).
 
-- **`feed.read`:** Fetch the feed as it stands now. Hands back: The feed itself, for a tool to read the episodes from.
+- **`importing.list`:** Fetch the feed (`feed`) as it stands now. Hands back: The feed itself, for a tool to read the episodes from.
+- **`importing.fetch`:** Download one episode's audio file to this machine. Hands back: The path of the downloaded file.
 
 Ways in, in the order they are preferred:
 
-- **`feed`** (a program). The kit fetches the feed's address. A feed is public, so there is nothing to sign in to. *Needs:* The feed's address. A podcast host shows it in the show's settings, as the RSS feed.
+- **`feed`** (a program). The kit fetches the feed's address, and an episode's audio file from the address the feed gives. Both are public, so there is nothing to sign in to. *Needs:* The feed's address, for listing. A podcast host shows it in the show's settings, as the RSS feed.
 
-## <a id="spotify"></a>Spotify
+Settings, in `config/podcast.toml` beside `way` and `fallback`:
+
+| Setting | What it is | Unless the church says otherwise |
+| --- | --- | --- |
+| `feed` | The address of the podcast's feed. A podcast host shows it in the show's settings, as the RSS feed. Spotify's `also_feed` reads the same address. | `""` |
+
+### <a id="spotify"></a>Spotify
 
 `spotify`. Spotify for Creators, where the church's podcast is hosted and each sermon is put up as an episode. Spotify also publishes the podcast's feed, which other podcast apps read.
 
@@ -125,26 +164,31 @@ Settings, in `config/spotify.toml` beside `way` and `fallback`:
 | --- | --- | --- |
 | `show` | The church's show, by its name, so the agent can tell it is in the right one. | `""` |
 | `send` | What goes up as the episode: "audio" (the recording's sound) or "video" (Spotify shows video where it can and plays the sound elsewhere). | `"audio"` |
-| `also_feed` | After posting, also read the show's own feed and bring back the episode's entry there (the address of its audio file), filed under the place `podcast`. The website plays a sermon's sound from that address. | `true` |
-| `feed` | The address of the show's feed, for `also_feed`. Spotify for Creators shows it under the show's settings, as the RSS feed. | `""` |
+| `also_feed` | After posting, also read the show's own feed and bring back the episode's entry there (the address of its audio file), filed under the place `podcast`. The website plays a sermon's sound from that address. The feed's address is the `podcast` provider's setting `feed`, in config/podcast.toml. | `true` |
 
-## <a id="youtube"></a>YouTube
+### <a id="youtube"></a>YouTube
 
 `youtube`. The church's YouTube channel, where a sermon's video is put up.
 
 - **`posting.post`:** Put the sermon's video up on the church's channel with its title, words, picture and captions. Hands back: Under the place's name: `id` (the video's id), `url` (its address) and `at` (when it went up).
+- **`importing.list`:** List the videos in the playlist or channel the church imports from (`import_from`), with the details of each one not already known: its title, when it went up, its description, length and thumbnail. Private, deleted, members-only, upcoming and live videos are counted and left out. Hands back: `listed` (the id of every video there), `videos` (for each new one: `id`, `title`, `url`, `published` or only its `day`, `description`, `duration` in seconds, `picture`), `skipped` (how many, by reason), `left` (new videos not asked about because YouTube refused) and `held` (left for later by a limit).
+- **`importing.fetch`:** Download one video to this machine: its sound alone, or its picture and sound. Hands back: The path of the downloaded file.
 
 Ways in, in the order they are preferred:
 
-- **`built-in`** (instructions for the agent, in `providers/youtube/built-in.md`). The agent uploads through a connection to YouTube that its own product gives it. *Needs:* An agent whose product has a connection to YouTube that can upload a video and set its title, description, thumbnail, captions and who can see it. Few do.
+- **`built-in`** (instructions for the agent, in `providers/youtube/built-in.md`; for posting only). The agent uploads through a connection to YouTube that its own product gives it. *Needs:* An agent whose product has a connection to YouTube that can upload a video and set its title, description, thumbnail, captions and who can see it. Few do.
   - Set-up: The agent has posted to YouTube once as a trial by its built-in connection, and the church has seen it. Post one sermon as a trial, set so that only people with the link can see it, show the church, and write what you learned in resources/youtube/notes.md.
-- **`website`** (instructions for the agent, in `providers/youtube/website.md`). The agent uploads in a browser, in YouTube Studio, signed in to the church's channel. *Needs:* A browser the agent can use that stays signed in to the church's Google account, and that can choose a file to upload. Nothing else to set up.
+- **`website`** (instructions for the agent, in `providers/youtube/website.md`; for posting only). The agent uploads in a browser, in YouTube Studio, signed in to the church's channel. *Needs:* A browser the agent can use that stays signed in to the church's Google account, and that can choose a file to upload. Nothing else to set up.
   - Set-up: The agent has posted to YouTube once as a trial in the browser, and the church has seen it. Post one sermon as a trial, set so that only people with the link can see it, show the church, and write what you learned in resources/youtube/notes.md.
+- **`yt-dlp`** (a program; for importing only). The kit reads YouTube with yt-dlp, a free program. There is no account and nothing to sign in to: it sees only what anyone could see. It is the way in for bringing sermons in, and needs no choosing. *Needs:* yt-dlp, installed with `uv sync --extra youtube`, and a home or office connection: YouTube refuses requests for a video's details, and downloads, from GitHub and other hosted servers. Listing a playlist works anywhere.
+  - Set-up: The program that reads YouTube (yt-dlp) is installed. Run `uv sync --extra youtube` in the church's folder.
 
 Settings, in `config/youtube.toml` beside `way` and `fallback`:
 
 | Setting | What it is | Unless the church says otherwise |
 | --- | --- | --- |
+| `import_from` | For importing: the playlist or channel sermons are brought in from, by its address (a playlist's id will do). A channel's address brings in its videos and its past live streams. This is not `playlist`, the playlist a posted video is added to. | `""` |
+| `pause` | For importing: seconds to wait between requests for videos' details, so YouTube does not refuse them. | `2.0` |
 | `channel` | The church's channel, in words or by its public address, so the agent can tell it is in the right one. | `""` |
 | `visibility` | Who can see the video once it is up: "public", "unlisted" or "private". | `"public"` |
 | `playlist` | A playlist to add the video to, by its address. Leave empty for none. | `""` |

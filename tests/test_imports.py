@@ -25,6 +25,18 @@ FEED = b"""<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><chann
 </channel></rss>"""
 
 
+def provider(name: str):
+    """A provider's own code (its provider.py), loaded the way the kit loads it."""
+    from kit import providers
+
+    return providers.module(providers.get(name))
+
+
+def feed(church, monkeypatch, xml: bytes) -> None:
+    """The podcast provider's feed, canned."""
+    monkeypatch.setattr(provider("podcast"), "feed_importing_list", lambda settings, **_: xml)
+
+
 def test_a_podcast_episode_becomes_pieces():
     (found,) = tool("import-podcast").parse_feed(FEED, TZ)  # the item with no recording is left out
     assert found["match"] == {"place": "podcast", "id": "abc-123"}
@@ -41,9 +53,9 @@ def test_a_podcast_episode_becomes_pieces():
 
 
 def test_a_podcast_import_begins_records_and_a_second_run_changes_nothing(church, capsys, monkeypatch):
-    church.write("config/import-podcast.toml", 'feed = "https://example.org/feed.xml"\n')
+    church.write("config/podcast.toml", 'feed = "https://example.org/feed.xml"\n')
     flow = church.flow("website", 'title = "Website"\n[steps.import]\ntool = "import-podcast"\n')
-    monkeypatch.setattr(church.tool("import-podcast"), "fetch_feed", lambda url: FEED)
+    feed(church, monkeypatch, FEED)
     code, said = church.kit("go", "--flow", "website", "--start", capsys=capsys)
     assert code == 0 and "1 new, 0 updated" in said
     (record,) = church.records.every()
@@ -57,13 +69,13 @@ def test_a_podcast_import_begins_records_and_a_second_run_changes_nothing(church
 
 
 def test_an_import_refreshes_its_own_pieces_and_leaves_a_persons(church, capsys, monkeypatch):
-    church.write("config/import-podcast.toml", 'feed = "https://example.org/feed.xml"\n')
+    church.write("config/podcast.toml", 'feed = "https://example.org/feed.xml"\n')
     church.flow("website", 'title = "Website"\n[steps.import]\ntool = "import-podcast"\n')
-    monkeypatch.setattr(church.tool("import-podcast"), "fetch_feed", lambda url: FEED)
+    feed(church, monkeypatch, FEED)
     church.kit("go", "--flow", "website", "--start", capsys=capsys)
     church.kit("set", "2026-11-15", "speaker", "Jonathan Smith", capsys=capsys)
     changed = FEED.replace(b" The Good Shepherd ", b"The Good Shepherd, Part 1").replace(b"28:29", b"30:00")
-    monkeypatch.setattr(church.tool("import-podcast"), "fetch_feed", lambda url: changed)
+    feed(church, monkeypatch, changed)
     code, said = church.kit("go", "--flow", "website", "--start", capsys=capsys)
     assert "0 new, 1 updated" in said
     (record,) = church.records.every()
@@ -76,25 +88,27 @@ def test_a_podcast_import_leaves_out_what_was_posted_before_since(church, capsys
     older = FEED.replace(b"</channel>", b"""<item><guid>old-1</guid><title>An Older Sermon</title>
     <pubDate>Mon, 02 Nov 2026 03:00:00 GMT</pubDate>
     <enclosure url="https://example.org/old.mp3" length="1"/></item></channel>""")
-    church.write("config/import-podcast.toml", 'feed = "https://example.org/feed.xml"\nsince = "2026-11-10"\n')
+    church.write("config/podcast.toml", 'feed = "https://example.org/feed.xml"\n')
+    church.write("config/import-podcast.toml", 'since = "2026-11-10"\n')
     church.flow("website", 'title = "Website"\n[steps.import]\ntool = "import-podcast"\n')
-    monkeypatch.setattr(church.tool("import-podcast"), "fetch_feed", lambda url: older)
+    feed(church, monkeypatch, older)
     code, said = church.kit("go", "--flow", "website", "--start", capsys=capsys)
     assert "1 new, 0 updated" in said and "1 left out: posted before 2026-11-10" in said
     assert [r["id"] for r in church.records.every()] == ["2026-11-15-the-good-shepherd"]
     # A sermon that already has a record is still refreshed, however old it is.
-    church.write("config/import-podcast.toml", 'feed = "https://example.org/feed.xml"\nsince = "2026-12-01"\n')
+    church.write("config/import-podcast.toml", 'since = "2026-12-01"\n')
     church.tools.config.cache_clear()  # the settings file changed under a running church
     changed = older.replace(b"28:29", b"30:00")
-    monkeypatch.setattr(church.tool("import-podcast"), "fetch_feed", lambda url: changed)
+    feed(church, monkeypatch, changed)
     code, said = church.kit("go", "--flow", "website", "--start", capsys=capsys)
     assert "0 new, 1 updated" in said and len(church.records.every()) == 1
 
 
 def test_a_since_that_is_not_a_day_is_refused(church, capsys, monkeypatch):
-    church.write("config/import-podcast.toml", 'feed = "https://example.org/feed.xml"\nsince = "last month"\n')
+    church.write("config/podcast.toml", 'feed = "https://example.org/feed.xml"\n')
+    church.write("config/import-podcast.toml", 'since = "last month"\n')
     church.flow("website", 'title = "Website"\n[steps.import]\ntool = "import-podcast"\n')
-    monkeypatch.setattr(church.tool("import-podcast"), "fetch_feed", lambda url: FEED)
+    feed(church, monkeypatch, FEED)
     code, said = church.kit("start", "website", capsys=capsys)
     assert code != 0 and "'since' is 'last month'. Write a day like 2026-12-01" in said
     assert church.records.every() == []
@@ -120,8 +134,7 @@ def info(video_id="PyBpWQ2Qz8I", **extra):
 
 
 def test_a_video_becomes_pieces():
-    yt = tool("import-youtube")
-    found = yt.found(info(), TZ)
+    found = tool("import-youtube").found(provider("youtube").video(info()), TZ)
     pieces = found["pieces"]
     assert found["match"] == {"place": "youtube", "id": "PyBpWQ2Qz8I"}
     assert pieces["title"] == "How to Defend Yourself Against Spiritual Attacks (Ephesians 6)"
@@ -134,17 +147,17 @@ def test_a_video_becomes_pieces():
 
 
 def test_a_videos_date_and_details():
-    yt = tool("import-youtube")
+    found, video = tool("import-youtube").found, provider("youtube").video
     later = LATE_SUNDAY + 2 * 86400
-    assert yt.found(info(release_timestamp=later), TZ)["pieces"]["date"] == "2026-11-17"  # a stream's start time wins
-    only_a_day = yt.found(info(timestamp=None), TZ)["pieces"]
+    assert found(video(info(release_timestamp=later)), TZ)["pieces"]["date"] == "2026-11-17"  # a stream's start time wins
+    only_a_day = found(video(info(timestamp=None)), TZ)["pieces"]
     assert (only_a_day["date"], only_a_day["published"]) == ("2026-11-16", "2026-11-16T06:00:00+00:00")
-    assert yt.found(info(), TZ, speaker="Sam Lee")["pieces"]["speaker"] == "Sam Lee"
-    described = yt.found(info(title="Free Indeed", description="John Smith - John 8:31-36\nA sermon on freedom."), TZ, speaker="Sam Lee")
+    assert found(video(info()), TZ, speaker="Sam Lee")["pieces"]["speaker"] == "Sam Lee"
+    described = found(video(info(title="Free Indeed", description="John Smith - John 8:31-36\nA sermon on freedom.")), TZ, speaker="Sam Lee")
     assert (described["pieces"]["speaker"], described["pieces"]["passage"]) == ("John Smith", "John 8:31-36")
     # A passage in the title wins over one in the description.
-    assert yt.found(info(description="John Smith - John 8:31-36"), TZ)["pieces"]["passage"] == "Ephesians 6"
-    assert yt.found(info(), TZ, place="stream")["pieces"]["places"].keys() == {"stream"}
+    assert found(video(info(description="John Smith - John 8:31-36")), TZ)["pieces"]["passage"] == "Ephesians 6"
+    assert found(video(info()), TZ, place="stream")["pieces"]["places"].keys() == {"stream"}
 
 
 @pytest.mark.parametrize(
@@ -163,7 +176,7 @@ def test_a_videos_date_and_details():
     ],
 )
 def test_skip_reason(entry, reason):
-    assert tool("import-youtube").skip_reason(entry) == reason
+    assert provider("youtube").skip_reason(entry) == reason
 
 
 @pytest.mark.parametrize(
@@ -179,7 +192,7 @@ def test_skip_reason(entry, reason):
     ],
 )
 def test_error_reason(message, reason):
-    assert tool("import-youtube").error_reason(message) == reason
+    assert provider("youtube").error_reason(message) == reason
 
 
 @pytest.mark.parametrize(
@@ -194,15 +207,15 @@ def test_error_reason(message, reason):
     ],
 )
 def test_playlist_id(value, expected):
-    assert tool("import-youtube").playlist_id(value) == expected
+    assert provider("youtube").playlist_id(value) == expected
 
 
 def playlist(church, monkeypatch, entries, details):
     """The church's playlist flow, with yt-dlp replaced by canned answers. Returns the ids asked about."""
     yt_dlp = pytest.importorskip("yt_dlp")
-    church.write("config/import-youtube.toml", 'playlist = "PLZ2Jz8reqsJx9ZHCdwHuTA4zqzcMwAR13"\npause = 0\n')
+    church.write("config/youtube.toml", 'import_from = "PLZ2Jz8reqsJx9ZHCdwHuTA4zqzcMwAR13"\npause = 0\n')
     church.flow("website", 'title = "Website"\n[steps.import]\ntool = "import-youtube"\n')
-    yt, asked = church.tool("import-youtube"), []
+    yt, asked = provider("youtube"), []
 
     def one(video_id):
         asked.append(video_id)
@@ -211,7 +224,7 @@ def playlist(church, monkeypatch, entries, details):
             raise yt_dlp.utils.DownloadError(answer)
         return answer
 
-    monkeypatch.setattr(yt, "listing", lambda playlist: entries)
+    monkeypatch.setattr(yt, "listing", lambda address: entries)
     monkeypatch.setattr(yt, "details", one)
     return asked
 
@@ -235,7 +248,7 @@ def test_a_playlist_import_skips_and_only_looks_up_new_videos(church, capsys, mo
     asked = playlist(church, monkeypatch, entries, details)
     code, said = church.kit("start", "website", capsys=capsys)
     assert asked == ["new00000001", "members0001", "new00000002"]  # the known video cost no request
-    assert "6 in the playlist: 1 known, 1 new, 4 skipped" in said
+    assert "6 there: 1 known, 1 new, 4 skipped" in said
     for reason in ("unavailable", "members-only", "upcoming", "live"):
         assert reason in said
     assert {r["id"] for r in church.records.every()} == {"2026-01-04-old-sermon", "2026-11-15-how-to-defend-yourself-against-spiritual-attacks-ephesians-6"}
@@ -270,7 +283,7 @@ def test_a_playlist_import_asks_once_about_a_video_from_before_since(church, cap
     details = {"old00000001": info("old00000001", title="An Older Sermon", release_timestamp=early),
                "new00000001": info("new00000001")}
     asked = playlist(church, monkeypatch, entries, details)
-    church.write("config/import-youtube.toml", 'playlist = "PLZ2Jz8reqsJx9ZHCdwHuTA4zqzcMwAR13"\npause = 0\nsince = "2026-11-01"\n')
+    church.write("config/import-youtube.toml", 'since = "2026-11-01"\n')
     code, said = church.kit("start", "website", capsys=capsys)
     assert asked == ["old00000001", "new00000001"]
     assert "1 new, 1 skipped (1 posted before 2026-11-01)" in said
@@ -279,6 +292,71 @@ def test_a_playlist_import_asks_once_about_a_video_from_before_since(church, cap
     code, said = church.kit("start", "website", capsys=capsys)
     assert asked == []  # the old one is remembered, the new one has its record
     assert "1 known, 0 new, 1 skipped (1 posted before 2026-11-01)" in said
+
+
+@pytest.mark.parametrize(
+    "value, expected",
+    [
+        ("PLZ2Jz8reqsJx9ZHCdwHuTA4zqzcMwAR13", ["https://www.youtube.com/playlist?list=PLZ2Jz8reqsJx9ZHCdwHuTA4zqzcMwAR13"]),
+        ("https://www.youtube.com/@church", ["https://www.youtube.com/@church/videos", "https://www.youtube.com/@church/streams"]),
+        ("youtube.com/@church/streams", ["https://www.youtube.com/@church/streams"]),
+        ("https://www.youtube.com/channel/UCabcdefghij", ["https://www.youtube.com/channel/UCabcdefghij/videos",
+                                                         "https://www.youtube.com/channel/UCabcdefghij/streams"]),
+        ("not a playlist", []),
+    ],
+)
+def test_what_youtube_imports_from(value, expected):
+    assert provider("youtube").sources(value) == expected
+
+
+def test_youtube_is_read_by_yt_dlp_whatever_way_it_is_posted_to():
+    from kit import providers
+
+    youtube = providers.get("youtube")
+    assert providers.chosen(youtube, "importing").name == "yt-dlp"  # nothing to choose
+    assert providers.chosen(youtube, "posting") is None  # posting needs choosing
+    assert [w.name for w in providers.ways_for(youtube, "posting")] == ["built-in", "website"]
+
+
+def test_the_way_chosen_for_posting_leaves_importing_alone(church):
+    church.write("config/youtube.toml", 'way = "website"\nimport_from = "PLZ2Jz8reqsJx9ZHCdwHuTA4zqzcMwAR13"\n')
+    youtube = church.providers.get("youtube")
+    assert church.providers.chosen(youtube, "posting").name == "website"
+    assert church.providers.chosen(youtube, "importing").name == "yt-dlp"
+    flow = 'title = "Website"\n[steps.import]\ntool = "import-youtube"\n'
+    church.flow("website", flow)
+    assert church.flows.doer(church.flows.get("website").steps["import"]) == "code"
+
+
+def test_an_import_with_nothing_to_import_from_is_not_set_up(church, capsys):
+    pytest.importorskip("yt_dlp")
+    church.flow("website", 'title = "Website"\n[steps.import]\ntool = "import-youtube"\n')
+    code, said = church.kit("start", "website", capsys=capsys)
+    assert code != 0 and "import_from" in said and "config/youtube.toml" in said
+
+
+def test_a_failed_read_becomes_the_agents_repair_job(church, capsys, monkeypatch):
+    church.write("config/podcast.toml", 'feed = "https://example.org/no-such-feed.xml"\n')
+    church.flow("website", 'title = "Website"\n[steps.import]\ntool = "import-podcast"\n')
+
+    def broken(settings, **_):
+        raise OSError("HTTP Error 404: Not Found")
+
+    monkeypatch.setattr(provider("podcast"), "feed_importing_list", broken)
+    code, said = church.kit("start", "website", capsys=capsys)
+    assert code != 0 and "the way \"feed\", failed: HTTP Error 404" in said
+    job = (church.home / "work" / "_kit" / "import" / "job.md").read_text(encoding="utf-8")
+    assert "Repair it." in job and "uv run kit start website" in job and "HTTP Error 404" in job
+    assert "Bring in the sermons Grace Chapel has posted to its podcast" in job  # the tool's own part
+    assert church.records.every() == []
+    # `go --start` says the same and goes on.
+    code, said = church.kit("go", "--flow", "website", "--start", capsys=capsys)
+    assert "import-podcast: A podcast's feed, the way \"feed\", failed" in said
+
+
+def test_kit_check_sees_the_provider_an_import_goes_through(church):
+    church.flow("website", 'title = "Website"\n[steps.import]\ntool = "import-podcast"\n')
+    assert "podcast" in church.providers.in_flows()
 
 
 # --- A folder of old recordings, and a file handed over -------------------------------------

@@ -540,8 +540,11 @@ def cmd_go(args) -> int:
         for name in names:
             flow = flows.get(name)
             if args.start and (step := runner.start_step(flow)) and flows.doer(step) == "code":
-                result = runner.start(flow, step, {})
-                print(f"{step.tool}: {result['added']} new, {result['updated']} updated")
+                try:
+                    result = runner.start(flow, step, {})
+                    print(f"{step.tool}: {result['added']} new, {result['updated']} updated")
+                except runner.Refused as refused:
+                    print(f"{step.tool}: " + "\n  ".join(refused.reasons))
             todo = []
             for record in runner.on_flow(flow):
                 if not flows.finished(flow, record):

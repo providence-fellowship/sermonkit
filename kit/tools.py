@@ -84,6 +84,7 @@ class Tool:
     service: bool = False
     place: str = ""
     through: str = ""  # "service.action", for a tool that works through a provider
+    provider_by: str = ""  # "sermon": the tool's program chooses the provider for each sermon
     settings: dict = field(default_factory=dict)
     takes: dict = field(default_factory=dict)
     setup: list = field(default_factory=list)
@@ -138,6 +139,11 @@ def _read(folder: Path, prefix: str = "") -> Tool:
         settings = {**_PROVIDER_SETTINGS, **settings}
     elif through:
         problems.append("'through' is for a tool whose kind is \"provider\".")
+    provider_by = raw.get("provider_by", "")
+    if provider_by not in ("", "sermon"):
+        problems.append(f"'provider_by' is {provider_by!r}. Leave it out, or write \"sermon\" for a tool whose program chooses the provider for each sermon.")
+    elif provider_by and (kind != "provider" or not (folder / "tool.py").exists()):
+        problems.append("'provider_by' is for a tool whose kind is \"provider\" and that has a tool.py to choose the provider.")
     for key, spec in settings.items():
         if not isinstance(spec, dict) or not spec.get("about"):
             problems.append(f"setting '{key}' needs an 'about' that says what it is.")
@@ -160,7 +166,7 @@ def _read(folder: Path, prefix: str = "") -> Tool:
         name=called, folder=folder, task=raw.get("task", ""), kind=kind,
         title=raw.get("title", folder.name), about=raw.get("about", ""), best=raw.get("best", ""),
         cost=raw.get("cost", ""), answer=raw.get("answer", "json"),
-        service=bool(raw.get("service")), place=raw.get("place", ""), through=through, settings=settings,
+        service=bool(raw.get("service")), place=raw.get("place", ""), through=through, provider_by=provider_by, settings=settings,
         takes=takes, setup=setup, problems=problems,
     )
 
@@ -295,7 +301,9 @@ def does(tool: Tool, values: dict | None = None) -> str:
     if tool.kind != "provider":
         return tool.kind
     provider = provider_of(tool, values)
-    way = providers.chosen(provider) if provider else None
+    if provider is None and tool.provider_by == "sermon":
+        return "program"  # its program chooses the provider, sermon by sermon
+    way = providers.chosen(provider, tool.through.split(".")[0]) if provider else None
     return "program" if way is not None and way.kind == "program" else "agent"
 
 
@@ -326,15 +334,16 @@ def setup_state(tool: Tool, step_with: dict | None = None) -> list[dict]:
     if provider is not None:
         from . import providers
 
-        way = providers.chosen(provider)
+        service = tool.through.split(".")[0]
+        way = providers.chosen(provider, service)
         if provider.problems or way is None:
-            for line in providers.lacking(provider):
+            for line in providers.lacking(provider, service=service):
                 items.append({"what": f"{provider.title} is set up", "check": f"provider:{provider.name}", "done": False,
                               "how": line.removeprefix("Needed first: ")})
         else:
-            for item in providers.setup_state(provider, way):
+            for item in providers.setup_state(provider, way, tool.through):
                 items.append({**item, "provider": provider.name})
-    elif tool.kind == "provider" and not tool.problems:
+    elif tool.kind == "provider" and not tool.problems and tool.provider_by != "sermon":
         items.append({"what": "A provider is named", "check": "setting:provider", "done": False,
                       "how": "; ".join(provider_problems(tool, values, f"config/{tool.name}.toml"))})
     for item in declared:
