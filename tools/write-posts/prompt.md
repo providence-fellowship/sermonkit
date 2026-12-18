@@ -5,7 +5,8 @@ For each place give:
 - `title`: the post's title. Make it from this pattern, leaving out any part the sermon
   does not have, and the punctuation that would be left hanging: `$title`
 - `words`: the words under the title. Two to four short paragraphs: what the sermon is
-  about, in the church's own voice, then a line that names the speaker and the passage.
+  about, in the church's own voice, then a line that names the passage, and the speaker
+  when the material names one.
 
 The church's voice: $voice
 
@@ -21,4 +22,7 @@ Rules:
 - Do not put Bible text in the words. Name the passage; do not quote it.
 - A place may have its own habits (a video site takes long words; a short-post site takes
   a few lines). Fit each place, and say the same things in each.
+- When the material names no speaker, name no one: no "by", "with" or "from" with
+  nothing after it, and no stand-in such as "our pastor". The sermon's title and passage
+  are enough.
 - Write `null` for a place you cannot write for.

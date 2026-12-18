@@ -982,3 +982,36 @@ def test_the_plain_slide_keeps_a_colour_the_church_set_when_it_can_be_read():
     assert chosen["text"] == "#f1eee4" and chosen["passage"] == "#e9cf6b"
     on_bone = plain.colours(_slide_settings(text="#ffffff"), {"band-text": "#070707"}, (232, 228, 218))
     assert on_bone["text"] == "#070707"
+
+
+# --- Sermons with no speaker -------------------------------------------------------------
+
+
+@needs_ffmpeg
+def test_a_sermon_handed_over_with_no_speaker_takes_the_churchs_default_or_none(church, capsys, tmp_path):
+    sound = tmp_path / "sermon.mp3"
+    ffmpeg("-f", "lavfi", "-i", "sine=frequency=330:duration=2", "-c:a", "libmp3lame", sound)
+    church.flow("bare", 'title = "Bare"\n[steps.take-in]\ntool = "take-in"\n')
+    church.flow("default", 'title = "Default"\n[steps.take-in]\ntool = "take-in"\nwith = { speaker = "Sam Lee" }\n')
+    church.kit("start", "bare", "--file", sound, "--date", "2026-03-08", "--title", "None", capsys=capsys)
+    assert "speaker" not in church.records.read("2026-03-08-none")
+    other = tmp_path / "other.mp3"
+    ffmpeg("-f", "lavfi", "-i", "sine=frequency=330:duration=2", "-c:a", "libmp3lame", other)
+    church.kit("start", "default", "--file", other, "--date", "2026-03-15", "--title", "Some", capsys=capsys)
+    assert church.records.read("2026-03-15-some")["speaker"] == "Sam Lee"
+
+
+def test_the_reader_names_no_one_when_no_speaker_is_given():
+    reader = tool("read-transcript")
+    settings = {"preacher": "by first name only", "title_when_missing": "leave", "title_from": "details",
+                "whole_service": False}
+    job = lambda **needs: SimpleNamespace(settings=settings, needs={"transcript": {}, **needs}, gives=("summary",),
+                                          tool=__import__("kit.tools").tools.get("read-transcript"))
+    assert "by first name only" in reader.instructions(job(speaker="Sam Lee"), False)
+    told = reader.instructions(job(), False)
+    assert "first name" not in told and "never\nname one" in told
+
+
+def test_the_post_writer_is_told_what_to_do_with_no_speaker():
+    prompt = (conftest.REPO / "tools" / "write-posts" / "prompt.md").read_text(encoding="utf-8")
+    assert "the speaker\n  when the material names one" in prompt and "names no speaker, name no one" in prompt

@@ -11,6 +11,8 @@ Rules:
 
 - The words on the slide are the sermon's own details from the material below, spelled
   exactly as given. Put nothing on the slide that is not in the material.
+- A detail the sermon does not have is left off, with the space it would take. With no
+  speaker, the slide names no one: no "by", no stand-in name.
 - No Bible text on the slide. The passage's reference is fine; its words are not.
 - If the design language calls for something you cannot do, stop and say so. Do not
   swap in something else.
