@@ -3,7 +3,10 @@ account. The church's show is: $show. If the account has more than one show, che
 one named at the top is the church's before you do anything.
 
 If you are asked to sign in, stop and tell a person. Do not ask anyone to type a
-password or a sign-in code into the chat.
+password or a sign-in code into the chat. Where the browser has the church's password
+saved, "Log in with a password" is the dependable choice: a sign-in code sent by email
+often does not arrive in time for an agent, and signing in with a person's own Google
+account does not reach the church's show.
 
 Spotify is unlike the other places a sermon goes. There is no connection or program
 that can upload an episode: the website is the only way in. And what you post here also
@@ -26,7 +29,12 @@ What you will see, in order. Names of buttons change; the order has not.
    numbers empty unless the church's notes say otherwise. Content: not explicit.
 3. **Publish date.** Choose "now". The date listeners see is then today's; where the
    page lets you set the date, set it to the sermon's date.
-4. **Review**, then **Publish**.
+4. **Review**, then **Publish**. Spotify must finish processing the file before it
+   will publish, so wait for that here. With one browser, do the next place after
+   this one, not at the same time.
+
+A video is refused when its key frames are 15 seconds or more apart. The kit's
+`make-video` puts one every 10 seconds; a video made another way may need making again.
 
 The episode's page opens, or it is at the top of Episodes. Its address is the `url`.
 The episode's id is the last part of that address. Processing a video takes some

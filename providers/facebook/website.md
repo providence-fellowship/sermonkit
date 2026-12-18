@@ -24,7 +24,12 @@ What you will see, in order. Names of buttons change; the order has not.
 
 The post appears at the top of the Page. Open it: its address is the `url`, and the
 number at the end is the `id`. A long video goes on processing for some minutes; the
-post already exists.
+post already exists. Facebook may show an ordinary Page video among its Reels
+afterwards. That is Facebook's choice, and nothing is wrong.
+
+Signing in on a machine Facebook has not seen asks the account's owner to approve on
+their own phone. An account that belongs to the church and manages the Page avoids
+asking one person every time.
 
 Before step 1, look down the Page's recent posts for this title. If it is there, do not
 post again: hand back that one.

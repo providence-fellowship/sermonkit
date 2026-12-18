@@ -3,6 +3,9 @@ account. The church's channel is: $channel (nothing here means the account has o
 channel). If the account has several channels, check the one named at the top right is
 the church's before you do anything, and switch to it if it is not.
 
+YouTube Studio can open on an identity that has no channel, and offer to create one.
+**Never create a channel.** Switch account to the church's channel.
+
 If you are asked to sign in, stop and tell a person. Do not ask anyone to type a
 password or a sign-in code into the chat.
 
@@ -18,7 +21,9 @@ What you will see, in order. Names of buttons change; the order has not.
    the question about children: answer "made for kids" as `$made_for_kids`. Under
    "Show more" is **Recording date**: set it to the sermon's date.
 3. **Video elements.** Add subtitles here when the sermon has a subtitle file:
-   **Add subtitles**, then **Upload file**, "with timing". Skip the rest.
+   **Add subtitles**, then **Upload file**, "with timing". Skip the rest. While the
+   video is still uploading this button is often greyed out. If it is, carry on, and
+   after publishing open the video's own **Subtitles** page and add the file there.
 4. **Checks.** YouTube looks for copyright matches. A match on a hymn or a song is
    common in a whole service and rare in a sermon alone. If one is reported, finish
    the upload, and tell the church what it says. Do not dispute it yourself.
@@ -26,8 +31,8 @@ What you will see, in order. Names of buttons change; the order has not.
    public).
 
 A window then shows the video's link. The video's id is the part after `youtu.be/` or
-`v=`. A long video goes on processing for some minutes after this; that is expected,
-and the link already works.
+`v=`. A long video goes on processing for some minutes after this, and YouTube's own
+checks can take ten; that is expected, and the link already works.
 
 Before step 1, open **Content** and look for a video with this title. If it is there,
 do not upload again: hand back that one.

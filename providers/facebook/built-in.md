@@ -5,6 +5,10 @@ Know what your connection does with a video before you rely on it. Some post eve
 video as a Reel, with the text cut short. That will not do for a sermon: if yours does,
 tell the church, and set up the way "website" instead.
 
+If the Page does not appear in your connection at all, the profile that was connected
+does not have full control of the Page in Meta's business settings. Managing the Page
+in a browser is not the same thing. Giving that control is the Page owner's step.
+
 ## posting.post
 
 Post the video to the Page with the title and the words exactly as given, the sermon's
