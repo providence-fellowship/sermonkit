@@ -294,7 +294,7 @@ def check_tools(report: Report) -> None:
         for path in sorted(p for p in CONFIG.iterdir() if p.is_file() and p.suffix != ".toml" and p.name != "README.md"):
             if path.name.endswith(".prompt.md"):
                 tool = tools.every().get(path.name[: -len(".prompt.md")])
-                if tool is None or tool.kind != "agent":
+                if tool is None or tool.kind not in ("agent", "provider"):
                     report.error(path, "is a prompt for a tool that is not there, or that no agent does. A prompt of the "
                                  "church's own is config/<tool>.prompt.md, for a tool an agent does.")
                 continue

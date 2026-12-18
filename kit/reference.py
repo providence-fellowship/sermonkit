@@ -33,6 +33,9 @@ KIND = {
     "agent": ("Tools the agent does", "The kit writes the job (what to do, with what, and what to hand back), the agent does it and "
                                       "writes its answer, and the kit checks the answer against the task's contract before anything is saved."),
     "person": ("Tools a person does", "Something only a person can hand over."),
+    "provider": ("Tools that work through a provider", "What they do is the same for every church; how they get in to the outside "
+                 "system is the provider's, by the way in the church chose. Where that way is a program, code runs the step. "
+                 "Where it is instructions, the agent does it. [Providers](providers.md) lists them."),
 }
 
 
@@ -151,7 +154,7 @@ def tools_page() -> str:
         "| Tool | Does | Who does it |",
         "| --- | --- | --- |",
     ]
-    who = {"program": "code", "agent": "the agent", "person": "a person"}
+    who = {"program": "code", "agent": "the agent", "person": "a person", "provider": "code or the agent, by the provider's way in"}
     for tool in every:
         out.append(f"| [{tool.name}](#{tool.name}) | {_cell(tool.title)} | {who[tool.kind]} |")
     for kind, (heading, words) in KIND.items():

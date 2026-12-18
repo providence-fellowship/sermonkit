@@ -229,7 +229,7 @@ def cmd_tool(args) -> int:
         tool = tools.get(args.name)
         task = tool.contract
         if args.prompt:
-            if tool.kind != "agent":
+            if tool.kind not in ("agent", "provider"):
                 raise SystemExit(f"{tool.name} is not done by an agent, so it has no prompt.")
             print(tools.prompt(tool).rstrip())
             more = str(tools.settings_for(tool).get("instructions") or "").strip()
@@ -261,7 +261,19 @@ def cmd_tool(args) -> int:
             if item["done"] is None:
                 key = item["check"].partition(":")[2]
                 print(f"      When it is so, write `{key} = true` under [setup] in config/{tool.name}.toml.")
-    if tool.kind == "agent":
+    if tool.kind == "provider":
+        from . import providers
+
+        provider = tools.provider_of(tool)
+        service, action = tool.through.split(".", 1)
+        able = ", ".join(p.name for p in providers.offering(service, action)) or "none"
+        print(f"\nWorks through a provider ({tool.through}). Those that offer it: {able}.")
+        if provider is not None:
+            way = providers.chosen(provider)
+            print(f"  With these settings: {provider.name}, by the way {way.name!r} ({'a program' if way.kind == 'program' else 'instructions for the agent'})."
+                  if way else f"  With these settings: {provider.name}, with no way in chosen yet.")
+            print(f"  `uv run kit provider {provider.name}` says everything about it.")
+    if tool.kind in ("agent", "provider"):
         path = tools.prompt_path(tool)
         own = path.parent.name == "config"
         print("\nWhat the agent is asked (`uv run kit tool " + tool.name + " --prompt` prints it):")

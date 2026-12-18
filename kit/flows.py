@@ -139,6 +139,8 @@ def doer(step: Step) -> str:
         return "code"
     if tool.kind == "agent":
         return "agent" if settings(step).get("answered_by", "agent") == "agent" else "code"
+    if tool.kind == "provider":
+        return "agent" if tools.does(tool, settings(step)) == "agent" else "code"
     return "person" if tool.kind == "person" else "code"
 
 

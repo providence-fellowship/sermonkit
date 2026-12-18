@@ -47,6 +47,8 @@ class Job:
     records: list = field(default_factory=list)  # every sermon, for a tool that begins sermons
     batch: list = field(default_factory=list)  # the sermons this run is for, when the task works on many at once
     step: str = ""
+    provider: object = None  # for a tool that works through a provider: the provider, and the way in chosen
+    way: object = None
     at: str = ""  # when this run began: the time written beside everything it saves
     in_flow: bool = True
 
@@ -96,6 +98,14 @@ class Job:
     def log(self, message: str) -> None:
         print(f"  {message}", flush=True)
 
+    def through(self, **what):
+        """Have the provider do this tool's action by the way in the church chose, which
+        is a program. Returns what the provider hands back."""
+        from . import providers
+
+        service, action = self.tool.through.split(".", 1)
+        return providers.call(self.provider, self.way, service, action, log=self.log, **what)
+
 
 def close(record: dict) -> bool:
     """Note on a sermon that it has finished its flow, if it now has. See flows.close."""
@@ -113,9 +123,15 @@ def make_job(step: flows.Step, record: dict | None, args: dict | None = None) ->
             value = records.get(record, piece, settings)
             if value is not None:
                 needs[piece] = value
-    return Job(tool=tool, settings=settings, church=church_settings(), record=record,
-               needs=needs, gives=flows.gives(step), args=args or {}, step=step.id, at=records.now(),
-               batch=[record] if record is not None else [])
+    job = Job(tool=tool, settings=settings, church=church_settings(), record=record,
+              needs=needs, gives=flows.gives(step), args=args or {}, step=step.id, at=records.now(),
+              batch=[record] if record is not None else [])
+    if tool.kind == "provider":
+        from . import providers
+
+        job.provider = tools.provider_of(tool, settings)
+        job.way = providers.chosen(job.provider) if job.provider else None
+    return job
 
 
 # Taking an answer --------------------------------------------------------------------
@@ -246,6 +262,15 @@ def prepare(job: Job) -> dict:
     more = str(job.settings.get("instructions") or "").strip()
     if more:  # what this church adds, after what the tool asks
         asked["instructions"] = f"{asked['instructions'].rstrip()}\n\n### For this church\n\n{more}"
+    if job.provider is not None and job.way is not None:  # how to get in, from the provider
+        from . import providers
+
+        service, action = job.tool.through.split(".", 1)
+        values = {k: (", ".join(map(str, v)) if isinstance(v, list) else v) for k, v in job.settings.items()}
+        failure = getattr(job, "failure", "")
+        way = (providers.repair(job.provider, job.way, service, action, failure, values) if failure
+               else providers.instructions(job.provider, job.way, service, action, values))
+        asked["instructions"] = f"{asked['instructions'].rstrip()}\n\n{way}"
     return asked
 
 
@@ -331,6 +356,24 @@ def do(flow: flows.Flow | None, step: flows.Step, record: dict, again: bool = Fa
         return {"state": "not ready", "notes": [f"{tool.name} is not set up.", *unset]}
     module = tools.module(tool)
     try:
+        if tool.kind == "provider" and tools.does(tool, job.settings) == "program" and not done and read_answer(job) is None:
+            # The church's way in is a program. If it fails, the work still has to be
+            # done: the agent is given what failed, how to repair it, and the next way.
+            try:
+                if module is not None:
+                    output = module.run_all(job) if task.scope == "collection" else module.run(job)
+                else:
+                    output = job.through()
+                notes = accept(job, output if isinstance(output, dict) else {}, by="tool", in_flow=in_flow)
+                return {"state": "done", "notes": notes}
+            except (Refused, NotDone):
+                raise
+            except (SystemExit, Exception) as failure:
+                job.failure = str(failure) or type(failure).__name__
+                path = write_job(job, prepare(job))
+                return {"state": "waiting", "job": str(path),
+                        "notes": [f"{job.provider.title}, the way \"{job.way.name}\", failed: {job.failure}",
+                                  f"so this one is now the agent's. What to do is written in {path}"]}
         if tool.kind in ("program", "person"):
             output = module.run_all(job) if task.scope == "collection" else module.run(job)
             notes = accept(job, output or {}, by="tool", in_flow=in_flow)
