@@ -22,7 +22,7 @@ import re
 from pathlib import Path
 
 from . import CONFIG, CUSTOM_PREFIX, DATA, FLOWS, FORMAT, KIT, PICTURE_DIR, RESOURCES, ROOT, SERMON_DIR, TRANSCRIPT_DIR
-from . import contracts, flows, notify, products, providers, records, rules, tools, version
+from . import contracts, flows, notify, products, providers, records, rules, tools, unheard, version
 from .settings import settings
 
 # Pieces that sit on the record under their own name, in the shape the contract gives.
@@ -212,6 +212,11 @@ def check_transcript(path: Path, report: Report) -> None:
             report.warn(path, f"segment {n} starts before the one before it.")
             return
         last = seg[0]
+    from .transcripts import missing
+
+    if lacking := missing(transcript):
+        report.warn(path, f"is missing what was said where the recording has sound: {unheard.describe(lacking)}. "
+                          f"Transcribe it again: uv run kit transcripts --fix {path.stem}")
 
 
 def check_topics(path: Path, report: Report) -> set[str]:

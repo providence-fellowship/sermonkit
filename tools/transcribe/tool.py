@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import time
 
+from kit import unheard
+
 from . import whisper
 
 _loaded: dict[tuple, whisper.Whisper] = {}
@@ -29,9 +31,17 @@ def run(job) -> dict:
     if key not in _loaded:  # kept between sermons: loading the model takes longer than a short sermon
         _loaded[key] = whisper.Whisper(settings["model"], device=settings["device"], batch_size=settings["batch_size"] or None)
     started = time.time()
-    result = _loaded[key].transcribe(job.needs["recording"]["file"], prompt=hint(job), language=settings["language"])
+    file = job.needs["recording"]["file"]
+    heard = unheard.sound(unheard.loudness(file))
+    result = _loaded[key].transcribe(file, prompt=hint(job), language=settings["language"], heard=heard)
     if not result["segments"]:
         raise SystemExit("No speech was found in the recording.")
     wall = max(time.time() - started, 0.001)
     job.log(f"{result['duration'] / 60:.0f} minutes of sound in {wall:.0f}s ({result['duration'] / wall:.0f}x), {len(result['segments'])} sentences")
+    if result["filled"]:
+        job.log(f"transcribed again on their own, because the first pass left them without words: "
+                f"{', '.join(f'{round(b - a)} seconds at {unheard.clock(a)}' for a, b in result['filled'])}")
+    if result["unheard"]:
+        job.log(f"still without words, though there is sound (music, noise, or speech that cannot be made out; "
+                f"listen there if it matters): {unheard.describe(result['unheard'])}")
     return {"transcript": {"model": settings["model"], **result}}
