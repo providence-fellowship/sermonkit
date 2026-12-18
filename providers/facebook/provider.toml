@@ -4,7 +4,7 @@ about = "The church's Facebook Page, where a sermon's video is put up as a post.
 
 [services.posting]
 title = "Publishing"
-about = "Putting a sermon up where people watch or listen, and bringing back its link."
+about = "Putting a sermon up where people watch or listen, or finding one put up already, and bringing back its link."
 
 [services.posting.actions.post]
 about = "Put the sermon's video up on the church's Page with its title, words, cover and captions."

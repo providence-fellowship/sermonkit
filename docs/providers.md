@@ -36,7 +36,7 @@ Each provider offers one or more **services**, and a service is the same thing w
 
 ### Publishing
 
-`posting`. Putting a sermon up where people watch or listen, and bringing back its link. Its actions: `find`, `post`.
+`posting`. Putting a sermon up where people watch or listen, or finding one put up already, and bringing back its link. Its actions: `find`, `post`.
 
 | Provider | What it is | Its actions here |
 | --- | --- | --- |
