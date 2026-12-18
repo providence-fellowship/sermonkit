@@ -34,7 +34,12 @@ would ask of the person, and what you recommend.
 | `facebook` | `token`, with `credential` | Your connection posts a video as a short Reel with the text cut short, and asks for approval each time. The website has not stayed usable from your browser. ([Facebook with a Page token](publishing.md#facebook-with-a-page-token)) |
 | `email` | `built-in` | Your own mailbox. |
 | `chat` | `chat` | Nothing to set up. |
-| `drive` | `apps-script` | Your Drive connection asks for approval on every move. The church's own script moves a file with no card. Your secure store does not put a secret into an address, so keep the script's address in `.env` on your machine, with a copy in a private file in the church's Drive. ([The week from a Drive folder](from-drive.md)) |
+
+For `drive`, where the church's recordings arrive in Google Drive, weigh `apps-script`
+([The week from a Drive folder](from-drive.md)). Your Drive connection asks for approval
+on every move; the church's own script moves a file with no card. Your secure store does
+not put a secret into an address, so keep the script's address in `.env` on your
+machine, with a copy in a private file in the church's Drive.
 
 ## Approval cards
 
