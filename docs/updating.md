@@ -164,6 +164,10 @@ Then look at three things yourself:
   Spotify also gets its audio file's address from the show's feed
   ([Posting to places](publishing.md#spotify-and-the-podcasts-feed)).
 
+If `uv run kit` then stops with "attempted relative import with no known parent
+package", the kit's own program was not put back when its name changed: run
+`uv sync --reinstall-package church-kit`.
+
 A tool of the church's own that posts or saves carries on as it was. The kit's `post`
 and `send` may now do what it does; try them, and choose.
 
