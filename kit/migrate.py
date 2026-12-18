@@ -810,7 +810,14 @@ def main(dry_run: bool = False) -> int:
             if not dry_run:
                 records.mark_format()
             print("Marked the data as format 2.")
-        if not did:
+        if not did and dry_run:
+            print("Nothing to move: this church is already in the new layout.")
+        elif not did:
+            # The flows' pages still follow the kit's tools, which an update may have changed.
+            from . import flows
+
+            if flows.stale():
+                _write_pages()
             print("Nothing to move: this church is already in the new layout.")
         elif dry_run:
             print("Nothing was changed. Run `uv run kit migrate` to do it.")

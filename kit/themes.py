@@ -144,9 +144,11 @@ def unchosen(cfg: dict) -> list[str]:
     wordmark = (branding.get("wordmark_bold", ""), branding.get("wordmark_plain", ""))
     if wordmark == EXAMPLE_WORDMARK or cfg.get("church", {}).get("name") == EXAMPLE_NAME:
         reasons.append(f"the church's name is still the starter's example, \"{EXAMPLE_NAME}\"")
-    # The example's colours written out, as the starter has them. (A church.toml with no
-    # [branding] at all is not a fork of the starter, and is left alone.)
-    if branding.get("theme", "classic") == "classic" and all(
+    # The example's colours written out, as the starter has them, and no stylesheet of the
+    # church's own laid over them (a church that has one has chosen its look, whatever its
+    # colour lines say). A church.toml with no [branding] at all is not a fork of the
+    # starter, and is left alone.
+    if branding.get("theme", "classic") == "classic" and not branding.get("stylesheet") and all(
             str(colors.get(key, "")).lower() == value for key, value in EXAMPLE_COLORS.items()):
         reasons.append("the colours are still the starter's example (the classic theme: black, with a blue accent)")
     return reasons

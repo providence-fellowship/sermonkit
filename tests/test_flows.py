@@ -107,7 +107,7 @@ with = { place = "youtube" }
     record["recording"] = {"file": "a.mp3", "original": "a.mp3", "kind": "audio"}
     where = church.flows.state(flow, record)["youtube"]
     # The church has not chosen how it gets in to YouTube.
-    assert where["state"] == "blocked" and "choose how this church gets in to YouTube" in where["why"] and "config/youtube.toml" in where["why"]
+    assert where["state"] == "blocked" and "Choose how this church gets in to YouTube" in where["why"] and "config/youtube.toml" in where["why"]
     church.write("config/youtube.toml", 'way = "website"\n')
     church.providers.config.cache_clear()
     church.tools._lacking.cache_clear()

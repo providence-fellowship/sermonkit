@@ -555,7 +555,7 @@ def test_a_provider_is_described_and_its_settings_are_checked(church, capsys):
     assert "git-push (a program)" in said and "built-in (instructions for the agent" in said and "No way is chosen" in said
     assert church.check.check().errors == []
     flow = church.flow("save", 'title = "Save"\n[steps.publish]\ntool = "send"\n')
-    assert any("choose how this church gets in to GitHub" in line for line in church.flows.unready(flow))
+    assert any("Choose how this church gets in to GitHub" in line for line in church.flows.unready(flow))
 
     church.write("config/github.toml", 'way = "carrier-pigeon"\nfallback = ["token", "smoke"]\ncolour = "red"\n')
     conftest._forget_the_kit()
@@ -1129,6 +1129,12 @@ def test_the_starters_example_look_is_told_from_the_churchs_own():
     assert len(said) == 2 and "Grace Community Church" in said[0] and "colours" in said[1]
     assert unchosen(_chosen_branding()) == []
     assert unchosen({"church": {"name": "Grace Chapel"}, "branding": {"theme": "classic", "colors": {}}}) == []
+    # The example's colours with a stylesheet of the church's own over them: chosen.
+    own = _starter_branding()
+    own["church"]["name"], own["branding"]["wordmark_bold"], own["branding"]["wordmark_plain"] = "Providence", "Providence", "Fellowship"
+    assert len(unchosen(own)) == 1
+    own["branding"]["stylesheet"] = "custom.css"
+    assert unchosen(own) == []
 
 
 def test_kit_check_says_when_the_look_is_still_the_example(church, capsys):

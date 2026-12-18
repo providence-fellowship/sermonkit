@@ -348,8 +348,9 @@ def setup_state(tool: Tool, step_with: dict | None = None) -> list[dict]:
         way = providers.chosen(provider, service)
         if provider.problems or way is None:
             for line in providers.lacking(provider, service=service):
+                how = line.removeprefix("Needed first: ")
                 items.append({"what": f"{provider.title} is set up", "check": f"provider:{provider.name}", "done": False,
-                              "how": line.removeprefix("Needed first: ")})
+                              "how": how[:1].upper() + how[1:]})
         else:
             for item in providers.setup_state(provider, way, need):
                 items.append({**item, "provider": provider.name})

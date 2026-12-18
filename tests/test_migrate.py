@@ -218,6 +218,18 @@ def test_a_second_run_does_nothing(old, capsys):
     assert {p: p.read_bytes() for p in church.home.rglob("*") if p.is_file()} == before
 
 
+def test_a_church_with_nothing_to_move_has_its_flow_pages_brought_up_to_date(old, capsys):
+    """An update can change a tool a flow names; the flow's page is the church's, and the
+    move writes it again even when nothing else has to move."""
+    assert old.kit("migrate", capsys=capsys)[0] == 0
+    church = reload(old)
+    page = church.home / "flows" / "website.md"
+    page.write_text(page.read_text(encoding="utf-8") + "\nAn older page.\n", encoding="utf-8")
+    code, said = church.kit("migrate", capsys=capsys)
+    assert code == 0 and "wrote flows/website.md" in said and "Nothing to move" in said
+    assert church.flows.stale() == []
+
+
 def test_a_run_that_stopped_after_the_settings_is_finished_by_the_next(old, capsys):
     """church.toml is rewritten last, so this is the other way round: the settings files are
     there from a first try, and the data is still to be moved."""
