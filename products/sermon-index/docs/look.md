@@ -43,9 +43,11 @@ Change `accent` first: links, buttons and highlights follow it. `band` is the he
 `[branding.fonts]` sets the heading and body fonts and the stylesheet that loads them (a
 Google Fonts link works).
 
-ChurchKit's plain slide (the tool `slide-plain`) takes its background and accent from
-the same colours, unless its own settings say otherwise, so a sermon's picture and the
-website match.
+ChurchKit's plain slide (the tool `slide-plain`) takes its background, its words and its
+accent from the same colours (`band`, `band-text` and `accent`), unless its own settings
+say otherwise, so a sermon's picture and the website match. On a light band the words
+are dark, on a dark band light: a colour that could not be read on the background is
+passed over for one that can.
 
 ## Shape and layout
 

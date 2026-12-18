@@ -913,3 +913,72 @@ def test_a_recording_taken_in_is_the_churchs_own_copy(church, capsys, tmp_path):
     assert kept.read_bytes() == before
     sound.unlink()
     assert kept.exists()
+
+
+# --- The plain slide's colours -----------------------------------------------------------
+
+
+def _slide_settings(**changed) -> dict:
+    import tomllib
+
+    spec = tomllib.loads((conftest.REPO / "tools" / "slide-plain" / "tool.toml").read_text(encoding="utf-8"))
+    return {name: entry["default"] for name, entry in spec["settings"].items()} | changed
+
+
+def _looks():
+    """Each built-in theme's colours, light and dark, as a church would have them, and
+    a light church that set white words by mistake."""
+    from kit import settings
+    from kit.themes import THEMES
+
+    for theme in THEMES:
+        merged = settings.merge(settings.merge(settings.DEFAULTS, {"branding": THEMES[theme]}),
+                                tomllib_church(theme))["branding"]["colors"]
+        yield f"{theme}-light", merged, {}
+        yield f"{theme}-dark", {**merged, **merged.get("dark", {}), "dark": {}}, {}
+    bone = {"band": "#e8e4da", "band-text": "#070707", "accent": "#7d6019", "dark": {}}
+    yield "bone", bone, {}
+    yield "bone-white-words", bone, {"text": "#ffffff"}
+
+
+def tomllib_church(theme: str) -> dict:
+    """The starter's [branding.colors] for the classic theme (its colours are written
+    there), nothing for the others."""
+    if theme != "classic":
+        return {}
+    import tomllib
+
+    return {"branding": {"colors": tomllib.loads((conftest.REPO / "church.toml").read_text(encoding="utf-8"))["branding"]["colors"]}}
+
+
+def _brightest_difference(slide, box) -> float:
+    plain = tool("slide-plain")
+    behind = slide.getpixel((5, 5))
+    return max(plain.contrast(behind, pixel) for _, pixel in slide.crop(box).getcolors(1 << 20))
+
+
+@pytest.mark.parametrize("name,colors,set_", list(_looks()))
+def test_the_plain_slide_can_be_read_on_every_theme(name, colors, set_, tmp_path):
+    plain = tool("slide-plain")
+    job = SimpleNamespace(settings=_slide_settings(**set_), church={"branding": {"colors": colors}},
+                          needs={"title": "Scripture Alone", "passage": "2 Timothy 3:14-17", "speaker": "",
+                                 "date": "2026-11-22"},
+                          resources=tmp_path)
+    slide = plain.draw_slide(job)
+    chosen = plain.colours(job.settings, colors, slide.getpixel((5, 5)))
+    behind = slide.getpixel((5, 5))
+    assert plain.contrast(chosen["text"], behind) >= plain.READABLE
+    assert plain.contrast(chosen["passage"], behind) >= plain.READABLE_LARGE
+    assert plain.contrast(chosen["rule"], behind) >= plain.READABLE_LARGE
+    # And on the picture itself: the title's letters stand out from the background.
+    assert _brightest_difference(slide, (140, 300, 1780, 700)) >= plain.READABLE
+    if name.endswith("-light") and colors.get("band-text"):
+        assert chosen["text"] == colors["band-text"]  # the church's own colour, where it can be read
+
+
+def test_the_plain_slide_keeps_a_colour_the_church_set_when_it_can_be_read():
+    plain = tool("slide-plain")
+    chosen = plain.colours(_slide_settings(text="#f1eee4", accent="#e9cf6b"), {}, (0, 0, 0))
+    assert chosen["text"] == "#f1eee4" and chosen["passage"] == "#e9cf6b"
+    on_bone = plain.colours(_slide_settings(text="#ffffff"), {"band-text": "#070707"}, (232, 228, 218))
+    assert on_bone["text"] == "#070707"
