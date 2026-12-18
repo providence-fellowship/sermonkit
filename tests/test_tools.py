@@ -895,3 +895,21 @@ def test_the_churchs_work_is_saved_outside_a_flow_with_one_command(pushed, capsy
     conftest._forget_the_kit()
     code, said = church.kit("save", "Notes", capsys=capsys)
     assert code == 0 and "# Save the church's work" in said and 'Getting in to GitHub: the way "built-in"' in said
+
+
+@needs_ffmpeg
+def test_a_recording_taken_in_is_the_churchs_own_copy(church, capsys, tmp_path):
+    """Remaking or changing the file someone handed over leaves the kit's copy as it was."""
+    sound = tmp_path / "sermon.mp3"
+    ffmpeg("-f", "lavfi", "-i", "sine=frequency=330:duration=3", "-c:a", "libmp3lame", sound)
+    church.flow("copy", 'title = "Copy"\n[steps.take-in]\ntool = "take-in"\n')
+    church.kit("start", "copy", "--file", sound, "--date", "2026-03-08", "--title", "T", capsys=capsys)
+    record = church.records.read("2026-03-08-t")
+    kept = church.records.recording_path(record)
+    assert kept is not None and kept.parent == church.home / "work" / "2026-03-08-t"
+    before = kept.read_bytes()
+    with open(sound, "r+b") as changed:  # written in place, as a program remaking it would
+        changed.write(b"\0" * 64)
+    assert kept.read_bytes() == before
+    sound.unlink()
+    assert kept.exists()

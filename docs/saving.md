@@ -18,6 +18,21 @@ everything in `custom/`, as one saved change. Before it sends anything it reads 
 folders for private details, and sends nothing if it finds one: the repository is
 public. Recordings are never sent.
 
+### Recordings stay on the machine
+
+A recording the kit takes in (`take-in --file`, `hand-over --file`) is copied into
+`work/<sermon>/`, the sermon's working folder. From then on that copy is the church's:
+moving, changing or remaking the original does not change a recording the kit has
+already transcribed or made a video from. Everything the kit makes from it (the levelled
+sound, the video, the subtitles) is kept in the same folder.
+
+`work/` is left out of git (the starter's `.gitignore` names it), so recordings are
+never in the repository and never make it large. That also means they are kept only on
+this machine. A recording that matters after it is posted should be kept somewhere of
+the church's own as well, such as its shared drive. A sermon whose working folder is
+gone still has its record, transcript and picture in `data/`, and is still on the
+website; only the steps that need the recording would have to be given it again.
+
 Outside a flow, after changing a flow, a setting or the agent's notes, the same
 saving is one command:
 

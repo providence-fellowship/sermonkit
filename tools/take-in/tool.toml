@@ -12,7 +12,7 @@ default = "ask"
 choices = ["ask", "last-sunday", "today"]
 
 [takes.file]
-about = "The recording: an audio or video file on this machine."
+about = "The recording: an audio or video file on this machine. The kit keeps a copy of its own in work/, so the original can be moved or changed afterwards."
 required = true
 
 [takes.date]
