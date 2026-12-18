@@ -45,7 +45,8 @@ Useful things to ask of it:
 
 - "Do this week's sermon. The recording is at ..."
 - "The speaker on last Sunday's sermon is wrong. It was Daniel Okafor."
-- "We want to start posting to Facebook as well. Change the flow and show me its page."
+- "We want to start posting to Facebook as well. Set it up as the kit's page for
+  Facebook says, change the flow and show me its page."
 - "You did that by hand. Make it a tool and use the tool from now on."
 - "Tell me what you checked and what you did not."
 
@@ -211,6 +212,16 @@ week. The website needs nothing set up but a sign-in. An agent weighs them for y
 church, and a program is only the better choice when the agent can make the key itself,
 or walk you through it with little for you to do. What the agent learns there it writes
 in the church's own notes on that provider, so it does not learn it twice.
+
+Each provider has a page ([The providers](providers.md)) that says which way in to
+choose, what to have ready, what to ask your agent to do, and exactly where it will stop
+and hand over to you. Hand your agent the page for the system you are setting up.
+
+**An agent finds a way itself before it asks you.** When something blocks it, it tries
+another way, reads the error, reads the provider's page and the notes kept on it, and
+asks you only when nothing else is available: for a password typed into a sign-in page,
+a code from your phone, terms in your name, or a yes. When it does need you in its
+browser, it leaves that screen in front and waits.
 
 **When the way in fails, the work still gets done.** The agent repairs it if it can.
 If it cannot, it uses another way you have set up, and tells you that it did and what

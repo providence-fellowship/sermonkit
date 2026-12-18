@@ -10,7 +10,11 @@ A provider says two things: what the system can be asked to do, and every way of
 getting in to it. A tool then does not have to know how. The tool that posts a sermon
 knows which video, which title and which words; the tool that imports from YouTube
 knows what a video says about its sermon; the YouTube provider knows how to get in to
-YouTube, for both. [The providers](providers.md) lists the ones that come with the kit.
+YouTube, for both. [The providers](providers.md) lists the ones that come with the kit,
+and each has a page of its own: which way in to choose, what to have ready, what to ask
+the agent to do, what only a person can do, and the traps
+([Facebook](providers/facebook.md), [YouTube](providers/youtube.md),
+[GitHub](providers/github.md) and the rest).
 
 ```sh
 uv run kit providers              # every provider, and the way in this church chose

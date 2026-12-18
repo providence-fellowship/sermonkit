@@ -41,8 +41,8 @@ the overview. (The kit was called Sermon Kit until version 0.5.)
 | Set the church up from nothing, with a person who is not technical | `docs/start.md` |
 | Do this week's sermon | `uv run kit next`, and the flow's page in `flows/` |
 | Do one of the kit's jobs yourself (summarize, write posts, read a slide) | `docs/ai-agents.md` |
-| Get in to an outside system, choose a way in, or fall back when one fails | `docs/providers-and-ways-in.md`, `uv run kit provider NAME` |
-| Post a sermon to YouTube, Spotify or Facebook | `docs/publishing.md` |
+| Get in to an outside system, choose a way in, or fall back when one fails | `docs/providers-and-ways-in.md`, the provider's own page in `docs/providers/`, `uv run kit provider NAME` |
+| Post a sermon to YouTube, Spotify or Facebook | `docs/publishing.md`, and the place's page in `docs/providers/` |
 | Save the church's work to its repository | `docs/saving.md` |
 | Tell the church something, ask it something, or take a request from one of its people | `uv run kit tell`, `uv run kit ask`, `uv run kit requests`, and `docs/providers-and-ways-in.md` |
 | Change how the church's work is done | `docs/your-own-flow.md`, `docs/flows.md` |
@@ -142,8 +142,8 @@ explains them; `uv run kit providers` lists them.
   Fall back only to a way listed in `fallback`, which the kit allows only once that way
   has passed its own check.
 - **When the church uses a system the kit has no provider for, write one,** in
-  `custom/providers/` (`docs/custom.md`). Do not keep how you get in to it in your
-  memory.
+  `custom/providers/` (`docs/custom.md`), with a `guide.md` for its page. Do not keep
+  how you get in to it in your memory.
 
 ## Telling, asking, and being asked
 
@@ -387,6 +387,11 @@ When an update brings a tool or a provider of the kit's that does what one of yo
 does, yours carries on. Try the kit's, and tell the church which you recommend and why.
 
 ## When to stop and ask a person
+
+Find a way yourself first: another way in, the provider's page and its notes, the page
+for your own product, a small tool. Ask a person only when nothing else is available,
+and then for exactly the one thing. When they must do something in your browser, leave
+that screen in front and do nothing else in that window until they have done it.
 
 - A command fails and its message does not say how to fix it.
 - Something about a sermon looks wrong: the speaker credited does not sound like the one

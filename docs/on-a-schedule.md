@@ -63,13 +63,13 @@ own connection, which YouTube allows, and on your graphics card if it has one.
 **Linux or macOS,** with cron (`crontab -e`). Sundays at three in the afternoon:
 
 ```
-0 15 * * 0  cd /home/you/sermonkit && uv run kit go --start >> work/schedule.log 2>&1
+0 15 * * 0  cd /home/you/church-kit && uv run kit go --start >> work/schedule.log 2>&1
 ```
 
 **Windows,** with Task Scheduler:
 
 ```
-schtasks /Create /TN "ChurchKit" /SC WEEKLY /D SUN /ST 15:00 /TR "cmd /c cd /d C:\sermonkit && uv run kit go --start >> work\schedule.log 2>&1"
+schtasks /Create /TN "ChurchKit" /SC WEEKLY /D SUN /ST 15:00 /TR "cmd /c cd /d C:\church-kit && uv run kit go --start >> work\schedule.log 2>&1"
 ```
 
 `work/` is never pushed, so the log stays on the machine. `git push` must work from that

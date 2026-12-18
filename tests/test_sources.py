@@ -192,3 +192,44 @@ def test_a_channel_without_past_streams_is_still_listed(monkeypatch):
     monkeypatch.setattr(yt, "details", lambda video_id: {"id": video_id, "title": "x", "upload_date": "20261206"})
     handed = yt.yt_dlp_importing_list({"import_from": "https://www.youtube.com/@church", "pause": 0})
     assert handed["listed"] == ["vid00000001"] and handed["videos"][0]["day"] == "2026-12-06"
+
+
+def test_every_provider_of_the_kits_has_a_page_written_from_its_guide():
+    from kit import KIT, providers, reference
+
+    for provider in providers.every().values():
+        if provider.custom:
+            continue
+        assert (provider.folder / "guide.md").exists(), f"{provider.where} has no guide.md"
+        page = reference.provider_page(provider)
+        assert page.startswith(f"# {provider.title}\n") and "## Reference" in page
+        for part in ("## Which way in to choose", "## What to have ready", "## What to ask your agent to do",
+                     "## What only a person can do", "## Traps"):
+            assert part in page, f"{provider.name}'s guide.md has no {part!r}"
+        assert (KIT / "docs" / "providers" / f"{provider.name}.md").exists()
+
+
+def test_a_churchs_own_provider_with_a_guide_gets_a_page_beside_it(church):
+    church.write("custom/providers/vimeo/provider.toml", '''title = "Vimeo"
+about = "Vimeo."
+[services.posting]
+title = "Publishing"
+about = "Putting a sermon up where people watch or listen, or finding one put up already, and bringing back its link."
+[services.posting.actions.post]
+about = "Post it."
+[[ways]]
+name = "website"
+kind = "agent"
+about = "In a browser."
+''')
+    church.write("custom/providers/vimeo/website.md", "Post it.\n")
+    assert not church.reference.stale(kit=False)  # no guide.md, no page
+    church.write("custom/providers/vimeo/guide.md", "Where the church's videos go.\n\n## Traps\n\nNone yet.\n")
+    page = church.home / "custom" / "providers" / "vimeo" / "README.md"
+    assert church.reference.stale(kit=False) == [page]
+    assert any("custom/providers/vimeo/README.md" in w and "kit reference" in w for w in church.check.check().warnings)
+    for path, text in church.reference.pages(kit=False).items():
+        path.write_text(text, encoding="utf-8")
+    written = page.read_text(encoding="utf-8")
+    assert written.startswith("# Vimeo\n\nWhere the church's videos go.") and "`custom/providers/vimeo/provider.toml`" in written
+    assert not church.reference.stale(kit=False)

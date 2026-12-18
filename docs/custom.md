@@ -537,6 +537,20 @@ shows all of it. With no tool that uses it, the agent still reads it there befor
 goes in. A tool that does use it is a job for the agent that says, in its `prompt.md`,
 to read the rota through the provider.
 
+### Its page
+
+Give the provider a page, as each of the kit's has ([The providers](providers.md)): a
+`guide.md` beside `provider.toml`, written for the church and its agent, with no
+heading of its own at the top. The kit's providers use the same six parts, and a
+church's should too: what it is for; which way in to choose and why; what to have ready;
+what to ask the agent to do, written so the church can hand it over as it stands; what
+only a person can do, and where the agent stops and hands back; and traps.
+
+`uv run kit reference` then writes `custom/providers/<name>/README.md`: the provider's
+title, the guide, and its ways in and settings read from `provider.toml`. GitHub shows it
+when anyone opens the folder. Write links in `guide.md` as they will work from that
+folder. `uv run kit check` warns when the page is missing or no longer matches.
+
 ### One with a program
 
 A way whose kind is `program` is a function in `provider.py`, beside `provider.toml`.
@@ -568,7 +582,7 @@ passes. `post` passes `place`, the `title` and `words` written for that place, `
 each a full path or empty; it files what comes back under the place's name. `send`
 passes `message`. `import-podcast` passes nothing and reads the feed that comes back.
 `import-youtube` passes `skip` (the ids it already has) and `limit`, and reads back
-`listed`, `videos`, `skipped`, `left` and `held`, as [the providers](providers.md#youtube)
+`listed`, `videos`, `skipped`, `left` and `held`, as [YouTube's page](providers/youtube.md#reference)
 describes. `fetch-recording` passes `url`, `want` (`"audio"` or `"video"`), `height`
 and `folder`, and takes back the downloaded file's path. Take what you use by name and let `**what` hold the rest.
 `providers/facebook/provider.py` in the kit is a whole one to read.

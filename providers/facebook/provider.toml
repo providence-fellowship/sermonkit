@@ -40,12 +40,12 @@ how = "Post one sermon as a trial, show the church, and write what you learned i
 name = "token"
 kind = "program"
 about = "A program sends the video to Facebook's own web address with a token for the Page, waits while Facebook processes it, and brings back the link. Nobody is asked to approve each post."
-needs = "A Page token that can post to the church's Page (docs/publishing.md, \"Facebook with a Page token\"), and the Page's id. For a church whose agent's own connection asks a person to approve every post, or cuts a sermon down to a Reel."
+needs = "A Page token that can post to the church's Page, best made with a Meta system user so that it belongs to the church's Business portfolio and never expires (docs/providers/facebook.md), and the Page's id. For a church whose agent works with nobody watching, or whose agent's own connection asks a person to approve every post or cuts a sermon down to a Reel."
 
 [[ways.setup]]
 what = "The token reads the church's Page"
 check = "confirm:token_reads"
-how = "Make the token, keep it as docs/publishing.md says, write page_id in config/facebook.toml, and run `uv run kit provider facebook --check`. It reads the Page back and changes nothing."
+how = "Make the token and keep it as docs/providers/facebook.md says, write page_id in config/facebook.toml, and run `uv run kit provider facebook --check`. It reads the Page back and changes nothing."
 
 [[ways.setup]]
 what = "A sermon has been posted to the Page once as a trial with the token, and the church has seen it"
@@ -57,7 +57,7 @@ about = "The church's Page, by its name, so the agent can tell it is posting as 
 default = ""
 
 [settings.page_id]
-about = "For the way \"token\": the Page's id, the long number in the Page's own address or under About, then Page transparency. It is public."
+about = "For the way \"token\": the Page's id, as Meta's Business settings show it under Pages. It is public. It is not always the number in the Page's own address: a Page whose address is profile.php?id=... has another id, and Facebook's web address for programs answers only to that one."
 default = ""
 
 [settings.credential]

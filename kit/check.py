@@ -375,6 +375,11 @@ def check_flows(report: Report) -> dict:
         # A warning, not an error: an update to the kit can change a tool's description,
         # and that must not stop a church's website from being built.
         report.warn(path, "no longer matches its flow or the tools it names. Run `uv run kit flows write`.")
+    from . import reference
+
+    for path in reference.stale(kit=False):
+        # A church's own provider with a guide.md: its page is written beside it.
+        report.warn(path, "is not there or no longer matches the provider's guide.md and provider.toml. Run `uv run kit reference`.")
     return found
 
 

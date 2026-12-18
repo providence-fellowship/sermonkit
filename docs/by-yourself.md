@@ -25,7 +25,7 @@ On the [project's GitHub page](https://github.com/solafide-dev/church-kit), pres
 
 - **Owner:** better than your own account is a free GitHub organisation made for the
   church, so the site belongs to the church and not to one person.
-- **Name:** something like `sermonkit`.
+- **Name:** leave it as `church-kit`, or something like `sermons`.
 
 A fork is public, which free hosting requires. It also keeps its link to this project,
 so later improvements can be merged in ([Updating](updating.md)).
@@ -39,8 +39,8 @@ Then, in your copy:
 ## 2. Get it onto your computer
 
 ```sh
-git clone https://github.com/<owner>/sermonkit.git
-cd sermonkit
+git clone https://github.com/<owner>/church-kit.git
+cd church-kit
 uv sync
 uv run kit check
 ```

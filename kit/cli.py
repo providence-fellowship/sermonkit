@@ -294,6 +294,12 @@ def cmd_provider(args) -> int:
         for key, spec in provider.settings.items():
             source = f"config/{provider.name}.toml" if key in own else "the provider's default"
             print(f"  {key} = {json.dumps(values.get(key), ensure_ascii=False)}   [{source}]\n      {spec['about']}")
+    from .reference import page_path
+
+    page = page_path(provider)
+    if page.exists():
+        print(f"\nIts page: {'docs/providers/' + provider.name + '.md' if not provider.custom else provider.where + '/README.md'}"
+              " (what to have ready, what to ask the agent, what only a person can do).")
     notes = providers.notes_path(provider)
     print(f"\nThe agent's own notes on {provider.title}: resources/{provider.name}/notes.md"
           + ("" if notes.exists() else " (none written yet)"))
@@ -880,7 +886,7 @@ def commands() -> argparse.ArgumentParser:
     p.add_argument("--approve", action="store_true", help="add a pause for the church before anything is posted or pushed")
     p.add_argument("--print", action="store_true", dest="show", help="print the flow and write nothing")
     p.set_defaults(run=cmd_plan)
-    p = sub.add_parser("reference", help="(for the kit's maintainers) write docs/tasks.md and docs/tools.md")
+    p = sub.add_parser("reference", help="write the pages read off the kit: docs/tasks.md, docs/tools.md, docs/providers.md and each provider's page, including the page of a provider of the church's own that has a guide.md")
     p.add_argument("--check", action="store_true")
     p.set_defaults(run=cmd_reference)
     return parser

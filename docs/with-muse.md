@@ -20,6 +20,26 @@ the notes of the provider it concerns.
 | Send and read email | Yes, through your own mailbox and through a connected church mailbox. |
 | Be started from outside | No. Nothing outside can call you. See "Starting each week". |
 
+## Saying yes to running the kit
+
+Expect to ask the person for a plain yes three times, and tell them beforehand that
+saying yes is right:
+
+- **Cloning the repository.** "Allow ... to share information with github.com?", with
+  "Allow once", "Always allow this site" and "Deny". "Always allow this site" covers
+  github.com and its subdomains, and saves asking again.
+- **Running the kit's programs** the first time. Your safety check flags the downloaded
+  copy, because setting ChurchKit up means running the programs in it. Ask once, plainly.
+- **Bringing in new commits** (`git pull`, and every update of the kit): the same check
+  says the downloaded content "failed a security check". Expect it each time.
+
+## Find a way yourself first
+
+Before you ask the person for anything, look for a way to do it yourself: another way
+in, a setting you can read, a page you can open, a note in `resources/` or in this page.
+Ask only when nothing else will do, and then for exactly the one thing. Read this page
+before you try anything here that it warns against.
+
 ## The way in to choose, provider by provider
 
 [Providers and ways in](providers-and-ways-in.md) explains what a way in is. These are
@@ -29,9 +49,9 @@ would ask of the person, and what you recommend.
 | Provider | Way in | Why |
 | --- | --- | --- |
 | `github` | `token`, with `credential` | `git push` cannot be given a token from your secure store. Your built-in connection sends text only and asks for approval each time. |
-| `youtube` | `website` | You have no connection that uploads. |
-| `spotify` | `website` | It is the only way in for anyone. |
-| `facebook` | `token`, with `credential` | Your connection posts a video as a short Reel with the text cut short, and asks for approval each time. The website has not stayed usable from your browser. ([Facebook with a Page token](publishing.md#facebook-with-a-page-token)) |
+| `youtube` | `website` | You have no connection that uploads. One Google sign-in in your browser reaches YouTube Studio and Spotify for Creators both. |
+| `spotify` | `website` | It is the only way in for anyone. Sign in with the church's Google account. Its feed turns on only after the first episode ([Spotify](providers/spotify.md)). |
+| `facebook` | `token`, with `credential` | Your connection posts a video as a short Reel with the text cut short, and asks for approval each time. The website has not stayed usable from your browser. ([Facebook](providers/facebook.md)) |
 | `email` | `built-in` | Your own mailbox. |
 | `chat` | `chat` | Nothing to set up. |
 
@@ -53,13 +73,8 @@ is the wrong one for work nobody is watching; choose another from the provider's
 
 ## GitHub
 
-- Your GitHub connection sends text files only, and the person approves each save. That
-  is enough while the person is with you, and it stops unattended work. It must be
-  installed on the church's organisation with the repository selected, or saving fails
-  with "Resource not accessible by integration".
-- For work with nobody watching, use the way `token`: a fine-grained access token
-  limited to the church's repository (stage 3 of Start here), kept in your secure
-  store.
+- **Use the way `token`,** with the token in your secure store
+  ([GitHub](providers/github.md)):
 
   ```toml
   # config/github.toml
@@ -68,11 +83,39 @@ is the wrong one for work nobody is watching; choose another from the provider's
   ```
 
   The provider hands each request to your store's own code, which puts the token on it
-  for `api.github.com` alone; the token is never read by the kit. Run
+  for `api.github.com` alone; the token is never read by the kit. It sends pictures
+  (`data/pictures/`) as well as text, and removes and renames files. Run
   `uv run kit provider github --check` before the first real send
   ([Saving the church's work](saving.md#with-a-token)).
-- It sends pictures (`data/pictures/`) as well as text, and removes and renames files,
-  none of which your GitHub connection can do.
+- **How the token gets into your store.** You cannot make it in your own browser and
+  keep it: your browser's clipboard stays in your browser, and your store's own page will
+  not open there. What works:
+  1. Post the connector card for the token in the chat ("Github Sermons", with
+     **Connect**). Its dialog opens in the **person's own** browser: a warning that custom
+     connectors are not reviewed, **Continue**, then **Add custom connector** with an
+     **API key** field.
+  2. In that same browser, the person signs in to the church's GitHub account (with
+     "Continue with Google", the church's Google account and a code GitHub emails to the
+     church's mailbox; no password) and makes the fine-grained token: the church's
+     organisation as resource owner, only the church's repository, **Contents: Read and
+     write**, an end date agreed with them ([GitHub](providers/github.md) has every
+     field).
+  3. GitHub's **Copy**, then paste into **API key**, then **Add**. One copy and paste,
+     inside one browser. Walk them through it one screen at a time.
+- **Do not use deploy keys or SSH.** SSH to GitHub does not work from your machine: the
+  connection is reset before the key is checked. Do not turn on deploy keys for the
+  church's organisation to try.
+- **Your built-in GitHub connection** sends text files only, and asks the person to
+  approve every save; nothing can be set to stop it asking. It must be installed on the
+  church's organisation with the repository selected, or saving fails with "Resource not
+  accessible by integration". Keep it for while the person is with you.
+- **A person's GitHub account signed in to your browser stays signed in there,** with
+  everything that account can reach. Use the church's own account, and if a person's own
+  was used, tell them, and sign it out when the set-up is done.
+- **A church arriving with a copy already on GitHub** (stage 2 of Start here) may have
+  never switched on what GitHub runs. A fork has workflows off: look at the **Actions**
+  tab and the **Pages** setting ([Start here](start.md), stage 3, step 4) and switch them
+  on, or the website is never rebuilt.
 - `git push` cannot be given a token that is kept in your secure store: the store hands
   a script a stand-in, and git needs the real value. So `git-push` works only where the
   token is somewhere git itself can read it.
@@ -109,11 +152,20 @@ reach its files, when they allow it.
 ## Keys and codes
 
 - Text cannot be copied out of your browser by the person, and handing a sign-in code
-  from the person to you has failed more than once. Read keys off the page yourself.
-- Your secure store only takes a value the person types in, and gives your scripts a
-  stand-in that is swapped for the real value when a request leaves your machine. That
-  works for a key sent in a request header and for website sign-ins. It did not work
-  for a value that sits in the address of a request.
+  from the person to you has failed more than once.
+- Your secure store only takes a value the person pastes in, through the connector
+  card's **Connect** dialog, which opens in the person's own browser and not in yours.
+  So **a key for your store is made in the person's own browser**, signed in as the
+  church, and pasted there (GitHub, above, is the worked case). You will not keep a raw
+  key in a file on your machine, and you should not be asked to.
+- The store gives your scripts a stand-in that is swapped for the real value when a
+  request leaves your machine. That works for a key sent in a request header and for
+  website sign-ins. It did not work for a value that sits in the address of a request.
+- **Facebook's Page token** is made with a Meta system user ([Facebook](providers/facebook.md)):
+  you can do the portfolio, the Page, the app and the system user in your browser with
+  the person typing their password once. The token itself is made, and the Page token
+  asked for, in the person's own browser, and pasted into the Connect dialog for
+  `graph.facebook.com`.
 
 ## The transcription model
 

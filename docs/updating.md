@@ -148,9 +148,23 @@ What `uv run kit migrate` moves:
 | `feed` in `config/spotify.toml` | The same `feed` in `config/podcast.toml`, which `also_feed` now reads. Where the two addresses differed, the move keeps the import's and says so: check it. |
 | A step's `with` that gave one of these | The same, in the provider's file. |
 
-A settings file left with nothing in it is removed. Nothing else needs doing: a church
-that posts to YouTube by the website still imports by the program yt-dlp, because that
-is the only way in that brings sermons in.
+A settings file left with nothing in it is removed. A church that posts to YouTube by
+the website still imports by the program yt-dlp, because that is the only way in that
+brings sermons in.
+
+Then, once, on a machine that can transcribe:
+
+```sh
+uv run kit transcripts --fix
+```
+
+Whisper sometimes left a stretch of a recording out of a transcript, often a reading of
+Scripture, without saying so. This measures each older transcript against its recording,
+lists the ones missing words and transcribes those again
+([Fixing things](fixing-things.md#words-missing-from-a-transcript)). New transcripts
+fill such stretches themselves.
+
+The `CHANGELOG.md` entry for 0.6.0 lists the rest, each with what a church has to do.
 
 ## Moving from 0.4 to 0.5
 
@@ -197,7 +211,7 @@ Then look at four things yourself:
 - **`also_feed` in `config/spotify.toml`, and the show's `feed` in
   `config/podcast.toml`,** so that a sermon posted to Spotify also gets its audio file's
   address from the show's feed
-  ([Posting to places](publishing.md#spotify-and-the-podcasts-feed)).
+  ([Spotify](providers/spotify.md)).
 
 If `uv run kit` then stops with "attempted relative import with no known parent
 package", the kit's own program was not put back when its name changed: run

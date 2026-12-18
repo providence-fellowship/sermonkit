@@ -1,14 +1,17 @@
 """Write the reference guides that are read straight off the kit: `docs/tasks.md` (the
-pieces of sermon data and the task contracts), `docs/tools.md` (every tool), and each
-product's `docs/settings.md` (every setting it takes).
+pieces of sermon data and the task contracts), `docs/tools.md` (every tool),
+`docs/providers.md` (the providers, by what they give) with a page for each provider in
+`docs/providers/`, and each product's `docs/settings.md` (every setting it takes).
 
     uv run kit reference            write the pages
     uv run kit reference --check    say whether they are up to date, and change nothing
 
-They are written from `contracts/`, each tool's `tool.toml` and each product's
-`product.toml`, so they cannot drift from what the kit does. A test fails when they are
-stale. Only what came with the kit is written up: what a church made for itself in
-`custom/` is shown by `uv run kit tools`, `uv run kit tasks` and `uv run kit pieces`.
+They are written from `contracts/`, each tool's `tool.toml`, each provider's
+`provider.toml` and `guide.md`, and each product's `product.toml`, so they cannot drift
+from what the kit does. A test fails when they are stale. Of what a church made for
+itself in `custom/`, only a provider with a `guide.md` gets a page, written as `README.md`
+in its folder; the rest is shown by `uv run kit tools`, `uv run kit tasks` and
+`uv run kit pieces`.
 """
 
 from __future__ import annotations
@@ -211,6 +214,68 @@ def product_page(product: products.Product) -> str:
     return "\n".join(out) + "\n"
 
 
+# The order services are shown in, the one a church meets them in. Any other is shown after, by its title.
+SERVICE_ORDER = ["posting", "importing", "storage", "repository", "notify", "answering"]
+
+
+def _by_service(every: list) -> list:
+    """[(service, title, about, [providers])] in the order a church meets them."""
+    by_service: dict[str, list] = {}
+    for provider in every:
+        for service in provider.services:
+            by_service.setdefault(service, []).append(provider)
+
+    def order(item):
+        service, givers = item
+        title = (givers[0].services[service]["title"] or service).lower()
+        return (SERVICE_ORDER.index(service) if service in SERVICE_ORDER else len(SERVICE_ORDER), title)
+    return [(service, givers[0].services[service]["title"] or service, givers[0].services[service]["about"], givers)
+            for service, givers in sorted(by_service.items(), key=order)]
+
+
+def page_path(provider):
+    """Where a provider's own page is written: docs/providers/<name>.md for the kit's, and
+    custom/providers/<name>/README.md for a church's own, which GitHub shows with its folder."""
+    return provider.folder / "README.md" if provider.custom else KIT / "docs" / "providers" / f"{provider.name}.md"
+
+
+def provider_page(provider) -> str:
+    """One provider's page: its hand-written guide.md, then what its provider.toml says."""
+    guide = provider.folder / "guide.md"
+    written = guide.read_text(encoding="utf-8").replace("\r\n", "\n").strip() if guide.exists() else ""
+    out = [f"# {provider.title}", ""]
+    if written:
+        out += [written, ""]
+    else:
+        out += [f"{provider.about}", ""]
+    out += ["## Reference", "",
+            f"This part is written from `{provider.where}/provider.toml` by `uv run kit reference`. "
+            f"`uv run kit provider {provider.name}` prints the same, with the way in this church chose and what is still to set up.",
+            "", f"The provider is `{provider.name}`. {provider.about}", "", "### What it gives", ""]
+    for service, spec in provider.services.items():
+        out.append(f"**{spec['title'] or service}** (`{service}`). {spec['about']}")
+        out.append("")
+        for action, what in spec["actions"].items():
+            back = f" Hands back: {what['hands_back']}" if what.get("hands_back") else ""
+            out.append(f"- **`{service}.{action}`:** {what['about']}{back}")
+        out.append("")
+    out += ["### Ways in", "", "In the order they are preferred. The church chooses one, as `way` in "
+            f"`config/{provider.name}.toml`, and may list others it has set up and checked as `fallback`.", ""]
+    for way in provider.ways:
+        kind = "a program" if way.kind == "program" else f"instructions for the agent, in `{provider.where}/{way.name}.md`"
+        if way.services and len(way.services) < len(provider.services):
+            kind += "; for " + ", ".join(provider.services[s]["title"].lower() or s for s in way.services) + " only"
+        out.append(f"- **`{way.name}`** ({kind}). {way.about}" + (f" *Needs:* {way.needs}" if way.needs else ""))
+        for item in way.setup:
+            out.append(f"  - Set-up: {item['what'].rstrip('.')}. {item.get('how', '')}".rstrip())
+    if provider.settings:
+        out += ["", "### Settings", "", f"In `config/{provider.name}.toml`, beside `way` and `fallback`:", "",
+                "| Setting | What it is | Unless the church says otherwise |", "| --- | --- | --- |"]
+        for key, spec in provider.settings.items():
+            out.append(f"| `{key}` | {_cell(spec['about'])} | `{json.dumps(spec.get('default'), ensure_ascii=False)}` |")
+    return "\n".join(out) + "\n"
+
+
 def providers_page() -> str:
     from . import providers
 
@@ -220,76 +285,76 @@ def providers_page() -> str:
         "",
         "A provider is one outside system the church's work reaches: where its files are kept, where its sermons are posted, "
         "how its people are told things. It says what the system can be asked to do, and every way of getting in to it. "
-        "[Providers](providers-and-ways-in.md) explains how they work and how a church chooses a way in.",
+        "[Providers and ways in](providers-and-ways-in.md) explains how they work and how a church chooses a way in.",
         "",
-        "This page is written from the files in `providers/`. `uv run kit providers` prints the same list with the way in "
-        "this church chose, and `uv run kit provider NAME` everything about one. A church can make providers of its own in "
-        "`custom/providers/`, called with `custom-` in front of their names: [make your own](custom.md).",
+        "Each provider has a page of its own: what it is for, which way in to choose, what to have ready, what to ask the "
+        "agent to do and what only a person can do, and then its ways in and settings. `uv run kit providers` prints the "
+        "list with the way in this church chose, and `uv run kit provider NAME` everything about one.",
         "",
         "## By what they give",
         "",
         "Each provider offers one or more **services**, and a service is the same thing whichever provider gives it: "
         "a tool asks for the service, and the church's settings say which provider that is.",
     ]
-    by_service: dict[str, list] = {}
-    for provider in every:
-        for service in provider.services:
-            by_service.setdefault(service, []).append(provider)
-    for service, givers in sorted(by_service.items(), key=lambda kv: (kv[1][0].services[kv[0]]["title"] or kv[0]).lower()):
-        first = givers[0].services[service]
+    for service, title, about, givers in _by_service(every):
         actions = sorted({a for p in givers for a in p.services[service]["actions"]})
-        out += ["", f"### {first['title'] or service}", "",
-                f"`{service}`. {first['about']} Its actions: {', '.join(f'`{a}`' for a in actions)}.", "",
+        out += ["", f"### {title}", "",
+                f"`{service}`. {about} Its actions: {', '.join(f'`{a}`' for a in actions)}.", "",
                 "| Provider | What it is | Its actions here |", "| --- | --- | --- |"]
         for provider in givers:
             mine = ", ".join(f"`{service}.{a}`" for a in provider.services[service]["actions"])
-            out.append(f"| [{provider.name}](#{provider.name}) | {_cell(provider.title)} | {mine} |")
-    out += ["", "## Each provider"]
-    for provider in every:
-        out += ["", f"### <a id=\"{provider.name}\"></a>{provider.title}", "", f"`{provider.name}`. {provider.about}", ""]
-        for service, spec in provider.services.items():
-            for action, what in spec["actions"].items():
-                back = f" Hands back: {what['hands_back']}" if what.get("hands_back") else ""
-                out.append(f"- **`{service}.{action}`:** {what['about']}{back}")
-        out += ["", "Ways in, in the order they are preferred:", ""]
-        for way in provider.ways:
-            kind = "a program" if way.kind == "program" else f"instructions for the agent, in `providers/{provider.folder.name}/{way.name}.md`"
-            if way.services and len(way.services) < len(provider.services):
-                kind += "; for " + ", ".join(provider.services[s]["title"].lower() or s for s in way.services) + " only"
-            out.append(f"- **`{way.name}`** ({kind}). {way.about}" + (f" *Needs:* {way.needs}" if way.needs else ""))
-            for item in way.setup:
-                out.append(f"  - Set-up: {item['what'].rstrip('.')}. {item.get('how', '')}".rstrip())
-        if provider.settings:
-            out += ["", f"Settings, in `config/{provider.name}.toml` beside `way` and `fallback`:", "", "| Setting | What it is | Unless the church says otherwise |", "| --- | --- | --- |"]
-            for key, spec in provider.settings.items():
-                out.append(f"| `{key}` | {_cell(spec['about'])} | `{json.dumps(spec.get('default'), ensure_ascii=False)}` |")
+            out.append(f"| [{_cell(provider.title)}](providers/{provider.name}.md) | {_cell(provider.about)} | {mine} |")
+    out += ["", "## A provider of the church's own", "",
+            "A church can make providers of its own in `custom/providers/`, called with `custom-` in front of their names "
+            "([Make your own](custom.md#a-provider)). One with a `guide.md` beside its `provider.toml` gets a page the same way, "
+            "written by `uv run kit reference` as `README.md` in its own folder, where GitHub shows it."]
     return "\n".join(out) + "\n"
 
 
-def pages() -> dict:
-    found = {KIT / "docs" / "tasks.md": tasks_page(), KIT / "docs" / "tools.md": tools_page(),
-             KIT / "docs" / "providers.md": providers_page()}
-    for product in products.every().values():
+def pages(kit: bool = True) -> dict:
+    """Every page the kit writes. With `kit` false, only the pages of the church's own
+    providers, which `uv run kit check` looks at."""
+    from . import providers
+
+    found = {}
+    if kit:
+        found = {KIT / "docs" / "tasks.md": tasks_page(), KIT / "docs" / "tools.md": tools_page(),
+                 KIT / "docs" / "providers.md": providers_page()}
+    for provider in providers.every().values():
+        if provider.problems or (provider.custom and not (provider.folder / "guide.md").exists()):
+            continue
+        if kit or provider.custom:
+            found[page_path(provider)] = provider_page(provider)
+    for product in products.every().values() if kit else ():
         if not product.custom and not product.problems:
             found[product.folder / "docs" / "settings.md"] = product_page(product)
     return found
 
 
-def stale() -> list:
-    return [path for path, text in pages().items()
+def stale(kit: bool = True) -> list:
+    return [path for path, text in pages(kit).items()
             if not path.exists() or path.read_text(encoding="utf-8").replace("\r\n", "\n") != text]
+
+
+def _shown(path) -> str:
+    from . import ROOT
+
+    for base in (KIT, ROOT):
+        if path.is_relative_to(base):
+            return path.relative_to(base).as_posix()
+    return str(path)
 
 
 def main(check: bool = False) -> int:
     old = stale()
     if check:
         for path in old:
-            print(f"{path.relative_to(KIT).as_posix()} is out of date. Run `uv run kit reference`.")
+            print(f"{_shown(path)} is out of date. Run `uv run kit reference`.")
         return 1 if old else 0
     for path in old:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(pages()[path], encoding="utf-8", newline="\n")
-        print(f"wrote {path.relative_to(KIT).as_posix()}")
+        print(f"wrote {_shown(path)}")
     if not old:
         print("The reference pages already match the kit.")
     return 0

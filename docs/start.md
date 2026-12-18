@@ -47,10 +47,14 @@ If you cannot open this page's links, the same guides are plain text at
   the one thing to do, and take the browser back as soon as it is done.
 - **If you have no browser they can take over,** walk them through it instead: exactly
   what to click, one screen at a time, waiting for them to say each is done.
-- **When something blocks you, work to unblock it yourself** before you ask. Try another
-  way, write a small script, read the error. Go to the person when you need something
-  only they have, and then ask for exactly that. Once the repository exists, write the
-  snag and the way round it in `agent/hurdles.md`.
+- **Find a way yourself before you ask.** When something blocks you, try another way,
+  write a small script, read the error, read the page for the provider it concerns
+  ([The providers](providers.md)) and the page for your own product. Ask the person only
+  when nothing else is available, and then for exactly the one thing only they have.
+  Once the repository exists, write the snag and the way round it in `agent/hurdles.md`.
+- **When the person has to do something in your browser,** leave that screen in front,
+  tell them the one thing to do, and do nothing else in that window until they say it is
+  done. Never open another tab in front of a screen that is waiting for them.
 - **Never ask for a password or a sign-in code in the chat.** They type it into the
   sign-in page themselves. Never write one down anywhere.
 - **Keys and tokens are your job, not theirs.** When set-up makes a key, a token or
@@ -60,6 +64,11 @@ If you cannot open this page's links, the same guides are plain text at
   If it has to pass through them, post it in the chat by itself, in a box that is easy
   to copy, with the one place to paste it and nothing else to choose. Never put it in
   the repository.
+- **A key for a secure store is made where the store's page opens.** Some agents' stores
+  take a value only through a page the person pastes into, which opens in the person's
+  own browser and not in the agent's, and the agent's browser cannot copy anything out
+  to the person. Then the key is made in the person's own browser, signed in as the
+  church, and pasted into that page there, with you walking them through it.
 - **Write down how you made each key, the day you make it.** Do not try to back keys
   up. A key can always be made again; what gets lost is how. In `agent/setup.md` write
   the steps exactly: the site, the pages and buttons in order, each setting you chose,
@@ -116,7 +125,9 @@ Ask: "Has anyone set up ChurchKit for your church before, or is this the first t
 
 - **It has one already.** Ask for its address on GitHub, or the address of the sermon
   website (the page footer or the church's GitHub organisation will lead you to it). Do
-  not make a second copy. Get access to it (stage 3, last step), then read `AGENTS.md`,
+  not make a second copy. Get access to it (stage 3, last step), and make sure what
+  GitHub runs is switched on (stage 3, step 4): a forked copy has workflows off until
+  someone switches them on, and until then nothing rebuilds the website. Then read `AGENTS.md`,
   everything in `agent/`, and each flow's page in `flows/`. The flows are how this
   church's work is done. `agent/setup.md` lists what you must put back before you can
   do it: accounts, connections, keys, programs. Work through that list, and correct it
@@ -143,7 +154,8 @@ and you carry on.
    right, **Your organizations**, **New organization**, the **Free** plan, and a name such
    as the church's name. One organisation for one church.
 3. **The church's copy.** Open https://github.com/solafide-dev/church-kit and press
-   **Fork**. Owner: the church's organisation. Name: `sermonkit`. Leave the rest as it is.
+   **Fork**. Owner: the church's organisation. Leave the name as it is, `church-kit`, and
+   the rest too.
    The copy must stay public; free hosting needs that.
 4. **Switch on what GitHub runs.** In the copy: the **Actions** tab, and press the button
    that enables workflows. Then **Settings**, **Pages**, and under **Build and
@@ -162,8 +174,11 @@ and you carry on.
      and write**. Tell them in a sentence what it is: a key that lets you save files to
      this one repository and nothing else. Ask how long it should last. If it has an end
      date, tell them the date and that your work stops then unless a new one is made.
-     Save the token yourself. Never put it in the repository or in `agent/`. Write these
-     steps, as you actually did them, in `agent/setup.md`;
+     Save the token yourself. Never put it in the repository or in `agent/`. If your
+     store takes a key only through a page that opens in the person's browser, make the
+     token there instead, with them (see "How to work with this person" above). Write these steps, as you
+     actually did them, in `agent/setup.md`. [GitHub](providers/github.md) has every
+     field, and the routes that do not work;
    - your product's own GitHub connection, approved by the person for this one
      repository. Some ask the person to approve every single push. That is fine while
      they are in the chat, and it stops unattended work.
@@ -322,7 +337,9 @@ who says yes. Each of those is a setting of a tool, and you write their answer t
    - A setting such as how the church's posts should sound, or its design for slides, is
      written with the person, in their words.
    - **Each provider's way in.** `uv run kit providers` lists every outside system the
-     flow reaches. For each, weigh its ways in with the person
+     flow reaches. For each, read its page first ([The providers](providers.md) links
+     each one: what to have ready, the way in to choose, and where the person is
+     needed), weigh its ways in with the person
      (`uv run kit provider NAME` describes them), write the one they choose as `way`
      in `config/<provider>.toml`, and run its check. Where a second way is cheap to
      set up, set it up too, prove it by its own check, and list it as `fallback`, so the
@@ -341,7 +358,8 @@ who says yes. Each of those is a setting of a tool, and you write their answer t
 7. **Read it back.** Tell the person, in plain words and in order, what will now happen
    to each sermon, from the flow's page. Ask if it is right. Record each choice in
    `agent/decisions.md` with who made it.
-8. **The address.** The website is now at `https://<organisation>.github.io/sermonkit/`.
+8. **The address.** The website is now at `https://<organisation>.github.io/church-kit/`
+   (the repository's name is the last part).
    Give the person the link. An address of their own, such as
    `sermons.theirchurch.org`, is free if the church owns its domain;
    [Set up by yourself](by-yourself.md), "The website's address", has what to ask

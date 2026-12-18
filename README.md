@@ -157,13 +157,31 @@ the [Sermon Indexer's](products/sermon-index/README.md), published at
 | [How it fits together](docs/how-it-works.md) | Flows, tools, providers, the sermon data and products, who does which work, and the commands. |
 | [Flows](docs/flows.md) | The flow file, every key in it, how a sermon moves through one, and flows that run for the church as a whole. |
 | [Providers and ways in](docs/providers-and-ways-in.md) | The outside systems the work reaches, choosing a way in to each, what happens when one fails, telling and asking the church, and who may ask the agent for what. |
-| [The providers](docs/providers.md) | Every provider: what it offers, its ways in, their set-up and its settings. |
 | [Saving the church's work](docs/saving.md) | Getting what changed to the church's repository: by `git push`, by a token, or by the agent's own connection. |
 | [Settings](docs/settings.md) | `church.toml`, each tool's and provider's settings in `config/`, shaping what an agent is asked, files in `resources/`, and keys. |
 | [Working with an AI agent](docs/ai-agents.md) | Which work needs an agent, how an agent does one of the kit's jobs, and what to ask of it. |
 | [Running it on a schedule](docs/on-a-schedule.md) | Starting the work with GitHub, a scheduler on your own computer, or an agent's own schedule. |
 | [Make your own](docs/custom.md) | Pieces of sermon data, tasks, tools, providers, checks and products of the church's own, for what the kit does not do or does differently from how your church needs it. |
 | [Updating](docs/updating.md) | Picking up a newer version of the kit, and moving a church from an earlier one. |
+
+### What the kit connects to
+
+Every outside system the kit reaches, grouped by what it gives, each with a page: which
+way in to choose, what to have ready, what to ask your agent to do, and what only a
+person can do.
+
+| Guide | What it covers |
+| --- | --- |
+| [The providers](docs/providers.md) | Every provider, grouped by what it gives, with what each offers. |
+| [Facebook](docs/providers/facebook.md) | **Publishing.** Posting to the church's Page with a token that belongs to the church and never expires, set up with a Meta system user, click by click. |
+| [YouTube](docs/providers/youtube.md) | **Publishing, Importing.** Posting to the church's channel in YouTube Studio, and bringing in sermons already posted there. The altered-content question. |
+| [Spotify](docs/providers/spotify.md) | **Publishing.** Episodes on Spotify for Creators, confirming the account, and the show's feed, which turns on after the first episode. |
+| [A podcast's feed](docs/providers/podcast.md) | **Importing.** Bringing in sermons from any podcast through its public feed. |
+| [Google Drive](docs/providers/drive.md) | **Storage.** Taking recordings from the church's Drive folder, and moving them when done, by a small script in the church's own account. |
+| [GitHub](docs/providers/github.md) | **Repository.** Saving the church's work with a token for its one repository, and the routes that do not work for an agent. |
+| [Email](docs/providers/email.md) | **Notifying.** Telling and asking the church by email, and who may ask the agent for things. |
+| [The agent's own chat](docs/providers/chat.md) | **Notifying.** The conversation the church already has with its agent. |
+| [Google Gemini](docs/providers/gemini.md) | **Answering.** A free language model that does the thinking steps in the agent's place. |
 
 ### Sermons: ways to use it
 
