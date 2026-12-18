@@ -71,7 +71,7 @@ class Planner:
         """The tools that can give a piece: the ones whose task always gives it, or, when
         there is none (and `sure` is not asked for), the ones that give it when they can."""
         found = [(task, tool) for task in contracts.tasks().values() if task.scope == "sermon" and piece in task.can_give
-                 for tool in tools.for_task(task.name)]
+                 for tool in tools.for_task(task.name) if tool.kind != "person"]  # a person's handing-over is asked for by name
         always = [tool for task, tool in found if piece in task.gives]
         return always if always or sure else [tool for _, tool in found]
 
