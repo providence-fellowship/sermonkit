@@ -3,6 +3,31 @@
 What changed in each version of ChurchKit (called Sermon Kit until 0.5), newest first, and what a church has to do
 when updating. See `docs/updating.md` for how to update.
 
+## 0.5.3: two things the guides left out (December 2026)
+
+### What a church has to do
+
+Merge, then `uv sync`. Then, only where they apply:
+
+- **A church that is asked by email** and has not yet proved it: the agent sends one
+  test message, the person replies, and when the agent has read the reply it writes
+  `round_trip = true` under `[setup]` in `config/email.toml`
+  (`docs/providers-and-ways-in.md`, "Telling and asking the church").
+- **A church that posts to Facebook with a Page token,** by the kit's way `token` or a
+  tool of its own: look at the church's Meta app. If it says "In development", what it
+  posts is seen only by the people who made the app. Switch it to Live
+  (`docs/publishing.md`, "Facebook with a Page token", step 1), then look at a post
+  signed out of Facebook.
+
+### What changed
+
+- `docs/providers-and-ways-in.md` says how asking by email is proved, and that the
+  agent records it once the reply has been read.
+- `docs/publishing.md` says what going Live asks for (a public privacy policy link,
+  which can be a `PRIVACY.md` in the church's repository) and that it is not App
+  Review.
+- No code changed.
+
 ## 0.5.2: Facebook with a Page token (December 2026)
 
 ### What a church has to do

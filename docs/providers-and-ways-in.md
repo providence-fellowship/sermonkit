@@ -151,6 +151,19 @@ Each prints what the agent is to do, in the way the church chose, with the provi
 rules: one message, what happened first, and for a question, who may answer it.
 Silence is never a yes, and a yes counts only from a person who may give it.
 
+Before a church relies on email for this, the agent proves the whole trip once: it
+sends one test message to the person who is asked, and that person replies. When the
+agent has read the reply, the agent writes the confirmation, and `uv run kit check`
+stops warning:
+
+```toml
+# config/email.toml
+[setup]
+round_trip = true
+```
+
+Sending alone does not confirm it. The reply has to come back and be read.
+
 ## Who may ask the agent for what
 
 By default only the person the church set the agent up with may ask it for anything.

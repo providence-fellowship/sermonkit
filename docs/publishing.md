@@ -158,7 +158,13 @@ it and does every part it can:
 1. **A Meta app that belongs to the church.** At developers.facebook.com, signed in as
    someone with full control of the Page, make an app (or use one the church already
    has). Set it to **Live**. While an app is still in development, what it posts is
-   seen only by the people who made it.
+   seen only by the people who made it, and the trial post will look fine to them all
+   the same. Going Live is not Meta's App Review, which this app never needs: it posts
+   only to the Page of the people who made it. Meta asks for one thing first, a public
+   link to a privacy policy. A short `PRIVACY.md` at the top of the church's repository
+   on GitHub will do, and need not be on the church's own website: it says the app is
+   the church's alone, posts the church's sermons to the church's Page, and collects
+   nothing about anyone.
 2. **A token for the person,** from the app's Graph API Explorer, with these three
    permissions for this Page alone: `pages_manage_posts`, `pages_read_engagement`,
    `pages_show_list`.
