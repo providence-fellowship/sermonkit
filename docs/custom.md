@@ -390,6 +390,15 @@ already known is refreshed, and only in the pieces this same tool gave it; a per
 word and other tools' work are left alone. `tools/import-podcast/` and `tools/take-in/`
 are the ones to read.
 
+A tool that begins sermons through a provider (`kind = "provider"`) calls
+`job.through(...)`. When the way in fails, the kit writes the agent a job to repair it
+or fall back, in `work/_kit/<step>/job.md`, and nothing is begun. Its way in has to be a
+program, unless the tool lets the agent do the provider's part: then it has a
+`hand_back(job)` that returns, in words, what the agent hands back and where, and its
+`start(job)` raises `runner.AgentsJob(hand_back(job))` when it has nothing handed back
+yet. The kit writes that job in the same place, and `start(job)` reads what was handed
+back on the next run. `tools/take-from-storage/` is the one to read.
+
 ### A job for the agent
 
 An agent's tool is a `tool.toml` and a `prompt.md`. The prompt is the description any
