@@ -659,6 +659,8 @@ def to_providers(dry_run: bool) -> bool:
     if did:
         print("note: posting and saving now work through providers. `uv run kit providers` lists them with the way in chosen "
               "for each; `uv run kit provider NAME` says what each way needs. Read docs/providers-and-ways-in.md.")
+        print("note: the church is told and asked things in the agent's chat unless config/notify.toml says otherwise. A church "
+              "that approves by email wants `ask = \"email\"` there (docs/providers-and-ways-in.md, \"Telling and asking the church\").")
     return did
 
 
