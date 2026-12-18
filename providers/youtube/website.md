@@ -20,10 +20,14 @@ What you will see, in order. Names of buttons change; the order has not.
    has one. Under that, **Playlists**: choose `$playlist` when one is named. Then
    the question about children: answer "made for kids" as `$made_for_kids`. Under
    "Show more" is **Recording date**: set it to the sermon's date, and **Altered
-   content**, which asks whether the video is altered or synthetic. Answer **Yes** when
-   `$altered` is true or the material marks this sermon **Altered or AI-made** as true,
-   and add this as the last line of the description, after the words given:
-   "$altered_note". Otherwise answer **No** and add nothing.
+   content**, which asks whether the video is altered or synthetic. Answer **Yes** if
+   either says so: the church's answer for every video, which is `$altered`, or
+   **Altered or AI-made** in the material, for this sermon. Then also add this as the
+   last line of the description, after the words given:
+
+   > $altered_note
+
+   Otherwise answer **No** and add nothing.
 3. **Video elements.** Add subtitles here when the sermon has a subtitle file:
    **Add subtitles**, then **Upload file**, "with timing". Skip the rest. While the
    video is still uploading this button is often greyed out. If it is, carry on, and
