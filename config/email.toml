@@ -4,3 +4,6 @@
 way = "built-in"
 to = "the church mailbox"
 answers_from = "the church mailbox"
+
+[setup]
+round_trip = true
