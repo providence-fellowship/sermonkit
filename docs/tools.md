@@ -15,6 +15,7 @@ A church can make tools of its own in `custom/tools/`, called with `custom-` in 
 | [cut-recording](#cut-recording) | Cut the recording to the sermon | code |
 | [fetch-recording](#fetch-recording) | Fetch the recording | code |
 | [grab-frame](#grab-frame) | Grab a frame from the video | code |
+| [hand-over](#hand-over) | Hand over the recording | a person |
 | [hide-stream](#hide-stream) | Hide the live stream | the agent |
 | [import-archive](#import-archive) | Import a folder of old recordings | code |
 | [import-podcast](#import-podcast) | Import from a podcast feed | code |
@@ -22,6 +23,7 @@ A church can make tools of its own in `custom/tools/`, called with `custom-` in 
 | [level-audio](#level-audio) | Level the audio | code |
 | [make-subtitles](#make-subtitles) | Make subtitles from the transcript | code |
 | [make-video](#make-video) | Make a video from the audio and the picture | code |
+| [plan](#plan) | Plan a sermon | a person |
 | [post](#post) | Post the sermon to a place | code or the agent, by the provider's way in |
 | [read-picture](#read-picture) | Read the sermon's details from its picture | the agent |
 | [read-transcript](#read-transcript) | Read the transcript | the agent |
@@ -376,6 +378,37 @@ Settings (the church's go in `config/write-posts.toml`):
 ## Tools a person does
 
 Something only a person can hand over.
+
+### <a id="hand-over"></a>Hand over the recording
+
+`hand-over`. Takes the recording of a sermon that was planned before it was preached, and files it with that sermon. The steps that need a recording wait for this one.
+
+- **Task:** [Receive the recording](tasks.md#receive-the-recording).
+- **Works best for:** A flow that begins with plan. A flow that begins from the recording itself uses take-in.
+- **Cost:** Free.
+
+Given when it is run:
+
+- `--file` (required): The recording: an audio or a video file on this machine.
+
+Set-up:
+
+- ffmpeg is installed (it tells the kit what kind of file it was given). Install ffmpeg from ffmpeg.org, or with the machine's package manager (`winget install ffmpeg`, `brew install ffmpeg`, `apt install ffmpeg`).
+
+### <a id="plan"></a>Plan a sermon
+
+`plan`. Begins a sermon's record before the sermon is preached, from what a person says: the day, and the title, speaker and passage when they are known. Nothing is recorded yet. What is given here is a person's word, and no tool replaces it.
+
+- **Task:** [Plan a sermon](tasks.md#plan-a-sermon).
+- **Works best for:** A church that wants the slide, the wording or the service's set-up ready before Sunday. The recording is handed over afterwards with hand-over.
+- **Cost:** Free.
+
+Given when a sermon is begun (`uv run kit start FLOW --name value`):
+
+- `--date` (required): The day it will be preached, written like 2026-03-08.
+- `--title`: The sermon's title, when it is known.
+- `--speaker`: Who will preach.
+- `--passage`: The passage, written like "John 10:1-18".
 
 ### <a id="take-in"></a>Take in a recording
 

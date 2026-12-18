@@ -463,7 +463,7 @@ def cmd_do(args) -> int:
     flow = _flow_of(record)
     if args.step not in flow.steps:
         raise SystemExit(f"The flow {flow.name!r} has no step '{args.step}'. Its steps: {', '.join(flow.steps)}.")
-    return _print_result(runner.do(flow, flow.steps[args.step], record, again=args.again, done=args.done))
+    return _print_result(runner.do(flow, flow.steps[args.step], record, again=args.again, done=args.done, args={"file": args.file} if args.file else None))
 
 
 def cmd_go(args) -> int:
@@ -732,6 +732,7 @@ def commands() -> argparse.ArgumentParser:
     p.add_argument("step")
     p.add_argument("--again", action="store_true", help="do it even though it is done")
     p.add_argument("--done", action="store_true", help="for an agent's step with nothing to hand back: record it as done")
+    p.add_argument("--file", help="for a step where a person hands over a file: the file")
     p.set_defaults(run=cmd_do)
     p = sub.add_parser("go", help="do every next step that code can do")
     p.add_argument("sermons", nargs="*")

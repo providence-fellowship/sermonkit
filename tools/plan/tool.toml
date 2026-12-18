@@ -1,0 +1,20 @@
+name = "plan"
+task = "plan-a-sermon"
+kind = "person"
+title = "Plan a sermon"
+about = "Begins a sermon's record before the sermon is preached, from what a person says: the day, and the title, speaker and passage when they are known. Nothing is recorded yet. What is given here is a person's word, and no tool replaces it."
+best = "A church that wants the slide, the wording or the service's set-up ready before Sunday. The recording is handed over afterwards with hand-over."
+cost = "Free."
+
+[takes.date]
+about = "The day it will be preached, written like 2026-03-08."
+required = true
+
+[takes.title]
+about = "The sermon's title, when it is known."
+
+[takes.speaker]
+about = "Who will preach."
+
+[takes.passage]
+about = "The passage, written like \"John 10:1-18\"."

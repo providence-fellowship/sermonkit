@@ -1,0 +1,16 @@
+name = "hand-over"
+task = "receive-the-recording"
+kind = "person"
+title = "Hand over the recording"
+about = "Takes the recording of a sermon that was planned before it was preached, and files it with that sermon. The steps that need a recording wait for this one."
+best = "A flow that begins with plan. A flow that begins from the recording itself uses take-in."
+cost = "Free."
+
+[takes.file]
+about = "The recording: an audio or a video file on this machine."
+required = true
+
+[[setup]]
+what = "ffmpeg is installed (it tells the kit what kind of file it was given)"
+check = "program:ffprobe"
+how = "Install ffmpeg from ffmpeg.org, or with the machine's package manager (`winget install ffmpeg`, `brew install ffmpeg`, `apt install ffmpeg`)."

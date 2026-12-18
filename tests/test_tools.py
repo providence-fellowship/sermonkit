@@ -658,3 +658,49 @@ then = "do"
     conftest._forget_the_kit()
     errors = "\n".join(church.check.check().errors)
     assert "'then' is 'always'" in errors and "'who' looks like an address" in errors and "'colour' is not known" in errors
+
+
+@needs_ffmpeg
+def test_a_sermon_is_planned_before_it_is_preached_and_its_recording_handed_over_after(church, capsys, tmp_path):
+    """Saturday: the preacher's title and passage begin the record, and the slide is made.
+    Sunday: the recording is handed over to that same sermon, and the rest goes on."""
+    flow = church.flow("sunday", '''title = "Planned, then preached"
+[steps.plan]
+tool = "plan"
+[steps.slide]
+tool = "slide-plain"
+after = ["plan"]
+[steps.recording]
+tool = "hand-over"
+after = ["plan"]
+[steps.level]
+tool = "level-audio"
+after = ["recording"]
+''')
+    assert church.flows.problems(flow) == []
+    code, said = church.kit("start", "sunday", "--date", "2026-03-08", "--title", "The Good Shepherd", "--passage", "John 10:1-18", capsys=capsys)
+    assert code == 0 and "1 new" in said
+    record = church.records.every()[0]
+    assert record["title"] == "The Good Shepherd" and "recording" not in record
+    assert church.records.filled_by(record, "title") == "person"  # a person's word; no tool replaces it
+    where = church.flows.state(flow, record)
+    assert where["slide"]["state"] == "ready" and where["recording"]["state"] == "ready"
+    assert church.flows.doer(flow.steps["recording"]) == "person"
+
+    # Planned again for the same day, it is the same sermon, with what is now known.
+    code, said = church.kit("start", "sunday", "--date", "2026-03-08", "--speaker", "Pastor Tim", capsys=capsys)
+    assert "0 new, 1 updated" in said and len(church.records.every()) == 1
+
+    # Nothing is done with no file; code leaves the step for a person.
+    code, said = church.kit("do", record["id"], "recording", capsys=capsys)
+    assert "this one is a person's" in said and f"uv run kit do {record['id']} recording --file PATH" in said
+    code, said = church.kit("go", capsys=capsys)
+    assert "recording" not in church.records.read(record["id"])
+
+    sound = tmp_path / "sunday.mp3"
+    ffmpeg("-f", "lavfi", "-i", "sine=frequency=330:duration=2", "-c:a", "libmp3lame", "-b:a", "32k", sound)
+    code, said = church.kit("do", record["id"], "recording", "--file", sound, capsys=capsys)
+    assert code == 0, said
+    record = church.records.read(record["id"])
+    assert record["recording"]["kind"] == "audio" and record["flow"]["steps"]["recording"]["tool"] == "hand-over"
+    assert len(church.records.every()) == 1

@@ -332,7 +332,7 @@ def parse_answer(job: Job, text: str) -> dict:
 
 
 def do(flow: flows.Flow | None, step: flows.Step, record: dict, again: bool = False, done: bool = False,
-       batch: list[dict] | None = None) -> dict:
+       batch: list[dict] | None = None, args: dict | None = None) -> dict:
     """Do one step for one sermon. Returns {"state": "done" | "waiting" | "refused" |
     "failed" | "not ready", "notes": [...], "job": path of an agent's job file}.
 
@@ -349,7 +349,7 @@ def do(flow: flows.Flow | None, step: flows.Step, record: dict, again: bool = Fa
         return {"state": "waiting", "notes": [f"a pause: {step.pause.strip()}",
                                                "to ask the church, in the way it chose: uv run kit ask \"...\"",
                                                f"when it has happened: uv run kit pass {record['id']} {step.id} --by WHO"]}
-    job = make_job(step, record)
+    job = make_job(step, record, args)
     job.in_flow = in_flow
     if batch:
         job.batch = batch
@@ -362,6 +362,16 @@ def do(flow: flows.Flow | None, step: flows.Step, record: dict, again: bool = Fa
     unset = tools.lacking(tool, step.settings)
     if unset:
         return {"state": "not ready", "notes": [f"{tool.name} is not set up.", *unset]}
+    if tool.kind == "person" and task.scope == "sermon":
+        # A person hands something over for this sermon: it waits until they do.
+        wanted = [name for name, spec in tool.takes.items() if spec.get("required") and job.args.get(name) in (None, "")]
+        unknown = [name for name in job.args if name not in tool.takes]
+        if unknown:
+            return {"state": "failed", "notes": [f"{tool.name} does not take '{unknown[0]}'. It takes: {', '.join(tool.takes) or 'nothing'}."]}
+        if wanted:
+            how = " ".join(f"--{name} PATH" if name == "file" else f"--{name} ..." for name in wanted)
+            return {"state": "waiting", "notes": [f"this one is a person's: {tool.takes[wanted[0]]['about']}",
+                                                   f"hand it over with: uv run kit do {record['id']} {step.id} {how}"]}
     module = tools.module(tool)
     try:
         if tool.kind == "provider" and tools.does(tool, job.settings) == "program" and not done and read_answer(job) is None:
@@ -458,6 +468,8 @@ def _find(known: list[dict], match: dict | None) -> dict | None:
         if match.get("place") and (record.get("places") or {}).get(match["place"], {}).get("id") == match.get("id"):
             return record
         if match.get("original") and (record.get("recording") or {}).get("original") == match["original"]:
+            return record
+        if match.get("planned") and record.get("date") == match["planned"] and (record.get("filled") or {}).get("date", {}).get("tool") == "plan":
             return record
     return None
 
