@@ -569,3 +569,40 @@ def test_a_provider_is_described_and_its_settings_are_checked(church, capsys):
     assert "github, the way 'token', is still to be confirmed" in said and "github, the way 'git-push', is still to be confirmed" in said
     code, said = church.kit("provider", "github", capsys=capsys)
     assert "<- THE WAY THIS CHURCH USES" in said and "<- a fallback" in said
+
+
+def test_a_posting_job_is_the_sermon_side_then_the_providers_way_in_then_the_churchs_notes(church, capsys):
+    """One `post` tool for every place. What is to be done is the tool's; how the place
+    is reached is its provider's, by the way the church chose; what the agent has learned
+    there is the church's own notes."""
+    church.write("config/spotify.toml", 'show = "Grace Chapel Sermons"\nsend = "video"\nfeed = "https://example.org/feed.xml"\n')
+    church.write("resources/spotify/notes.md", "The upload button is under Episodes, not Home.\n")
+    flow = church.flow("post", '''title = "Post"
+expects = ["title", "recording", "wording"]
+[steps.spotify]
+tool = "post"
+with = { place = "spotify" }
+''')
+    record = church.sermon(flow="post")
+    work = church.home / "work" / record["id"]
+    work.mkdir(parents=True)
+    (work / "a.mp4").write_bytes(b"video")
+    record["recording"] = {"file": "a.mp4", "original": "a.mp4", "kind": "video"}
+    church.records.put(record, "wording", {"spotify": {"title": "The Good Shepherd", "words": "John 10."}}, by="agent", tool="write-posts")
+    church.records.save(record)
+    code, said = church.kit("do", record["id"], "spotify", capsys=capsys)
+    assert code == 0 and "this one is the agent's" in said
+    job = (work / "spotify" / "job.md").read_text(encoding="utf-8")
+    assert "in the place `spotify`" in job and "Never post twice." in job  # the sermon side
+    assert 'Getting in to Spotify: the way "website"' in job and "Grace Chapel Sermons" in job
+    assert "the church's choice: `video`" in job and "https://example.org/feed.xml" in job  # the provider's settings
+    assert "## posting.post" not in job and "## Check" not in job and "You are in if" not in job  # only this action's part
+    assert "The upload button is under Episodes, not Home." in job and "resources/spotify/notes.md" in job
+    # The agent hands back Spotify's entry and the feed's, and both are filed.
+    (work / "spotify" / "answer.json").write_text(json.dumps({"places": {
+        "spotify": {"id": "abc123", "url": "https://open.spotify.com/episode/abc123", "at": "2026-03-08T19:00:00+00:00"},
+        "podcast": {"id": "guid-1", "url": "https://example.org/e/1", "audio": "https://example.org/e/1.mp3"}}}), encoding="utf-8")
+    code, said = church.kit("do", record["id"], "spotify", capsys=capsys)
+    assert code == 0, said
+    places = church.records.read(record["id"])["places"]
+    assert places["spotify"]["id"] == "abc123" and places["podcast"]["audio"] == "https://example.org/e/1.mp3"

@@ -247,7 +247,7 @@ def test_a_private_detail_in_the_agents_notes_is_an_error(church, line):
     assert line.split()[-1] not in report.errors[0]
 
 
-@pytest.mark.parametrize("where", ["config/post-youtube.toml", "flows/weekly.toml", "resources/slide-designed/brief.md"])
+@pytest.mark.parametrize("where", ["config/youtube.toml", "flows/weekly.toml", "resources/slide-designed/brief.md"])
 def test_every_folder_a_church_writes_in_is_read(church, where):
     comment = "# " if where.endswith(".toml") else ""
     church.write(where, f"{comment}Codes arrive at pastor.john@firstchurch.org\n")

@@ -22,7 +22,7 @@ def comes_before(flow, church, first: str, second: str) -> bool:
 @pytest.mark.parametrize(
     "start, want, use, approve",
     [
-        ("take-in", "summary topics subtitles picture video youtube podcast facebook website", "", True),
+        ("take-in", "summary topics subtitles picture video youtube spotify facebook website", "", True),
         ("take-in", "summary", "", False),
         ("take-in", "picture video youtube", "slide-designed", True),
         ("take-in", "picture", "grab-frame", False),
@@ -30,7 +30,7 @@ def comes_before(flow, church, first: str, second: str) -> bool:
         ("import-youtube", "summary cut-recording level-audio subtitles youtube hide-stream website", "", True),
         ("import-podcast", "summary topics website", "", False),
         ("import-podcast", "summary picture subtitles video youtube website", "", False),
-        ("import-archive", "summary topics picture video youtube podcast website", "", True),
+        ("import-archive", "summary topics picture video youtube spotify website", "", True),
         ("existing", "transcript summary topics website", "", False),
         ("existing", "picture wording", "", False),
         ("existing", "read-picture", "", False),
@@ -44,15 +44,15 @@ def test_every_draft_is_a_flow_the_kit_accepts(church, capsys, start, want, use,
 
 
 def test_the_weekly_job(church):
-    flow, steps, said = draft(church, "take-in", "summary topics subtitles picture video youtube podcast facebook website", approve=True)
-    assert list(steps) == ["take-in", "transcribe", "read", "subtitles", "slide", "video", "posts", "approve", "youtube", "podcast", "facebook", "publish"]
+    flow, steps, said = draft(church, "take-in", "summary topics subtitles picture video youtube spotify facebook website", approve=True)
+    assert list(steps) == ["take-in", "transcribe", "read", "subtitles", "slide", "video", "posts", "approve", "youtube", "spotify", "facebook", "publish"]
     assert steps["slide"] == ("slide-plain", ["read"], {})  # after the reading, so it shows the tidied title
     assert steps["video"][1] == ["slide"]
-    assert steps["posts"] == ("write-posts", ["read"], {"places": ["youtube", "podcast", "facebook"]})
+    assert steps["posts"] == ("write-posts", ["read"], {"places": ["youtube", "spotify", "facebook"]})
     # Everything made is seen by the church before any of it goes out.
     assert steps["approve"] == ("pause", ["posts", "subtitles", "video"], {})
-    assert all(steps[post][1] == ["approve"] for post in ("youtube", "podcast", "facebook"))
-    assert steps["publish"] == ("send", ["facebook", "podcast", "youtube"], {})
+    assert all(steps[post][1] == ["approve"] for post in ("youtube", "spotify", "facebook"))
+    assert steps["publish"] == ("send", ["facebook", "spotify", "youtube"], {})
     # Nobody may have given a title with the recording; the church sees the one written at the pause.
     assert steps["read"][2] == {"title_when_missing": "write"}
     assert "For the picture, slide-plain was chosen. It could also come from: grab-frame, slide-designed." in said
