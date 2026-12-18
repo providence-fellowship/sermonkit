@@ -3,6 +3,40 @@
 What changed in each version of ChurchKit (called Sermon Kit until 0.5), newest first, and what a church has to do
 when updating. See `docs/updating.md` for how to update.
 
+## 0.6.1: the church's agent is the answering provider, and Gemini is optional (December 2026)
+
+### What a church has to do
+
+Nothing. Update as [Updating](docs/updating.md) says (merge, `uv sync`); no setting
+changes and `uv run kit migrate` has nothing to move. A church that leaves `answered_by`
+as it is goes on having its agent do the thinking steps, and one that set
+`answered_by = "gemini"` goes on asking Gemini. If the church set up Gemini only because
+the guides made it look required, its agent can do those steps instead: take
+`answered_by = "gemini"` out of the tool's settings, with the church's word, and write
+that in `agent/decisions.md`.
+
+### What changed
+
+- **The church's agent is a provider, `agent`, and the one the kit uses for answering
+  unless the church chooses another.** It offers the service `answering` with one way in,
+  `itself`, which needs nothing set up. A thinking tool's `answered_by` left as it is, or
+  empty, means `agent`; `gemini` is a model the kit asks in the agent's place, for a
+  church that wants some steps done without its agent. When Gemini fails, the step falls
+  back to the agent, as before. `uv run kit providers` now shows the agent filling the
+  answering service, and why. Guides: [The church's agent](docs/providers/agent.md),
+  [Google Gemini](docs/providers/gemini.md), [Settings](docs/settings.md#who-answers-a-thinking-step),
+  [Working with an AI agent](docs/ai-agents.md#with-no-agent-gemini).
+- **The providers page marks the default for each service.** Under Answering, the
+  church's agent comes first, marked as the default; under Notifying, the agent's own
+  chat is, as it already was in practice. A kit provider says which services it is the
+  default for in its `provider.toml` (`default_for`); a church's own provider cannot.
+  Guides: [The providers](docs/providers.md),
+  [Providers and ways in](docs/providers-and-ways-in.md#what-a-provider-offers).
+- The README's "What the kit connects to" lists the church's agent before Gemini.
+  [Start here](docs/start.md), [Notes for Meta's Muse](docs/with-muse.md),
+  [Notes for xAI's GrokBot](docs/with-grokbot.md), [How it fits together](docs/how-it-works.md),
+  [Make your own](docs/custom.md) and `config/README.md` say the same.
+
 ## 0.6.0: a page for every provider, sermons in through providers, Google Drive, Gemini, one recording with nothing known (December 2026)
 
 ### What a church has to do

@@ -45,20 +45,21 @@ Each provider offers one or more **services**, and a service is the same thing w
 
 ### Notifying
 
-`notify`. Telling the church something, asking it something and waiting for the answer, and taking requests from its people. Its actions: `ask`, `requests`, `tell`.
+`notify`. Telling the church something, asking it something and waiting for the answer, and taking requests from its people. Its actions: `ask`, `requests`, `tell`. The kit uses [the agent's own chat](providers/chat.md) unless the church chooses another; nothing has to be set up for it.
 
 | Provider | What it is | Its actions here |
 | --- | --- | --- |
-| [The agent's own chat](providers/chat.md) | The conversation the church already has with its agent. The simplest way to tell the church something or to ask it something, and the one every agent has. It only reaches a person when they next open the chat. | `notify.tell`, `notify.ask`, `notify.requests` |
+| [The agent's own chat](providers/chat.md) (the default) | The conversation the church already has with its agent. The simplest way to tell the church something or to ask it something, and the one every agent has. It only reaches a person when they next open the chat. | `notify.tell`, `notify.ask`, `notify.requests` |
 | [Email](providers/email.md) | Email between the agent and the church's people. It reaches a person wherever they are, and the thread is a record of what was asked and what was answered. An email's sender can be faked, so who may ask for what is the church's rule, not the email's word. | `notify.tell`, `notify.ask`, `notify.requests` |
 
 ### Answering
 
-`answering`. Doing a thinking step's job in the agent's place: the same instructions and material the agent would be given, sent to a language model, and its answer checked the same way. Its actions: `answer`.
+`answering`. Doing a thinking step's job: reading a transcript, reading a picture, writing the posts. The church's agent does it unless a tool's `answered_by` names a model to ask in its place; either way the same instructions and material are given, and the answer is checked the same way. Its actions: `answer`. The kit uses [the church's agent](providers/agent.md) unless the church chooses another; nothing has to be set up for it.
 
 | Provider | What it is | Its actions here |
 | --- | --- | --- |
-| [Google Gemini](providers/gemini.md) | A language model from Google that a program can ask. It answers the thinking steps (reading a transcript, reading a picture, writing the posts) in the agent's place, for a church with no agent or one that wants to save its agent's effort. Its free tier is enough for a church's week. | `answering.answer` |
+| [The church's agent](providers/agent.md) (the default) | The AI agent the church runs the kit with. It answers the thinking steps itself (reading a transcript, reading a picture, writing the posts) unless a tool's `answered_by` names another provider. Every church that has an agent has this, with nothing to set up. | `answering.answer` |
+| [Google Gemini](providers/gemini.md) | A language model from Google that a program can ask. It is optional: the church's agent answers the thinking steps itself unless a tool's `answered_by` names Gemini. A church chooses it for steps it wants answered without its agent, such as on a schedule with nobody there, or to save its agent's effort on long transcripts. Its free tier is enough for a church's week. | `answering.answer` |
 
 ## A provider of the church's own
 

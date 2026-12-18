@@ -224,6 +224,8 @@ def _by_service(every: list) -> list:
     for provider in every:
         for service in provider.services:
             by_service.setdefault(service, []).append(provider)
+    for service, givers in by_service.items():  # the one the kit uses unless the church chooses comes first
+        givers.sort(key=lambda p: service not in p.default_for)
 
     def order(item):
         service, givers = item
@@ -231,6 +233,11 @@ def _by_service(every: list) -> list:
         return (SERVICE_ORDER.index(service) if service in SERVICE_ORDER else len(SERVICE_ORDER), title)
     return [(service, givers[0].services[service]["title"] or service, givers[0].services[service]["about"], givers)
             for service, givers in sorted(by_service.items(), key=order)]
+
+
+def _lower(title: str) -> str:
+    """A title inside a sentence: "The church's agent" becomes "the church's agent"."""
+    return "the" + title[3:] if title.startswith("The ") else title
 
 
 def page_path(provider):
@@ -253,7 +260,9 @@ def provider_page(provider) -> str:
             f"`uv run kit provider {provider.name}` prints the same, with the way in this church chose and what is still to set up.",
             "", f"The provider is `{provider.name}`. {provider.about}", "", "### What it gives", ""]
     for service, spec in provider.services.items():
-        out.append(f"**{spec['title'] or service}** (`{service}`). {spec['about']}")
+        default = (f" **The kit uses {_lower(provider.title)} for this unless the church chooses another provider; "
+                   "nothing has to be set up for it.**" if service in provider.default_for else "")
+        out.append(f"**{spec['title'] or service}** (`{service}`). {spec['about']}{default}")
         out.append("")
         for action, what in spec["actions"].items():
             back = f" Hands back: {what['hands_back']}" if what.get("hands_back") else ""
@@ -298,12 +307,17 @@ def providers_page() -> str:
     ]
     for service, title, about, givers in _by_service(every):
         actions = sorted({a for p in givers for a in p.services[service]["actions"]})
+        first = next((p for p in givers if service in p.default_for), None)
+        unless = (f" The kit uses [{_lower(first.title)}](providers/{first.name}.md) unless the church chooses another; "
+                  "nothing has to be set up for it."
+                  if first else "")
         out += ["", f"### {title}", "",
-                f"`{service}`. {about} Its actions: {', '.join(f'`{a}`' for a in actions)}.", "",
+                f"`{service}`. {about} Its actions: {', '.join(f'`{a}`' for a in actions)}.{unless}", "",
                 "| Provider | What it is | Its actions here |", "| --- | --- | --- |"]
         for provider in givers:
             mine = ", ".join(f"`{service}.{a}`" for a in provider.services[service]["actions"])
-            out.append(f"| [{_cell(provider.title)}](providers/{provider.name}.md) | {_cell(provider.about)} | {mine} |")
+            mark = " (the default)" if provider is first else ""
+            out.append(f"| [{_cell(provider.title)}](providers/{provider.name}.md){mark} | {_cell(provider.about)} | {mine} |")
     out += ["", "## A provider of the church's own", "",
             "A church can make providers of its own in `custom/providers/`, called with `custom-` in front of their names "
             "([Make your own](custom.md#a-provider)). One with a `guide.md` beside its `provider.toml` gets a page the same way, "

@@ -429,10 +429,11 @@ def do(flow: flows.Flow | None, step: flows.Step, record: dict, again: bool = Fa
             output = module.run_all(job) if task.scope == "collection" else module.run(job)
             notes = accept(job, output or {}, by="tool", in_flow=in_flow)
             return {"state": "done", "notes": notes}
-        if job.settings.get("answered_by", "agent") != "agent" and not done and read_answer(job) is None:
-            # A provider answers in the agent's place. If it fails, the job is the agent's.
-            from . import providers
+        from . import providers
 
+        if providers.answers_by_program(tool, job.settings) and not done and read_answer(job) is None:
+            # The answering provider is a program (a model the kit asks). If it fails, the
+            # job falls back to the church's own agent, the default answering provider.
             asked = prepare(job)
             answerer = providers.answerer_of(tool, job.settings)
             way = providers.chosen(answerer, "answering") if answerer else None

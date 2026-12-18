@@ -1,16 +1,19 @@
-Google's Gemini, a language model a program can ask. It answers the kit's thinking steps
-(reading a transcript, reading a picture, writing the posts) in the agent's place, with
-the same instructions and material the agent would be given, and the kit checks its answer
-the same way. It is for a church with no agent, a schedule that runs with nobody there,
-or an agent that would rather save its effort on long transcripts. Its free tier is
-enough for a church's week.
+Google's Gemini, a language model a program can ask. It is optional. The kit's thinking
+steps (reading a transcript, reading a picture, writing the posts) are answered by
+[the church's agent](agent.md) unless the church chooses otherwise, and nothing has to be
+set up for that. Gemini is for a church that wants some of those steps answered without
+its agent: a church with no agent, a schedule that runs with nobody there, or an agent
+that would rather save its effort on long transcripts. It is given the same instructions
+and material the agent would be, and the kit checks its answer the same way. Its free
+tier is enough for a church's week.
 
 ## Which way in to choose
 
 There is one, **`key`**: the kit sends the job to Gemini's own web address with a free
-key. A thinking tool uses it when its `answered_by` is `gemini`
-([Working with an AI agent](../ai-agents.md#with-no-agent-gemini)). An agent that does
-the thinking steps itself needs no key at all.
+key. A thinking tool uses it only when its `answered_by` is `gemini`
+([Working with an AI agent](../ai-agents.md#with-no-agent-gemini)); left as it is,
+`answered_by` is `agent`. A church whose agent does the thinking steps itself needs no
+key at all, and can skip this page.
 
 ## What to have ready
 
@@ -45,5 +48,6 @@ Sign in to the Google account, and agree to Google's terms for the key.
 
 - **A card asked for.** The kit uses the free tier only. Do not add billing.
 - **The key in the repository.** It is public. `.env` is ignored by git; `config/` is not.
-- **When Gemini fails,** the step becomes the agent's job, with what failed at the top.
-  A church with no agent then has a step waiting for a person.
+- **When Gemini fails,** the step falls back to [the church's agent](agent.md): it
+  becomes the agent's job, with what failed at the top. A church with no agent then has a
+  step waiting for a person.

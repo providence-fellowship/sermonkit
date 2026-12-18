@@ -33,7 +33,7 @@ A provider offers one or more **services**, and each service has **actions**.
 | `importing` | Importing | Bringing in sermons already posted somewhere: the list of what is there, and each recording. | `list`, `fetch` | `youtube`, `podcast` |
 | `notify` | Notifying | Telling the church something, asking it something, and taking requests. | `tell`, `ask`, `requests` | `chat`, `email` |
 | `storage` | Storage | Folders of the church's own where recordings arrive, and where they go when they are done. | `fetch`, `file` | `drive` |
-| `answering` | Answering | Doing a thinking step's job in the agent's place. | `answer` | `gemini` |
+| `answering` | Answering | Doing a thinking step's job: reading a transcript, reading a picture, writing the posts. | `answer` | `agent` (the default), `gemini` |
 
 Each service has a title, the one a church reads, the same in every provider that offers
 it, and [the providers](providers.md#by-what-they-give) are grouped under it. A
@@ -51,8 +51,10 @@ One rule says which provider a church's work goes through, the same for every se
 - **Left empty, it is the provider named like the step's place** (`post` with
   `place = "youtube"` goes through `youtube`), **or the only provider that offers what
   the tool needs** (`send` goes through `github`; `take-from-storage` through `drive`).
-- **A thinking step's `answered_by`** names the provider that answers it in the agent's
-  place, when one does ([Settings](settings.md#who-answers-a-thinking-step)).
+- **A thinking step's `answered_by`** names the provider that answers it. Left as it is,
+  that is `agent`, the church's own agent, which needs nothing set up; `gemini` is a model
+  the kit asks in the agent's place, for a church that chooses it
+  ([Settings](settings.md#who-answers-a-thinking-step)).
 - **Telling and asking the church** is not a step, so `config/notify.toml` names who does
   it (below).
 

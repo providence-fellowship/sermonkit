@@ -128,3 +128,110 @@ def test_the_key_can_be_named_in_an_agents_own_store(church, capsys, monkeypatch
     monkeypatch.setattr(gemini(church), "ask", lambda settings, path, body=None, timeout=60: {"displayName": "Gemini Test"})
     code, said = church.kit("provider", "gemini", "--check", capsys=capsys)
     assert code == 0 and "the key works" in said and "Gemini Test" in said
+
+
+# The church's agent is the answering provider the kit uses unless the church chooses another.
+
+
+def test_the_agent_is_a_provider_and_the_default_for_answering(church):
+    agent = church.providers.get("agent")
+    assert agent.problems == [] and agent.offers("answering", "answer")
+    assert agent.services["answering"]["title"] == church.providers.get("gemini").services["answering"]["title"]
+    assert church.providers.default("answering") == "agent"
+    assert church.providers.lacking(agent) == []  # nothing to set up
+    from kit import notify
+    assert church.providers.default("notify") == notify.DEFAULT == "chat"  # the chat, marked the same way
+    assert church.providers.title_problems() == []
+
+
+def test_an_empty_answered_by_means_the_agent(church, capsys):
+    flow = set_up(church)
+    tool = church.tools.get("custom-fake-posts")
+    for given in ({}, {"answered_by": ""}, {"answered_by": "agent"}):
+        values = church.tools.settings_for(tool, given)
+        assert church.providers.answerer_of(tool, values).name == "agent"
+        assert church.providers.answers_by_program(tool, values) is False
+    assert church.flows.doer(flow.steps["posts"]) == "agent"
+
+    # `kit providers` shows the agent filling answering, and why.
+    code, said = church.kit("providers", capsys=capsys)
+    rows = [line.split(None, 2) for line in said.splitlines() if line.strip().startswith("answering")]
+    assert rows == [["answering", "agent", "the kit's own, for every thinking step whose `answered_by` is not set"]]
+    assert [line for line in said.splitlines() if line.startswith("agent ")][0].split()[1:3] == ["set", "up"]
+
+    # Gemini named for the tool: the step is a program's, and Gemini fills answering instead.
+    church.write("config/custom-fake-posts.toml", 'answered_by = "gemini"\n')
+    church.tools.config.cache_clear()
+    assert church.flows.doer(flow.steps["posts"]) == "code"
+    code, said = church.kit("providers", capsys=capsys)
+    assert "gemini" in [line.split()[1] for line in said.splitlines() if line.strip().startswith("answering")]
+
+
+def test_a_name_that_answers_nothing_falls_back_to_the_agent(church, capsys):
+    set_up(church)
+    tool = church.tools.get("custom-fake-posts")
+    assert church.providers.answers_by_program(tool, {"answered_by": "nobody"}) is True
+    church.write("config/custom-fake-posts.toml", 'answered_by = "nobody"\n')
+    church.tools.config.cache_clear()
+    code, said = church.kit("do", SERMON, "posts", capsys=capsys)
+    assert "'nobody' has no way in that a program can use to answer" in said and "now the agent's" in said
+
+
+def test_a_churchs_own_answering_provider_with_instructions_is_the_agents_job(church, capsys):
+    set_up(church)
+    church.write("custom/providers/helper/provider.toml", '''title = "A helper"
+about = "Another agent the church has."
+
+[services.answering]
+title = "Answering"
+about = "Doing a thinking step's job."
+
+[services.answering.actions.answer]
+about = "Answer it."
+
+[[ways]]
+name = "ask"
+kind = "agent"
+about = "Ask the helper."
+''')
+    church.write("custom/providers/helper/ask.md", "Ask the helper.\n")
+    church.providers.every.cache_clear()
+    tool = church.tools.get("custom-fake-posts")
+    assert church.providers.answers_by_program(tool, {"answered_by": "custom-helper"}) is False
+    church.write("config/custom-fake-posts.toml", 'answered_by = "custom-helper"\n')
+    church.tools.config.cache_clear()
+    code, said = church.kit("do", SERMON, "posts", capsys=capsys)
+    assert "this one is the agent's" in said
+
+
+def test_only_the_kits_providers_say_what_they_are_the_default_for(church):
+    church.write("custom/providers/loud/provider.toml", '''title = "Loud"
+about = "Says it is the default."
+default_for = ["notify"]
+
+[services.notify]
+title = "Notifying"
+about = "Telling."
+
+[services.notify.actions.tell]
+about = "Tell."
+
+[[ways]]
+name = "say"
+kind = "agent"
+about = "Say it."
+''')
+    church.write("custom/providers/loud/say.md", "Say it.\n")
+    church.providers.every.cache_clear()
+    loud = church.providers.get("custom-loud")
+    assert any("'default_for' is for the kit's own providers" in p for p in loud.problems)
+    assert church.providers.default("notify") == "chat"
+
+
+def test_the_providers_page_puts_the_default_first(church):
+    page = church.reference.providers_page()
+    answering = page.split("### Answering", 1)[1].split("\n## ", 1)[0]
+    rows = [line for line in answering.splitlines() if line.startswith("| [")]
+    assert rows[0].startswith("| [The church's agent](providers/agent.md) (the default)")
+    assert rows[1].startswith("| [Google Gemini](providers/gemini.md) |")
+    assert "The kit uses [the church's agent](providers/agent.md) unless the church chooses another" in answering

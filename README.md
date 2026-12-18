@@ -181,7 +181,8 @@ person can do.
 | [GitHub](docs/providers/github.md) | **Repository.** Saving the church's work with a token for its one repository, and the routes that do not work for an agent. |
 | [Email](docs/providers/email.md) | **Notifying.** Telling and asking the church by email, and who may ask the agent for things. |
 | [The agent's own chat](docs/providers/chat.md) | **Notifying.** The conversation the church already has with its agent. |
-| [Google Gemini](docs/providers/gemini.md) | **Answering.** A free language model that does the thinking steps in the agent's place. |
+| [The church's agent](docs/providers/agent.md) | **Answering.** The agent running the kit does the thinking steps itself. What the kit uses unless the church chooses otherwise; nothing to set up. |
+| [Google Gemini](docs/providers/gemini.md) | **Answering.** Optional. A free language model that does chosen thinking steps in the agent's place, for a church that wants them done without its agent. |
 
 ### Sermons: ways to use it
 
@@ -244,7 +245,7 @@ The kit is free, and it is built so that what surrounds it costs as little as po
   run on a computer the church already has.
 - **A language model is used only where judgement is needed:** reading a sermon to
   summarize it, writing the words for a post. The agent running the kit does that
-  itself, or the kit asks Google's Gemini on its free tier.
+  itself, or, where the church chooses, the kit asks Google's Gemini on its free tier.
 - **Work is never done twice.** A step whose result is already there is skipped.
 - **Hosting is free.** The website is plain files on GitHub Pages. There is no server
   and no database.

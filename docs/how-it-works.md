@@ -54,7 +54,7 @@ kinds:
 | Kind | Who does the work | Examples |
 | --- | --- | --- |
 | A program | Code. It runs with nobody there. | `transcribe`, `level-audio`, `slide-plain`, `make-video` |
-| The agent's | The agent running the kit, following the tool's written description. For a few of these a provider that answers, such as Google's Gemini, can do it instead, so that no agent is needed. | `read-transcript`, `write-posts`, `slide-designed` |
+| The agent's | The agent running the kit, following the tool's written description. The agent is the provider that answers these unless the church chooses another; for a few, a model such as Google's Gemini can do it instead, so that no agent is needed. | `read-transcript`, `write-posts`, `slide-designed` |
 | A person's | Someone hands something over. | `take-in` (a recording), `plan` (what will be preached) |
 | Through a provider | Code or the agent, according to the way in the church chose to the outside system. | `post`, `send`, `find-post`, `import-youtube`, `fetch-recording`, `take-from-storage` |
 

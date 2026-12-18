@@ -22,7 +22,9 @@ differs from this page, trust what you find, and write it in `agent/hurdles.md`.
 
 You are the language model. Leave `answered_by = "agent"` on `read-transcript`,
 `write-posts` and `read-picture`, and answer each job as
-[Working with an AI agent](ai-agents.md) describes. No key is needed.
+[Working with an AI agent](ai-agents.md) describes. No key is needed: you are
+[the church's agent](providers/agent.md), the answering provider the kit uses unless the
+church chooses another, and Gemini is optional.
 
 ## Whole services
 

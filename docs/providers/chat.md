@@ -44,7 +44,7 @@ The provider is `chat`. The conversation the church already has with its agent. 
 
 ### What it gives
 
-**Notifying** (`notify`). Telling the church something, asking it something and waiting for the answer, and taking requests from its people.
+**Notifying** (`notify`). Telling the church something, asking it something and waiting for the answer, and taking requests from its people. **The kit uses the agent's own chat for this unless the church chooses another provider; nothing has to be set up for it.**
 
 - **`notify.tell`:** Tell the church something. No answer is needed.
 - **`notify.ask`:** Ask the church something and wait for the answer of the person who may give it. Hands back: What was answered, who answered, and when.

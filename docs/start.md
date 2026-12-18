@@ -333,7 +333,8 @@ who says yes. Each of those is a setting of a tool, and you write their answer t
    confirm. Do each one. `uv run kit tool NAME` shows a tool's settings and what each
    means; the church's answers go in `config/<tool>.toml` ([Settings](settings.md)).
    - Leave `answered_by` as it is. You are the language model for the steps that need
-     one, so no key is needed.
+     one ([the church's agent](providers/agent.md), the answering provider the kit uses
+     unless the church chooses another), so no key is needed.
    - A setting such as how the church's posts should sound, or its design for slides, is
      written with the person, in their words.
    - **Each provider's way in.** `uv run kit providers` lists every outside system the

@@ -69,6 +69,7 @@ class Provider:
     ways: list = field(default_factory=list)
     settings: dict = field(default_factory=dict)
     problems: list = field(default_factory=list)
+    default_for: list = field(default_factory=list)  # the services the kit uses it for unless the church says otherwise
 
     @property
     def custom(self) -> bool:
@@ -156,7 +157,15 @@ def _read(folder: Path, prefix: str = "") -> Provider:
     for key in ("way", "fallback", "setup"):
         if key in settings:
             problems.append(f"'{key}' is the kit's own word in a provider's settings file; name the setting something else.")
-    return Provider(called, folder, raw.get("title", folder.name), raw.get("about", ""), services, ways, settings, problems)
+    default_for = [str(s) for s in raw.get("default_for") or []]
+    if default_for and prefix:
+        problems.append("'default_for' is for the kit's own providers. A church chooses its own provider in its settings.")
+        default_for = []
+    for service in default_for:
+        if service not in services:
+            problems.append(f"'default_for' names '{service}', which this provider does not offer.")
+    return Provider(called, folder, raw.get("title", folder.name), raw.get("about", ""), services, ways, settings, problems,
+                    [s for s in default_for if s in services])
 
 
 @lru_cache(maxsize=1)
@@ -191,9 +200,19 @@ def titles() -> dict[str, dict[str, set[str]]]:
     return out
 
 
+def default(service: str) -> str:
+    """The provider the kit uses for a service unless the church says otherwise: the one
+    whose provider.toml says `default_for` it. Empty when the church must choose."""
+    return next((p.name for p in every().values() if service in p.default_for), "")
+
+
 def title_problems() -> list[str]:
-    """Two providers that give one service different titles."""
+    """Two providers that give one service different titles, or two that are both its default."""
     out = []
+    for service in sorted({s for p in every().values() for s in p.default_for}):
+        named = sorted(p.name for p in every().values() if service in p.default_for)
+        if len(named) > 1:
+            out.append(f"the service '{service}' has more than one default: {', '.join(named)}. Give it one.")
     for service, given in sorted(titles().items()):
         if len(given) > 1:
             out.append(f"the service '{service}' has more than one title: " + "; ".join(
@@ -223,13 +242,28 @@ def in_use() -> set[str]:
 
 
 def answerer_of(tool, values: dict):
-    """The provider that answers a thinking tool's jobs in the agent's place, when its
-    `answered_by` names one. None when the agent answers them itself."""
-    named = str(values.get("answered_by") or "agent")
-    if not getattr(tool, "service", False) or named == "agent":
+    """The provider that answers a thinking tool's jobs: the one its `answered_by` names,
+    or, left empty, the kit's default for answering, which is the church's own agent
+    (`agent`). None for a tool that is always the agent's own (no `service`), and for a
+    name that is no provider that answers."""
+    if not getattr(tool, "service", False):
         return None
-    found = every().get(named)
+    found = every().get(str(values.get("answered_by") or default("answering")))
     return found if found is not None and found.offers("answering", "answer") else None
+
+
+def answers_by_program(tool, values: dict) -> bool:
+    """Whether the kit asks a program for this tool's answer (Gemini's `key`) rather than
+    writing the job for the agent. A name in `answered_by` that is no answering provider,
+    or one with no way chosen, counts as a program: the kit tries it, says what failed,
+    and hands the job to the agent."""
+    if not getattr(tool, "service", False):
+        return False
+    answerer = answerer_of(tool, values)
+    if answerer is None:
+        return True
+    way = chosen(answerer, "answering")
+    return way is None or way.kind == "program"
 
 
 def filling() -> dict[str, list[tuple[str, str]]]:
@@ -269,8 +303,12 @@ def filling() -> dict[str, list[tuple[str, str]]]:
                 add(service, provider.name, why)
             answerer = answerer_of(tool, values)
             if answerer is not None:
-                named_in = where if "answered_by" in step.settings else f"config/{tool.name}.toml"
-                add("answering", answerer.name, f"`answered_by` in {named_in}, for {tool.name}")
+                if step.settings.get("answered_by"):
+                    add("answering", answerer.name, f"`answered_by` in {where}, for {tool.name}")
+                elif tools.config(tool.name).get("answered_by"):
+                    add("answering", answerer.name, f"`answered_by` in config/{tool.name}.toml, for {tool.name}")
+                else:
+                    add("answering", answerer.name, "the kit's own, for every thinking step whose `answered_by` is not set")
     given = notify._read("notify")
     for kind in notify.KINDS:
         why = ("in config/notify.toml" if given.get(kind) else "as routine things, in config/notify.toml" if given.get("routine")

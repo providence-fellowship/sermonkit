@@ -1,6 +1,7 @@
 name = "chat"
 title = "The agent's own chat"
 about = "The conversation the church already has with its agent. The simplest way to tell the church something or to ask it something, and the one every agent has. It only reaches a person when they next open the chat."
+default_for = ["notify"]
 
 [services.notify]
 title = "Notifying"

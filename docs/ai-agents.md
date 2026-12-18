@@ -9,7 +9,7 @@ kit's jobs.
 | Work | Needs |
 | --- | --- |
 | Levelling, cutting, transcribing, slides, videos, subtitles, checking the data, building the website | Nothing but a computer. These are programs. |
-| Reading a transcript (summary, topics, passage, title), writing posts, reading a title off a slide | A language model: the agent itself, or a free Gemini key with no agent at all. |
+| Reading a transcript (summary, topics, passage, title), writing posts, reading a title off a slide | A language model: the agent itself, which is what the kit uses unless the church chooses otherwise, or a free Gemini key with no agent at all. |
 | Posting to YouTube, a podcast host or Facebook | An agent with a signed-in connection or browser, or a person doing it by hand. |
 | A slide with its own artwork | An agent that can make pictures. |
 | Setting the whole thing up for someone who is not technical | An agent with its own computer and browser. |
@@ -161,9 +161,14 @@ model = "the agent's model name"
 
 ## With no agent: Gemini
 
-`read-transcript`, `write-posts` and `read-picture` can be answered by Google's Gemini,
-which the kit calls itself. The same job goes to it and the same checks are made on the
-answer.
+The thinking steps are the agent's unless the church chooses otherwise. The agent is a
+provider like any other, [the church's agent](providers/agent.md), which offers the
+service `answering` with nothing to set up, and `answered_by = "agent"` is the default.
+Gemini is optional.
+
+`read-transcript`, `write-posts` and `read-picture` can be answered instead by Google's
+Gemini, which the kit calls itself. The same job goes to it and the same checks are made
+on the answer.
 
 ```toml
 # config/read-transcript.toml
@@ -174,7 +179,7 @@ Gemini is a provider that offers the service `answering`
 ([Providers and ways in](providers-and-ways-in.md)); `answered_by` names it. It needs a
 free key ([Settings](settings.md), "Keys"), and `config/gemini.toml` holds the model to
 ask. With it, those steps become ones a program can do, and `uv run kit go` runs them
-with nobody there. When it fails, the step becomes the agent's, with what failed
+with nobody there. When it fails, the step falls back to the agent, with what failed
 written at the top of the job.
 
 An agent can use this too, to save its own effort on long transcripts. That is the

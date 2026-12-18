@@ -36,12 +36,13 @@ from .settings import ConfigError, merge, secret
 KINDS = ("program", "agent", "person", "provider")
 NAME = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 
-# Settings every agent tool has when a language model the kit asks may answer in its
-# place. The choices are "agent" and each provider that offers `answering.answer`.
+# Settings every thinking tool has: who answers its jobs. The choices are the providers
+# that offer `answering.answer`: the church's own agent (`agent`, the default) and any
+# model the kit can ask in its place (`gemini`).
 _SERVICE_SETTINGS = {
     "answered_by": {
-        "about": "Who answers: \"agent\" (the agent running the kit, which is also the language model) "
-        "or a provider that answers in the agent's place, such as \"gemini\" (`uv run kit providers`, the service `answering`).",
+        "about": "Who answers: a provider that offers the service `answering` (`uv run kit providers`). \"agent\", the default, "
+        "is the church's own agent, which does the job itself; \"gemini\" is a model the kit asks in the agent's place.",
         "default": "agent",
     },
     "model": {
@@ -53,10 +54,11 @@ _SERVICE_SETTINGS = {
 
 
 def answerers() -> list[str]:
-    """The providers that can answer a thinking tool's jobs in the agent's place."""
+    """The providers that can answer a thinking tool's jobs, the kit's default first."""
     from . import providers
 
-    return [p.name for p in providers.offering("answering", "answer")]
+    first = providers.default("answering")
+    return sorted((p.name for p in providers.offering("answering", "answer")), key=lambda name: name != first)
 
 # The setting every tool that works through a provider has.
 _PROVIDER_SETTINGS = {
@@ -138,7 +140,7 @@ def _read(folder: Path, prefix: str = "") -> Tool:
     settings = dict(raw.get("settings", {}))
     if kind == "agent" and raw.get("service"):
         service = copy.deepcopy(_SERVICE_SETTINGS)
-        service["answered_by"]["choices"] = ["agent", *answerers()]
+        service["answered_by"]["choices"] = answerers()
         settings = {**service, **settings}
     if kind in ("agent", "provider"):
         settings = {**settings, **{k: v for k, v in _AGENT_SETTINGS.items() if k not in settings}}

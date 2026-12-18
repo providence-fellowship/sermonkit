@@ -164,15 +164,19 @@ Each has two settings for who does the thinking:
 
 | Setting | What it is |
 | --- | --- |
-| `answered_by` | `"agent"` (the default): the agent running the kit does the job itself. Or the name of a provider that answers in the agent's place: `"gemini"`, the kit sends the same job to Google's Gemini. |
+| `answered_by` | The provider that answers. `"agent"`, the default, is [the church's agent](providers/agent.md): the agent running the kit does the job itself, with nothing to set up. `"gemini"` is [Google Gemini](providers/gemini.md), optional: the kit sends the same job to Gemini in the agent's place. |
 | `model` | With a provider, the model to ask; left empty, the provider's own `model` setting (`config/gemini.toml`). With an agent, a label saved with the answer, such as the agent's own model name. |
 
-With `"agent"`, no key is needed and nothing is sent anywhere by the kit. With
+Answering is a service that providers offer, like posting
+([Providers and ways in](providers-and-ways-in.md)), and the church's agent is the
+provider the kit uses unless the church chooses another. Nothing has to be set up for it:
+no key is needed, nothing is sent anywhere by the kit, and a church that has never
+touched `answered_by` is already using it.
+
+Gemini is for a church that wants some steps answered without its agent. With
 `"gemini"`, the step becomes one a program can do, so `uv run kit go` runs it with nobody
-there. Answering is a service that providers offer, like posting
-([Providers and ways in](providers-and-ways-in.md)); `gemini` is the one that comes with
-the kit, and it needs a free key (see "Keys"). A sermon is well inside the free tier's
-limits.
+there. It needs a free key (see "Keys"), and a sermon is well inside the free tier's
+limits. Choose it tool by tool:
 
 ```toml
 # config/read-transcript.toml
@@ -180,8 +184,8 @@ answered_by = "gemini"
 ```
 
 The same job and the same checks apply either way. If Gemini fails (the key has run
-out, the service is down), the step becomes the agent's job instead, with what failed
-written at the top, and the next run asks Gemini again.
+out, the service is down), the step falls back to the church's agent: it becomes the
+agent's job, with what failed written at the top, and the next run asks Gemini again.
 
 ## Shaping what an agent is asked
 

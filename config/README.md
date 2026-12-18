@@ -24,7 +24,8 @@ defaults.
 **Which provider each step goes through** follows one rule: the tool's `provider` setting
 when it is given (in the step's `with`, or the tool's file here), and otherwise the
 provider named like the step's place, or the only provider that offers what the tool
-needs. A thinking tool's `answered_by` names the provider that answers for it.
+needs. A thinking tool's `answered_by` names the provider that answers for it: `agent`,
+the church's own agent, unless it says otherwise.
 `uv run kit providers` prints which provider does each thing, and why
 (`docs/providers-and-ways-in.md`).
 
