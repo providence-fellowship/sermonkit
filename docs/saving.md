@@ -18,6 +18,13 @@ everything in `custom/`, as one saved change. Before it sends anything it reads 
 folders for private details, and sends nothing if it finds one: the repository is
 public. Recordings are never sent.
 
+Outside a flow, after changing a flow, a setting or the agent's notes, the same
+saving is one command:
+
+```sh
+uv run kit save "Choose email for approvals"
+```
+
 How it gets there is the `github` provider's
 ([Providers and ways in](providers-and-ways-in.md)). There are three ways in.
 

@@ -52,7 +52,8 @@ repository is now `solafide-dev/church-kit`; the old address still works.
   provider brings back the feed's entry too (`also_feed`).
 - **One tool saves the church's work: `send`.** It replaces `push-to-github` and
   `send-to-github`, which are now two ways in to the `github` provider
-  (`docs/saving.md`).
+  (`docs/saving.md`). Outside a flow, `uv run kit save "..."` saves what has changed
+  with that note; it stands in for running the old tools' own files.
 - **Telling and asking the church** go through a provider the church chooses
   (`config/notify.toml`): `uv run kit tell "..."` and `uv run kit ask "..."`.
 - **Who may ask the agent for what** is the church's rule, in `config/requests.toml`,

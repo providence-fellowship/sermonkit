@@ -139,6 +139,7 @@ uv run kit migrate --dry-run     # says what it would do, and changes nothing
 uv run kit migrate
 uv run kit check
 uv run kit providers
+uv run kit save "Move to ChurchKit 0.5"     # or `git push`, where that is how you save
 ```
 
 What `uv run kit migrate` does:

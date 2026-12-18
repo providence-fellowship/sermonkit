@@ -233,6 +233,7 @@ Run them from the top of the church's folder.
 | `uv run kit tool NAME` | One tool or product: what it does, its settings in force, and its set-up. For a tool an agent does, `--prompt` prints what the agent is asked. |
 | `uv run kit providers` | Every provider, and the way in this church chose to each. |
 | `uv run kit provider NAME` | One provider: what it offers, each way in, its set-up and its settings. `--check` tries the way chosen and each fallback, and changes nothing. |
+| `uv run kit save "..."` | Saves the church's work to its repository now, outside any flow, with that note: after a change to a flow, a setting or the agent's notes. |
 | `uv run kit tell "..."`, `uv run kit ask "..."` | What the agent is to do to tell the church something, or to ask it something, in the way the church chose. |
 | `uv run kit requests` | Who may ask the agent for what. |
 | `uv run kit products` | Every product. |
