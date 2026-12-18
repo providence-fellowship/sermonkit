@@ -27,7 +27,7 @@ from .settings import settings
 
 # Pieces that sit on the record under their own name, in the shape the contract gives.
 ON_RECORD = ("title", "date", "speaker", "passage", "topical", "description", "summary", "topics",
-             "sections", "duration", "published", "bounds", "loudness", "places")
+             "sections", "duration", "published", "bounds", "loudness", "places", "altered")
 # Keys from the earlier data format. A record that still has one has not been migrated.
 OLD_KEYS = ("guid", "audio_url", "audio_bytes", "link", "image", "youtube_id", "published_to", "source_file", "sermon")
 

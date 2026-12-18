@@ -1015,3 +1015,18 @@ def test_the_reader_names_no_one_when_no_speaker_is_given():
 def test_the_post_writer_is_told_what_to_do_with_no_speaker():
     prompt = (conftest.REPO / "tools" / "write-posts" / "prompt.md").read_text(encoding="utf-8")
     assert "the speaker\n  when the material names one" in prompt and "names no speaker, name no one" in prompt
+
+
+# --- Altered or AI-made recordings -------------------------------------------------------
+
+
+def test_youtube_is_told_about_an_altered_recording_and_a_real_one_is_left_alone():
+    from kit import contracts, providers
+
+    youtube = providers.get("youtube")
+    assert youtube.settings["altered"]["default"] is False
+    assert "altered" in contracts.tasks()["post-to-a-place"].uses
+    assert contracts.validate("altered", True) == [] and contracts.validate("altered", "yes") != []
+    for way in ("website", "built-in"):
+        text = (conftest.REPO / "providers" / "youtube" / f"{way}.md").read_text(encoding="utf-8")
+        assert "$altered_note" in text and "Altered or AI-made" in text and "add nothing" in text

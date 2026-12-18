@@ -16,6 +16,7 @@ This page is written from the files in `contracts/`. `uv run kit pieces` and `uv
 
 | Piece | Its name | What it is | Where it is kept |
 | --- | --- | --- | --- |
+| <a id="altered"></a>Altered or AI-made | `altered` | True when the recording is AI-generated or altered: a voice, a face or a scene made or changed so that it seems real. A real sermon, recorded as it was preached, does not have it. Posting answers YouTube's question about altered or synthetic content from it. | In the sermon's record. |
 | <a id="bounds"></a>Where the sermon is | `bounds` | Where the sermon starts and stops inside a longer recording, in seconds of the transcript. | In the sermon's record. |
 | <a id="date"></a>Date | `date` | The day the sermon was preached, in the church's time zone. | In the sermon's record. |
 | <a id="description"></a>Description | `description` | The church's own words about the sermon, as it was posted. | In the sermon's record. |
@@ -141,7 +142,7 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 
 - **Works on:** one sermon at a time.
 - **Needs:** [recording](#recording), [wording](#wording).
-- **Uses when the sermon has them:** [video](#video), [picture](#picture), [subtitles](#subtitles), [title](#title), [date](#date).
+- **Uses when the sermon has them:** [video](#video), [picture](#picture), [subtitles](#subtitles), [title](#title), [date](#date), [altered or ai-made](#altered).
 - **Gives:** [places](#places).
 - **Tools that do it:** [post](tools.md#post).
 
