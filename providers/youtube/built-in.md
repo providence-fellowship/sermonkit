@@ -23,9 +23,6 @@ description, after the words given:
 Otherwise say no and add nothing. If your connection cannot answer the question, say so in what
 you hand back.
 
-Before you upload, list the channel's recent videos and look for this title. If it is
-there, do not upload again: hand back that one.
-
 ## Check
 
 List the channel's five newest videos through the connection and confirm they are the

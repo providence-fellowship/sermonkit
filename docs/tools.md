@@ -85,7 +85,7 @@ Set-up:
 
 - **Task:** [Import an archive](tasks.md#import-an-archive).
 - **Works best for:** Years of recordings on a disk, named in a regular way. Run it on the machine that holds them.
-- **Cost:** Free. The recordings are linked into the working folder, not copied, where the disk allows it, so they take no more space; leave the originals as they are.
+- **Cost:** Free. Each recording is copied into the working folder, so take in a batch at a time (`--limit`) on a disk that is nearly full.
 
 Given when a sermon is begun (`uv run kit start FLOW --name value`):
 

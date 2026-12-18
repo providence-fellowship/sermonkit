@@ -95,12 +95,22 @@ def test_the_transcript_file_keeps_what_was_measured(church):
     assert church.check.check().warnings == []  # made by the transcriber that fills: nothing to warn about
 
 
+def test_check_notes_older_transcripts_never_measured(church, capsys):
+    church.sermon(transcript=True)
+    report = church.check.check()
+    assert report.notes == ["1 transcript was made before 0.6 and has never been measured for words left out. "
+                            "To measure them: uv run kit transcripts"]
+    assert report.warnings == [] and report.errors == []  # a note, not a warning
+    code, said = church.kit("check", capsys=capsys)
+    assert code == 0 and "note: 1 transcript was made before 0.6" in said and "0 errors, 0 warnings" in said
+
+
 def test_check_warns_about_an_older_transcript_missing_words(church):
     record = church.sermon(transcript=True)
     path = church.home / "data" / "transcripts" / f"{record['id']}.json"
     transcript = json.loads(path.read_text(encoding="utf-8"))
     church.records.write_transcript(record["id"], {**transcript, "unheard": []})
-    assert church.check.check().warnings == []
+    assert church.check.check().warnings == [] and church.check.check().notes == []
     church.records.write_transcript(record["id"], {**transcript, "unheard": [[9.0, 70.0, 23.0]]})
     warnings = "\n".join(church.check.check().warnings)
     assert "is missing what was said where the recording has sound: 23 seconds at 0:09" in warnings

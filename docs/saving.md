@@ -20,13 +20,12 @@ public. Recordings are never sent.
 
 ### Recordings stay on the machine
 
-A recording the kit takes in (`take-in --file`, `hand-over --file`) is copied into
-`work/<sermon>/`, the sermon's working folder. From then on that copy is the church's:
+A recording the kit takes in (`take-in --file`, `hand-over --file`, a folder of old
+recordings with `import-archive`) is copied into `work/<sermon>/`, the sermon's working
+folder. From then on that copy is the church's:
 moving, changing or remaking the original does not change a recording the kit has
 already transcribed or made a video from. Everything the kit makes from it (the levelled
-sound, the video, the subtitles) is kept in the same folder. (A folder of old recordings
-taken in with `import-archive` is the one exception: those are linked, not copied, so
-years of them take no more space; [Years of old recordings, put online](old-recordings.md) says so.)
+sound, the video, the subtitles) is kept in the same folder.
 
 `work/` is left out of git (the starter's `.gitignore` names it), so recordings are
 never in the repository and never make it large. That also means they are kept only on

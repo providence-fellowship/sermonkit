@@ -361,8 +361,10 @@ def test_a_folder_of_old_recordings_is_taken_in(church, capsys, tmp_path):
     assert shepherd["title"] == "The Good Shepherd" and shepherd["date"] == "2019-03-10" and shepherd["speaker"] == "John Smith"
     assert shepherd["recording"]["original"] == "2019-03-10 - The Good Shepherd.mp3" and shepherd["recording"]["kind"] == "audio"
     assert romans["passage"] == "Romans 8:28-30"  # a reference written in the name
-    assert (church.home / "work" / shepherd["id"] / shepherd["recording"]["file"]).is_file()
+    taken = church.home / "work" / shepherd["id"] / shepherd["recording"]["file"]
+    assert taken.is_file()
     assert (archive / names[0]).is_file()  # the church's own copy is never moved
+    assert taken.stat().st_nlink == 1 and not taken.samefile(archive / names[0])  # copied, not linked
 
     before = {r["id"]: r for r in church.records.every()}
     code, said = church.kit("start", "archive", "--folder", archive, capsys=capsys)

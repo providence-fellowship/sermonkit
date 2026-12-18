@@ -27,6 +27,11 @@ def made_whole(transcript: dict) -> bool:
     return "filled" in transcript
 
 
+def measured(transcript: dict) -> bool:
+    """Made whole by the transcriber, or measured since against its recording."""
+    return made_whole(transcript) or "unheard" in transcript
+
+
 def missing(transcript: dict) -> list:
     """The stretches of an older transcript that were measured to have sound and no words."""
     return [] if made_whole(transcript) else list(transcript.get("unheard") or [])

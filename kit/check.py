@@ -69,6 +69,7 @@ class Report:
     def __init__(self) -> None:
         self.errors: list[str] = []
         self.warnings: list[str] = []
+        self.notes: list[str] = []  # worth knowing, and neither an error nor a warning
 
     def error(self, path: Path | str, message: str) -> None:
         self.errors.append(f"{_name(path)}: {message}")
@@ -432,6 +433,19 @@ def check(report: Report | None = None) -> Report:
     for name in PUBLIC_FOLDERS:
         check_private(ROOT / name, report)
     check_branding(report)
+    unmeasured = 0
+    if TRANSCRIPT_DIR.is_dir():
+        from .transcripts import measured
+
+        for path in TRANSCRIPT_DIR.glob("*.json"):
+            try:
+                unmeasured += not measured(json.loads(path.read_text(encoding="utf-8")))
+            except (OSError, ValueError):
+                pass  # check_transcript reports it
+    if unmeasured:
+        report.notes.append(f"{unmeasured} transcript{' was' if unmeasured == 1 else 's were'} made before 0.6 and "
+                            f"{'has' if unmeasured == 1 else 'have'} never been measured for words left out. "
+                            "To measure them: uv run kit transcripts")
     if version.notice():
         report.warnings.append(version.notice())
     return report
@@ -439,6 +453,8 @@ def check(report: Report | None = None) -> Report:
 
 def main() -> int:
     report = check()
+    for line in report.notes:
+        print(f"note: {line}")
     for line in report.warnings:
         print(f"warning: {line}")
     for line in report.errors:

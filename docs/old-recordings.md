@@ -35,11 +35,11 @@ and write for the place `"spotify"` in the `posts` step.
 ## What you need
 
 - **The recordings on the machine that does the work,** or on a disk plugged into it.
-  They are linked into the kit's working folder, not copied, where the disk allows it,
-  so years of recordings take no more space. Leave the originals as they are while the
-  kit works on them: a file changed in place changes the kit's copy too. (A single
-  recording handed over with `take-in` is copied instead; see
-  [Saving the church's work](saving.md).)
+  Each one taken in is copied into the kit's working folder, so the originals can be
+  moved or changed without changing what the kit works on. A batch at a time
+  (`--limit 10`) keeps the copies, and the videos made from them, to a size the disk
+  can hold. See [Saving the church's work](saving.md), "Recordings stay on the
+  machine".
 - **File names that hold a date.** The date is the one thing the kit cannot work out
   from the sound. A file with no date in its name is listed and left alone.
 - **The church's copy of the kit,** set up: [Start here](start.md) with an agent, or

@@ -176,7 +176,15 @@ On a processor that takes a while for each; `--limit 20` measures 20 at a time, 
 `uv run kit transcripts SERMON` does one sermon. Without `--fix` it measures and lists,
 and transcribes nothing.
 
-Until a transcript is transcribed again, `uv run kit check` warns about it:
+While older transcripts have never been measured, `uv run kit check` says how many, in
+one line that is not a warning:
+
+```
+note: 372 transcripts were made before 0.6 and have never been measured for words left out. To measure them: uv run kit transcripts
+```
+
+Once a transcript is measured and found missing words, `uv run kit check` warns about
+it until it is transcribed again:
 
 ```
 warning: data/transcripts/2026-01-18-speaking-the-truth.json: is missing what was said where the recording has sound: 21 seconds at 0:51. Transcribe it again: uv run kit transcripts --fix 2026-01-18-speaking-the-truth

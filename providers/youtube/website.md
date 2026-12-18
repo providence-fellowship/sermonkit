@@ -42,9 +42,6 @@ A window then shows the video's link. The video's id is the part after `youtu.be
 `v=`. A long video goes on processing for some minutes after this, and YouTube's own
 checks can take ten; that is expected, and the link already works.
 
-Before step 1, open **Content** and look for a video with this title. If it is there,
-do not upload again: hand back that one.
-
 ## Check
 
 Open https://studio.youtube.com. You are in if you see the channel's dashboard, with
