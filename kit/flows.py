@@ -201,7 +201,10 @@ def problems(flow: Flow) -> list[str]:
             continue
         tool = tool_of(step)
         if tool is None:
-            out.append(f"{where}: names the tool {step.tool!r}, which does not exist. `uv run kit tools` lists them.")
+            gone = step.tool in ("post-youtube", "post-podcast", "post-facebook", "push-to-github", "send-to-github")
+            out.append(f"{where}: names the tool {step.tool!r}, which does not exist. "
+                       + ("Posting and saving work through providers now: run `uv run kit migrate`." if gone
+                          else "`uv run kit tools` lists them."))
             continue
         out += [f"{where}: its tool {tool.name}: {p}" for p in tool.problems]
         if tool.contract is None:

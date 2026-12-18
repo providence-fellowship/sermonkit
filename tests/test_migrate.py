@@ -4,6 +4,8 @@ is lost. The church here is a small one written the way the earlier version wrot
 import json
 import tomllib
 
+import conftest
+
 import pytest
 
 OLD_CHURCH = '''# This church's settings.
@@ -246,3 +248,64 @@ def test_a_youtube_church_is_moved(old, capsys):
     assert moved["title"] == "A Title The Reader Wrote"
     assert church.flows.get("website").steps["import"].tool == "import-youtube"
     assert church.check.check().errors == []
+
+
+def test_a_church_is_moved_from_the_tools_that_have_gone_to_providers(church, capsys):
+    """0.4 to 0.5: post-youtube, post-podcast and post-facebook become `post` for a place,
+    the two tools that saved to GitHub become `send`, and what each tool's settings said
+    of getting in becomes the provider's settings and the church's notes."""
+    church.write("flows/weekly.toml", '''title = "Weekly"
+expects = ["title", "recording"]
+
+[steps.posts]
+tool = "write-posts"
+with = { places = ["youtube", "podcast"] }
+
+[steps.youtube]
+tool = "post-youtube"
+after = ["posts"]
+
+[steps.podcast]
+tool = "post-podcast"
+after = ["posts"]
+with = { send = "video" }
+
+[steps.publish]
+tool = "send-to-github"
+after = ["youtube", "podcast"]
+''')
+    church.write("config/post-youtube.toml", 'place = "youtube"\nvisibility = "unlisted"\nhow = "In the browser, as the church."\n\n[setup]\ntrial_post = true\n')
+    church.write("config/post-podcast.toml", 'send = "video"\nhow = "Spotify for Creators, in the browser."\n')
+    church.write("config/send-to-github.toml", 'credential = "custom.github-sermons"\nmessage = "Saved: {title}"\n\n[setup]\ncan_send = true\n')
+    church.write("config/write-posts.toml", 'places = ["youtube", "podcast"]\n\n[per_place.podcast]\ntitle = "{title}"\n')
+    waiting = church.sermon(flow="weekly", wording={"podcast": {"title": "T", "words": "W"}})
+    errors = "\n".join(church.check.check().errors)
+    assert "names the tool 'post-youtube', which does not exist. Posting and saving work through providers now: run `uv run kit migrate`" in errors
+
+    code, said = church.kit("migrate", "--dry-run", capsys=capsys)
+    assert code == 0 and "would: flows/weekly.toml" in said and (church.home / "config" / "post-youtube.toml").exists()
+    code, said = church.kit("migrate", capsys=capsys)
+    assert code == 0, said
+    conftest._forget_the_kit()
+    flow = church.flows.get("weekly")
+    assert church.flows.problems(flow) == []
+    assert [(s.tool, s.settings) for s in flow.steps.values()] == [
+        ("write-posts", {"places": ["youtube", "spotify"]}), ("post", {"place": "youtube"}),
+        ("post", {"place": "spotify"}), ("send", {})]
+    assert flow.steps["podcast"].after == ("posts",)  # the step keeps its name, so a sermon half way through carries on
+    read = lambda name: tomllib.loads((church.home / "config" / name).read_text(encoding="utf-8"))
+    assert read("youtube.toml") == {"way": "website", "visibility": "unlisted", "setup": {"trial_post": True}}
+    assert read("spotify.toml") == {"way": "website", "send": "video"}
+    assert read("github.toml") == {"way": "token", "credential": "custom.github-sermons", "setup": {"can_send": True}}
+    assert read("send.toml") == {"message": "Saved: {title}"}
+    assert read("write-posts.toml") == {"places": ["youtube", "spotify"], "per_place": {"spotify": {"title": "{title}"}}}
+    for gone in ("post-youtube", "post-podcast", "send-to-github"):
+        assert not (church.home / "config" / f"{gone}.toml").exists()
+    assert "In the browser, as the church." in (church.home / "resources" / "youtube" / "notes.md").read_text(encoding="utf-8")
+    assert "Spotify for Creators, in the browser." in (church.home / "resources" / "spotify" / "notes.md").read_text(encoding="utf-8")
+    # A sermon half way through keeps the wording it was given, now for Spotify.
+    assert church.records.read(waiting["id"])["wording"]["spotify"] == {"title": "T", "words": "W"}
+    report = church.check.check()
+    assert report.errors == []
+    code, said = church.kit("migrate", capsys=capsys)
+    assert "Nothing to move" in said  # run again, it finds nothing to do

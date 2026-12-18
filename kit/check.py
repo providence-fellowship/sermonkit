@@ -307,6 +307,8 @@ def check_tools(report: Report) -> None:
             if tool is None:
                 hint = (f" A tool of the church's own is called {CUSTOM_PREFIX}{path.stem}, so its settings are in "
                         f"config/{CUSTOM_PREFIX}{path.stem}.toml." if (CUSTOM_PREFIX + path.stem) in known else "")
+                if path.stem in ("post-youtube", "post-podcast", "post-facebook", "push-to-github", "send-to-github"):
+                    hint = " Posting and saving work through providers now: run `uv run kit migrate`."
                 report.error(path, f"is named for {path.stem!r}, which is not a tool, a provider or a product. `uv run kit tools` lists the tools, `uv run kit providers` the providers, and `uv run kit checks` the checks.{hint}")
                 continue
             for problem in tools.settings_problems(tool, tools.config(tool.name), _name(path)):
