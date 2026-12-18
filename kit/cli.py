@@ -4,7 +4,8 @@
     uv run kit build                  build the website into dist/
     uv run kit flows                  list the church's flows and whether each is ready
     uv run kit flows write            write each flow's page, and flows/README.md
-    uv run kit start FLOW ...         begin sermons on a flow (take in a recording, or import)
+    uv run kit start FLOW ...         begin sermons on a flow (take in a recording, plan one, or import)
+    uv run kit run FLOW               begin a run of a flow that works for the church as a whole
     uv run kit next [SERMON]          what is next, and who does it
     uv run kit go [SERMON]            do every next step that code can do
     uv run kit do SERMON STEP         do one step; for an agent's step, get the job or hand in the answer
@@ -40,6 +41,13 @@ from .settings import ConfigError
 
 def _sermon(text: str) -> dict:
     """A sermon by its id, by the only id that contains the text, or "latest"."""
+    if text.startswith(records.RUN_ID):
+        text = text[len(records.RUN_ID):]
+    if text in flows.every() and flows.every()[text].on == "church":
+        run = records.run_of(text)
+        if run is None:
+            raise SystemExit(f"The flow {text!r} has no run yet. Begin one with `uv run kit run {text}`.")
+        return run
     everything = records.every()
     if text == "latest":
         if not everything:
@@ -395,8 +403,25 @@ def cmd_flows(args) -> int:
     return 0
 
 
+def cmd_run(args) -> int:
+    flow = flows.get(args.flow)
+    if flow.on != "church":
+        raise SystemExit(f"The flow {flow.name!r} works on sermons. Begin sermons on it with `uv run kit start {flow.name}`.")
+    if problems := flows.problems(flow):
+        raise SystemExit(f"flows/{flow.name}.toml has problems:\n  " + "\n  ".join(problems))
+    before = records.run_of(flow.name)
+    if before and not flows.closed(before) and before["flow"]["steps"] and not args.again:
+        raise SystemExit(f"The last run of {flow.name!r} is not finished (`uv run kit next {flow.name}` says what is left). "
+                         "To leave it and begin afresh, add --again.")
+    run = records.begin_run(flow.name, flow.title)
+    print(f"Began a run of {flow.name}. `uv run kit go {flow.name}` does what code can; `uv run kit next {flow.name}` says what is left.")
+    return 0
+
+
 def cmd_start(args) -> int:
     flow = flows.get(args.flow)
+    if flow.on == "church":
+        raise SystemExit(f"The flow {flow.name!r} runs for the church as a whole, on no sermon. Begin a run with `uv run kit run {flow.name}`.")
     if problems := flows.problems(flow):
         raise SystemExit(f"flows/{flow.name}.toml has problems:\n  " + "\n  ".join(problems))
     step = runner.start_step(flow)
@@ -436,6 +461,8 @@ def cmd_next(args) -> int:
     else:
         chosen = [r for r in records.every(include_hidden=False)
                   if (r.get("flow") or {}).get("name") and (not args.flow or r["flow"]["name"] == args.flow)]
+        chosen += [run for name, flow in flows.every().items() if flow.on == "church" and (not args.flow or name == args.flow)
+                   for run in [records.run_of(name)] if run]
     from . import version
 
     if version.notice():
@@ -723,6 +750,10 @@ def commands() -> argparse.ArgumentParser:
     p.add_argument("flow")
     p.add_argument("rest", nargs=argparse.REMAINDER, help="what the starting tool takes, as --name value")
     p.set_defaults(run=cmd_start)
+    p = sub.add_parser("run", help="begin a run of a flow that works for the church as a whole, on no sermon")
+    p.add_argument("flow")
+    p.add_argument("--again", action="store_true", help="begin afresh though the last run is not finished")
+    p.set_defaults(run=cmd_run)
     p = sub.add_parser("next", help="what is next, and who does it")
     p.add_argument("sermon", nargs="?")
     p.add_argument("--flow")

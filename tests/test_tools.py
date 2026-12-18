@@ -704,3 +704,52 @@ after = ["recording"]
     record = church.records.read(record["id"])
     assert record["recording"]["kind"] == "audio" and record["flow"]["steps"]["recording"]["tool"] == "hand-over"
     assert len(church.records.every()) == 1
+
+
+def test_a_flow_can_run_for_the_church_as_a_whole_and_on_no_sermon(church, capsys):
+    """Work that is not a sermon's (a rota, a reminder) is a flow that says on = "church".
+    Its tools do tasks whose scope is "church"; a run of it is begun, done and kept."""
+    church.write("custom/tasks/remind-the-preacher.json", json.dumps({
+        "name": "remind-the-preacher", "title": "Remind the preacher",
+        "about": "Ask whoever preaches next for the title and passage.", "scope": "church"}))
+    church.own_tool("remind", 'task = "custom-remind-the-preacher"\nkind = "program"\ntitle = "Remind"\nabout = "Writes the reminder."\n',
+                    code="from kit import ROOT\n\n\ndef run(job):\n    (ROOT / 'work' / 'reminded.txt').parent.mkdir(exist_ok=True)\n"
+                         "    (ROOT / 'work' / 'reminded.txt').write_text(job.record['id'])\n    return {}\n")
+    conftest._forget_the_kit()
+    flow = church.flow("saturday", '''title = "Saturday"
+on = "church"
+[steps.remind]
+tool = "custom-remind"
+[steps.answered]
+pause = "The preacher has answered."
+after = ["remind"]
+''')
+    assert church.flows.problems(flow) == [] and church.check.check().errors == []
+    assert "runs for the church as a whole" in church.flows.page(flow)
+    code, said = church.kit("next", "saturday", capsys=capsys)
+    assert code != 0 or "no run yet" in said
+    code, said = church.kit("run", "saturday", capsys=capsys)
+    assert code == 0 and "Began a run of saturday" in said
+    code, said = church.kit("go", "saturday", capsys=capsys)
+    assert code == 0, said
+    assert (church.home / "work" / "reminded.txt").read_text() == "flow-saturday"
+    run = church.records.run_of("saturday")
+    assert run["flow"]["steps"]["remind"]["tool"] == "custom-remind" and not (church.home / "data" / "sermons" / "flow-saturday.json").exists()
+    code, said = church.kit("next", capsys=capsys)
+    assert "flow-saturday" in said and "answered: a pause for a person" in said
+    code, said = church.kit("run", "saturday", capsys=capsys)
+    assert code != 0 and "is not finished" in said
+    code, said = church.kit("pass", "saturday", "answered", "--by", "the pastor", capsys=capsys)
+    assert code == 0, said
+    assert church.flows.finished(flow, church.records.run_of("saturday"))
+    # The next week: a fresh run, with the last one kept beside it.
+    code, said = church.kit("run", "saturday", capsys=capsys)
+    run = church.records.run_of("saturday")
+    assert code == 0 and run["flow"]["steps"] == {} and "remind" in run["last"]["steps"]
+    assert church.check.check().errors == []
+
+    # A sermon's tool has no place in such a flow, nor such a tool in a sermon's flow.
+    mixed = church.flow("mixed", 'title = "Mixed"\non = "church"\n[steps.slide]\ntool = "slide-plain"\n')
+    assert any("works on a sermon, and this flow runs for the church as a whole" in p for p in church.flows.problems(mixed))
+    other = church.flow("other", 'title = "Other"\n[steps.remind]\ntool = "custom-remind"\n')
+    assert any("works for the church as a whole, on no sermon" in p for p in church.flows.problems(other))

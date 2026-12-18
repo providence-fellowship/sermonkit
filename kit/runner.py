@@ -528,7 +528,11 @@ def start(flow: flows.Flow, step: flows.Step, args: dict | None = None) -> dict:
 
 
 def on_flow(flow: flows.Flow) -> list[dict]:
-    """The sermons on a flow. A hidden sermon is left out: nobody is working on it."""
+    """The sermons on a flow. A hidden sermon is left out: nobody is working on it. For
+    a flow that runs for the church as a whole, its current run."""
+    if flow.on == "church":
+        run = records.run_of(flow.name)
+        return [run] if run else []
     return [r for r in records.every(include_hidden=False) if (r.get("flow") or {}).get("name") == flow.name]
 
 
