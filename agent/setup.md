@@ -136,3 +136,12 @@ the sermon's page and checks it plays, writes the run log in
    Spotify sign-ins; remake the two tokens by the steps above.
 4. Restore or redeploy the drive mover; restore the model cache.
 5. First sermon is a live test with the owner watching.
+
+- The church's Meta app (Providence Fellowship) was switched from
+  In development to Live on 2026-12-18, so posts it makes to the Page
+  are seen by everyone, not only people with a role on the app. No App
+  Review was requested; the app stays the church's alone. The one
+  missing requirement was a privacy policy URL: the owner's
+  `PRIVACY.md` in this repository, linked from the app's Basic settings
+  (not from the church website). After the switch the Page token was
+  checked read-only and still read the Page back.
