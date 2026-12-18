@@ -23,15 +23,34 @@ A provider offers one or more **services**, and each service has **actions**.
 | Service | What it is | Actions | Providers that offer it |
 | --- | --- | --- | --- |
 | `repository` | The church's own copy of its files, kept where its history is held. | `send` | `github` |
-| `posting` | Putting a sermon up where people watch or listen. | `post` | `youtube`, `spotify`, `facebook` |
+| `posting` | Putting a sermon up where people watch or listen, and finding a post already there. | `post`, `find` | `youtube`, `spotify`, `facebook` |
 | `feed` | The list of what a podcast has published. | `read` | `podcast` |
 | `notify` | Telling the church something, asking it something, and taking requests. | `tell`, `ask`, `requests` | `chat`, `email` |
+| `storage` | Folders of the church's own where recordings arrive, and where they go when they are done. | `fetch`, `file` | `drive` |
+| `answering` | Doing a thinking step's job in the agent's place. | `answer` | `gemini` |
 
 A service's name is shared. Two providers that offer `posting` can both be used by the
 one tool `post`, and a church that kept its files somewhere other than GitHub would
 need only a provider that offers `repository`. A large system offers several services:
 a church management system might offer a rota, service plans and a song list, with one
 way of signing in for all three.
+
+## Which provider does each thing
+
+One rule says which provider a church's work goes through, the same for every service:
+
+- **A step's tool names its provider** in its `provider` setting: in the step's `with`,
+  or in `config/<tool>.toml` for every step that uses the tool.
+- **Left empty, it is the provider named like the step's place** (`post` with
+  `place = "youtube"` goes through `youtube`), **or the only provider that offers what
+  the tool needs** (`send` goes through `github`; `take-from-storage` through `drive`).
+- **A thinking step's `answered_by`** names the provider that answers it in the agent's
+  place, when one does ([Settings](settings.md#who-answers-a-thinking-step)).
+- **Telling and asking the church** is not a step, so `config/notify.toml` names who does
+  it (below).
+
+`uv run kit providers` prints, for each service the church's flows use, which provider
+does it and why, so nobody has to work it out.
 
 ## Ways in
 
@@ -121,7 +140,9 @@ Three limits hold whatever is listed:
   a sign-in code into the chat.
 - **Only a way that was set up and checked.** A way is listed in `fallback` after its
   own check has passed, so wherever it is cheap to do, set-up proves a second way as
-  well as the first.
+  well as the first. The kit holds to this: a way in `fallback` whose set-up is not all
+  done and confirmed is never fallen back on, and `uv run kit check` reports it as an
+  error until it is.
 
 A provider with no fallback listed leaves the step undone when its way cannot be
 repaired, and the agent says so.

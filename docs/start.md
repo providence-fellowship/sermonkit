@@ -225,6 +225,7 @@ Read a way's guide before you offer it.
 | What they say | The way to start from |
 | --- | --- |
 | "Take the recording and do everything." | [Automate the whole week](automate-the-week.md) |
+| "The recording goes in our Google Drive." | [The week from a Drive folder](from-drive.md) |
 | "We already post them. I just want the website." | [A website from what you already post](website-from-posts.md) |
 | "We live stream the whole service." | [A sermon video out of the live stream](from-a-live-stream.md) |
 | "We have a podcast and want video as well." | [A podcast that posts video too](podcast-to-video.md) |
@@ -299,8 +300,10 @@ who says yes. Each of those is a setting of a tool, and you write their answer t
      flow reaches. For each, weigh its ways in with the person
      (`uv run kit provider NAME` describes them), write the one they choose as `way`
      in `config/<provider>.toml`, and run its check. Where a second way is cheap to
-     set up, set it up too and list it as `fallback`, so the work goes on when the
-     first fails ([Providers and ways in](providers-and-ways-in.md)).
+     set up, set it up too, prove it by its own check, and list it as `fallback`, so the
+     work goes on when the first fails ([Providers and ways in](providers-and-ways-in.md)).
+     A way listed there before its check has passed is not fallen back on, and
+     `uv run kit check` says so.
    - What you learn about a place when you do its trial post goes in
      `resources/<provider>/notes.md` ([Posting to places](publishing.md)).
    - **How the church is told and asked.** `config/notify.toml`: the chat by default,

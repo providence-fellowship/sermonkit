@@ -277,7 +277,7 @@ uv run kit flows write
 | `best` | Where it works best. |
 | `cost` | What it costs to run, in money and time. |
 | `answer` | For an agent's tool: `"json"` (the default) or `"text"`, when the agent writes prose that the tool's code then reads. |
-| `service` | For an agent's tool: `true` lets the church choose a language-model service to answer in the agent's place. The tool then also has the settings `answered_by` and `model`. |
+| `service` | For an agent's tool: `true` lets the church have a provider that offers `answering` (such as `gemini`) answer in the agent's place. The tool then also has the settings `answered_by` and `model`. |
 | `place` | For a tool that posts: the name the place has in a sermon's record. |
 
 `title`, `about`, `task` and `kind` are required. `best` and `cost` are what a church
@@ -507,7 +507,7 @@ What goes where:
 | In `provider.toml` | What it is |
 | --- | --- |
 | `title`, `about` | What the system is, in a sentence. |
-| `[services.<name>]` | Something it offers, with an `about`. Use a name the kit already has where one fits (`repository`, `posting`, `feed`, `notify`), so the kit's tools can use your provider. |
+| `[services.<name>]` | Something it offers, with an `about`. Use a name the kit already has where one fits (`repository`, `posting`, `feed`, `notify`, `storage`, `answering`), so the kit's tools can use your provider. |
 | `[services.<name>.actions.<action>]` | One thing that can be asked of it: `about`, and `hands_back` in words. |
 | `[[ways]]` | A way in: `name`, `kind` (`"agent"` for instructions, `"program"` for code), `about`, and `needs`, which says what a church must have for it. List them in the order you would prefer them. |
 | `[[ways.setup]]` | What must be true before that way is used: `what`, `check` and `how`, as for a tool. |
@@ -575,6 +575,14 @@ A place to post is a provider that offers `posting.post`. The kit's one posting 
    `[services.posting.actions.post]`, with at least one way in. Its instructions say
    what posting there involves, and what comes back: an `id`, a `url` that begins
    `https://`, and `at`, the time it went up.
+
+   Offer `[services.posting.actions.find]` as well: how to look in the place for a
+   sermon's post, made by hand or by an earlier try, and bring back the same three. A
+   way that is instructions puts it under `## posting.find`, and the kit gives it to the
+   agent ahead of every post, so nothing is posted twice; it also lets the tool
+   `find-post` pick up a post the church made by hand. A program has
+   `<way>_posting_find(settings, title="", words="", date="", **what)`, which hands back
+   the post or `{}`; `post` asks it before it posts.
 2. Choose the way in `config/custom-vimeo.toml`.
 3. Have the words written for the place: in the flow's `write-posts` step,
    `with = { places = ["youtube", "vimeo"] }`. `post` is given the wording for its own

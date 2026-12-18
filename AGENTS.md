@@ -134,7 +134,8 @@ explains them; `uv run kit providers` lists them.
 - **Three limits on falling back.** Look at the place itself first, and finish a try
   that got part of the way: never do it twice. Never fall back to something that costs
   money, or that needs a person to type a password or a sign-in code into the chat.
-  Fall back only to a way listed in `fallback`.
+  Fall back only to a way listed in `fallback`, which the kit allows only once that way
+  has passed its own check.
 - **When the church uses a system the kit has no provider for, write one,** in
   `custom/providers/` (`docs/custom.md`). Do not keep how you get in to it in your
   memory.

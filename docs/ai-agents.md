@@ -169,8 +169,12 @@ answer.
 answered_by = "gemini"
 ```
 
-It needs a free key ([Settings](settings.md), "Keys"). With it, those steps become ones
-a program can do, and `uv run kit go` runs them with nobody there.
+Gemini is a provider that offers the service `answering`
+([Providers and ways in](providers-and-ways-in.md)); `answered_by` names it. It needs a
+free key ([Settings](settings.md), "Keys"), and `config/gemini.toml` holds the model to
+ask. With it, those steps become ones a program can do, and `uv run kit go` runs them
+with nobody there. When it fails, the step becomes the agent's, with what failed
+written at the top of the job.
 
 An agent can use this too, to save its own effort on long transcripts. That is the
 church's choice; write it in `agent/decisions.md`.

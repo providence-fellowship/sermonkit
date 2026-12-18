@@ -34,11 +34,13 @@ would ask of the person, and what you recommend.
 | `facebook` | `token`, with `credential` | Your connection posts a video as a short Reel with the text cut short, and asks for approval each time. The website has not stayed usable from your browser. ([Facebook with a Page token](publishing.md#facebook-with-a-page-token)) |
 | `email` | `built-in` | Your own mailbox. |
 | `chat` | `chat` | Nothing to set up. |
+| `drive` | `apps-script` | Your Drive connection asks for approval on every move. The church's own script moves a file with no card. Your secure store does not put a secret into an address, so keep the script's address in `.env` on your machine, with a copy in a private file in the church's Drive. ([The week from a Drive folder](from-drive.md)) |
 
 ## Approval cards
 
 Your built-in connections ask the person to approve, in your app, every time you save
-to GitHub, post to a Facebook Page, or move a file in Google Drive. They cannot be told
+to GitHub, post to a Facebook Page, or move a file in Google Drive (the `drive`
+provider's way `apps-script` moves one with no card). They cannot be told
 to stop asking. The church's yes by email does not satisfy them. Find these at set-up,
 not on a Sunday: stage 9 of Start here says how. A way in that raises a card each week
 is the wrong one for work nobody is watching; choose another from the provider's list

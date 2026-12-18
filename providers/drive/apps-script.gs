@@ -9,9 +9,11 @@
 // 2. Put the two folders' ids below, from each folder's address in Drive (the part
 //    after /folders/). They stay here, in the church's account, and are never written
 //    in the church's repository.
-// 3. Deploy, New deployment, Web app: execute as the church's account, who has access:
+// 3. Put a file named kit-test.txt in the arrivals folder and run testMove (at the
+//    bottom) from the editor. Google asks to approve the script; it then moves the file.
+// 4. Deploy, New deployment, Web app: execute as the church's account, who has access:
 //    anyone. Authorise what Google asks (Drive, and reaching Drive's web address).
-// 4. Keep the web app's address as DRIVE_SCRIPT_URL on the machine that runs the kit.
+// 5. Keep the web app's address as DRIVE_SCRIPT_URL on the machine that runs the kit.
 //    Anyone with the address can do the three things above and nothing more, so treat
 //    it as a key. If it leaks, deploy again for a new address.
 
@@ -77,4 +79,15 @@ function handle(asked) {
     return { ok: true, name: file.getName() };
   }
   return { ok: false, error: 'unknown action' };
+}
+
+// Run this once from the script editor, with a file named kit-test.txt in the arrivals
+// folder: it moves that file to the done folder, which proves the move and has Google
+// ask for its approval before the script is deployed.
+function testMove() {
+  var files = DriveApp.getFolderById(INBOX_ID).getFilesByName('kit-test.txt');
+  if (!files.hasNext()) throw new Error('Put a file named kit-test.txt in the arrivals folder first.');
+  var file = files.next();
+  file.moveTo(DriveApp.getFolderById(DONE_ID));
+  Logger.log('moved ' + file.getName() + ' to ' + DriveApp.getFolderById(DONE_ID).getName());
 }
