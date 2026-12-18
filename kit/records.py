@@ -64,8 +64,35 @@ def mark_format() -> None:
 # Reading and writing -----------------------------------------------------------------
 
 
+# A flow that works for the church as a whole, and not on one sermon, keeps the state of
+# its current run in data/flows/<flow>.json. Its "record" has this id, and no pieces.
+RUNS = DATA / "flows"
+RUN_ID = "flow-"
+
+
 def path_for(sermon_id: str) -> Path:
+    if sermon_id.startswith(RUN_ID) and (RUNS / f"{sermon_id[len(RUN_ID):]}.json").exists():
+        return RUNS / f"{sermon_id[len(RUN_ID):]}.json"
     return SERMON_DIR / f"{sermon_id}.json"
+
+
+def run_of(flow_name: str) -> dict | None:
+    """The current run of a flow that works for the church as a whole, or None."""
+    path = RUNS / f"{flow_name}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def begin_run(flow_name: str, title: str = "") -> dict:
+    """Begin a fresh run of such a flow. The run before it is kept as `last`."""
+    before = run_of(flow_name) or {}
+    record = {"id": RUN_ID + flow_name, "title": title or flow_name, "run": now(),
+              "flow": {"name": flow_name, "steps": {}}}
+    if before.get("flow", {}).get("steps"):
+        record["last"] = {"run": before.get("run", ""), "steps": before["flow"]["steps"],
+                          **({"finished": before["flow"]["finished"]} if before["flow"].get("finished") else {})}
+    RUNS.mkdir(parents=True, exist_ok=True)
+    (RUNS / f"{flow_name}.json").write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return record
 
 
 def read(sermon_id: str) -> dict:
@@ -121,7 +148,8 @@ def save(record: dict) -> None:
     path = path_for(record["id"])
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(record_text(record), encoding="utf-8", newline="\n")
+    text = json.dumps(record, ensure_ascii=False, indent=1) + "\n" if "run" in record else record_text(record)
+    tmp.write_text(text, encoding="utf-8", newline="\n")
     tmp.replace(path)
 
 

@@ -16,7 +16,7 @@ It adds the Sermon Indexer beside what the church does now, so that:
 
 ## How it stays out of the way
 
-The Sermon Indexer needs sermon data, and [Sermon Kit](../../../README.md) makes it. Sermon Kit
+The Sermon Indexer needs sermon data, and [ChurchKit](../../../README.md) makes it. ChurchKit
 can run a church's whole week, but here it is used for one small job, called the
 `website` flow:
 
@@ -138,7 +138,7 @@ uv run python -m http.server -d dist 8000      # then open http://localhost:8000
 ```
 
 When it looks right, [put it online](online.md) and show the people you told.
-[A website from what you already post](../../../docs/website-from-posts.md), in Sermon Kit's
+[A website from what you already post](../../../docs/website-from-posts.md), in ChurchKit's
 guides, then covers bringing in the rest of the back catalogue a batch at a time.
 
 ## Each week after that

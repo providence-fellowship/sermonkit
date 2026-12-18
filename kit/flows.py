@@ -49,6 +49,7 @@ class Flow:
     expects: tuple[str, ...] = ()
     steps: dict[str, Step] = field(default_factory=dict)
     problems: list[str] = field(default_factory=list)
+    on: str = "sermon"  # "sermon": each sermon goes through it. "church": it runs for the church as a whole.
 
 
 def load(path: Path) -> Flow:
@@ -58,14 +59,17 @@ def load(path: Path) -> Flow:
     except (OSError, tomllib.TOMLDecodeError) as err:
         return Flow(name, path, name, problems=[f"cannot be read as TOML ({err})."])
     flow = Flow(name, path, raw.get("title") or name, raw.get("about", ""), raw.get("starts", ""),
-                tuple(raw.get("expects", [])))
+                tuple(raw.get("expects", [])), on=str(raw.get("on", "sermon")))
+    if flow.on not in ("sermon", "church"):
+        flow.problems.append(f"'on' is {flow.on!r}. It is \"sermon\" (each sermon goes through the flow; the usual) or "
+                             "\"church\" (the flow runs for the church as a whole, on no sermon).")
     if not NAME.fullmatch(name):
         flow.problems.append("its file name should be lower case words joined by hyphens, such as weekly.toml.")
     if not raw.get("title"):
         flow.problems.append("missing 'title'.")
     for key in raw:
-        if key not in ("title", "about", "starts", "expects", "steps"):
-            flow.problems.append(f"unknown key '{key}'. A flow has title, about, starts, expects and [steps.<id>].")
+        if key not in ("title", "about", "starts", "expects", "steps", "on"):
+            flow.problems.append(f"unknown key '{key}'. A flow has title, about, on, starts, expects and [steps.<id>].")
     for step_id, body in (raw.get("steps") or {}).items():
         if not isinstance(body, dict):
             flow.problems.append(f"step '{step_id}' should be a table: [steps.{step_id}].")
@@ -139,6 +143,8 @@ def doer(step: Step) -> str:
         return "code"
     if tool.kind == "agent":
         return "agent" if settings(step).get("answered_by", "agent") == "agent" else "code"
+    if tool.kind == "provider":
+        return "agent" if tools.does(tool, settings(step)) == "agent" else "code"
     return "person" if tool.kind == "person" else "code"
 
 
@@ -195,7 +201,10 @@ def problems(flow: Flow) -> list[str]:
             continue
         tool = tool_of(step)
         if tool is None:
-            out.append(f"{where}: names the tool {step.tool!r}, which does not exist. `uv run kit tools` lists them.")
+            gone = step.tool in ("post-youtube", "post-podcast", "post-facebook", "push-to-github", "send-to-github")
+            out.append(f"{where}: names the tool {step.tool!r}, which does not exist. "
+                       + ("Posting and saving work through providers now: run `uv run kit migrate`." if gone
+                          else "`uv run kit tools` lists them."))
             continue
         out += [f"{where}: its tool {tool.name}: {p}" for p in tool.problems]
         if tool.contract is None:
@@ -207,6 +216,12 @@ def problems(flow: Flow) -> list[str]:
                 out.append(f"{where}: asks for {piece!r}, which {task.title!r} does not give. It gives: {', '.join(task.can_give)}.")
         if task.scope == "start" and step.after:
             out.append(f"{where}: {tool.name} begins a sermon's record, so it cannot come after another step.")
+        if flow.on == "church" and task.scope != "church":
+            out.append(f"{where}: {tool.name} works on a sermon, and this flow runs for the church as a whole (on = \"church\"). "
+                       "Its steps are tools whose task has the scope \"church\", and pauses.")
+        if flow.on != "church" and task.scope == "church":
+            out.append(f"{where}: {tool.name} works for the church as a whole, on no sermon. Put it in a flow of its own "
+                       "that says on = \"church\".")
     if any(a == s.id or s.id in ancestors(flow, a) for s in flow.steps.values() for a in s.after if a in flow.steps):
         out.append("its steps go round in a loop: some step comes after itself.")
         return out
@@ -242,8 +257,9 @@ def unready(flow: Flow) -> list[str]:
                 out.append(f"step '{step.id}' cannot run yet ({tool.name}): {item['what'].rstrip('.')}. {item['how']}")
             elif not item["done"]:
                 name = item["check"].partition(":")[2]
-                out.append(f"step '{step.id}' is still to be confirmed ({tool.name}): {item['what'].rstrip('.')}. "
-                           f"When it is so, write `{name} = true` under [setup] in config/{tool.name}.toml.")
+                where = item.get("provider") or tool.name
+                out.append(f"step '{step.id}' is still to be confirmed ({where}): {item['what'].rstrip('.')}. "
+                           f"When it is so, write `{name} = true` under [setup] in config/{where}.toml.")
     return list(dict.fromkeys(out))
 
 
@@ -382,6 +398,9 @@ def page(flow: Flow) -> str:
         lines += [f"**What starts it:** {flow.starts.strip()}", ""]
     if flow.expects:
         lines += [f"**A sermon joins this flow already having:** {_words(flow.expects)}.", ""]
+    if flow.on == "church":
+        lines += [f"**This flow runs for the church as a whole, and not on a sermon.** Begin a run with `uv run kit run {flow.name}`; "
+                  f"then `uv run kit go {flow.name}` and `uv run kit next {flow.name}` as for any flow.", ""]
     lines += ["```mermaid", "flowchart TD"]
     node = lambda step_id: step_id.replace("-", "_")
     for step in steps:

@@ -59,12 +59,8 @@ brought in, downloaded and cut. With it, anything streamed before that day is le
 alone. To do some older services as well, move the day back.
 
 ```toml
-# config/post-youtube.toml
-how = """
-Through the agent's YouTube connection, on the church's channel. Upload the video, set
-the title and description from the wording, the thumbnail from the sermon's picture,
-and add the subtitle file.
-"""
+# config/youtube.toml
+way = "website"            # or "built-in", where the agent's own connection can upload
 playlist = "https://www.youtube.com/playlist?list=..."     # the sermons, if there is one
 ```
 
@@ -124,7 +120,7 @@ plays the right moment.
 ## The first one
 
 Do the first one with the person watching, with `visibility = "unlisted"` in
-`config/post-youtube.toml`, and leave the `hide` step until the posted sermon has been
+`config/youtube.toml`, and leave the `hide` step until the posted sermon has been
 seen. Write what you find in `agent/hurdles.md`.
 
 ## Make it yours
@@ -136,7 +132,7 @@ seen. Write what you find in `agent/hurdles.md`.
   several seconds early.
 - **A second or two of room:** `lead_in` and `lead_out` in the same file keep that many
   seconds before and after.
-- **Audio for a podcast as well:** add a `post-podcast` step after `level`.
+- **Sound on Spotify as well:** add a `post` step with `place = "spotify"` after `level`, and add `"spotify"` to the places on the `posts` step.
 - **The title is on a slide at the start of the stream:** add a `grab-frame` step and a
   `read-picture` step before `read` ([The tools](tools.md)).
 - **Anything else:** [Your own flow](your-own-flow.md).

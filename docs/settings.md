@@ -144,11 +144,11 @@ person can vouch for: that the agent has posted to YouTube once as a trial and t
 church has seen it, or that this machine can push to the church's repository.
 
 `uv run kit tool NAME` shows those as `TO CONFIRM`, with what to do. When it is so,
-write it under `[setup]` in the tool's settings file:
+write it under `[setup]` in the tool's settings file, or the provider's:
 
 ```toml
-# config/post-youtube.toml
-how = "Through the agent's YouTube connection, on the church's channel. ..."
+# config/youtube.toml
+way = "website"
 
 [setup]
 trial_post = true
@@ -270,6 +270,31 @@ Two things do not change, whatever the prompt says:
 - A tool the church made itself, in `custom/tools/`, has its prompt in its own folder.
   Change that file directly: it is the church's already
   ([Make your own](custom.md#a-job-for-the-agent)).
+
+## A provider's settings
+
+How the church gets in to an outside system is a settings file too, named for the
+provider ([Providers and ways in](providers-and-ways-in.md)):
+
+```toml
+# config/youtube.toml
+way = "website"                # the way in this church chose
+fallback = ["built-in"]        # others it has set up, in the order to try them
+visibility = "public"          # the provider's own settings
+playlist = "https://www.youtube.com/playlist?list=..."
+
+[setup]
+trial_post = true
+```
+
+`uv run kit provider NAME` shows every way in, every setting and what is in force, and
+`uv run kit check` refuses a way, a fallback or a setting the provider does not have.
+The agent's own notes on a provider are a file beside the tools' resources:
+`resources/<provider>/notes.md`.
+
+Two more files hold how the church is told and asked things, and who may ask its agent
+for what: `config/notify.toml` and `config/requests.toml`. Both are explained with
+providers.
 
 ## `resources/`
 

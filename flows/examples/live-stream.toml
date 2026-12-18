@@ -52,7 +52,8 @@ after = ["level", "slide"]
 note = "The recording is a video already, so this only marks it as the sermon's video. It is here so the same flow works on a week when only audio was captured."
 
 [steps.post]
-tool = "post-youtube"
+tool = "post"
+with = { place = "youtube" }
 after = ["video", "subtitles", "posts"]
 
 [steps.hide]
@@ -60,5 +61,5 @@ tool = "hide-stream"
 after = ["post"]
 
 [steps.publish]
-tool = "push-to-github"
+tool = "send"
 after = ["hide"]

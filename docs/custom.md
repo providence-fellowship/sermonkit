@@ -1,6 +1,6 @@
 # Make your own
 
-The kit comes with pieces of sermon data, tasks, tools and a website. When your church
+The kit comes with pieces of sermon data, tasks, tools, providers and a website. When your church
 needs something they do not cover, or needs it done its own way, make it. What a church
 makes for itself is built in the same formats as the kit's own, lives in one folder,
 `custom/`, and is as much a part of the church's kit as anything that came with it: a
@@ -13,7 +13,7 @@ uses it, and when that tool falls short it improves the tool
 
 This page is written for whoever makes the thing: a person who programs a little, or the
 church's AI agent. Look first at what exists ([The tools](tools.md),
-[Pieces and tasks](tasks.md)). A setting on an existing tool is often all that is
+[The providers](providers.md), [Pieces and tasks](tasks.md)). A setting on an existing tool is often all that is
 needed, and so is a change to what an agent is asked, which needs no new tool at all
 ([Settings](settings.md#shaping-what-an-agent-is-asked)).
 
@@ -24,6 +24,7 @@ needed, and so is a change to what an agent is asked, which needs no new tool at
 | [A piece of sermon data](#a-piece-of-sermon-data) | Something your church keeps about each sermon that the kit does not: questions for small groups, the songs sung, a link to the handout. | `custom/pieces/<name>.json` | `custom-<name>` |
 | [A task](#a-task) | A job the kit has no task for: filing the recording away, emailing the preacher the transcript. | `custom/tasks/<name>.json` | `custom-<name>` |
 | [A tool](#a-tool) | A way of doing a task, the kit's or your own: a program, a job for the agent, or a person handing something over. | `custom/tools/<name>/` | `custom-<name>` |
+| [A provider](#a-provider) | An outside system your church uses that the kit has no provider for: its church management system, another place to post, another way of being told things. | `custom/providers/<name>/` | `custom-<name>` |
 | [A check](#a-check) | A rule every sermon is held to before the website is published: "every sermon has a passage". | `custom/checks/<name>.toml` | `custom-<name>` |
 | [A product](#a-product) | Something made from the sermon data for people to use, beside the website. | `custom/products/<name>/` | `custom-<name>` |
 
@@ -137,7 +138,7 @@ a tool.
 | `gives` | What the job is there to hand back. If a tool hands back nothing for one of these, the step is not done. |
 | `may_give` | What it may also hand back, when it is there to be found. |
 | `changes` | Pieces it takes and hands back altered. |
-| `scope` | `"sermon"` (the default): one sermon at a time. `"start"`: it begins sermons. `"collection"`: every sermon that is ready, at once. |
+| `scope` | `"sermon"` (the default): one sermon at a time. `"start"`: it begins sermons. `"collection"`: every sermon that is ready, at once. `"church"`: work for the church as a whole, on no sermon; such a task names no pieces, and its tools go in a flow that says `on = "church"` ([Flows](flows.md)). |
 
 A piece is named as `uv run kit pieces` prints it: the kit's plainly, your own with
 `custom-` in front. A task may give nothing at all, when the job is done for its own
@@ -440,82 +441,157 @@ Two optional functions in a `tool.py` beside the prompt change that:
 - `finish(job, text)` reads an answer written as prose (`answer = "text"`) and returns
   the pieces. `tools/read-transcript/tool.py` does this.
 
-### Another place to post
+## A provider
 
-The commonest tool a church adds. The kit's posting tools are jobs for the agent, and
-one for a new place is a copy with the names changed.
+A provider is an outside system and the ways in to it
+([Providers and ways in](providers-and-ways-in.md)). Write one when the church's work
+reaches a system the kit has no provider for. It keeps how to get in out of any one
+tool, and out of the agent's memory.
 
-1. Copy `tools/post-youtube/` to `custom/tools/post-vimeo/`.
-2. In its `tool.toml`, change `name` to `post-vimeo`, `place` and the default of
-   `[settings.place]` to `vimeo`, and the title and the `about` to say Vimeo. Take out
-   any setting the place does not have.
-3. In its `prompt.md`, say what posting to that place involves, and what comes back:
-   under the place's name, an `id`, a `url` that begins `https://`, and `at`, the time it
-   went up.
-4. Write how this church posts there in `config/custom-post-vimeo.toml`, as `how = "..."`.
-5. Have the words written for the place: in the flow's `write-posts` step,
-   `with = { places = ["youtube", "vimeo"] }`. A posting tool is given the wording for
-   its own place, and waits until there is some.
-6. Add the step to the flow as `tool = "custom-post-vimeo"`, after the pause and whatever
-   makes the video, and run `uv run kit flows write`.
+A provider is a folder, `custom/providers/<name>/`, with a `provider.toml` and one file
+for each way in.
 
-Post one sermon as a trial and show the church before confirming `trial_post`
-([Posting to places](publishing.md)).
+### One that is instructions alone
 
-### A program that posts, or sends the data
+The first version of a provider is often what the agent found on its first visit,
+written down in order. That is already worth having: the next visit starts from it.
 
-Some agents' connections ask a person to press approve for every post, and some machines
-cannot `git push`. The way round both is a program of the church's own that does that
-one step with a key limited to that one job
-([Posting to places](publishing.md), "When a connection asks every time").
+```toml
+# custom/providers/churchtrac/provider.toml
+title = "ChurchTrac"
+about = "The church's management system: who is serving when, and the plan for each service."
 
-For a program that posts (`task = "post-to-a-place"`, with a `place`):
+[services.rota]
+about = "Who is down to do what, on which day."
 
-- Take the key with `secret("NAME")`, and declare it: `check = "secret:NAME"`.
-- **Refuse to post twice.** Before uploading, look at the place itself for this sermon,
-  not only at the record. A run that uploaded and then failed leaves a post the record
-  does not know about.
-- Hand back `{"places": {"<place>": {"id": ..., "url": "https://...", "at": ...}}}`.
-- Use the wording exactly as it is in `job.needs["wording"]`. The church said yes to
-  those words.
+[services.rota.actions.read]
+about = "Read who is down to preach, lead and serve on a given day."
+hands_back = "Each role and who has it, by role only."
 
-For a program that sends the data (`task = "publish-the-data"`), the task works on every
-ready sermon at once, so the function is `run_all`. In this skeleton, `send` is yours to
-write:
+[[ways]]
+name = "website"
+kind = "agent"
+about = "The agent reads it in a browser, signed in to the church's ChurchTrac account."
+needs = "A browser the agent can use that stays signed in."
+
+[[ways.setup]]
+what = "The agent has read next Sunday's rota and a person has confirmed it is right"
+check = "confirm:read_once"
+how = "Read it, and say it back to the person in the chat."
+
+[settings.account]
+about = "Which account to be in, in words."
+default = ""
+```
+
+```markdown
+<!-- custom/providers/churchtrac/website.md -->
+Work in a browser, signed in to the church's ChurchTrac account: $account. If you are
+asked to sign in, stop and tell a person.
+
+What this system holds about people is private. Read what the job asks for and no
+more. Never copy a name, an address or a phone number into the repository.
+
+## rota.read
+
+1. Open **Scheduling**, then the calendar, and choose the day.
+2. Each team is a box: the role, then who has it.
+
+## Check
+
+Open the calendar. You are in if the church's name is at the top left. Change nothing.
+```
+
+What goes where:
+
+| In `provider.toml` | What it is |
+| --- | --- |
+| `title`, `about` | What the system is, in a sentence. |
+| `[services.<name>]` | Something it offers, with an `about`. Use a name the kit already has where one fits (`repository`, `posting`, `feed`, `notify`), so the kit's tools can use your provider. |
+| `[services.<name>.actions.<action>]` | One thing that can be asked of it: `about`, and `hands_back` in words. |
+| `[[ways]]` | A way in: `name`, `kind` (`"agent"` for instructions, `"program"` for code), `about`, and `needs`, which says what a church must have for it. List them in the order you would prefer them. |
+| `[[ways.setup]]` | What must be true before that way is used: `what`, `check` and `how`, as for a tool. |
+| `[settings.<key>]` | A setting of the provider: `about` and `default`. `way`, `fallback` and `setup` are the kit's own words. |
+
+A way whose kind is `agent` needs a file named for it beside `provider.toml`:
+`website.md`, `built-in.md`. What stands before its first heading applies to every
+action. A heading `## <service>.<action>` holds what is said for that action, and
+`## Check` says how to tell the way works without changing anything. `$name` in the
+file is filled from the provider's settings.
+
+The provider is then `custom-churchtrac`: its settings are
+`config/custom-churchtrac.toml`, the agent's notes are
+`resources/custom-churchtrac/notes.md`, and `uv run kit provider custom-churchtrac`
+shows all of it. With no tool that uses it, the agent still reads it there before it
+goes in. A tool that does use it is a job for the agent that says, in its `prompt.md`,
+to read the rota through the provider.
+
+### One with a program
+
+A way whose kind is `program` is a function in `provider.py`, beside `provider.toml`.
+Its name is the way, the service and the action, joined with underscores, with any
+hyphen written as an underscore:
 
 ```python
-"""Send what changed in the church's folder to its repository, without git."""
+"""Vimeo: uploading a video with a token."""
 
 from __future__ import annotations
 
-from kit import ROOT
-from kit.check import PUBLIC_FOLDERS, Report, check_private
 from kit.settings import secret
 
 
-def run_all(job) -> dict:
-    report = Report()
-    for name in PUBLIC_FOLDERS:  # never send something private
-        check_private(ROOT / name, report)
-    if report.errors:
-        raise SystemExit("Nothing was sent, because something private is written where the public can read it:\n  "
-                         + "\n  ".join(report.errors))
-    job.mark_done()  # so that what is sent already says this step is done
-    try:
-        send(job.settings["paths"], secret("SERMONS_TOKEN"))  # your own way of sending
-    except BaseException:
-        job.unmark()  # it was not sent, so the step is not done
-        raise
-    job.log(f"sent, for {len(job.batch)} sermons")
-    return {}
+def token_posting_post(settings: dict, log=print, **what) -> dict:
+    key = secret("VIMEO_TOKEN")
+    ...  # look for it first: never post twice
+    return {"id": "...", "url": "https://vimeo.com/...", "at": "..."}
+
+
+def token_check(settings: dict) -> str:
+    """Read the account back. Changes nothing."""
+    return "signed in as the church's account"
 ```
 
-Whatever `send` does, it must send every changed file under those paths, pictures
-included, and must be able to remove and rename a file, not only add one. Send
-`custom/` with the rest: it is part of the church's kit. `tools/push-to-github/` is the
-kit's own, done with git.
+`<way>_check` is what `uv run kit provider NAME --check` runs for that way. A program
+takes its key with `secret("NAME")`, which reads the machine's environment and `.env`,
+and declares it in the way's set-up: `check = "secret:VIMEO_TOKEN"`.
 
-Write the steps that made the key in `agent/setup.md`, and why the tool exists in
+When a program fails, raise an error that says what went wrong in plain words. The kit
+gives those words to the agent, with the steps to repair the way and the next way to
+fall back to.
+
+### Another place to post
+
+A place to post is a provider that offers `posting.post`. The kit's one posting tool,
+`post`, then uses it, and no new tool is needed.
+
+1. Write the provider in `custom/providers/vimeo/`, offering
+   `[services.posting.actions.post]`, with at least one way in. Its instructions say
+   what posting there involves, and what comes back: an `id`, a `url` that begins
+   `https://`, and `at`, the time it went up.
+2. Choose the way in `config/custom-vimeo.toml`.
+3. Have the words written for the place: in the flow's `write-posts` step,
+   `with = { places = ["youtube", "vimeo"] }`. `post` is given the wording for its own
+   place, and waits until there is some.
+4. Add the step to the flow, after the pause and whatever makes the video, and run
+   `uv run kit flows write`:
+
+   ```toml
+   [steps.vimeo]
+   tool = "post"
+   with = { place = "vimeo", provider = "custom-vimeo" }
+   ```
+
+Post one sermon as a trial and show the church before confirming it
+([Posting to places](publishing.md)).
+
+### Somewhere else to keep the repository
+
+A provider that offers `repository.send` can stand in for `github`. Its `send` must
+send every changed file under the paths it is given, pictures included, and must be
+able to remove and rename a file, not only add one. Name it in `config/send.toml` as
+`provider`. The kit's own, `providers/github/provider.py`, is the model.
+
+Write the steps that made any key in `agent/setup.md`, and why the provider exists in
 `agent/decisions.md` ([`agent/README.md`](../agent/README.md)).
 
 ## A check
@@ -667,7 +743,7 @@ kit. A tool, a task, a piece or a check that another church could use is welcome
 so are fixes.
 
 - The project is at
-  [github.com/solafide-dev/sermon-kit](https://github.com/solafide-dev/sermon-kit). Open
+  [github.com/solafide-dev/church-kit](https://github.com/solafide-dev/church-kit). Open
   an issue to talk a change over, or a pull request with it.
 - In the kit, the thing loses its `custom-` and may be given a better name. A church
   that made it keeps its own copy under the old name for as long as it likes.

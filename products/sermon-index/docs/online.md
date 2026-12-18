@@ -1,6 +1,6 @@
 # Putting it online
 
-The website is plain files. Sermon Kit builds them from the sermon data, and GitHub
+The website is plain files. ChurchKit builds them from the sermon data, and GitHub
 serves them for free. Nothing on the site is edited by hand: change a setting or a
 sermon, push, and GitHub rebuilds it within a few minutes.
 
@@ -19,7 +19,7 @@ is quicker for a look; leave it off to try search. `dist/` is never pushed.
 
 ## How it gets published
 
-The church's copy of Sermon Kit comes with `.github/workflows/site.yml`. It runs on
+The church's copy of ChurchKit comes with `.github/workflows/site.yml`. It runs on
 every push to the church's repository: it runs `uv run kit check`, builds the site, and
 publishes it to GitHub Pages. The **Actions** tab on GitHub shows each run.
 
@@ -35,7 +35,7 @@ built site up.
   GitHub did not take the site that time. Open the run and choose **Re-run failed
   jobs**, which publishes what was already built.
 
-A flow's last step is usually `push-to-github`, so finishing a sermon publishes it.
+A flow's last step is usually `send`, which saves the church's work to its repository, so finishing a sermon publishes it.
 Anything else that is pushed (a change to `church.toml`, a new logo) publishes too.
 
 ## The website's address

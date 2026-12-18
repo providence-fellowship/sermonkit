@@ -21,6 +21,7 @@ from __future__ import annotations
 import copy
 import json
 import importlib.util
+import re
 import shutil
 import sys
 import tomllib
@@ -32,7 +33,7 @@ from . import CONFIG, CUSTOM_PREFIX, RESOURCES, tool_folders
 from . import contracts
 from .settings import ConfigError, merge, secret
 
-KINDS = ("program", "agent", "person")
+KINDS = ("program", "agent", "person", "provider")
 NAME = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 SERVICES = ("gemini",)
 
@@ -46,6 +47,15 @@ _SERVICE_SETTINGS = {
     },
     "model": {
         "about": "With a service, the model to ask. With an agent, a label saved with the answer.",
+        "default": "",
+    },
+}
+
+# The setting every tool that works through a provider has.
+_PROVIDER_SETTINGS = {
+    "provider": {
+        "about": "The provider this is done through. Left empty, it is the provider named like the place, "
+        "or the only one that offers what the tool needs.",
         "default": "",
     },
 }
@@ -73,6 +83,7 @@ class Tool:
     answer: str = "json"
     service: bool = False
     place: str = ""
+    through: str = ""  # "service.action", for a tool that works through a provider
     settings: dict = field(default_factory=dict)
     takes: dict = field(default_factory=dict)
     setup: list = field(default_factory=list)
@@ -118,8 +129,15 @@ def _read(folder: Path, prefix: str = "") -> Tool:
     settings = dict(raw.get("settings", {}))
     if kind == "agent" and raw.get("service"):
         settings = {**_SERVICE_SETTINGS, **settings}
-    if kind == "agent":
+    if kind in ("agent", "provider"):
         settings = {**settings, **{k: v for k, v in _AGENT_SETTINGS.items() if k not in settings}}
+    through = raw.get("through", "")
+    if kind == "provider":
+        if not re.fullmatch(rf"{NAME}\.{NAME}", through):
+            problems.append("a tool that works through a provider says which service and action: through = \"service.action\".")
+        settings = {**_PROVIDER_SETTINGS, **settings}
+    elif through:
+        problems.append("'through' is for a tool whose kind is \"provider\".")
     for key, spec in settings.items():
         if not isinstance(spec, dict) or not spec.get("about"):
             problems.append(f"setting '{key}' needs an 'about' that says what it is.")
@@ -135,11 +153,14 @@ def _read(folder: Path, prefix: str = "") -> Tool:
         problems.append("a program needs a tool.py beside its tool.toml.")
     if kind == "agent" and not (folder / "prompt.md").exists():
         problems.append("an agent tool needs a prompt.md beside its tool.toml: the description the agent follows.")
+    if kind == "provider" and not (folder / "prompt.md").exists():
+        problems.append("a tool that works through a provider needs a prompt.md beside its tool.toml: what is to be done, "
+                        "whichever way in the church uses. The provider adds how to get in.")
     return Tool(
         name=called, folder=folder, task=raw.get("task", ""), kind=kind,
         title=raw.get("title", folder.name), about=raw.get("about", ""), best=raw.get("best", ""),
         cost=raw.get("cost", ""), answer=raw.get("answer", "json"),
-        service=bool(raw.get("service")), place=raw.get("place", ""), settings=settings,
+        service=bool(raw.get("service")), place=raw.get("place", ""), through=through, settings=settings,
         takes=takes, setup=setup, problems=problems,
     )
 
@@ -224,6 +245,60 @@ def settings_for(tool: Tool, step_with: dict | None = None) -> dict:
     return out
 
 
+def provider_of(tool: Tool, values: dict | None = None):
+    """The provider a tool works through, for these settings: the one the church named,
+    the one named like the place, or the only one that offers the service. None when
+    that cannot be told."""
+    from . import providers
+
+    if tool.kind != "provider" or "." not in tool.through:
+        return None
+    service, action = tool.through.split(".", 1)
+    values = values if values is not None else settings_for(tool)
+    named = values.get("provider") or ""
+    if named:
+        return providers.every().get(named)
+    place = values.get("place") or ""
+    found = providers.every()
+    for guess in (place, CUSTOM_PREFIX + place):
+        if guess and guess in found and found[guess].offers(service, action):
+            return found[guess]
+    able = providers.offering(service, action)
+    return able[0] if len(able) == 1 else None
+
+
+def provider_problems(tool: Tool, values: dict, where: str) -> list[str]:
+    """What is wrong with the provider a tool is to work through."""
+    from . import providers
+
+    if tool.kind != "provider" or "." not in tool.through:
+        return []
+    service, action = tool.through.split(".", 1)
+    named = values.get("provider") or ""
+    provider = provider_of(tool, values)
+    able = ", ".join(p.name for p in providers.offering(service, action)) or "none"
+    if provider is None and named:
+        return [f"{where}: 'provider' is {named!r}, which is not a provider. Those that offer {tool.through}: {able}."]
+    if provider is None:
+        return [f"{where}: {tool.name} needs to be told which provider to work through. Write `provider = \"...\"`"
+                f" in the step's `with`, or in config/{tool.name}.toml. Those that offer {tool.through}: {able}."]
+    if not provider.offers(service, action):
+        return [f"{where}: the provider {provider.name!r} does not offer {tool.through}. Those that do: {able}."]
+    return []
+
+
+def does(tool: Tool, values: dict | None = None) -> str:
+    """What does the work for these settings: "program", "agent" or "person". A tool that
+    works through a provider is a program when the church's way in to it is one."""
+    from . import providers
+
+    if tool.kind != "provider":
+        return tool.kind
+    provider = provider_of(tool, values)
+    way = providers.chosen(provider) if provider else None
+    return "program" if way is not None and way.kind == "program" else "agent"
+
+
 def resources(tool: Tool) -> Path:
     """The folder that holds files this church's config for the tool points at."""
     return RESOURCES / tool.name
@@ -247,6 +322,21 @@ def setup_state(tool: Tool, step_with: dict | None = None) -> list[dict]:
     if tool.service and values.get("answered_by") == "gemini":
         declared.append({"what": "A Gemini key is available as GEMINI_API_KEY", "check": "secret:GEMINI_API_KEY",
                          "how": "Make a free key at aistudio.google.com and put it in .env, or in the machine's environment."})
+    provider = provider_of(tool, values)
+    if provider is not None:
+        from . import providers
+
+        way = providers.chosen(provider)
+        if provider.problems or way is None:
+            for line in providers.lacking(provider):
+                items.append({"what": f"{provider.title} is set up", "check": f"provider:{provider.name}", "done": False,
+                              "how": line.removeprefix("Needed first: ")})
+        else:
+            for item in providers.setup_state(provider, way):
+                items.append({**item, "provider": provider.name})
+    elif tool.kind == "provider" and not tool.problems:
+        items.append({"what": "A provider is named", "check": "setting:provider", "done": False,
+                      "how": "; ".join(provider_problems(tool, values, f"config/{tool.name}.toml"))})
     for item in declared:
         kind, _, arg = item["check"].partition(":")
         if kind == "program":

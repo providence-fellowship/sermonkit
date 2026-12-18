@@ -94,7 +94,7 @@ sermon has that piece, in this order:
  "filled": {
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-03-08T17:52:00+00:00", "model": "the agent's model"},
   "loudness": {"by": "tool", "tool": "level-audio", "at": "2026-03-08T17:44:00+00:00"},
-  "places.youtube": {"by": "agent", "tool": "post-youtube", "at": "2026-03-08T18:20:00+00:00"}
+  "places.youtube": {"by": "agent", "tool": "post", "at": "2026-03-08T18:20:00+00:00"}
  }
 }
 ```

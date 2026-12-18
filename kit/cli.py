@@ -4,7 +4,8 @@
     uv run kit build                  build the website into dist/
     uv run kit flows                  list the church's flows and whether each is ready
     uv run kit flows write            write each flow's page, and flows/README.md
-    uv run kit start FLOW ...         begin sermons on a flow (take in a recording, or import)
+    uv run kit start FLOW ...         begin sermons on a flow (take in a recording, plan one, or import)
+    uv run kit run FLOW               begin a run of a flow that works for the church as a whole
     uv run kit next [SERMON]          what is next, and who does it
     uv run kit go [SERMON]            do every next step that code can do
     uv run kit do SERMON STEP         do one step; for an agent's step, get the job or hand in the answer
@@ -16,6 +17,10 @@
     uv run kit use TOOL SERMON        run one tool on one sermon, outside any flow
     uv run kit tools                  every tool, and whether it is set up
     uv run kit tool NAME              one tool: what it does, its settings in force, its set-up
+    uv run kit providers              every outside system the work reaches, and the way in chosen
+    uv run kit provider NAME          one provider: its ways in and set-up; --check tries them
+    uv run kit tell "..." | ask "..."   tell or ask the church, in the way it chose
+    uv run kit requests               who may ask the agent for what
     uv run kit tasks | pieces         the contracts
     uv run kit plan ...               draft a flow from what the church wants
     uv run kit migrate                bring a church from the earlier layout to this one
@@ -36,6 +41,13 @@ from .settings import ConfigError
 
 def _sermon(text: str) -> dict:
     """A sermon by its id, by the only id that contains the text, or "latest"."""
+    if text.startswith(records.RUN_ID):
+        text = text[len(records.RUN_ID):]
+    if text in flows.every() and flows.every()[text].on == "church":
+        run = records.run_of(text)
+        if run is None:
+            raise SystemExit(f"The flow {text!r} has no run yet. Begin one with `uv run kit run {text}`.")
+        return run
     everything = records.every()
     if text == "latest":
         if not everything:
@@ -149,6 +161,95 @@ def cmd_build(args) -> int:
     return 0
 
 
+def cmd_tell(args) -> int:
+    from . import notify
+
+    print(notify.job("ask" if args.command == "ask" else "tell", " ".join(args.message), urgent=getattr(args, "urgent", False)))
+    return 0
+
+
+def cmd_requests(args) -> int:
+    from . import notify
+
+    print(notify.requests_text())
+    return 0
+
+
+def cmd_providers(args) -> int:
+    from . import providers
+
+    found = providers.every()
+    if not found:
+        print("There are no providers.")
+    for provider in found.values():
+        way = providers.chosen(provider)
+        state = ("has problems" if provider.problems or providers.config_problems(provider)
+                 else "not chosen" if way is None else "needs set-up" if providers.lacking(provider)
+                 else "to confirm" if any(i["done"] is None for i in providers.setup_state(provider, way)) else "set up")
+        offers = ", ".join(f"{s} ({', '.join(spec['actions'])})" for s, spec in provider.services.items())
+        print(f"{provider.name:22} {state:13} {'way: ' + way.name if way else 'no way in chosen':24} {offers}")
+    print("\n`uv run kit provider NAME` says everything about one: its ways in, and how each is set up.")
+    return 0
+
+
+def cmd_provider(args) -> int:
+    from . import providers
+
+    provider = providers.get(args.name)
+    first = providers.chosen(provider)
+    others = providers.fallbacks(provider)
+    if args.check:
+        ways = [w for w in ([first] if first else []) + others]
+        if not ways:
+            raise SystemExit(f"No way in to {provider.title} is chosen yet. Write `way = \"...\"` in config/{provider.name}.toml.")
+        failed = 0
+        for way in ways:
+            role = "the way chosen" if way is first else "a fallback"
+            try:
+                print(f"{way.name} ({role}):\n  " + providers.check(provider, way).replace("\n", "\n  "))
+            except SystemExit as stop:
+                failed += 1
+                print(f"{way.name} ({role}): FAILED\n  {stop}")
+            except Exception as exc:
+                failed += 1
+                print(f"{way.name} ({role}): FAILED\n  {type(exc).__name__}: {exc}")
+        return 1 if failed else 0
+    print(f"{provider.title} ({provider.name})\n{provider.about}\nIn: {provider.where}/\n")
+    for problem in provider.problems + providers.config_problems(provider):
+        print(f"PROBLEM: {problem}")
+    print("Offers:")
+    for service, spec in provider.services.items():
+        print(f"  {service}: {spec['about']}")
+        for action, what in spec["actions"].items():
+            print(f"      {service}.{action}: {what['about']}" + (f" Hands back: {what['hands_back']}" if what.get("hands_back") else ""))
+    print("\nWays in, in the order they are preferred:")
+    for way in provider.ways:
+        role = "  <- THE WAY THIS CHURCH USES" if way is first else "  <- a fallback" if way in others else ""
+        print(f"  {way.name} ({'a program' if way.kind == 'program' else 'instructions for the agent, ' + provider.where + '/' + way.name + '.md'}){role}")
+        print(f"      {way.about}")
+        if way.needs:
+            print(f"      Needs: {way.needs}")
+        for item in providers.setup_state(provider, way):
+            mark = {True: "done", False: "TO DO", None: "TO CONFIRM"}[item["done"]]
+            print(f"      [{mark}] {item['what']}")
+            if not item["done"] and item.get("how"):
+                print(f"          {item['how']}")
+    if first is None and len(provider.ways) > 1:
+        print(f"\nNo way is chosen. Weigh them with the church, then write `way = \"...\"` in config/{provider.name}.toml,")
+        print("and any other way that has been set up and checked as `fallback = [\"...\"]`.")
+    values, own = providers.settings_for(provider), providers.config(provider.name)
+    if provider.settings:
+        print("\nSettings in force:")
+        for key, spec in provider.settings.items():
+            source = f"config/{provider.name}.toml" if key in own else "the provider's default"
+            print(f"  {key} = {json.dumps(values.get(key), ensure_ascii=False)}   [{source}]\n      {spec['about']}")
+    notes = providers.notes_path(provider)
+    print(f"\nThe agent's own notes on {provider.title}: resources/{provider.name}/notes.md"
+          + ("" if notes.exists() else " (none written yet)"))
+    print(f"`uv run kit provider {provider.name} --check` tries the way chosen, and each fallback. It changes nothing.")
+    return 0
+
+
 def cmd_products(args) -> int:
     from . import products
 
@@ -229,7 +330,7 @@ def cmd_tool(args) -> int:
         tool = tools.get(args.name)
         task = tool.contract
         if args.prompt:
-            if tool.kind != "agent":
+            if tool.kind not in ("agent", "provider"):
                 raise SystemExit(f"{tool.name} is not done by an agent, so it has no prompt.")
             print(tools.prompt(tool).rstrip())
             more = str(tools.settings_for(tool).get("instructions") or "").strip()
@@ -261,7 +362,19 @@ def cmd_tool(args) -> int:
             if item["done"] is None:
                 key = item["check"].partition(":")[2]
                 print(f"      When it is so, write `{key} = true` under [setup] in config/{tool.name}.toml.")
-    if tool.kind == "agent":
+    if tool.kind == "provider":
+        from . import providers
+
+        provider = tools.provider_of(tool)
+        service, action = tool.through.split(".", 1)
+        able = ", ".join(p.name for p in providers.offering(service, action)) or "none"
+        print(f"\nWorks through a provider ({tool.through}). Those that offer it: {able}.")
+        if provider is not None:
+            way = providers.chosen(provider)
+            print(f"  With these settings: {provider.name}, by the way {way.name!r} ({'a program' if way.kind == 'program' else 'instructions for the agent'})."
+                  if way else f"  With these settings: {provider.name}, with no way in chosen yet.")
+            print(f"  `uv run kit provider {provider.name}` says everything about it.")
+    if tool.kind in ("agent", "provider"):
         path = tools.prompt_path(tool)
         own = path.parent.name == "config"
         print("\nWhat the agent is asked (`uv run kit tool " + tool.name + " --prompt` prints it):")
@@ -290,8 +403,25 @@ def cmd_flows(args) -> int:
     return 0
 
 
+def cmd_run(args) -> int:
+    flow = flows.get(args.flow)
+    if flow.on != "church":
+        raise SystemExit(f"The flow {flow.name!r} works on sermons. Begin sermons on it with `uv run kit start {flow.name}`.")
+    if problems := flows.problems(flow):
+        raise SystemExit(f"flows/{flow.name}.toml has problems:\n  " + "\n  ".join(problems))
+    before = records.run_of(flow.name)
+    if before and not flows.closed(before) and before["flow"]["steps"] and not args.again:
+        raise SystemExit(f"The last run of {flow.name!r} is not finished (`uv run kit next {flow.name}` says what is left). "
+                         "To leave it and begin afresh, add --again.")
+    run = records.begin_run(flow.name, flow.title)
+    print(f"Began a run of {flow.name}. `uv run kit go {flow.name}` does what code can; `uv run kit next {flow.name}` says what is left.")
+    return 0
+
+
 def cmd_start(args) -> int:
     flow = flows.get(args.flow)
+    if flow.on == "church":
+        raise SystemExit(f"The flow {flow.name!r} runs for the church as a whole, on no sermon. Begin a run with `uv run kit run {flow.name}`.")
     if problems := flows.problems(flow):
         raise SystemExit(f"flows/{flow.name}.toml has problems:\n  " + "\n  ".join(problems))
     step = runner.start_step(flow)
@@ -331,6 +461,8 @@ def cmd_next(args) -> int:
     else:
         chosen = [r for r in records.every(include_hidden=False)
                   if (r.get("flow") or {}).get("name") and (not args.flow or r["flow"]["name"] == args.flow)]
+        chosen += [run for name, flow in flows.every().items() if flow.on == "church" and (not args.flow or name == args.flow)
+                   for run in [records.run_of(name)] if run]
     from . import version
 
     if version.notice():
@@ -358,7 +490,7 @@ def cmd_do(args) -> int:
     flow = _flow_of(record)
     if args.step not in flow.steps:
         raise SystemExit(f"The flow {flow.name!r} has no step '{args.step}'. Its steps: {', '.join(flow.steps)}.")
-    return _print_result(runner.do(flow, flow.steps[args.step], record, again=args.again, done=args.done))
+    return _print_result(runner.do(flow, flow.steps[args.step], record, again=args.again, done=args.done, args={"file": args.file} if args.file else None))
 
 
 def cmd_go(args) -> int:
@@ -597,6 +729,19 @@ def commands() -> argparse.ArgumentParser:
     p.add_argument("--prompt", action="store_true", help="print what an agent's tool asks, as this church has it")
     p.set_defaults(run=cmd_tool)
     sub.add_parser("products", help="every product made from the sermon data").set_defaults(run=cmd_products)
+    sub.add_parser("providers", help="every outside system the work reaches, and the way in chosen").set_defaults(run=cmd_providers)
+    p = sub.add_parser("tell", help="tell the church something, in the way it chose to be told")
+    p.add_argument("message", nargs="+")
+    p.add_argument("--urgent", action="store_true", help="use the way the church chose for what cannot wait")
+    p.set_defaults(run=cmd_tell)
+    p = sub.add_parser("ask", help="ask the church something, in the way it chose to be asked")
+    p.add_argument("message", nargs="+")
+    p.set_defaults(run=cmd_tell)
+    sub.add_parser("requests", help="who may ask the agent for what").set_defaults(run=cmd_requests)
+    p = sub.add_parser("provider", help="one provider: what it offers, its ways in, its set-up")
+    p.add_argument("name")
+    p.add_argument("--check", action="store_true", help="try the way chosen and each fallback; changes nothing")
+    p.set_defaults(run=cmd_provider)
     sub.add_parser("checks", help="the church's own checks").set_defaults(run=cmd_checks)
     p = sub.add_parser("flows", help="list the flows, or write their pages")
     p.add_argument("action", nargs="?", choices=["list", "write"], default="list")
@@ -605,6 +750,10 @@ def commands() -> argparse.ArgumentParser:
     p.add_argument("flow")
     p.add_argument("rest", nargs=argparse.REMAINDER, help="what the starting tool takes, as --name value")
     p.set_defaults(run=cmd_start)
+    p = sub.add_parser("run", help="begin a run of a flow that works for the church as a whole, on no sermon")
+    p.add_argument("flow")
+    p.add_argument("--again", action="store_true", help="begin afresh though the last run is not finished")
+    p.set_defaults(run=cmd_run)
     p = sub.add_parser("next", help="what is next, and who does it")
     p.add_argument("sermon", nargs="?")
     p.add_argument("--flow")
@@ -614,6 +763,7 @@ def commands() -> argparse.ArgumentParser:
     p.add_argument("step")
     p.add_argument("--again", action="store_true", help="do it even though it is done")
     p.add_argument("--done", action="store_true", help="for an agent's step with nothing to hand back: record it as done")
+    p.add_argument("--file", help="for a step where a person hands over a file: the file")
     p.set_defaults(run=cmd_do)
     p = sub.add_parser("go", help="do every next step that code can do")
     p.add_argument("sermons", nargs="*")

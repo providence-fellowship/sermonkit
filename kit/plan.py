@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import json
 
-from . import FLOWS, contracts, flows, tools
+from . import FLOWS, contracts, flows, providers, tools
 
 # Short names for the steps of the kit's own tools. Any other tool's step takes its name.
 STEP_IDS = {
@@ -24,8 +24,7 @@ STEP_IDS = {
     "fetch-recording": "fetch", "read-transcript": "read", "read-picture": "details",
     "slide-plain": "slide", "slide-designed": "slide", "grab-frame": "frame",
     "make-video": "video", "make-subtitles": "subtitles", "level-audio": "level",
-    "cut-recording": "cut", "write-posts": "posts", "push-to-github": "publish",
-    "post-youtube": "youtube", "post-podcast": "podcast", "post-facebook": "facebook",
+    "cut-recording": "cut", "write-posts": "posts", "send": "publish",
     "hide-stream": "hide",
 }
 # Where several tools give a piece, the one a draft starts with. A church picks another
@@ -72,7 +71,7 @@ class Planner:
         """The tools that can give a piece: the ones whose task always gives it, or, when
         there is none (and `sure` is not asked for), the ones that give it when they can."""
         found = [(task, tool) for task in contracts.tasks().values() if task.scope == "sermon" and piece in task.can_give
-                 for tool in tools.for_task(task.name)]
+                 for tool in tools.for_task(task.name) if tool.kind != "person"]  # a person's handing-over is asked for by name
         always = [tool for task, tool in found if piece in task.gives]
         return always if always or sure else [tool for _, tool in found]
 
@@ -116,14 +115,17 @@ class Planner:
             return next(iter(self.steps))  # the first step gives it when it can; no step is added to get it
         return self.add(self.choose(piece))
 
-    def add(self, tool: tools.Tool, step_id: str = "") -> str:
+    def add(self, tool: tools.Tool, step_id: str = "", place: str = "") -> str:
+        if tool.name == "post":  # one step for each place, named for the place
+            place = place or step_id or "youtube"
+            step_id = place
         step_id = step_id or STEP_IDS.get(tool.name, tool.name)
         if step_id in self.steps:
             if self.steps[step_id]["tool"] == tool.name:
                 return step_id
             step_id = tool.name
         task = tool.contract
-        self.steps[step_id] = {"tool": tool.name, "after": [], "with": {}, "note": ""}
+        self.steps[step_id] = {"tool": tool.name, "after": [], "with": {"place": place} if place else {}, "note": ""}
         for piece in task.needs:
             earlier = self.need(piece)
             if earlier:
@@ -138,10 +140,10 @@ class Planner:
         if goal == "website":
             return  # handled last: the push comes after everything else
         every = tools.every()
-        by_place = {t.place: t for t in every.values() if t.place and t.contract and t.contract.name == "post-to-a-place"}
+        by_place = [p.name for p in providers.offering("posting", "post")]
         if goal in by_place:
             self.places.append(goal)
-            self.add(by_place[goal])
+            self.add(self.tool("post"), place=goal)
         elif goal in every:
             self.add(self.tool(goal))
         elif goal in contracts.pieces():
@@ -228,11 +230,11 @@ class Planner:
         outward = [i for i, s in self.steps.items() if self.task_of(i).name in ("post-to-a-place", "retire-a-posting")]
         if website:
             ends = [i for i in self.steps if not any(i in s["after"] for s in self.steps.values())]
-            push = self.add(self.tool("push-to-github"))
+            push = self.add(self.tool("send"))
             for step_id in [i for i in ends if i != push and self.task_of(i).scope != "start"] or list(self.steps)[:1]:
                 self.link(step_id, push)
         if approve:
-            gate = outward or ([STEP_IDS["push-to-github"]] if website else [])
+            gate = outward or ([STEP_IDS["send"]] if website else [])
             if not gate:
                 self.said.append("No pause was added: nothing in this flow posts or pushes, so there is nothing for it to hold back.")
             else:

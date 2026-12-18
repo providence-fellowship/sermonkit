@@ -126,6 +126,15 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 - **Gives:** [subtitles](#subtitles).
 - **Tools that do it:** [make-subtitles](tools.md#make-subtitles).
 
+### Plan a sermon
+
+`plan-a-sermon`. A person says what is to be preached, before it is: the day, and whatever else is known. This starts the sermon's record with no recording yet, so its slide and its wording can be ready before the service.
+
+- **Works on:** it begins sermons: each thing it finds gets a record.
+- **Gives:** [date](#date).
+- **Gives when it is there to be found:** [title](#title), [speaker](#speaker), [passage](#passage).
+- **Tools that do it:** [plan](tools.md#plan).
+
 ### Post to a place
 
 `post-to-a-place`. Put the recording up in one place with its wording, and bring back the link.
@@ -134,7 +143,7 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 - **Needs:** [recording](#recording), [wording](#wording).
 - **Uses when the sermon has them:** [video](#video), [picture](#picture), [subtitles](#subtitles), [title](#title), [date](#date).
 - **Gives:** [places](#places).
-- **Tools that do it:** [post-facebook](tools.md#post-facebook), [post-podcast](tools.md#post-podcast), [post-youtube](tools.md#post-youtube).
+- **Tools that do it:** [post](tools.md#post).
 
 ### Publish the data
 
@@ -142,7 +151,7 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 
 - **Works on:** every sermon it is run for, at once.
 - **Uses when the sermon has them:** [title](#title).
-- **Tools that do it:** [push-to-github](tools.md#push-to-github), [send-to-github](tools.md#send-to-github).
+- **Tools that do it:** [send](tools.md#send).
 
 ### Read details from a picture
 
@@ -163,6 +172,15 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 - **Gives:** [summary](#summary).
 - **Gives when it is there to be found:** [topics](#topics), [sections](#sections), [passage](#passage), [topical](#topical), [title](#title), [where the sermon is](#bounds).
 - **Tools that do it:** [read-transcript](tools.md#read-transcript).
+
+### Receive the recording
+
+`receive-the-recording`. A person hands over the recording of a sermon whose record already exists, because it was planned before it was preached.
+
+- **Works on:** one sermon at a time.
+- **Needs:** [date](#date).
+- **Gives:** [recording](#recording).
+- **Tools that do it:** [hand-over](tools.md#hand-over).
 
 ### Retire a posting
 

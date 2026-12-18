@@ -16,8 +16,8 @@ flowchart TD
   video["Make a video from the audio and the picture"]:::code
   subtitles["Make subtitles from the transcript"]:::code
   posts["Write the posts"]:::agent
-  post["Post to YouTube"]:::agent
-  publish["Push to GitHub"]:::code
+  post["Post the sermon to a place"]:::agent
+  publish["Save the church's work to its repository"]:::agent
   import --> fetch
   fetch --> transcribe
   transcribe --> read
@@ -41,7 +41,7 @@ Blue steps are done by code. Yellow steps are done by the agent. Green steps wai
 
 ### 1. Import from a podcast feed
 
-- **Tool:** `import-podcast`. Reads the church's podcast feed and begins a record for each episode: its title, date, speaker and passage (read from the episode's description), its picture, and where it plays.
+- **Tool:** `import-podcast`. Reads the church's podcast feed and begins a record for each episode: its title, date, speaker and passage (read from the episode's description), its picture, and where it plays. It works with any podcast host, because every host publishes a feed. Run again, it adds what is new and fills in what the feed has since gained, such as the audio file of an episode the agent posted to Spotify.
 - **Who:** code runs it.
 - **Needs:** nothing.
 - **Gives:** title, date, places.
@@ -109,17 +109,18 @@ The slide comes after the reading so that it shows the tidied title and the exac
 - **Set for this step:** `places` = `['youtube']`.
 - **Comes after:** Read the transcript.
 
-### 9. Post to YouTube
+### 9. Post the sermon to a place
 
-- **Tool:** `post-youtube`. The agent puts the video up on YouTube with the title and words written for it, in the way this church posts there, and brings back the link. The kit does not hold the account: the agent uses the connection or the tool the church gave it.
+- **Tool:** `post`. Puts the sermon up in one place with the title and words written for that place, and brings back the link. A flow uses it once for each place: YouTube, Spotify, Facebook, or any other the church has a provider for. How the place is reached is the provider's, by the way in the church chose.
 - **Who:** the agent does it, following the tool's description.
 - **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date).
 - **Gives:** places.
+- **Set for this step:** `place` = `youtube`.
 - **Comes after:** Make a video from the audio and the picture, Make subtitles from the transcript, Write the posts.
 
-### 10. Push to GitHub
+### 10. Save the church's work to its repository
 
-- **Tool:** `push-to-github`. Commits what has changed in the church's folder (the sermon data, flows, settings, branding, the agent's notes and everything in custom/) and pushes it to the church's repository with git. GitHub then rebuilds the website.
-- **Who:** code runs it.
+- **Tool:** `send`. Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository, as one saved change. The website is then rebuilt from it. How it gets there is the repository provider's: by `git push`, by a token, or by the agent's own connection.
+- **Who:** the agent does it, following the tool's description.
 - **Needs:** nothing (and uses, when there: title).
-- **Comes after:** Post to YouTube.
+- **Comes after:** Post the sermon to a place.

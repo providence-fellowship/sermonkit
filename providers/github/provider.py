@@ -1,13 +1,11 @@
-"""Send what changed in the church's folder to its repository, without `git push`.
+"""GitHub: sending what changed in the church's folder to its repository.
 
-For a machine where git cannot be given the church's token. The changed files go to
-GitHub's web address (its Git Data API) as one commit: text, pictures, removals and
-renames. git is still used, on this machine only, to see what has changed and to bring
-the folder level with GitHub afterwards.
+Two ways in that are programs. "git-push" has git commit and push. "token" sends the
+changed files to GitHub's web address (its Git Data API) as one commit, for a machine
+where git cannot be given the church's token; git is still used there, on the machine
+only, to see what has changed and to bring the folder level with GitHub afterwards.
 
 The token is never printed, and never written anywhere by this code.
-
-    uv run python tools/send-to-github/tool.py --check     reads the repository; changes nothing
 """
 
 from __future__ import annotations
@@ -21,13 +19,8 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from pathlib import Path
 
-try:
-    from kit import ROOT
-except ImportError:  # run as a file: the kit is two folders up
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-    from kit import ROOT
+from kit import ROOT
 
 API = "https://api.github.com"
 # Where Muse keeps the code that puts a stored token on a request.
@@ -36,7 +29,7 @@ MUSE_HELPER = "/opt/muse/skills/custom-connector-setup/bin"
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args):  # a token must never follow a redirect to another address
-        raise SystemExit("GitHub answered with a redirect, so nothing was sent. Check 'repository' in config/send-to-github.toml.")
+        raise SystemExit("GitHub answered with a redirect, so nothing was sent. Check 'repository' in config/github.toml.")
 
 
 def _trust() -> ssl.SSLContext:
@@ -64,7 +57,7 @@ def repository(settings: dict) -> str:
     if not named:
         found = re.search(r"github\.com[:/]+([^/\s]+)/([^/\s]+?)(?:\.git)?/?\s*$", git("remote", "get-url", "origin"))
         if not found:
-            raise SystemExit("This folder's `origin` is not a GitHub repository. Write repository = \"owner/name\" in config/send-to-github.toml.")
+            raise SystemExit("This folder's `origin` is not a GitHub repository. Write repository = \"owner/name\" in config/github.toml.")
         named = f"{found[1]}/{found[2]}"
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", named):
         raise SystemExit(f"'repository' is {named!r}. It is written owner/name.")
@@ -80,15 +73,15 @@ def authorise(request: urllib.request.Request, settings: dict) -> None:
             from dynamic_credentials import add_surrogate_to_request
         except ImportError:
             raise SystemExit(f"'credential' is set to {credential!r}, which is for an agent with a secure store of its own, and this "
-                             "machine has none this tool knows. Remove it from config/send-to-github.toml and set GITHUB_TOKEN instead.") from None
+                             "machine has none this tool knows. Remove it from config/github.toml and set GITHUB_TOKEN instead.") from None
         add_surrogate_to_request(request, credential, allowed_hosts=["api.github.com"])
         return
     from kit.settings import secret
 
     token = secret("GITHUB_TOKEN")
     if not token:
-        raise SystemExit("There is no token. Set GITHUB_TOKEN in this machine's environment (docs/publishing.md says how to make one), "
-                         "or on Muse name the stored token as 'credential' in config/send-to-github.toml.")
+        raise SystemExit("There is no token. Set GITHUB_TOKEN in this machine's environment (docs/saving.md says how to make one), "
+                         "or on Muse name the stored token as 'credential' in config/github.toml.")
     request.add_header("Authorization", f"Bearer {token}")
 
 
@@ -98,7 +91,7 @@ def call(settings: dict, method: str, path: str, payload: dict | None = None) ->
     request = urllib.request.Request(f"{API}/repos/{repository(settings)}{path}", data=data, method=method)
     request.add_header("Accept", "application/vnd.github+json")
     request.add_header("X-GitHub-Api-Version", "2022-11-28")
-    request.add_header("User-Agent", "sermon-kit")
+    request.add_header("User-Agent", "church-kit")
     if data:
         request.add_header("Content-Type", "application/json")
     authorise(request, settings)
@@ -184,47 +177,46 @@ def level(commit: str, branch: str, log=print) -> None:
         log(f"sent, but this folder could not be brought level with GitHub ({err}). Run `git fetch` and `git reset {commit[:7]}` before the next send.")
 
 
-def run_all(job) -> dict:
-    from kit.check import PUBLIC_FOLDERS, Report, check_private
-
-    report = Report()
-    for name in PUBLIC_FOLDERS:
-        check_private(ROOT / name, report)
-    if report.errors:
-        raise SystemExit("Nothing was sent, because something private is written where the public can read it:\n  " + "\n  ".join(report.errors))
-    sermons = job.batch
-    one = sermons[0] if len(sermons) == 1 else {}
-    title = one.get("title") or one.get("id") or f"{len(sermons)} sermons"
-    job.mark_done()  # so that what is sent already says this step is done
-    try:
-        commit = send(job.settings, job.settings["message"].format(title=title, id=one.get("id", "")), log=job.log)
-    except BaseException:
-        job.unmark()
-        raise
-    if commit:
-        job.log("GitHub rebuilds the website in a few minutes")
-    return {}
+# The way "token" ---------------------------------------------------------------------
 
 
-if __name__ == "__main__":
-    import argparse
+def token_repository_send(settings: dict, message: str = "", log=print, **_) -> str:
+    return send(settings, message or "Saved from the church's folder", log=log)
 
-    from kit import tools
 
-    asked = argparse.ArgumentParser(description="Send the church's changed files to GitHub without git push.")
-    asked.add_argument("--check", action="store_true", help="read the repository back; change nothing")
-    asked.add_argument("--message", help="send what has changed now, saved with this note")
-    args = asked.parse_args()
-    mine = tools.settings_for(tools.get("send-to-github"))
-    if args.check:
-        about = call(mine, "GET", "")
-        head = call(mine, "GET", f"/git/ref/heads/{mine['branch']}")["object"]["sha"]
-        files, removed = changed(list(mine["paths"]))
-        print(f"repository: {about['full_name']} ({'private' if about['private'] else 'public'})")
-        print(f"can write:  {'yes' if about.get('permissions', {}).get('push') else 'no: the token needs Contents set to read and write'}")
-        print(f"branch:     {mine['branch']} at {head[:7]}")
-        print(f"waiting:    {len(files)} file(s) to send, {len(removed)} to remove")
-    elif args.message:
-        send(mine, args.message)
+def token_check(settings: dict) -> str:
+    """Read the repository back. Changes nothing."""
+    name = repository(settings)
+    about = call(settings, "GET", "")
+    branch = settings.get("branch") or "main"
+    head = call(settings, "GET", f"/git/ref/heads/{branch}")["object"]["sha"]
+    files, removed = changed(list(settings["paths"]))
+    can = (about.get("permissions") or {}).get("push")
+    return (f"repository: {name} ({'private' if about.get('private') else 'public'})\n"
+            f"can write: {'yes' if can else 'no' if can is False else 'GitHub did not say'}\n"
+            f"branch: {branch} at {head[:7]}\n"
+            f"waiting: {len(files)} file(s) to send, {len(removed)} to remove")
+
+
+# The way "git-push" ------------------------------------------------------------------
+
+
+def git_push_repository_send(settings: dict, message: str = "", log=print, **_) -> str:
+    paths = [p for p in settings["paths"] if (ROOT / p).exists()]
+    git("add", "--", *paths)
+    quiet = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
+    if quiet.returncode == 0:
+        log("nothing has changed since the last push")
     else:
-        asked.error("give --check or --message")
+        git("commit", "-m", message or "Saved from the church's folder")
+    git("pull", "--rebase", "--autostash")
+    git("push")
+    log("pushed")
+    return git("rev-parse", "HEAD").strip()
+
+
+def git_push_check(settings: dict) -> str:
+    """Ask GitHub whether a push would be accepted. Pushes nothing."""
+    branch = settings.get("branch") or "main"
+    git("push", "--dry-run", "origin", f"HEAD:{branch}")
+    return f"`git push` to {git('remote', 'get-url', 'origin').strip()} would be accepted (nothing was pushed)"

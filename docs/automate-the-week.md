@@ -70,17 +70,17 @@ voice = "Plain and warm. Say what the sermon is about and invite people to liste
 ```
 
 ```toml
-# config/post-youtube.toml
-how = """
-Through the agent's YouTube connection, on the church's channel (not a personal one).
-Upload the video, set the title and description from the wording, add the subtitle
-file, set the thumbnail to the sermon's picture.
-"""
+# config/youtube.toml
+way = "website"
+channel = "the church's channel, not a personal one"
+visibility = "public"
 ```
 
-`how` is written once, with the church, the first time the agent posts there as a trial.
-`config/post-podcast.toml` and `config/post-facebook.toml` are the same.
-[Posting to places](publishing.md) goes through the trial.
+Each place the sermon goes is a provider, and the church chooses one way in to it: the
+agent's own connection, or the place's website. `config/spotify.toml` and
+`config/facebook.toml` are the same. The first time the agent posts to a place is a
+trial the church sees, and what the agent learns there it writes in the place's notes.
+[Posting to places](publishing.md) goes through all of it.
 
 Other settings worth a look, all optional: preachers' names as a hint for transcription
 (`config/transcribe.toml`), the slide's background, font and logo
@@ -159,8 +159,8 @@ What to expect at each place is in [Posting to places](publishing.md).
   sermon begins and ends, and add a step with the tool `cut-recording` after it and
   before levelling. [A sermon video out of the live stream](from-a-live-stream.md) shows
   both steps; they work the same on a recording that was handed over.
-- **A podcast host that takes video,** as Spotify does: `send = "video"` in
-  `config/post-podcast.toml`. Spotify refuses a video whose key frames are 15 seconds or
+- **Video on Spotify as well as sound:** `send = "video"` in
+  `config/spotify.toml`. Spotify refuses a video whose key frames are 15 seconds or
   more apart; `make-video` puts one every 10 seconds (its setting `keyframe_seconds`).
 - **Places whose posts should differ:** `per_place` in `config/write-posts.toml` gives
   one place its own voice, its own title pattern, or both.

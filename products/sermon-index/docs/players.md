@@ -38,7 +38,7 @@ Some churches post the sermon by itself as audio, and leave the video as the liv
 of the whole service. The transcript's times are the sermon's, so the sermon's data
 holds, for the video, how far into the service the sermon begins. The page adds that
 when it plays the video, and a click on a sentence lands on the same words in either
-player. Sermon Kit works this out when it cuts the sermon from the stream
+player. ChurchKit works this out when it cuts the sermon from the stream
 ([A sermon video out of the live stream](../../../docs/from-a-live-stream.md)).
 
 ## Where people follow your sermons

@@ -1,0 +1,39 @@
+name = "email"
+title = "Email"
+about = "Email between the agent and the church's people. It reaches a person wherever they are, and the thread is a record of what was asked and what was answered. An email's sender can be faked, so who may ask for what is the church's rule, not the email's word."
+
+[services.notify]
+about = "Telling the church something, asking it something and waiting for the answer, and taking requests from its people."
+
+[services.notify.actions.tell]
+about = "Tell the church something. No answer is needed."
+
+[services.notify.actions.ask]
+about = "Ask the church something and wait for the answer of the person who may give it."
+hands_back = "What was answered, who answered, and when."
+
+[services.notify.actions.requests]
+about = "Take what the church's people ask for by email."
+
+[[ways]]
+name = "built-in"
+kind = "agent"
+about = "The agent sends and reads email through a mailbox or a connection its own product gives it."
+needs = "An agent that can send email and read the replies. The addresses are kept in the agent's own settings, never in the repository."
+
+[[ways.setup]]
+what = "The agent has sent the church an email and read its reply"
+check = "confirm:round_trip"
+how = "Send the person a short test, have them reply, and read the reply back to them in the chat."
+
+[settings.to]
+about = "Who is written to, in words and by role: \"the pastor\", \"the church mailbox\". Never an address: the repository is public."
+default = ""
+
+[settings.answers_from]
+about = "Whose reply counts as the church's answer, in words and by role. Never an address."
+default = ""
+
+[settings.subject]
+about = "How the subject line begins, so the church can find these emails."
+default = "Sermons"

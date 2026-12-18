@@ -34,7 +34,7 @@ tool = "read-transcript"
 after = ["transcribe"]
 
 [steps.publish]
-tool = "push-to-github"
+tool = "send"
 after = ["read"]
 ```
 
@@ -47,6 +47,7 @@ The file's name is the flow's name: lower-case words joined by hyphens, such as
 | --- | --- |
 | `title` | Required. The flow's name in words. |
 | `about` | What the flow is for, in a sentence or two. |
+| `on` | What the flow works on. `"sermon"`, the usual, when left out: each sermon goes through the steps. `"church"`: the flow runs for the church as a whole, on no sermon ([below](#a-flow-that-runs-for-the-church-as-a-whole)). |
 | `starts` | What starts it, and the command to run. This is a note for people and agents; the kit does not act on it. |
 | `expects` | For a flow that sermons join part-way: the pieces a sermon already has when it joins, such as `["title", "date", "places"]`. |
 
@@ -243,6 +244,48 @@ is.
 
 A sermon marked hidden (`uv run kit set SERMON hidden true`) is left out of `go` and
 `next`, and off the website.
+
+## A flow that runs for the church as a whole
+
+Some work is not a sermon's: a reminder to whoever preaches next, a rota read from the
+church's management system and sent round. A flow for it says `on = "church"`:
+
+```toml
+title = "Saturday: ask the preacher"
+on = "church"
+starts = "Every Saturday morning, run `uv run kit run saturday` and then `uv run kit go saturday`."
+
+[steps.remind]
+tool = "custom-remind-the-preacher"
+
+[steps.answered]
+pause = "The preacher has answered with a title and a passage."
+after = ["remind"]
+```
+
+Its steps are pauses, and tools whose task has the scope `"church"`: such a task works
+on no sermon and names no pieces of sermon data. The kit comes with none, because this
+work differs from church to church; a church makes its own, usually as a job for the
+agent that reaches a provider ([Make your own](custom.md)). A sermon's tool has no place
+in such a flow, and the kit says so.
+
+There is no sermon to carry the flow's progress, so the flow keeps its own:
+
+```sh
+uv run kit run saturday          # begin a run
+uv run kit go saturday           # do what code can
+uv run kit next saturday         # what is left, and for whom
+uv run kit do saturday remind    # one step
+uv run kit pass saturday answered --by "the pastor"
+```
+
+A run is kept in `data/flows/<flow>.json`. `uv run kit run` begins a fresh one each time
+the work comes round, and keeps the run before it beside it. It refuses while the last
+run is unfinished, unless told `--again`.
+
+Work that leads to a sermon is better begun as one. A sermon can be planned before it
+is preached, so that its slide is ready on the day
+([Your own flow](your-own-flow.md#begin-a-sermon-before-it-is-preached)).
 
 ## The examples
 

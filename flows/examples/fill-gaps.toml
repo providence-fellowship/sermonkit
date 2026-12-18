@@ -20,5 +20,5 @@ tool = "slide-plain"
 after = ["read"]
 
 [steps.publish]
-tool = "push-to-github"
+tool = "send"
 after = ["read", "slide"]

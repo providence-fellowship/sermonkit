@@ -10,7 +10,7 @@ write and no page template to replace.
 
 ## A block shows one piece of sermon data
 
-Everything Sermon Kit knows about a sermon is a **piece**: its title, its summary, its
+Everything ChurchKit knows about a sermon is a **piece**: its title, its summary, its
 topics. A block names the piece it shows and the heading to put above it:
 
 ```toml
@@ -49,7 +49,7 @@ that, replace the sermon page's template
 
 Text is always shown as plain text. A block cannot put HTML or a script on the page.
 
-## Showing something Sermon Kit does not keep
+## Showing something ChurchKit does not keep
 
 A block can show any piece. Most of what a church wants here is its own, though: nothing
 in the kit is called "small group questions". A church adds a piece of its own to its

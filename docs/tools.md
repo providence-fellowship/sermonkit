@@ -15,6 +15,7 @@ A church can make tools of its own in `custom/tools/`, called with `custom-` in 
 | [cut-recording](#cut-recording) | Cut the recording to the sermon | code |
 | [fetch-recording](#fetch-recording) | Fetch the recording | code |
 | [grab-frame](#grab-frame) | Grab a frame from the video | code |
+| [hand-over](#hand-over) | Hand over the recording | a person |
 | [hide-stream](#hide-stream) | Hide the live stream | the agent |
 | [import-archive](#import-archive) | Import a folder of old recordings | code |
 | [import-podcast](#import-podcast) | Import from a podcast feed | code |
@@ -22,13 +23,11 @@ A church can make tools of its own in `custom/tools/`, called with `custom-` in 
 | [level-audio](#level-audio) | Level the audio | code |
 | [make-subtitles](#make-subtitles) | Make subtitles from the transcript | code |
 | [make-video](#make-video) | Make a video from the audio and the picture | code |
-| [post-facebook](#post-facebook) | Post to Facebook | the agent |
-| [post-podcast](#post-podcast) | Post to the podcast | the agent |
-| [post-youtube](#post-youtube) | Post to YouTube | the agent |
-| [push-to-github](#push-to-github) | Push to GitHub | code |
+| [plan](#plan) | Plan a sermon | a person |
+| [post](#post) | Post the sermon to a place | code or the agent, by the provider's way in |
 | [read-picture](#read-picture) | Read the sermon's details from its picture | the agent |
 | [read-transcript](#read-transcript) | Read the transcript | the agent |
-| [send-to-github](#send-to-github) | Send to GitHub without git push | code |
+| [send](#send) | Save the church's work to its repository | code or the agent, by the provider's way in |
 | [slide-designed](#slide-designed) | Make a designed slide | the agent |
 | [slide-plain](#slide-plain) | Make a plain slide | code |
 | [take-in](#take-in) | Take in a recording | a person |
@@ -121,7 +120,7 @@ Set-up:
 
 ### <a id="import-podcast"></a>Import from a podcast feed
 
-`import-podcast`. Reads the church's podcast feed and begins a record for each episode: its title, date, speaker and passage (read from the episode's description), its picture, and where it plays.
+`import-podcast`. Reads the church's podcast feed and begins a record for each episode: its title, date, speaker and passage (read from the episode's description), its picture, and where it plays. It works with any podcast host, because every host publishes a feed. Run again, it adds what is new and fills in what the feed has since gained, such as the audio file of an episode the agent posted to Spotify.
 
 - **Task:** [Import what is already posted](tasks.md#import-what-is-already-posted).
 - **Works best for:** A church that already posts each sermon to a podcast. Runs anywhere, GitHub included.
@@ -225,49 +224,6 @@ Set-up:
 
 - ffmpeg is installed. Install ffmpeg from ffmpeg.org, or with the machine's package manager (`winget install ffmpeg`, `brew install ffmpeg`, `apt install ffmpeg`).
 
-### <a id="push-to-github"></a>Push to GitHub
-
-`push-to-github`. Commits what has changed in the church's folder (the sermon data, flows, settings, branding, the agent's notes and everything in custom/) and pushes it to the church's repository with git. GitHub then rebuilds the website.
-
-- **Task:** [Publish the data](tasks.md#publish-the-data).
-- **Works best for:** Any machine where `git push` already works for the church's repository: a person's computer, or an agent that was given a way to push.
-- **Cost:** Free.
-
-Settings (the church's go in `config/push-to-github.toml`):
-
-| Setting | What it is | Default |
-| --- | --- | --- |
-| `paths` | The folders and files that are sent. | see `uv run kit tool push-to-github` |
-| `message` | The note saved with the change. {title} stands for the sermon's title, or "12 sermons" when several go at once. | `"Sermon data: {title}"` |
-
-Set-up:
-
-- git is installed. Install git from git-scm.com.
-- This machine can push to the church's repository. Run `git push` in the church's folder once. If it asks to sign in, follow docs/publishing.md.
-
-### <a id="send-to-github"></a>Send to GitHub without git push
-
-`send-to-github`. Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository through GitHub's own web address, as one saved change: text, pictures, removals and renames. GitHub then rebuilds the website. It does the same job as push-to-github for a machine where `git push` cannot be made to work.
-
-- **Task:** [Publish the data](tasks.md#publish-the-data).
-- **Works best for:** An agent whose machine cannot `git push`: one that keeps its GitHub token in a secure store git cannot reach (Muse), or that cannot sign in to git at all. Where `git push` works, use push-to-github.
-- **Cost:** Free. Seconds to a minute.
-
-Settings (the church's go in `config/send-to-github.toml`):
-
-| Setting | What it is | Default |
-| --- | --- | --- |
-| `paths` | The folders and files that are sent. | see `uv run kit tool send-to-github` |
-| `message` | The note saved with the change. {title} stands for the sermon's title, or "12 sermons" when several go at once. | `"Sermon data: {title}"` |
-| `repository` | The church's repository on GitHub, as owner/name. Left empty, it is read from the folder's own `origin`. | `""` |
-| `branch` | The branch the website is built from. | `"main"` |
-| `credential` | Where the token is, on an agent that keeps it in a secure store of its own. On Muse: the name the token has in Muse's store, like custom.github-sermons, and Muse puts the token on each request itself. Left empty, the token is read from GITHUB_TOKEN in the machine's environment. | `""` |
-
-Set-up:
-
-- git is installed (it is only used to see what has changed). Install git from git-scm.com.
-- This machine can send to the church's repository. Make a fine-grained token on GitHub for the church's repository alone, with Contents set to read and write, and keep it as docs/publishing.md says. Then run `uv run python tools/send-to-github/tool.py --check`: it reads the repository back and changes nothing.
-
 ### <a id="slide-plain"></a>Make a plain slide
 
 `slide-plain`. Draws the sermon's picture from its details: the title large, with the passage, the speaker and the date, on the church's colour or on a background picture of the church's. The same layout every week, with no one's judgement in it.
@@ -338,69 +294,6 @@ Settings (the church's go in `config/hide-stream.toml`):
 Set-up:
 
 - The church has said that its live streams may be hidden once the sermon is posted. Ask the church. Some churches keep the whole service up on purpose.
-
-### <a id="post-facebook"></a>Post to Facebook
-
-`post-facebook`. The agent puts the video up on Facebook with the title and words written for it, in the way this church posts there, and brings back the link. The kit does not hold the account: the agent uses the connection or the tool the church gave it.
-
-- **Task:** [Post to a place](tasks.md#post-to-a-place).
-- **Works best for:** A church whose agent has been given a way to post to Facebook: a connector, or a small tool of the church's own in tools/.
-- **Cost:** The agent's own effort. Facebook is free to post to.
-
-Settings (the church's go in `config/post-facebook.toml`):
-
-| Setting | What it is | Default |
-| --- | --- | --- |
-| `place` | The name this place has in a sermon's record. | `"facebook"` |
-| `how` | How this church posts to Facebook, written out step by step when it was set up: which connection or tool is used, which account or page, and anything that must be chosen on the way. | none: the church gives it |
-| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
-
-Set-up:
-
-- The agent has posted to Facebook once as a trial, and the church has seen it. Post one sermon as a trial (unlisted or private where the place allows), show the church, and write down in 'how' exactly what was done.
-
-### <a id="post-podcast"></a>Post to the podcast
-
-`post-podcast`. The agent puts the sermon up on the podcast with the title and words written for it, in the way this church posts there, and brings back the link. The kit does not hold the account: the agent uses the connection or the tool the church gave it.
-
-- **Task:** [Post to a place](tasks.md#post-to-a-place).
-- **Works best for:** A church whose agent has been given a way to post to the podcast: a connector, or a small tool of the church's own in tools/.
-- **Cost:** The agent's own effort. Whatever the church already pays its podcast host.
-
-Settings (the church's go in `config/post-podcast.toml`):
-
-| Setting | What it is | Default |
-| --- | --- | --- |
-| `place` | The name this place has in a sermon's record. | `"podcast"` |
-| `send` | What goes up as the episode: "audio" (the recording's sound), or "video" for a podcast host that takes video. | `"audio"` |
-| `how` | How this church posts to the podcast, written out step by step when it was set up: which connection or tool is used, which account or page, and anything that must be chosen on the way. | none: the church gives it |
-| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
-
-Set-up:
-
-- The agent has posted to the podcast once as a trial, and the church has seen it. Post one sermon as a trial (unlisted or private where the place allows), show the church, and write down in 'how' exactly what was done.
-
-### <a id="post-youtube"></a>Post to YouTube
-
-`post-youtube`. The agent puts the video up on YouTube with the title and words written for it, in the way this church posts there, and brings back the link. The kit does not hold the account: the agent uses the connection or the tool the church gave it.
-
-- **Task:** [Post to a place](tasks.md#post-to-a-place).
-- **Works best for:** A church whose agent has been given a way to post to YouTube: a connector, or a small tool of the church's own in tools/.
-- **Cost:** The agent's own effort. YouTube is free to post to.
-
-Settings (the church's go in `config/post-youtube.toml`):
-
-| Setting | What it is | Default |
-| --- | --- | --- |
-| `place` | The name this place has in a sermon's record. | `"youtube"` |
-| `how` | How this church posts to YouTube, written out step by step when it was set up: which connection or tool is used, which account or page, and anything that must be chosen on the way. | none: the church gives it |
-| `visibility` | Who can see the video once it is up: "public", "unlisted" or "private". | `"public"` |
-| `playlist` | A playlist to add the video to, by its address. Leave empty for none. | `""` |
-| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
-
-Set-up:
-
-- The agent has posted to YouTube once as a trial, and the church has seen it. Post one sermon as a trial (unlisted or private where the place allows), show the church, and write down in 'how' exactly what was done.
 
 ### <a id="read-picture"></a>Read the sermon's details from its picture
 
@@ -486,6 +379,37 @@ Settings (the church's go in `config/write-posts.toml`):
 
 Something only a person can hand over.
 
+### <a id="hand-over"></a>Hand over the recording
+
+`hand-over`. Takes the recording of a sermon that was planned before it was preached, and files it with that sermon. The steps that need a recording wait for this one.
+
+- **Task:** [Receive the recording](tasks.md#receive-the-recording).
+- **Works best for:** A flow that begins with plan. A flow that begins from the recording itself uses take-in.
+- **Cost:** Free.
+
+Given when it is run:
+
+- `--file` (required): The recording: an audio or a video file on this machine.
+
+Set-up:
+
+- ffmpeg is installed (it tells the kit what kind of file it was given). Install ffmpeg from ffmpeg.org, or with the machine's package manager (`winget install ffmpeg`, `brew install ffmpeg`, `apt install ffmpeg`).
+
+### <a id="plan"></a>Plan a sermon
+
+`plan`. Begins a sermon's record before the sermon is preached, from what a person says: the day, and the title, speaker and passage when they are known. Nothing is recorded yet. What is given here is a person's word, and no tool replaces it.
+
+- **Task:** [Plan a sermon](tasks.md#plan-a-sermon).
+- **Works best for:** A church that wants the slide, the wording or the service's set-up ready before Sunday. The recording is handed over afterwards with hand-over.
+- **Cost:** Free.
+
+Given when a sermon is begun (`uv run kit start FLOW --name value`):
+
+- `--date` (required): The day it will be preached, written like 2026-03-08.
+- `--title`: The sermon's title, when it is known.
+- `--speaker`: Who will preach.
+- `--passage`: The passage, written like "John 10:1-18".
+
 ### <a id="take-in"></a>Take in a recording
 
 `take-in`. Someone hands over a recording, and the kit begins the sermon's record with it. Only the file is needed. The date, title, speaker and passage can be given at the same time, or found later by other steps.
@@ -511,3 +435,39 @@ Settings (the church's go in `config/take-in.toml`):
 Set-up:
 
 - ffmpeg is installed (it tells the kit what kind of file it was given). Install ffmpeg from ffmpeg.org, or with the machine's package manager (`winget install ffmpeg`, `brew install ffmpeg`, `apt install ffmpeg`).
+
+## Tools that work through a provider
+
+What they do is the same for every church; how they get in to the outside system is the provider's, by the way in the church chose. Where that way is a program, code runs the step. Where it is instructions, the agent does it. [Providers](providers.md) lists them.
+
+### <a id="post"></a>Post the sermon to a place
+
+`post`. Puts the sermon up in one place with the title and words written for that place, and brings back the link. A flow uses it once for each place: YouTube, Spotify, Facebook, or any other the church has a provider for. How the place is reached is the provider's, by the way in the church chose.
+
+- **Task:** [Post to a place](tasks.md#post-to-a-place).
+- **Works best for:** A church that wants its sermons posted for it. Each place needs its provider set up, and a trial post the church has seen.
+- **Cost:** The agent's own effort where the way in is the website or the agent's own connection. The places themselves are free to post to.
+
+Settings (the church's go in `config/post.toml`):
+
+| Setting | What it is | Default |
+| --- | --- | --- |
+| `provider` | The provider the place is reached through. Left empty, it is the provider named like the place. | `""` |
+| `place` | The place this step posts to, as it is named in a sermon's record: "youtube", "spotify", "facebook", or the name of another the church has a provider for. Each step that posts says its own: with = { place = "youtube" }. | none: the church gives it |
+| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
+
+### <a id="send"></a>Save the church's work to its repository
+
+`send`. Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository, as one saved change. The website is then rebuilt from it. How it gets there is the repository provider's: by `git push`, by a token, or by the agent's own connection.
+
+- **Task:** [Publish the data](tasks.md#publish-the-data).
+- **Works best for:** Every church. It is the last step of a flow.
+- **Cost:** Free. Seconds to a minute.
+
+Settings (the church's go in `config/send.toml`):
+
+| Setting | What it is | Default |
+| --- | --- | --- |
+| `provider` | The provider that holds the church's repository. | `"github"` |
+| `message` | The note saved with the change. {title} stands for the sermon's title, or "12 sermons" when several go at once. | `"Sermon data: {title}"` |
+| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |

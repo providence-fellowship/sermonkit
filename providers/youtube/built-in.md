@@ -1,0 +1,22 @@
+Use the connection to YouTube that your own product gives you. The church's channel is:
+$channel. Make sure the connection is acting for that channel and not for a person's
+own.
+
+Know what your connection cannot set before you rely on it: the thumbnail, the caption
+file, the playlist and the recording date are each left out by some. What it cannot
+set, say so in what you hand back, so the church knows.
+
+## posting.post
+
+Upload the video with the title and the words exactly as given. Set who can see it to
+`$visibility`, "made for kids" to `$made_for_kids`, the recording date to the sermon's
+date, the thumbnail to the sermon's picture, the captions to its subtitle file, and add
+it to the playlist `$playlist` when one is named.
+
+Before you upload, list the channel's recent videos and look for this title. If it is
+there, do not upload again: hand back that one.
+
+## Check
+
+List the channel's five newest videos through the connection and confirm they are the
+church's. Change nothing.

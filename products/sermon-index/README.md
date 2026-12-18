@@ -8,14 +8,14 @@ It is built from your church's sermon data and served as plain files, so there i
 server to run, no database, and nothing to pay for. Recordings are never copied: each
 sermon plays from wherever your church already posted it.
 
-The Sermon Indexer **ships with [Sermon Kit](../../README.md), and requires the data
-Sermon Kit builds.** Sermon Kit is the free kit, also from
+The Sermon Indexer **ships with [ChurchKit](../../README.md), and requires the data
+ChurchKit builds.** ChurchKit is the free kit, also from
 [solafide.dev](https://solafide.dev), that keeps a small file of everything known about
 each sermon: its title, date, speaker and passage, its transcript, its summary and
 topics, and where it is posted. The Sermon Indexer reads those files and makes the
 website. It never changes them.
 
-You do not have to use the rest of Sermon Kit to have the website. If your church
+You do not have to use the rest of ChurchKit to have the website. If your church
 already posts its sermons and you only want this, read
 [Add it beside what your church already does](docs/beside-what-you-have.md).
 
@@ -43,7 +43,7 @@ already posts its sermons and you only want this, read
   sermon from there.
 - **A free GitHub account** for the church. GitHub keeps the files and serves the
   website.
-- **A copy of Sermon Kit,** which is where the sermon data lives and what builds the
+- **A copy of ChurchKit,** which is where the sermon data lives and what builds the
   site. An AI agent can set it up and run it, or a person with a terminal can.
 
 A sermon appears on the site as soon as it has a title, a date and somewhere to play.
@@ -54,9 +54,9 @@ made. [The data it reads](docs/data.md) says what each piece of data adds to a p
 
 | You are | Read |
 | --- | --- |
-| Starting from nothing, with an AI agent to do the work | [Start here](../../docs/start.md), in Sermon Kit's guides. Tell the agent you want the website. |
+| Starting from nothing, with an AI agent to do the work | [Start here](../../docs/start.md), in ChurchKit's guides. Tell the agent you want the website. |
 | Someone who wants only the website, beside the way the church already posts | [Add it beside what your church already does](docs/beside-what-you-have.md) |
-| Already using Sermon Kit | You have it. `uv run kit build` builds it, and the guides below change it. |
+| Already using ChurchKit | You have it. `uv run kit build` builds it, and the guides below change it. |
 
 ## The documentation
 
@@ -89,7 +89,7 @@ The same guides are published at
 ## What it costs
 
 Nothing. The site is plain files on GitHub Pages. Making the transcripts and summaries
-it shows is Sermon Kit's work, which runs on a computer the church already has and is
+it shows is ChurchKit's work, which runs on a computer the church already has and is
 built to cost nothing as well.
 
 ## Scripture text
@@ -101,6 +101,6 @@ translations such as the ESV are not stored, shown or processed.
 
 ## Licence
 
-MIT, as Sermon Kit is. Made by [solafide.dev](https://solafide.dev). If something does
+MIT, as ChurchKit is. Made by [solafide.dev](https://solafide.dev). If something does
 not work as a guide says, please
-[open an issue](https://github.com/solafide-dev/sermon-kit/issues).
+[open an issue](https://github.com/solafide-dev/church-kit/issues).
