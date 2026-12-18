@@ -1,7 +1,7 @@
 # Making it look like your church
 
 The look is `[branding]` in `church.toml`, plus files in the `branding/` folder. Both are
-at the top of the church's copy of Sermon Kit. To try things on your own computer:
+at the top of the church's copy of ChurchKit. To try things on your own computer:
 
 ```sh
 uv run kit build --no-pagefind
@@ -43,7 +43,7 @@ Change `accent` first: links, buttons and highlights follow it. `band` is the he
 `[branding.fonts]` sets the heading and body fonts and the stylesheet that loads them (a
 Google Fonts link works).
 
-Sermon Kit's plain slide (the tool `slide-plain`) takes its background and accent from
+ChurchKit's plain slide (the tool `slide-plain`) takes its background and accent from
 the same colours, unless its own settings say otherwise, so a sermon's picture and the
 website match.
 
@@ -77,7 +77,7 @@ Indexer tool from solafide.dev".
   `branding/`, after the built-in one. Use it for anything the settings do not reach.
 - `templates = "branding/templates"` names a folder of replacement page templates. A
   file there with the same name as one in `products/sermon-index/templates/` is used
-  instead. A page you replace stops receiving improvements when Sermon Kit is
+  instead. A page you replace stops receiving improvements when ChurchKit is
   [updated](../../../docs/updating.md), so prefer settings, a stylesheet, and
   [sections of your own](sections.md).
 

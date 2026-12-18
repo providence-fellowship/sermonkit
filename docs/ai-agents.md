@@ -14,7 +14,7 @@ kit's jobs.
 | A slide with its own artwork | An agent that can make pictures. |
 | Setting the whole thing up for someone who is not technical | An agent with its own computer and browser. |
 
-So an agent is not required to run Sermon Kit. A person can run every command, and a
+So an agent is not required to run ChurchKit. A person can run every command, and a
 schedule can run the ones that are programs. An agent is the easiest way to do the steps
 that take judgement or a signed-in account, and it is the only way most people will
 want to do the set-up.

@@ -17,7 +17,7 @@ uv run kit show SERMON
 2026-03-08-the-good-shepherd: The Good Shepherd
   date         2026-03-08   [person, take-in]
   passage      John 10:1-18   [agent, read-transcript]
-  places       youtube: https://www.youtube.com/watch?v=abc123XYZ_0   [agent, post-youtube]
+  places       youtube: https://www.youtube.com/watch?v=abc123XYZ_0   [agent, post]
   summary      In this sermon on John 10, John shows ...   [agent, read-transcript]
   title        The Good Shepherd   [person]
   ...

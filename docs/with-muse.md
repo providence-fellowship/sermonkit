@@ -2,7 +2,7 @@
 
 For the agent. If you are Meta's Muse, read this page after stage 1 of
 [Start here](start.md) and before you promise the person anything. It is what we have
-found running Sermon Kit with Muse. It adds to Start here; it does not replace it.
+found running ChurchKit with Muse. It adds to Start here; it does not replace it.
 
 What is below was found on a free account. Products change: where what you find
 differs from this page, trust what you find, and write it in `agent/hurdles.md`.

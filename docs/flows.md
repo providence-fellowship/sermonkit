@@ -34,7 +34,7 @@ tool = "read-transcript"
 after = ["transcribe"]
 
 [steps.publish]
-tool = "push-to-github"
+tool = "send"
 after = ["read"]
 ```
 

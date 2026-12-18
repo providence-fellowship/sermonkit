@@ -1,6 +1,6 @@
 # Updating
 
-Your repository is your own copy of Sermon Kit, so later improvements do not arrive by
+Your repository is your own copy of ChurchKit, so later improvements do not arrive by
 themselves. `CHANGELOG.md` at the top of the repository lists what changed in each
 version and anything a church has to do. Read it before updating.
 
@@ -32,12 +32,12 @@ Your files and the project's are kept apart so that an update cannot collide wit
 If something of the project's did not suit your church and you changed it, an update
 will collide with the change. That is why everything a church makes for itself goes in
 `custom/` ([Make your own](custom.md)), and why a change the kit itself should have is
-better asked for in [an issue](https://github.com/solafide-dev/sermon-kit/issues).
+better asked for in [an issue](https://github.com/solafide-dev/church-kit/issues).
 
 ## Update
 
 ```sh
-git remote add upstream https://github.com/solafide-dev/sermon-kit.git   # once
+git remote add upstream https://github.com/solafide-dev/church-kit.git   # once
 git fetch upstream
 git merge upstream/main
 ```
@@ -106,8 +106,8 @@ use `--since` with the last version you know you went through. Before running
 `--read`:
 
 1. Do what each entry says under "What a church has to do".
-2. Look at what is new: `uv run kit tools`, `uv run kit checks`, and the guides the
-   entries name.
+2. Look at what is new: `uv run kit tools`, `uv run kit providers`, `uv run kit checks`,
+   and the guides the entries name.
 3. Ask whether any of it would improve how your church's sermons are handled: a new
    tool for a step in one of your flows, a check to turn on, a setting.
 
@@ -124,21 +124,60 @@ what is in force for your church. [The tools](tools.md) lists them all. When a s
 tool cannot work without is missing, `uv run kit check` says which, and where to write
 it.
 
+## Moving from 0.4 to 0.5
+
+Version 0.5 is the first called ChurchKit. Two things changed shape: every outside
+system the work reaches became a **provider**, with the ways in to it
+([Providers and ways in](providers-and-ways-in.md)); and five tools that each knew
+their own outside system became two that work through providers. One command moves a
+church:
+
+```sh
+git merge upstream/main
+uv sync
+uv run kit migrate --dry-run     # says what it would do, and changes nothing
+uv run kit migrate
+uv run kit check
+uv run kit providers
+```
+
+What `uv run kit migrate` does:
+
+| Before | After |
+| --- | --- |
+| A step with `tool = "post-youtube"` | `tool = "post"` with `place = "youtube"`. The step keeps its name, so a sermon half way through carries on. |
+| A step with `tool = "post-podcast"` | `tool = "post"` with `place = "spotify"`. Spotify is a place of its own now; `podcast` is the feed. |
+| A step with `tool = "post-facebook"` | `tool = "post"` with `place = "facebook"`. |
+| A step with `tool = "push-to-github"` or `"send-to-github"` | `tool = "send"`. |
+| `config/post-youtube.toml` and the others | `config/youtube.toml`, `config/spotify.toml`, `config/facebook.toml`, with `way = "website"`. What `how` said becomes `resources/<provider>/notes.md`. |
+| `config/push-to-github.toml`, `config/send-to-github.toml` | `config/github.toml`, with the way in that tool was (`git-push`, `token`), and `config/send.toml` for the note saved with each change. |
+| `"podcast"` among the places `write-posts` writes for, and `[per_place.podcast]` | `"spotify"`, where the church posted there. Wording already written for a sermon half way through is kept for it. |
+
+Then look at three things yourself:
+
+- **The way in to each place.** The move writes `way = "website"`, because it cannot
+  tell how the agent was posting. If your agent posts through a connection of its own,
+  change it to `"built-in"`. `uv run kit provider youtube` describes each.
+- **A fallback.** Where a second way in is set up and checked, list it as `fallback`,
+  so the work goes on when the first fails.
+- **`also_feed` and `feed` in `config/spotify.toml`,** so that a sermon posted to
+  Spotify also gets its audio file's address from the show's feed
+  ([Posting to places](publishing.md#spotify-and-the-podcasts-feed)).
+
+A tool of the church's own that posts or saves carries on as it was. The kit's `post`
+and `send` may now do what it does; try them, and choose.
+
+The repository itself was renamed with the kit. GitHub sends the old address on to the
+new one, so `git fetch upstream` keeps working. To name it rightly:
+`git remote set-url upstream https://github.com/solafide-dev/church-kit.git`. A
+church's own repository, and its website's address, do not change.
+
 ## Moving from 0.3 to 0.4
 
 Merge, `uv sync`, `uv run kit flows write`, `uv run kit check`. Then
 `uv run kit version`, and `uv run kit version --read` when you have been through what it
-prints ("After an update: what changed", above).
-
-Two things are worth knowing:
-
-- `push-to-github` now sends `custom/` and no longer sends `tools/`, which holds only
-  the kit's since 0.3. A church that wrote its own `paths` in
-  `config/push-to-github.toml` should add `"custom"` to it.
-- A church whose agent wrote a tool of its own to save without `git push` can use the
-  kit's `send-to-github` in its place ([Posting to places](publishing.md#without-git-push)).
-  Change the tool's name in the flow, run its `--check`, and delete the church's own
-  once a real send has worked.
+prints ("After an update: what changed", above). A church moving from 0.3 straight to
+0.5 needs nothing from this section beyond that.
 
 ## Moving from 0.2 to 0.3
 

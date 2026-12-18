@@ -1,7 +1,7 @@
 # The data it reads
 
 The Sermon Indexer makes the website from the sermon data in the church's copy of
-[Sermon Kit](../../../README.md): one small file for each sermon in `data/sermons/`, with its
+[ChurchKit](../../../README.md): one small file for each sermon in `data/sermons/`, with its
 transcript and picture beside it. It reads those files and never changes them. This page
 says what it does with each part, for someone deciding what data is worth making, or
 feeding the site from a system of their own.
@@ -58,13 +58,13 @@ or anything else to read:
 
 ## Where the data comes from
 
-Sermon Kit's tools make it. The shortest route is the `website` flow, which reads a
+ChurchKit's tools make it. The shortest route is the `website` flow, which reads a
 podcast feed or a YouTube playlist the church already posts to
 ([Add it beside what your church already does](beside-what-you-have.md)). A church that
-has Sermon Kit run more of its week gets the same data as a by-product.
+has ChurchKit run more of its week gets the same data as a by-product.
 
 A church with a system of its own can write the files itself. The format is plain JSON
-and is written down in full in Sermon Kit's guide to
+and is written down in full in ChurchKit's guide to
 [the data format](../../../docs/data-format.md), and `uv run kit check` checks every file
 against it before the site is built. The least a sermon needs is small:
 
@@ -81,7 +81,7 @@ against it before the site is built. The least a sermon needs is small:
 
 ## What it never does
 
-- It never changes a sermon's data. Making and correcting data is Sermon Kit's tools'
+- It never changes a sermon's data. Making and correcting data is ChurchKit's tools'
   work; the Sermon Indexer only reads.
 - It never stores a recording. Pages play from where the church posted.
 - It never shows a sermon marked hidden.

@@ -21,7 +21,7 @@ It costs nothing, as long as the repository is public. A custom address such as
 
 ## 1. Make the church's copy
 
-On the [project's GitHub page](https://github.com/solafide-dev/sermon-kit), press **Fork**.
+On the [project's GitHub page](https://github.com/solafide-dev/church-kit), press **Fork**.
 
 - **Owner:** better than your own account is a free GitHub organisation made for the
   church, so the site belongs to the church and not to one person.
@@ -129,10 +129,15 @@ Once a push from this machine works without asking you anything, tell the kit, s
 flow's last step can do it for you:
 
 ```toml
-# config/push-to-github.toml
+# config/github.toml
+way = "git-push"
+
 [setup]
 can_push = true
 ```
+
+`uv run kit provider github --check` asks GitHub whether a push would be accepted, and
+pushes nothing ([Saving the church's work](saving.md)).
 
 ### The website's address
 

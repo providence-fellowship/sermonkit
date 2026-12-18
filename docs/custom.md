@@ -743,7 +743,7 @@ kit. A tool, a task, a piece or a check that another church could use is welcome
 so are fixes.
 
 - The project is at
-  [github.com/solafide-dev/sermon-kit](https://github.com/solafide-dev/sermon-kit). Open
+  [github.com/solafide-dev/church-kit](https://github.com/solafide-dev/church-kit). Open
   an issue to talk a change over, or a pull request with it.
 - In the kit, the thing loses its `custom-` and may be given a better name. A church
   that made it keeps its own copy under the old name for as long as it likes.

@@ -1,6 +1,6 @@
 # Start here
 
-Sermon Kit can be set up by an AI agent, with you answering its questions. You do not
+ChurchKit can be set up by an AI agent, with you answering its questions. You do not
 need to know anything about computers. You need:
 
 - **An AI agent that has its own computer and web browser,** such as Meta's Muse or
@@ -12,7 +12,7 @@ need to know anything about computers. You need:
 
 Open your agent and send it this message:
 
-> Read https://solafide.dev/sermon-kit/start/ and set up Sermon Kit for our church. Follow
+> Read https://solafide.dev/church-kit/start/ and set up ChurchKit for our church. Follow
 > it exactly, and ask me for anything you need, one question at a time. I am not a
 > technical person.
 
@@ -25,12 +25,12 @@ If you would sooner do it by hand at a terminal, read
 
 ## For the agent
 
-You are setting up Sermon Kit for a church, with a person who may have no technical
+You are setting up ChurchKit for a church, with a person who may have no technical
 knowledge at all. This page is the whole procedure. Work through the stages in order.
 Do the work yourself; ask the person only for what only they can give.
 
 If you cannot open this page's links, the same guides are plain text at
-`https://raw.githubusercontent.com/solafide-dev/sermon-kit/main/docs/<name>.md`
+`https://raw.githubusercontent.com/solafide-dev/church-kit/main/docs/<name>.md`
 (this page is `start.md`), and `AGENTS.md` and `README.md` are one level up from `docs/`.
 
 ### How to work with this person
@@ -110,9 +110,9 @@ as a Reel", "this took ten minutes") is what we saw. It is not a step, and it do
 tell you which button or programming interface to use. The steps are the sentences
 that tell you to do something.
 
-### Stage 2. Find out whether the church already has Sermon Kit
+### Stage 2. Find out whether the church already has ChurchKit
 
-Ask: "Has anyone set up Sermon Kit for your church before, or is this the first time?"
+Ask: "Has anyone set up ChurchKit for your church before, or is this the first time?"
 
 - **It has one already.** Ask for its address on GitHub, or the address of the sermon
   website (the page footer or the church's GitHub organisation will lead you to it). Do
@@ -142,7 +142,7 @@ and you carry on.
 2. **A free organisation for the church.** Signed in: the profile picture at the top
    right, **Your organizations**, **New organization**, the **Free** plan, and a name such
    as the church's name. One organisation for one church.
-3. **The church's copy.** Open https://github.com/solafide-dev/sermon-kit and press
+3. **The church's copy.** Open https://github.com/solafide-dev/church-kit and press
    **Fork**. Owner: the church's organisation. Name: `sermonkit`. Leave the rest as it is.
    The copy must stay public; free hosting needs that.
 4. **Switch on what GitHub runs.** In the copy: the **Actions** tab, and press the button
@@ -166,8 +166,9 @@ and you carry on.
      repository. Some ask the person to approve every single push. That is fine while
      they are in the chat, and it stops unattended work.
 
-   The kit's own step for saving, `push-to-github`, runs `git push`. So one of the first
-   two is what lets a flow finish by itself.
+   The kit's own step for saving, `send`, works by any of the three: they are the three
+   ways in to the `github` provider ([Saving the church's work](saving.md)). One of the
+   first two is what lets a flow finish by itself.
 
 Tell the person the address of their copy. It is theirs.
 
@@ -294,8 +295,17 @@ who says yes. Each of those is a setting of a tool, and you write their answer t
      one, so no key is needed.
    - A setting such as how the church's posts should sound, or its design for slides, is
      written with the person, in their words.
-   - A posting tool's `how` is written when you do its trial post
-     ([Posting to places](publishing.md)).
+   - **Each provider's way in.** `uv run kit providers` lists every outside system the
+     flow reaches. For each, weigh its ways in with the person
+     (`uv run kit provider NAME` describes them), write the one they choose as `way`
+     in `config/<provider>.toml`, and run its check. Where a second way is cheap to
+     set up, set it up too and list it as `fallback`, so the work goes on when the
+     first fails ([Providers and ways in](providers-and-ways-in.md)).
+   - What you learn about a place when you do its trial post goes in
+     `resources/<provider>/notes.md` ([Posting to places](publishing.md)).
+   - **How the church is told and asked.** `config/notify.toml`: the chat by default,
+     email where you can send it and the person would rather. Ask whether anyone but
+     them may ask you for things; if so, write the rule in `config/requests.toml`.
 5. **Check and save.** `uv run kit flows write` writes the flow's page.
    `uv run kit version --read` records the version of the kit the church is starting
    on, so that you are told when it changes. `uv run kit check` must report 0 errors.
@@ -362,8 +372,8 @@ public. The person may not be technical, so finding trouble now is your job, not
 - **Saving to the repository with nobody approving.** Push a small change (a line in
   `agent/log/`) the way the flow's last step will. If a person had to press something,
   that step will stop you when they are not there. Fix it now (stage 3, step 5). When
-  `git push` works unattended, write `can_push = true` under `[setup]` in
-  `config/push-to-github.toml`.
+  it works unattended, write `can_push = true` (or `can_send = true`) under `[setup]` in
+  `config/github.toml`.
 - **Every site you will post to.** Sign in to each one, including any you have not
   opened yet. Get as far as the page where an upload starts, and make sure you are
   acting as the church (its channel, its show, its Page) and not as a person. Then do
@@ -469,5 +479,5 @@ Make sure everything is pushed.
 
 Stop, tell the person plainly what failed and what you tried, and record it in the run's
 log. With their agreement, open an issue at
-https://github.com/solafide-dev/sermon-kit/issues describing the problem and pointing at
+https://github.com/solafide-dev/church-kit/issues describing the problem and pointing at
 the log in their repository. Put nothing private in the issue.

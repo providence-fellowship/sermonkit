@@ -7,7 +7,7 @@ There are two reasons it is kept here and not in the agent's memory or on its ma
 
 - **The church can change agents.** A new one reads this folder and carries on.
 - **Someone can help.** When something goes wrong, the church, or the people who maintain
-  Sermon Kit, can read what was done and why.
+  ChurchKit, can read what was done and why.
 
 `AGENTS.md` at the top of the repository has the rules. This file has the layout and the
 formats.
@@ -90,8 +90,8 @@ tool, name the tool.
 
 - 2026-03-08. The built-in GitHub connection asks a person to approve every save, and
   cannot be told to stop asking. Works instead: `git push` with a token limited to this
-  repository, made by the steps in `agent/setup.md`. The flow's `publish` step
-  (`push-to-github`) uses it. Solved.
+  repository, made by the steps in `agent/setup.md`. The church's way in to GitHub is
+  now `git-push` (`config/github.toml`), and the flow's `publish` step uses it. Solved.
 ```
 
 ## `setup.md`

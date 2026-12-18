@@ -88,7 +88,7 @@ def test_every_command_in_the_guides_is_one_the_kit_has():
     free = {"start", "use"}  # these pass on whatever the tool itself takes
     wrong = []
     for page in PAGES:
-        if page.name == "CHANGELOG.md":
+        if page.name in ("CHANGELOG.md", "updating.md"):  # these name what things used to be called
             continue  # it names the earlier version's commands too
         for span in spans(page):
             for found in re.finditer(r"uv run kit ([a-z]+)((?: +(?!uv run)[^#|;&]*)?)", span):
@@ -109,7 +109,7 @@ def test_every_tool_task_and_settings_file_a_guide_names_exists():
     every = {**tools.every(), **products.every(), **rules.every(), **providers.every(), "notify": None, "requests": None}
     wrong = []
     for page in PAGES:
-        if page.name == "CHANGELOG.md":
+        if page.name in ("CHANGELOG.md", "updating.md"):  # these name what things used to be called
             continue
         text = page.read_text(encoding="utf-8")
         for name in re.findall(r"config/([a-z0-9-]+)\.toml", text):
@@ -155,7 +155,7 @@ def test_the_guides_do_not_keep_a_record_of_what_has_been_tested():
     """A reader should be able to take what a guide says as working. What is still to be
     proven is the maintainers' list, not a note in a guide or a line in a tool."""
     for page in PAGES:
-        if page.name == "CHANGELOG.md":
+        if page.name in ("CHANGELOG.md", "updating.md"):  # these name what things used to be called
             continue
         text = page.read_text(encoding="utf-8")
         for words in ("Where it stands", "Where this stands", "Not yet tested", "not yet been tested", "has not yet been run"):

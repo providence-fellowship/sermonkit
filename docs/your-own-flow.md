@@ -88,7 +88,8 @@ pause = "The pastor reads the summary and looks at the slide, and says they can 
 after = ["read", "slide"]
 
 [steps.youtube]
-tool = "post-youtube"
+tool = "post"
+with = { place = "youtube" }
 after = ["approve", "video"]
 ```
 

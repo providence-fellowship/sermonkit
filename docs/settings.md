@@ -144,11 +144,11 @@ person can vouch for: that the agent has posted to YouTube once as a trial and t
 church has seen it, or that this machine can push to the church's repository.
 
 `uv run kit tool NAME` shows those as `TO CONFIRM`, with what to do. When it is so,
-write it under `[setup]` in the tool's settings file:
+write it under `[setup]` in the tool's settings file, or the provider's:
 
 ```toml
-# config/post-youtube.toml
-how = "Through the agent's YouTube connection, on the church's channel. ..."
+# config/youtube.toml
+way = "website"
 
 [setup]
 trial_post = true
