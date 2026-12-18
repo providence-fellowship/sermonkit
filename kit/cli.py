@@ -15,6 +15,7 @@
     uv run kit show SERMON            what a sermon has
     uv run kit join FLOW SERMON...    put sermons that already exist on a flow
     uv run kit use TOOL SERMON        run one tool on one sermon, outside any flow
+    uv run kit transcripts [--fix]    find transcripts missing what was said; --fix transcribes them again
     uv run kit tools                  every tool, and whether it is set up
     uv run kit tool NAME              one tool: what it does, its settings in force, its set-up
     uv run kit providers              every outside system the work reaches, the way in chosen, and who does what
@@ -739,6 +740,12 @@ def cmd_use(args) -> int:
     return _print_result(runner.do(None, step, record, done=False))
 
 
+def cmd_transcripts(args) -> int:
+    from . import transcripts
+
+    return transcripts.main(args)
+
+
 def cmd_plan(args) -> int:
     from . import plan
 
@@ -856,6 +863,11 @@ def commands() -> argparse.ArgumentParser:
     p.add_argument("sermon")
     p.add_argument("rest", nargs=argparse.REMAINDER, help="settings for this run, as --name value")
     p.set_defaults(run=cmd_use)
+    p = sub.add_parser("transcripts", help="find transcripts missing what was said, and transcribe them again")
+    p.add_argument("sermons", nargs="*", metavar="SERMON", help="only these sermons; every sermon with a transcript when left out")
+    p.add_argument("--fix", action="store_true", help="transcribe again each one that is missing words")
+    p.add_argument("--limit", type=int, help="measure at most this many this time")
+    p.set_defaults(run=cmd_transcripts)
     p = sub.add_parser("plan", help="draft a flow from what the church wants")
     p.add_argument("name", help="the new flow's name, such as weekly")
     p.add_argument("--from", dest="start", required=True, help="how a sermon begins: a starting tool's name, or \"existing\"")

@@ -10,6 +10,8 @@ import importlib.util
 import os
 from pathlib import Path
 
+from kit import unheard
+
 
 def _add_cuda_dlls() -> None:
     """Make pip-installed cuBLAS/cuDNN DLLs loadable on Windows."""
@@ -68,22 +70,78 @@ def sentences(words: list[tuple[float, float, str]], max_chars: int = 400) -> li
     return rows
 
 
+def settle(word: tuple[float, float, str]) -> tuple[float, float, str]:
+    """Whisper sometimes stretches a word back over speech it dropped. The word was said
+    at the end of that stretch, so it is moved there."""
+    start, end, text = word
+    return (max(start, end - unheard.PER_WORD - 0.5), end, text)
+
+
 class Whisper:
     def __init__(self, model: str, device: str = "auto", batch_size: int | None = None):
         self.model = model
         self.pipeline, self.device = load_model(model, device)
         self.batch_size = batch_size or (8 if self.device == "cuda" else 4)
 
-    def transcribe(self, recording, prompt: str = "", language: str = "en") -> dict:
-        """{"duration": seconds, "segments": [[start, end, text], ...]}, each segment
-        about a sentence long. `recording` is an audio or a video file."""
+    def _words(self, audio, prompt: str, language: str) -> tuple[list, float]:
         segments, info = self.pipeline.transcribe(
-            str(recording),
+            audio,
             language=language,
             batch_size=self.batch_size,
             initial_prompt=prompt or None,
             vad_filter=True,
             word_timestamps=True,
         )
-        words = [(w.start, w.end, w.word) for s in segments for w in (s.words or [])]
-        return {"duration": round(info.duration, 2), "segments": sentences(words)}
+        return [settle((w.start, w.end, w.word)) for s in segments for w in (s.words or [])], info.duration
+
+    def _again(self, audio, language: str, start: float) -> list:
+        """One stretch transcribed again on its own, without the hint and one window at a
+        time, the way that drops least."""
+        try:
+            segments, _ = self.pipeline.model.transcribe(
+                audio, language=language, vad_filter=True, word_timestamps=True, condition_on_previous_text=False,
+            )
+            return [settle((w.start + start, w.end + start, w.word)) for s in segments for w in (s.words or [])]
+        except RuntimeError:  # nothing the voice-activity filter takes for speech
+            return []
+
+    def transcribe(self, recording, prompt: str = "", language: str = "en", heard: list[bool] | None = None) -> dict:
+        """{"duration": seconds, "segments": [[start, end, text], ...], "filled": [[start,
+        end], ...], "unheard": [[start, end, seconds of sound], ...]}, each segment about a
+        sentence long. `recording` is an audio or a video file.
+
+        Whisper works through the recording a stretch of up to 30 seconds at a time and
+        sometimes stops a stretch's text early. With `heard` (which tenths of a second
+        have sound, from kit.unheard), every stretch of sound that has no words is
+        transcribed again on its own and put in its place ("filled"). What still has no
+        words after that is "unheard": music, or noise, or speech Whisper cannot make out."""
+        from faster_whisper.audio import decode_audio
+
+        audio = decode_audio(str(recording))
+        words, duration = self._words(audio, prompt, language)
+        filled: list = []
+        left: list = []
+        if heard is not None:
+            words, filled, left = fill(words, heard, lambda start, end: self._again(audio[int(start * 16000): int(end * 16000)], language, start))
+        return {"duration": round(duration, 2), "segments": sentences(words), "filled": filled, "unheard": left}
+
+
+def fill(words: list, heard: list[bool], again) -> tuple[list, list, list]:
+    """Transcribe again each stretch with sound and no words, and put what comes back in
+    its place. `again(start, end)` gives the words for one stretch, timed from the start
+    of the recording. Returns the words, the stretches filled, and what still has no words."""
+    filled: list[list[float]] = []
+    tried: list[tuple[float, float]] = []
+    for _ in range(2):  # a second round for what the first one shows up
+        todo = [g for g in unheard.find(words, heard)
+                if not any(a <= g[0] + 0.5 and g[1] - 0.5 <= b for a, b in tried)]
+        if not todo:
+            break
+        for start, end, _seconds in todo:
+            tried.append((start, end))
+            new = again(start, end)
+            if new:
+                words = [w for w in words if not start <= w[0] < end] + new
+                filled.append([start, end])
+        words = sorted(words, key=lambda w: w[0])
+    return words, filled, unheard.find(words, heard)

@@ -231,6 +231,7 @@ Run them from the top of the church's folder.
 | `uv run kit show SERMON` | Everything a sermon has, what filled each piece, and where it is in its flow. |
 | `uv run kit join FLOW SERMON...` | Puts sermons that already exist on a flow. `--missing PIECE...` picks every sermon that lacks a piece. |
 | `uv run kit use TOOL SERMON` | Runs one tool on one sermon, outside any flow. |
+| `uv run kit transcripts` | Measures each transcript made before the kit filled what Whisper leaves out, against its recording, and lists those missing words. `--fix` transcribes them again. |
 | `uv run kit tools` | Every tool, the kit's and the church's own, and whether it is set up here. |
 | `uv run kit tool NAME` | One tool or product: what it does, its settings in force, and its set-up. For a tool an agent does, `--prompt` prints what the agent is asked. |
 | `uv run kit providers` | Every provider, the way in this church chose to each, and which provider does each thing the church's flows need, and why. |

@@ -147,6 +147,53 @@ hint = "John Smith, Habakkuk, propitiation"
 The church's name, and the sermon's title, speaker and passage when they are known, are
 always given to it without being listed.
 
+## Words missing from a transcript
+
+Whisper, the transcriber, sometimes leaves a stretch of the recording without words:
+often a reading of Scripture, ten to thirty seconds long. Its output does not say so.
+The kit measures it. Every tenth of a second of the recording that has sound is held
+against the sentences of the transcript, and a stretch of five seconds or more of sound
+with no words is a stretch that is missing.
+
+**A new transcript fills its own.** As it transcribes, `transcribe` finds each such
+stretch, transcribes it again on its own, and puts the words in their place. It says
+so as it goes, and the transcript notes what it filled (`filled`) and anything that
+still has no words (`unheard`: music, noise, or speech that cannot be made out). Nothing
+is left for you to do. Listen at those times if it matters.
+
+**A transcript made before the kit did this** may have such stretches. One command finds
+them and transcribes them again:
+
+```sh
+uv run kit transcripts --fix
+```
+
+It measures each older transcript against its recording, and writes what it found into
+the transcript (`unheard`). A recording that is not on this computer is fetched from
+where the sermon is posted, and removed again when it is done. Then it transcribes again
+each one that is missing words, with the church's settings in `config/transcribe.toml`.
+On a processor that takes a while for each; `--limit 20` measures 20 at a time, and
+`uv run kit transcripts SERMON` does one sermon. Without `--fix` it measures and lists,
+and transcribes nothing.
+
+Until a transcript is transcribed again, `uv run kit check` warns about it:
+
+```
+warning: data/transcripts/2026-01-18-speaking-the-truth.json: is missing what was said where the recording has sound: 21 seconds at 0:51. Transcribe it again: uv run kit transcripts --fix 2026-01-18-speaking-the-truth
+```
+
+What was made from the old transcript stays as it was: the summary and sections, the
+subtitles, a posted description. The words that come back are usually a reading, so the
+summary rarely needs it, but to have one made afresh, do that step again
+([Do a step again](#do-a-step-again)).
+
+A transcript a person corrected by hand is their word, and transcribing again does not
+replace it. Take it off first (`uv run kit unset SERMON transcript`) if it should be.
+A sermon whose recording was cut out of a whole service cannot be transcribed again this
+way from where it is posted, since that holds the whole service: do the flow's steps that
+fetch and cut the recording again, then the transcribing step
+(`uv run kit do SERMON STEP --again`).
+
 ## The sermon starts or ends in the wrong place
 
 For a recording of a whole service, `bounds` is where the sermon is in it, in seconds
