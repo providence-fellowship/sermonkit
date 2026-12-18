@@ -24,7 +24,7 @@ concurrency:
 jobs:
   build:
     # The starter repository itself has no church to build.
-    if: github.repository != 'solafide-dev/sermon-kit'
+    if: github.repository != 'solafide-dev/church-kit' && github.repository != 'solafide-dev/sermon-kit'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

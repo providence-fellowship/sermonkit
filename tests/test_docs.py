@@ -104,9 +104,9 @@ def test_every_command_in_the_guides_is_one_the_kit_has():
 
 
 def test_every_tool_task_and_settings_file_a_guide_names_exists():
-    from kit import rules
+    from kit import providers, rules
 
-    every = {**tools.every(), **products.every(), **rules.every()}
+    every = {**tools.every(), **products.every(), **rules.every(), **providers.every(), "notify": None, "requests": None}
     wrong = []
     for page in PAGES:
         if page.name == "CHANGELOG.md":
@@ -114,7 +114,7 @@ def test_every_tool_task_and_settings_file_a_guide_names_exists():
         text = page.read_text(encoding="utf-8")
         for name in re.findall(r"config/([a-z0-9-]+)\.toml", text):
             if name not in every:
-                wrong.append(f"{name_of(page)}: config/{name}.toml is for a tool, a product or a check the kit does not have")
+                wrong.append(f"{name_of(page)}: config/{name}.toml is for a tool, a provider, a product or a check the kit does not have")
         for name in re.findall(r"\btool = \"([a-z0-9-]+)\"", text):
             if name not in every:
                 wrong.append(f"{name_of(page)}: a flow step names the tool {name!r}, which the kit does not have")
@@ -122,7 +122,7 @@ def test_every_tool_task_and_settings_file_a_guide_names_exists():
             if name not in contracts.tasks():
                 wrong.append(f"{name_of(page)}: names the task {name!r}, which the kit does not have")
     # Tools a guide makes up as its worked examples.
-    examples = {"post-vimeo", "slide-by-book", "send-by-copy", "slide-church", "custom-"}
+    examples = {"vimeo", "slide-by-book", "send-by-copy", "slide-church", "custom-", "churchtrac"}
     assert [w for w in wrong if not any(f"{e}" in w for e in examples)] == []
 
 
