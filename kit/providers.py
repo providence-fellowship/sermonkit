@@ -46,7 +46,7 @@ def folders() -> list[tuple[Path, str]]:
     return [(KIT / "providers", ""), (CUSTOM / "providers", CUSTOM_PREFIX)]
 
 
-@dataclass
+@dataclass(eq=False)  # one way is one object: kept in sets and as keys
 class Way:
     name: str
     kind: str
@@ -363,7 +363,7 @@ def lacking(provider: Provider, way: Way | None = None, service: str = "", need:
         if config(provider.name).get("way") and provider.way(str(config(provider.name)["way"])) is None:
             return []  # config_problems says it
         return [f"Needed first: choose how this church gets in to {provider.title}"
-                + (f" for {provider.services.get(service, {}).get('title', service).lower()}" if service else "")
+                + (f" for {provider.services[service]['title'].lower() or service}" if service in provider.services and len(provider.services) > 1 else "")
                 + f". Write `way = \"...\"` in config/{provider.name}.toml, one of: "
                 f"{', '.join(w.name for w in ways_for(provider, service))}. "
                 f"`uv run kit provider {provider.name}` describes each."]

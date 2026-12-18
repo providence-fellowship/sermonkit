@@ -213,13 +213,16 @@ def cmd_providers(args) -> int:
         print("There are no providers.")
     used = providers.in_use()
     for provider in found.values():
-        way = providers.chosen(provider)
+        by_service = {s: providers.chosen(provider, s) for s in provider.services}  # a way may serve some services only
+        ways = [w for w in dict.fromkeys(by_service.values()) if w is not None]
         state = ("has problems" if provider.problems or providers.config_problems(provider)
-                 else "not in use" if way is None and provider.name not in used
-                 else "not chosen" if way is None else "needs set-up" if providers.lacking(provider)
-                 else "to confirm" if any(i["done"] is None for i in providers.setup_state(provider, way)) else "set up")
+                 else "not in use" if not ways and provider.name not in used
+                 else "not chosen" if not ways else "needs set-up" if any(providers.lacking(provider, w) for w in ways)
+                 else "to confirm" if any(i["done"] is None for w in ways for i in providers.setup_state(provider, w)) else "set up")
+        shown = ("no way in chosen" if not ways else f"way: {ways[0].name}" if len(set(by_service.values())) == 1
+                 else "; ".join(f"{s}: {w.name if w else 'none chosen'}" for s, w in by_service.items()))
         offers = ", ".join(f"{s} ({', '.join(spec['actions'])})" for s, spec in provider.services.items())
-        print(f"{provider.name:22} {state:13} {'way: ' + way.name if way else 'no way in chosen':24} {offers}")
+        print(f"{provider.name:22} {state:13} {shown:24} {offers}")
     print(f"\nThe church is told routine things through `{notify.chosen('routine')}`, urgent things through "
           f"`{notify.chosen('urgent')}`, and asked through `{notify.chosen('ask')}` (config/notify.toml; the chat when it is not there).")
     print("\"not in use\" means no step of the church's flows goes through it, so there is nothing to set up.")
@@ -233,13 +236,17 @@ def cmd_provider(args) -> int:
     provider = providers.get(args.name)
     first = providers.chosen(provider)
     others = providers.fallbacks(provider)
+    # A way may serve only some of the provider's services: the one each service uses.
+    chosen = {w: s for s, w in reversed([(s, providers.chosen(provider, s)) for s in provider.services]) if w is not None}
+    split = len(set(providers.chosen(provider, s) for s in provider.services)) > 1
+    others = [w for s in provider.services for w in providers.fallbacks(provider, s) if w not in chosen] or others
     if args.check:
-        ways = [w for w in ([first] if first else []) + others]
+        ways = list(dict.fromkeys([*chosen, *others]))
         if not ways:
             raise SystemExit(f"No way in to {provider.title} is chosen yet. Write `way = \"...\"` in config/{provider.name}.toml.")
         failed = 0
         for way in ways:
-            role = "the way chosen" if way is first else "a fallback"
+            role = (f"the way chosen for {chosen[way]}" if split else "the way chosen") if way in chosen else "a fallback"
             try:
                 print(f"{way.name} ({role}):\n  " + providers.check(provider, way).replace("\n", "\n  "))
             except SystemExit as stop:
@@ -259,7 +266,8 @@ def cmd_provider(args) -> int:
             print(f"      {service}.{action}: {what['about']}" + (f" Hands back: {what['hands_back']}" if what.get("hands_back") else ""))
     print("\nWays in, in the order they are preferred:")
     for way in provider.ways:
-        role = "  <- THE WAY THIS CHURCH USES" if way is first else "  <- a fallback" if way in others else ""
+        role = (("  <- THE WAY THIS CHURCH USES" + (f" for {chosen[way]}" if split else "")) if way in chosen
+                else "  <- a fallback" if way in others else "")
         print(f"  {way.name} ({'a program' if way.kind == 'program' else 'instructions for the agent, ' + provider.where + '/' + way.name + '.md'}){role}")
         print(f"      {way.about}")
         if way.needs:

@@ -697,9 +697,8 @@ def _add_keys(path: Path, values: dict, why: str) -> None:
     lines = [f"{k} = {_toml(v)}" for k, v in values.items()]
     found = re.search(r"^\s*\[", text, re.M)
     at = found.start() if found else len(text)
-    before = text[:at]
-    if before and not before.endswith("\n"):
-        before += "\n"
+    before = text[:at].rstrip("\n")
+    before += "\n\n" if before else ""
     block = f"# {why}\n" + "\n".join(lines) + "\n" + ("\n" if found else "")
     path.write_text(before + block + text[at:], encoding="utf-8", newline="\n")
 
