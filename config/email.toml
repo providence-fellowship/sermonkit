@@ -1,0 +1,6 @@
+# How this church gets in to the provider `email`, and its settings for it.
+# People are written by role, never by address: the repository is public.
+
+way = "built-in"
+to = "the church mailbox"
+answers_from = "the church mailbox"

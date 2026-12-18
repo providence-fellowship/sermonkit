@@ -1,0 +1,4 @@
+# How this church is told and asked things (docs/providers-and-ways-in.md).
+routine = "chat"
+urgent = "email"
+ask = "email"

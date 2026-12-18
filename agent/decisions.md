@@ -226,3 +226,15 @@ Changed: `flows/weekly.toml`, `flows/website.toml`, `config/github.toml`,
 `resources/spotify/notes.md`, `agent/setup.md`, `agent/hurdles.md`;
 deleted `config/post-youtube.toml`, `config/post-podcast.toml`,
 `config/send-to-github.toml`.
+
+## 2026-12-18: ChurchKit 0.5.2 taken in; asking by email
+
+Decided by: the owner.
+What changes: asking and urgent news go by email to the church mailbox;
+routine news stays in chat (`config/notify.toml`: ask and urgent =
+email, routine = chat; `config/email.toml`: way built-in, to and
+answers_from "the church mailbox", by role). The church's own Facebook
+tool stays for this Sunday; moving Facebook to the kit's new token way
+is decided after Sunday. No fallbacks, no elders' request rule yet, the
+weekly flow stays the one-day flow, Sunday's posts go out public.
+Changed: `config/notify.toml`, `config/email.toml`.
