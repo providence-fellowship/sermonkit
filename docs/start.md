@@ -225,6 +225,7 @@ Read a way's guide before you offer it.
 | What they say | The way to start from |
 | --- | --- |
 | "Take the recording and do everything." | [Automate the whole week](automate-the-week.md) |
+| "All we have is the recording, nothing written down." | [One recording, with nothing else known](from-a-file.md) |
 | "We already post them. I just want the website." | [A website from what you already post](website-from-posts.md) |
 | "We live stream the whole service." | [A sermon video out of the live stream](from-a-live-stream.md) |
 | "We have a podcast and want video as well." | [A podcast that posts video too](podcast-to-video.md) |

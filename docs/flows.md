@@ -289,11 +289,12 @@ is preached, so that its slide is ready on the day
 
 ## The examples
 
-Six flows come with the kit, in `flows/examples/`. Each has a page with its picture.
+Seven flows come with the kit, in `flows/examples/`. Each has a page with its picture.
 
 | Example | Guide |
 | --- | --- |
 | `weekly` | [Automate the whole week](automate-the-week.md) |
+| `from-a-file` | [One recording, with nothing else known](from-a-file.md) |
 | `website` | [A website from what you already post](website-from-posts.md) |
 | `live-stream` | [A sermon video out of the live stream](from-a-live-stream.md) |
 | `podcast-to-video` | [A podcast that posts video too](podcast-to-video.md) |

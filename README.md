@@ -35,6 +35,14 @@ onto the sermon website.
 
 Read [Automate the whole week](docs/automate-the-week.md).
 
+### "I have a sermon's recording, and nothing else."
+
+One file, with no title, speaker or passage written down. The kit works them out from
+the sermon itself, makes the slide, the video and the posts, and after someone from the
+church says yes it goes up on YouTube, the podcast and the website.
+
+Read [One recording, with nothing else known](docs/from-a-file.md).
+
 ### "I already post my sermons, and want the website and the other tools."
 
 Keep posting the way you do now. Each sermon on your podcast or your YouTube playlist
@@ -160,6 +168,7 @@ the [Sermon Indexer's](products/sermon-index/README.md), published at
 | Guide | What it covers |
 | --- | --- |
 | [Automate the whole week](docs/automate-the-week.md) | One recording handed over; everything else done, approved and posted. |
+| [One recording, with nothing else known](docs/from-a-file.md) | A single file with no title, speaker or passage: the kit works them out, and it is approved and posted. Sermons with no speaker. |
 | [A website from what you already post](docs/website-from-posts.md) | A searchable sermon website from a podcast feed or a YouTube playlist, with nothing about your posting changed. |
 | [A sermon video out of the live stream](docs/from-a-live-stream.md) | Finding the sermon in a stream of the whole service, cutting it out and posting it by itself. |
 | [A podcast that posts video too](docs/podcast-to-video.md) | A slide and a video for each podcast episode, posted to YouTube. |
