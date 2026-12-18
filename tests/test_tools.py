@@ -1030,3 +1030,87 @@ def test_youtube_is_told_about_an_altered_recording_and_a_real_one_is_left_alone
     for way in ("website", "built-in"):
         text = (conftest.REPO / "providers" / "youtube" / f"{way}.md").read_text(encoding="utf-8")
         assert "$altered_note" in text and "Altered or AI-made" in text and "add nothing" in text
+
+
+# --- The church's look, and slides that learn --------------------------------------------
+
+
+def _starter_branding() -> dict:
+    import tomllib
+
+    from kit import settings
+
+    given = tomllib.loads((conftest.REPO / "church.toml").read_text(encoding="utf-8"))
+    return settings.merge(settings.DEFAULTS, given)
+
+
+def _chosen_branding() -> dict:
+    from kit import settings
+    from kit.themes import THEMES
+
+    given = {"church": {"name": "Faith Alone Church", "timezone": "America/Chicago"},
+             "branding": {"wordmark_bold": "Faith Alone", "wordmark_plain": "Church", "theme": "paper",
+                          "colors": {"band": "#e8e4da", "band-text": "#070707", "accent": "#7d6019"},
+                          "fonts": {"display": '"Cormorant Garamond", Garamond, serif', "body": '"Inter", sans-serif'}}}
+    return settings.merge(settings.merge(settings.DEFAULTS, {"branding": THEMES["paper"]}), given)
+
+
+def test_the_starters_example_look_is_told_from_the_churchs_own():
+    from kit.themes import unchosen
+
+    said = unchosen(_starter_branding())
+    assert len(said) == 2 and "Grace Community Church" in said[0] and "colours" in said[1]
+    assert unchosen(_chosen_branding()) == []
+    assert unchosen({"church": {"name": "Grace Chapel"}, "branding": {"theme": "classic", "colors": {}}}) == []
+
+
+def test_kit_check_says_when_the_look_is_still_the_example(church, capsys):
+    church.write("church.toml", (conftest.REPO / "church.toml").read_text(encoding="utf-8"))
+    church.settings.settings.cache_clear()
+    report = church.check.check()
+    assert any("starter's example" in w and "docs/start.md" in w for w in report.warnings)
+
+
+def _designed_job(tmp_path, cfg, design=""):
+    from kit import tools
+
+    return SimpleNamespace(settings={"design": design, "options": 2, "width": 1920, "height": 1080, "instructions": ""},
+                           church=cfg, resources=tmp_path, tool=tools.get("slide-designed"),
+                           needs={"title": "Scripture Alone", "passage": "2 Timothy 3:14-17", "date": "2026-11-22"})
+
+
+def test_a_designed_slide_waits_for_the_churchs_own_look(tmp_path):
+    designed = tool("slide-designed")
+    with pytest.raises(SystemExit, match="Stage 6"):
+        designed.prepare(_designed_job(tmp_path, _starter_branding()))
+    agreed = designed.prepare(_designed_job(tmp_path, _starter_branding(), design="Gold on black, a cross."))
+    assert "Gold on black, a cross." in agreed["instructions"]
+
+
+def test_a_designed_slide_starts_from_the_branding_and_learns(tmp_path):
+    designed = tool("slide-designed")
+    asked = designed.prepare(_designed_job(tmp_path, _chosen_branding()))
+    told = asked["instructions"]
+    assert "#e8e4da" in told and "#7d6019" in told and "Cormorant Garamond" in told and "Inter" in told
+    assert "Make 2 different slides" in told and told.count("Nothing yet.") == 2
+    assert "Scripture Alone" in asked["material"]
+    (tmp_path / "brief.md").write_text("We like plain stone textures. Never stock photos of people.", encoding="utf-8")
+    (tmp_path / "learned.md").write_text("2026-12-20: the title was too small.", encoding="utf-8")
+    told = designed.prepare(_designed_job(tmp_path, _chosen_branding()))["instructions"]
+    assert "stone textures" in told and "the title was too small" in told and "Nothing yet." not in told
+
+
+def test_what_the_church_says_at_approval_is_written_back(church, capsys):
+    flow = church.flow("designed", 'title = "D"\n[steps.slide]\ntool = "slide-designed"\n'
+                                   '[steps.approve]\npause = "Someone looks."\nafter = ["slide"]\n')
+    lines = church.flows.at_approval(flow, "approve")
+    assert lines == ["slide: write what the person said about the slide, good or bad, as a dated line at the top of "
+                     "resources/slide-designed/learned.md, and copy the slide they chose into resources/slide-designed/ "
+                     "as an example."]
+    record = {"id": "2026-03-08-t", "title": "T", "date": "2026-03-08",
+              "flow": {"name": "designed", "steps": {"slide": {"at": "2026-03-08T10:00:00+00:00", "tool": "slide-designed", "by": "agent"}}}}
+    church.records.save(record)
+    code, said = church.kit("next", capsys=capsys)
+    assert "learned.md" in said
+    code, said = church.kit("pass", "2026-03-08-t", "approve", "--by", "the pastor", capsys=capsys)
+    assert code == 0 and "now, with what they said: slide: write what the person said" in said

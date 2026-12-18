@@ -210,6 +210,11 @@ uv run kit pass latest approve --by "the pastor" --note "by email"
 `--by` is who said yes, by role. If a step before the pause is done again afterwards
 (the summary was rewritten), the pause has to be passed again.
 
+A tool before the pause may ask for what the person said to be kept: `slide-designed`
+has their words about the slide written in `resources/slide-designed/learned.md`, so the
+next slide is closer to what they like. `uv run kit next` shows that with the pause, and
+`uv run kit pass` says it again once the pause is passed.
+
 ### Doing a step again
 
 ```sh

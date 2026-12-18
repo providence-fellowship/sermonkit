@@ -23,7 +23,7 @@ from pathlib import Path
 
 from . import CONFIG, CUSTOM_PREFIX, DATA, FLOWS, FORMAT, KIT, PICTURE_DIR, RESOURCES, ROOT, SERMON_DIR, TRANSCRIPT_DIR
 from . import contracts, flows, notify, products, providers, records, rules, tools, version
-from .settings import settings
+from .settings import CHURCH_TOML, settings
 
 # Pieces that sit on the record under their own name, in the shape the contract gives.
 ON_RECORD = ("title", "date", "speaker", "passage", "topical", "description", "summary", "topics",
@@ -342,6 +342,19 @@ def check_rules(found: dict[str, dict], report: Report) -> None:
                 say(SERMON_DIR / f"{sermon_id}.json", f"{line} ({rule.name}: {rule.title})")
 
 
+def check_branding(report: Report) -> None:
+    """A church's copy begins with the starter's example look. Until the church has
+    chosen its own, the website, the slides and the posts would wear someone else's."""
+    from .themes import unchosen
+
+    reasons = unchosen(settings())
+    if reasons:
+        said = "; and ".join(reasons)
+        report.warn(CHURCH_TOML, f"{said[0].upper()}{said[1:]}. The website and the slides would look like the "
+                    "example, not the church. Choose the church's look with the person: docs/start.md, Stage 6, "
+                    "\"The church's look\".")
+
+
 def check_flows(report: Report) -> dict:
     found = flows.every()
     for flow in [*found.values(), *flows.every(FLOWS / "examples").values()]:
@@ -411,6 +424,7 @@ def check(report: Report | None = None) -> Report:
                 report.error(path, f"is larger than {records.PICTURE_BYTES // 1000} KB. A sermon's picture is kept as a compressed copy.")
     for name in PUBLIC_FOLDERS:
         check_private(ROOT / name, report)
+    check_branding(report)
     if version.notice():
         report.warnings.append(version.notice())
     return report

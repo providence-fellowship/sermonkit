@@ -149,8 +149,10 @@ What to expect at each place is in [Posting to places](publishing.md).
 ## Make it yours
 
 - **A slide with its own artwork each week:** name `slide-designed` in the `slide` step
-  in place of `slide-plain`. It needs an agent that can make pictures, and a design
-  agreed with the church first.
+  in place of `slide-plain`. It needs an agent that can make pictures, and the church's
+  own look (set-up's first step). It starts from that look, makes two slides for the
+  church to choose between at the pause, and writes down what is said about them, so
+  each week's slide is closer to what the church likes.
 - **No agent for the thinking steps:** set `answered_by = "gemini"` in
   `config/read-transcript.toml` and `config/write-posts.toml`, and `go` does them too
   ([Settings](settings.md)).

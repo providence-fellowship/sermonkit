@@ -279,6 +279,7 @@ uv run kit flows write
 | `answer` | For an agent's tool: `"json"` (the default) or `"text"`, when the agent writes prose that the tool's code then reads. |
 | `service` | For an agent's tool: `true` lets the church choose a language-model service to answer in the agent's place. The tool then also has the settings `answered_by` and `model`. |
 | `place` | For a tool that posts: the name the place has in a sermon's record. |
+| `at_approval` | What to do with what the church says at the next pause after this tool's step, in a sentence. It is shown with the pause in `uv run kit next` and after `uv run kit pass`, so a tool can learn from approval: `slide-designed` has what the person said about the slide written down for next time. `$resources` is the tool's folder in `resources/`. |
 
 `title`, `about`, `task` and `kind` are required. `best` and `cost` are what a church
 reads when it chooses, so fill them in.

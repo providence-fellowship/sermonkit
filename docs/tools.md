@@ -334,25 +334,25 @@ Settings (the church's go in `config/read-transcript.toml`):
 
 ### <a id="slide-designed"></a>Make a designed slide
 
-`slide-designed`. The agent makes the sermon's picture itself, following the design language the church has agreed with it: the style, the colours, where the words go, what kind of artwork suits a passage. Examples of slides the church likes are kept in resources/slide-designed/ for it to look at.
+`slide-designed`. The agent makes the sermon's picture itself, in the church's design language: the style, the colours, where the words go, what kind of artwork suits a passage. It starts on the first Sunday from a brief the kit writes from the church's branding (colours, fonts, logo, share picture), adds what the church said it likes at set-up, and gets better each week: whatever the church says about the slide at approval is written down, and the slides it chose are kept as examples.
 
 - **Task:** [Make a slide](tasks.md#make-a-slide).
 - **Works best for:** A church that wants each sermon's picture to have its own artwork in a consistent style, and whose agent can make pictures.
-- **Cost:** Whatever the agent's picture-making costs for one picture a sermon.
+- **Cost:** Whatever the agent's picture-making costs for a few pictures a sermon.
 
 Settings (the church's go in `config/slide-designed.toml`):
 
 | Setting | What it is | Default |
 | --- | --- | --- |
-| `design` | The church's design language for slides, written out in full with the church: style, colours, fonts, where the title, passage, speaker and date go, what artwork is wanted and what is never wanted. | none: the church gives it |
+| `design` | The church's design language for slides, once it is agreed: style, colours, fonts, where the title, passage, speaker and date go, what artwork is wanted and what is never wanted. Leave empty to work from a brief the kit writes from [branding] in church.toml, with resources/slide-designed/brief.md and learned.md. | `""` |
+| `options` | How many different slides to make for each sermon. The first is the sermon's picture; the others are shown beside it at approval, so the church can choose and the agent can learn what it likes. 1 once the look is settled. | `2` |
 | `width` | The slide's width in pixels. | `1920` |
 | `height` | The slide's height in pixels. | `1080` |
 | `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
 
 Set-up:
 
-- The church and the agent have talked through how slides should look, and the result is written in 'design'. Ask the church for slides it likes, put them in resources/slide-designed/, agree the design language together, make one or two slides to show, and write what was agreed in config/slide-designed.toml.
-- The agent can make pictures, and a slide it made has been shown to the church. Make a slide for a recent sermon and show it. If the agent cannot make pictures, use slide-plain.
+- The agent can make pictures, and a slide it made has been shown to the church. Ask the church once for slides it likes and anything it never wants, and write that in resources/slide-designed/brief.md, with any example slides beside it. Make a slide for a recent sermon and show it. If the agent cannot make pictures, use slide-plain.
 
 ### <a id="write-posts"></a>Write the posts
 

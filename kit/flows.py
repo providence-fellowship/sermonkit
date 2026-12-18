@@ -160,6 +160,17 @@ def ancestors(flow: Flow, step_id: str) -> list[str]:
     return seen
 
 
+def at_approval(flow: Flow, step_id: str) -> list[str]:
+    """What the tools of the steps before a pause ask to be done with what the church says
+    there: a tool that learns from approval, such as slide-designed, writes it down."""
+    out = []
+    for earlier in reversed(ancestors(flow, step_id)):
+        tool = tool_of(flow.steps[earlier])
+        if tool is not None and tool.at_approval:
+            out.append(f"{earlier}: {tool.at_approval.replace('$resources', f'resources/{tool.name}')}")
+    return out
+
+
 def order(flow: Flow) -> list[Step]:
     """The steps with every step after the ones it depends on, otherwise as written."""
     done: list[str] = []
