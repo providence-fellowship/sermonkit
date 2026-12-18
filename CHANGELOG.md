@@ -3,6 +3,35 @@
 What changed in each version of ChurchKit (called Sermon Kit until 0.5), newest first, and what a church has to do
 when updating. See `docs/updating.md` for how to update.
 
+## 0.5.2: Facebook with a Page token (December 2026)
+
+### What a church has to do
+
+Merge, then `uv sync`. Nothing else: a church's flows and settings carry on as they are.
+
+Worth a look for a church that posts to Facebook: there is now a third way in, `token`,
+a program that posts with a token for the Page and asks nobody to approve each post.
+`uv run kit provider facebook` describes it beside the other two, and
+`docs/publishing.md`, "Facebook with a Page token", says how the token is made. A
+church that posts to Facebook with a tool of its own that does the same can move to it:
+write `way = "token"`, `page_id` and (where the token is in the agent's secure store)
+`credential` in `config/facebook.toml`, run `uv run kit provider facebook --check`,
+confirm the set-up, change the flow's Facebook step to
+`tool = "post"` with `with = { place = "facebook" }`, and remove its own tool. Weigh it
+with the church first, and do not change a flow in the middle of a week's work.
+
+### What changed
+
+- The `facebook` provider has the way `token`: the video goes to the Page's videos in
+  parts with its title and words, the picture as its cover and the subtitle file as
+  captions, and the post's address comes back. It looks on the Page first and never
+  posts a sermon twice. New settings: `page_id`, `credential`, `captions_locale`.
+- `post` can now be done by a program. Where the church's way in to a place is a
+  program, the tool hands it the title, the words and the files, and files what comes
+  back. Where it is the website or the agent's own connection, nothing has changed.
+- `docs/custom.md`, "One with a program", says what a posting program is given.
+- `docs/with-muse.md` names `token` as the way in to Facebook that works from Muse.
+
 ## 0.5.1: what a church's first move to 0.5 turned up (December 2026)
 
 ### What a church has to do

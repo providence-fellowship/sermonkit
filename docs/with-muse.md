@@ -31,7 +31,7 @@ would ask of the person, and what you recommend.
 | `github` | `token`, with `credential` | `git push` cannot be given a token from your secure store. Your built-in connection sends text only and asks for approval each time. |
 | `youtube` | `website` | You have no connection that uploads. |
 | `spotify` | `website` | It is the only way in for anyone. |
-| `facebook` | `website`, or a provider of the church's own with a program | Your connection posts a video as a short Reel with the text cut short, and asks for approval each time. |
+| `facebook` | `token`, with `credential` | Your connection posts a video as a short Reel with the text cut short, and asks for approval each time. The website has not stayed usable from your browser. ([Facebook with a Page token](publishing.md#facebook-with-a-page-token)) |
 | `email` | `built-in` | Your own mailbox. |
 | `chat` | `chat` | Nothing to set up. |
 

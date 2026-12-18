@@ -135,6 +135,54 @@ A church on another host brings its sermons in through the feed
 ([A website from what you already post](website-from-posts.md)) and has no `spotify`
 entry at all.
 
+## Facebook with a Page token
+
+Facebook has three ways in. The agent's own connection and the website need nothing
+made, and are where to begin. The third, `token`, is a program: it sends the video to
+Facebook's own web address with a token for the Page, waits while Facebook processes
+it, adds the title, the words, the cover and the captions, and brings back the link.
+Choose it when the agent's connection asks a person to approve every post, or turns a
+sermon into a short Reel, or when the website will not stay signed in.
+
+```toml
+# config/facebook.toml
+way = "token"
+page = "Grace Chapel"
+page_id = "1234567890"                   # the long number in the Page's address; it is public
+credential = "custom.facebook-page"      # only on an agent with a secure store of its own
+```
+
+It costs more to set up than the other two, once. The agent walks the person through
+it and does every part it can:
+
+1. **A Meta app that belongs to the church.** At developers.facebook.com, signed in as
+   someone with full control of the Page, make an app (or use one the church already
+   has). Set it to **Live**. While an app is still in development, what it posts is
+   seen only by the people who made it.
+2. **A token for the person,** from the app's Graph API Explorer, with these three
+   permissions for this Page alone: `pages_manage_posts`, `pages_read_engagement`,
+   `pages_show_list`.
+3. **Make that token a long-lived one,** in the Access Token Tool ("Extend Access
+   Token"). This step is what makes the next token last.
+4. **The Page's own token.** With the long-lived token, ask for the Page with
+   `fields=access_token,name`. The `access_token` that comes back is the Page token.
+   Made this way it does not run out. It stops if the person loses control of the Page,
+   changes their password, or removes the app.
+5. **Keep it** in the agent's secure store, for `graph.facebook.com`, and name it as
+   `credential`; or, on a machine without one, as `FACEBOOK_PAGE_TOKEN` in its
+   environment. Never in the repository, and never in the chat.
+6. **Write the steps you took** in `agent/setup.md`, so the token can be made again.
+
+Then `uv run kit provider facebook --check` reads the Page back with the token and
+changes nothing. Run it again the next day: a token made without step 3 works for an
+hour or two and then stops. After that, the trial post, as for any place. Look at the
+trial signed out of Facebook as well as signed in.
+
+Before it posts, the program looks through the Page's newest videos for the sermon's
+title and words. If the sermon is there, it hands that post back and posts nothing.
+When the token stops working, the step becomes the agent's, with what failed and how to
+repair it ([Providers and ways in](providers-and-ways-in.md)).
+
 ## Who says yes
 
 A flow that posts should have a pause before the posting steps, at least to begin with:
