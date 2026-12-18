@@ -110,10 +110,19 @@ def cmd_version(args) -> int:
     if was == now:
         print("Nothing has changed since.")
         return 0
-    new = version.unread()
+    new = version.unread(args.since)
     if new:
         print("\nNot yet taken in, from CHANGELOG.md:\n")
         print("\n\n".join(text for _, text in new))
+    if was is None and not args.since and version.earlier():
+        print(
+            "\nNOTHING RECORDS WHICH VERSION THIS CHURCH LAST TOOK IN, so only the newest entry is shown above.\n"
+            "The church may be several versions behind. The earlier entries are:\n"
+            + "\n".join(f"    {heading}" for heading in version.earlier())
+            + "\nWork out the last version the church's work was looked over against (agent/decisions.md, the git\n"
+            "log), and print everything after it:\n"
+            "    uv run kit version --since VERSION"
+        )
     print(
         "\nWhat to do now (AGENTS.md, \"Know which version you are on\"): do what each entry says a church\n"
         "has to do; read the guides it names; look at `uv run kit tools` and `uv run kit checks` for what is\n"
@@ -565,6 +574,7 @@ def commands() -> argparse.ArgumentParser:
     sub.add_parser("check", help="check the settings, data, tools and flows").set_defaults(run=cmd_check)
     p = sub.add_parser("version", help="the kit's version, and what changed since the church last took one in")
     p.add_argument("--read", action="store_true", help="record that the church has taken this version in")
+    p.add_argument("--since", metavar="VERSION", help="print every entry after this version, whatever is recorded")
     p.set_defaults(run=cmd_version)
     p = sub.add_parser("build", help="build the website, and any other product, into dist/")
     p.add_argument("product", nargs="?", help="one product's name; every product when left out")

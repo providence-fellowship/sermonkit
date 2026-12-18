@@ -95,11 +95,15 @@ has to do. The kit also keeps track of which version your church has taken in, i
 
 ```sh
 uv run kit version           # the kit's version, and every entry since the one you took in
+uv run kit version --since 0.3.0     # every entry after 0.3.0, whatever is recorded
 uv run kit version --read    # record that you have taken this version in
 ```
 
 When the kit's version is not the one recorded, `uv run kit next` and
-`uv run kit check` say so until `uv run kit version --read` is run. Before running it:
+`uv run kit check` say so until `uv run kit version --read` is run. A church that has
+never recorded a version is shown the newest entry alone, with the earlier ones listed;
+use `--since` with the last version you know you went through. Before running
+`--read`:
 
 1. Do what each entry says under "What a church has to do".
 2. Look at what is new: `uv run kit tools`, `uv run kit checks`, and the guides the
