@@ -163,7 +163,9 @@
   </section>
   <p class="print-only print-source">Transcript from {{ page_url }}</p>
   {% else %}
-  {% if s.players %}<p class="notice">This sermon hasn't been transcribed yet. The {{ 'video' if s.players[0].kind == "youtube" else 'audio' }} is available above.</p>{% endif %}
+  {% if s.players %}
+  <p class="notice">This sermon hasn't been transcribed yet. The {{ 'video' if s.players[0].kind == "youtube" else 'audio' }} is available above.</p>
+  {% endif %}
   {% endif %}
 </article>
 {{ blocks("transcript") }}
