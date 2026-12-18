@@ -16,6 +16,8 @@
     uv run kit use TOOL SERMON        run one tool on one sermon, outside any flow
     uv run kit tools                  every tool, and whether it is set up
     uv run kit tool NAME              one tool: what it does, its settings in force, its set-up
+    uv run kit providers              every outside system the work reaches, and the way in chosen
+    uv run kit provider NAME          one provider: its ways in and set-up; --check tries them
     uv run kit tasks | pieces         the contracts
     uv run kit plan ...               draft a flow from what the church wants
     uv run kit migrate                bring a church from the earlier layout to this one
@@ -146,6 +148,80 @@ def cmd_build(args) -> int:
     names = [args.product] if args.product else sorted(products.every(), key=lambda n: n != "sermon-index")
     for name in names:
         products.build(name, base=args.base, search=not args.no_pagefind)
+    return 0
+
+
+def cmd_providers(args) -> int:
+    from . import providers
+
+    found = providers.every()
+    if not found:
+        print("There are no providers.")
+    for provider in found.values():
+        way = providers.chosen(provider)
+        state = ("has problems" if provider.problems or providers.config_problems(provider)
+                 else "not chosen" if way is None else "needs set-up" if providers.lacking(provider) else "set up")
+        offers = ", ".join(f"{s} ({', '.join(spec['actions'])})" for s, spec in provider.services.items())
+        print(f"{provider.name:22} {state:13} {'way: ' + way.name if way else 'no way in chosen':24} {offers}")
+    print("\n`uv run kit provider NAME` says everything about one: its ways in, and how each is set up.")
+    return 0
+
+
+def cmd_provider(args) -> int:
+    from . import providers
+
+    provider = providers.get(args.name)
+    first = providers.chosen(provider)
+    others = providers.fallbacks(provider)
+    if args.check:
+        ways = [w for w in ([first] if first else []) + others]
+        if not ways:
+            raise SystemExit(f"No way in to {provider.title} is chosen yet. Write `way = \"...\"` in config/{provider.name}.toml.")
+        failed = 0
+        for way in ways:
+            role = "the way chosen" if way is first else "a fallback"
+            try:
+                print(f"{way.name} ({role}):\n  " + providers.check(provider, way).replace("\n", "\n  "))
+            except SystemExit as stop:
+                failed += 1
+                print(f"{way.name} ({role}): FAILED\n  {stop}")
+            except Exception as exc:
+                failed += 1
+                print(f"{way.name} ({role}): FAILED\n  {type(exc).__name__}: {exc}")
+        return 1 if failed else 0
+    print(f"{provider.title} ({provider.name})\n{provider.about}\nIn: {provider.where}/\n")
+    for problem in provider.problems + providers.config_problems(provider):
+        print(f"PROBLEM: {problem}")
+    print("Offers:")
+    for service, spec in provider.services.items():
+        print(f"  {service}: {spec['about']}")
+        for action, what in spec["actions"].items():
+            print(f"      {service}.{action}: {what['about']}" + (f" Hands back: {what['hands_back']}" if what.get("hands_back") else ""))
+    print("\nWays in, in the order they are preferred:")
+    for way in provider.ways:
+        role = "  <- THE WAY THIS CHURCH USES" if way is first else "  <- a fallback" if way in others else ""
+        print(f"  {way.name} ({'a program' if way.kind == 'program' else 'instructions for the agent, ' + provider.where + '/' + way.name + '.md'}){role}")
+        print(f"      {way.about}")
+        if way.needs:
+            print(f"      Needs: {way.needs}")
+        for item in providers.setup_state(provider, way):
+            mark = {True: "done", False: "TO DO", None: "TO CONFIRM"}[item["done"]]
+            print(f"      [{mark}] {item['what']}")
+            if not item["done"] and item.get("how"):
+                print(f"          {item['how']}")
+    if first is None and len(provider.ways) > 1:
+        print(f"\nNo way is chosen. Weigh them with the church, then write `way = \"...\"` in config/{provider.name}.toml,")
+        print("and any other way that has been set up and checked as `fallback = [\"...\"]`.")
+    values, own = providers.settings_for(provider), providers.config(provider.name)
+    if provider.settings:
+        print("\nSettings in force:")
+        for key, spec in provider.settings.items():
+            source = f"config/{provider.name}.toml" if key in own else "the provider's default"
+            print(f"  {key} = {json.dumps(values.get(key), ensure_ascii=False)}   [{source}]\n      {spec['about']}")
+    notes = providers.notes_path(provider)
+    print(f"\nThe agent's own notes on {provider.title}: resources/{provider.name}/notes.md"
+          + ("" if notes.exists() else " (none written yet)"))
+    print(f"`uv run kit provider {provider.name} --check` tries the way chosen, and each fallback. It changes nothing.")
     return 0
 
 
@@ -609,6 +685,11 @@ def commands() -> argparse.ArgumentParser:
     p.add_argument("--prompt", action="store_true", help="print what an agent's tool asks, as this church has it")
     p.set_defaults(run=cmd_tool)
     sub.add_parser("products", help="every product made from the sermon data").set_defaults(run=cmd_products)
+    sub.add_parser("providers", help="every outside system the work reaches, and the way in chosen").set_defaults(run=cmd_providers)
+    p = sub.add_parser("provider", help="one provider: what it offers, its ways in, its set-up")
+    p.add_argument("name")
+    p.add_argument("--check", action="store_true", help="try the way chosen and each fallback; changes nothing")
+    p.set_defaults(run=cmd_provider)
     sub.add_parser("checks", help="the church's own checks").set_defaults(run=cmd_checks)
     p = sub.add_parser("flows", help="list the flows, or write their pages")
     p.add_argument("action", nargs="?", choices=["list", "write"], default="list")

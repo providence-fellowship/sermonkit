@@ -54,5 +54,5 @@ tool = "post-facebook"
 after = ["approve", "video", "subtitles"]
 
 [steps.publish]
-tool = "push-to-github"
+tool = "send"
 after = ["youtube", "podcast", "facebook"]

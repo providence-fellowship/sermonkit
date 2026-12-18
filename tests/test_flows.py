@@ -123,7 +123,7 @@ tool = "slide-plain"
 pause = "The church looks at the slide."
 after = ["slide"]
 [steps.publish]
-tool = "push-to-github"
+tool = "send"
 after = ["approve"]
 ''')
     record = church.sermon(flow="approve")

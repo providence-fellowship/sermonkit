@@ -242,7 +242,7 @@ tool = "read-transcript"
 after = ["transcribe"]
 
 [steps.publish]
-tool = "push-to-github"
+tool = "send"
 after = ["read"]
 note = "Leave this step out if someone commits and pushes the church's folder by hand."
 '''
@@ -361,7 +361,7 @@ def convert(old: dict, stored: dict, corrected: set[str], transcript: dict | Non
         steps["transcribe"] = {"at": at, "tool": "transcribe", "by": "tool", "note": NOTE}
     if stored.get("summary"):
         steps["read"] = {"at": at, "tool": "read-transcript", "by": "agent", "note": NOTE}
-        steps["publish"] = {"at": at, "tool": "push-to-github", "by": "tool", "note": NOTE}
+        steps["publish"] = {"at": at, "tool": "send", "by": "tool", "note": NOTE}
     new["flow"] = {"name": ctx["flow"], "steps": steps}
     if {"fetch", "transcribe", "read", "publish"} <= steps.keys():
         new["flow"]["finished"] = at

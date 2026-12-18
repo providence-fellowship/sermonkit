@@ -36,5 +36,5 @@ after = ["video", "posts"]
 note = "A sermon needs somewhere to play before the website can show it. To post old recordings to a podcast instead, name `post-podcast` here and write for the place \"podcast\" in the step before."
 
 [steps.publish]
-tool = "push-to-github"
+tool = "send"
 after = ["post"]

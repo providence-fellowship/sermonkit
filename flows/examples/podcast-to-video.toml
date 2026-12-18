@@ -41,5 +41,5 @@ tool = "post-youtube"
 after = ["video", "subtitles", "posts"]
 
 [steps.publish]
-tool = "push-to-github"
+tool = "send"
 after = ["post"]

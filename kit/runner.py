@@ -25,6 +25,10 @@ from .settings import settings as church_settings
 from .text import marked
 
 
+class WayFailed(Exception):
+    """The provider's way in failed while doing the work. The tool's own checks did not."""
+
+
 class Refused(Exception):
     """An answer did not fit its contract. `reasons` says why, one line each."""
 
@@ -104,7 +108,10 @@ class Job:
         from . import providers
 
         service, action = self.tool.through.split(".", 1)
-        return providers.call(self.provider, self.way, service, action, log=self.log, **what)
+        try:
+            return providers.call(self.provider, self.way, service, action, log=self.log, **what)
+        except (SystemExit, Exception) as failure:
+            raise WayFailed(str(failure) or type(failure).__name__) from None
 
 
 def close(record: dict) -> bool:
@@ -366,10 +373,8 @@ def do(flow: flows.Flow | None, step: flows.Step, record: dict, again: bool = Fa
                     output = job.through()
                 notes = accept(job, output if isinstance(output, dict) else {}, by="tool", in_flow=in_flow)
                 return {"state": "done", "notes": notes}
-            except (Refused, NotDone):
-                raise
-            except (SystemExit, Exception) as failure:
-                job.failure = str(failure) or type(failure).__name__
+            except WayFailed as failure:
+                job.failure = str(failure)
                 path = write_job(job, prepare(job))
                 return {"state": "waiting", "job": str(path),
                         "notes": [f"{job.provider.title}, the way \"{job.way.name}\", failed: {job.failure}",

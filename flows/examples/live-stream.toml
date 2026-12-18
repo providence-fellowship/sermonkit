@@ -60,5 +60,5 @@ tool = "hide-stream"
 after = ["post"]
 
 [steps.publish]
-tool = "push-to-github"
+tool = "send"
 after = ["hide"]

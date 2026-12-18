@@ -7,6 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
+import conftest
 from conftest import needs_ffmpeg, tool, tool_file
 
 
@@ -252,7 +253,7 @@ PUSH = '''title = "Push"
 expects = ["summary"]
 
 [steps.publish]
-tool = "push-to-github"
+tool = "send"
 '''
 
 
@@ -276,7 +277,7 @@ def pushed(church, tmp_path):
     git(church.home, "commit", "-m", "The church's folder")
     git(church.home, "remote", "add", "origin", str(remote))
     git(church.home, "push", "-u", "origin", "main")
-    church.write("config/push-to-github.toml", "[setup]\nwrite-access = true\n")
+    church.write("config/github.toml", "way = \"git-push\"\n\n[setup]\ncan_push = true\n")
     church.remote = remote
     return church
 
@@ -295,7 +296,7 @@ def test_the_data_is_committed_and_pushed_with_the_step_already_marked_done(push
     assert git(church.home, "status", "--porcelain") == ""  # nothing is left changed after the push
     assert git(church.remote, "log", "-1", "--format=%s") == "Sermon data: 2 sermons"  # one commit for both
     sent = json.loads(git(church.remote, "show", "main:data/sermons/2026-03-08-the-good-shepherd.json"))
-    assert sent["flow"]["steps"]["publish"]["tool"] == "push-to-github"  # what was sent already says so
+    assert sent["flow"]["steps"]["publish"]["tool"] == "send"  # what was sent already says so
     assert church.flows.finished(flow, church.records.read("2026-03-15-the-vine"))
     assert "work" not in git(church.remote, "ls-tree", "--name-only", "main").split()
 
@@ -411,12 +412,18 @@ class GitHub:
         raise AssertionError(f"not expected: {method} {path}")
 
 
+def github(church):
+    """The GitHub provider's own code."""
+    return church.providers.module(church.providers.get("github"))
+
+
 @pytest.fixture
 def sending(pushed, tmp_path, monkeypatch):
     church = pushed
-    church.write("config/send-to-github.toml", "[setup]\ncan_send = true\n")
+    church.write("config/github.toml", "way = \"token\"\n\n[setup]\ncan_send = true\n")
+    conftest._forget_the_kit()
     church.github = GitHub(church.remote, tmp_path)
-    monkeypatch.setattr(church.tool("send-to-github"), "call", church.github.call)
+    monkeypatch.setattr(github(church), "call", church.github.call)
     return church
 
 
@@ -433,7 +440,7 @@ def test_the_data_is_sent_without_git_push_and_the_folder_is_left_level(sending,
     assert code == 0, said
     assert git(church.remote, "log", "-1", "--format=%s") == "Sermon data: The Good Shepherd"
     sent = json.loads(git(church.remote, "show", "main:data/sermons/2026-03-08-the-good-shepherd.json"))
-    assert sent["flow"]["steps"]["publish"]["tool"] == "send-to-github"  # what was sent already says so
+    assert sent["flow"]["steps"]["publish"]["tool"] == "send"  # what was sent already says so
     assert (church.github.clone / "branding" / "mark.png").read_bytes() == bytes(range(256))  # a picture arrives whole
     assert (church.github.clone / "custom" / "tools" / "our own" / "read me.md").exists()
     assert "work" not in git(church.remote, "ls-tree", "--name-only", "main").split()
@@ -452,7 +459,7 @@ def test_the_data_is_sent_without_git_push_and_the_folder_is_left_level(sending,
 
     # Nothing changed: nothing is asked of GitHub.
     before = len(church.github.asked)
-    assert church.tool("send-to-github").send(church.tools.settings_for(church.tools.get("send-to-github")), "Again") == ""
+    assert github(church).send(church.providers.settings_for(church.providers.get("github")), "Again") == ""
     assert len(church.github.asked) == before
 
 
@@ -475,9 +482,9 @@ def test_nothing_is_sent_when_github_has_changes_this_folder_does_not(sending, c
 @needs_git
 def test_the_token_comes_from_the_environment_and_goes_nowhere_but_github(pushed, monkeypatch):
     church = pushed
-    tool = church.tool("send-to-github")
+    tool = github(church)
     git(church.home, "remote", "set-url", "origin", "https://github.com/grace-chapel/sermons.git")
-    settings = church.tools.settings_for(church.tools.get("send-to-github"))
+    settings = church.providers.settings_for(church.providers.get("github"))
     assert tool.repository(settings) == "grace-chapel/sermons"
     assert tool.repository({"repository": "other/place"}) == "other/place"
     git(church.home, "remote", "set-url", "origin", "git@github.com:grace-chapel/sermons")

@@ -244,8 +244,9 @@ def unready(flow: Flow) -> list[str]:
                 out.append(f"step '{step.id}' cannot run yet ({tool.name}): {item['what'].rstrip('.')}. {item['how']}")
             elif not item["done"]:
                 name = item["check"].partition(":")[2]
-                out.append(f"step '{step.id}' is still to be confirmed ({tool.name}): {item['what'].rstrip('.')}. "
-                           f"When it is so, write `{name} = true` under [setup] in config/{tool.name}.toml.")
+                where = item.get("provider") or tool.name
+                out.append(f"step '{step.id}' is still to be confirmed ({where}): {item['what'].rstrip('.')}. "
+                           f"When it is so, write `{name} = true` under [setup] in config/{where}.toml.")
     return list(dict.fromkeys(out))
 
 
