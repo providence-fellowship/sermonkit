@@ -32,7 +32,10 @@ after = ["approve", "video", "subtitles"]
 `post` is the same for every place. It says what goes up: the title and words written
 for that place, exactly; the video, or the recording; the picture as the cover; the
 subtitle file as captions. And it says what must never happen: the same sermon posted
-twice.
+twice. So every post **looks first**: each provider says how to find a sermon's post in
+its place (its action `posting.find`), and that comes ahead of the posting in the
+agent's job, or runs first where the way in is a program. A post an earlier try made,
+or one a person made by hand, is handed back and nothing goes up.
 
 How the place is reached is its **provider's**
 ([Providers and ways in](providers-and-ways-in.md)). Each place is a provider with the
@@ -272,6 +275,24 @@ A raw recording is large (about 280 MB for 33 minutes of WAV). An agent's connec
 and file tools often refuse files that size. Fetching it with `curl` from a shared
 link works. The agent does the work on its own machine, and never asks to use the
 person's computer.
+
+## A place the church posts to by hand
+
+Some churches post to a place themselves and want the link kept all the same, so the
+website and the record have it. The tool `find-post` looks in the place for the
+sermon's post and brings back its link, putting nothing up. Until the post is there,
+the step waits, and the next run looks again.
+
+```toml
+[steps.facebook]
+tool = "find-post"
+with = { place = "facebook" }
+after = ["approve"]
+```
+
+It goes through the place's provider like `post` does, by the way in the church chose,
+so the place needs its provider set up, and nothing more: no trial post, since nothing
+is posted.
 
 ## Another place
 

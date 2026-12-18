@@ -108,7 +108,7 @@ def test_every_service_has_one_title():
 
     assert providers.title_problems() == []
     titles = {service: next(iter(given)) for service, given in providers.titles().items()}
-    assert titles["importing"] == "Importing" and titles["posting"] == "Posting"
+    assert titles["importing"] == "Importing" and titles["posting"] == "Publishing"
     assert {p.name for p in providers.offering("importing", "list")} >= {"youtube", "podcast"}
 
 
@@ -116,7 +116,7 @@ def test_two_titles_for_one_service_are_an_error(church):
     church.write("custom/providers/vimeo/provider.toml", '''title = "Vimeo"
 about = "Vimeo."
 [services.posting]
-title = "Publishing"
+title = "Posting"
 about = "Putting a sermon up."
 [services.posting.actions.post]
 about = "Post it."
@@ -127,7 +127,7 @@ about = "In a browser."
 ''')
     church.write("custom/providers/vimeo/website.md", "Post it.\n")
     report = church.check.check()
-    assert any("'posting' has more than one title" in e and "'Publishing' in custom-vimeo" in e for e in report.errors)
+    assert any("'posting' has more than one title" in e and "'Posting' in custom-vimeo" in e for e in report.errors)
 
 
 def test_a_way_may_only_serve_services_its_provider_offers(church):

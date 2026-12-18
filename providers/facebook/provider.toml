@@ -3,12 +3,16 @@ title = "Facebook"
 about = "The church's Facebook Page, where a sermon's video is put up as a post."
 
 [services.posting]
-title = "Posting"
+title = "Publishing"
 about = "Putting a sermon up where people watch or listen, and bringing back its link."
 
 [services.posting.actions.post]
 about = "Put the sermon's video up on the church's Page with its title, words, cover and captions."
 hands_back = "Under the place's name: `id` (the post's id), `url` (its address) and `at` (when it went up)."
+
+[services.posting.actions.find]
+about = "Look in the place for this sermon's post, made by hand or by an earlier try, and bring back its link. Nothing is put up."
+hands_back = "Under the place's name: `id`, `url` and `at` of the post found, or nothing when it is not there."
 
 [[ways]]
 name = "built-in"

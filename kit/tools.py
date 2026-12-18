@@ -35,21 +35,28 @@ from .settings import ConfigError, merge, secret
 
 KINDS = ("program", "agent", "person", "provider")
 NAME = r"[a-z0-9]+(?:-[a-z0-9]+)*"
-SERVICES = ("gemini",)
 
-# Settings every agent tool has when a language-model service may answer in its place.
+# Settings every agent tool has when a language model the kit asks may answer in its
+# place. The choices are "agent" and each provider that offers `answering.answer`.
 _SERVICE_SETTINGS = {
     "answered_by": {
         "about": "Who answers: \"agent\" (the agent running the kit, which is also the language model) "
-        "or a language-model service the kit calls itself (\"gemini\").",
+        "or a provider that answers in the agent's place, such as \"gemini\" (`uv run kit providers`, the service `answering`).",
         "default": "agent",
-        "choices": ["agent", *SERVICES],
     },
     "model": {
-        "about": "With a service, the model to ask. With an agent, a label saved with the answer.",
+        "about": "With a provider that answers, the model to ask; left empty, the provider's own `model` setting. "
+        "With the agent, a label saved with the answer.",
         "default": "",
     },
 }
+
+
+def answerers() -> list[str]:
+    """The providers that can answer a thinking tool's jobs in the agent's place."""
+    from . import providers
+
+    return [p.name for p in providers.offering("answering", "answer")]
 
 # The setting every tool that works through a provider has.
 _PROVIDER_SETTINGS = {
@@ -129,7 +136,9 @@ def _read(folder: Path, prefix: str = "") -> Tool:
         problems.append("'answer' should be \"json\" or \"text\".")
     settings = dict(raw.get("settings", {}))
     if kind == "agent" and raw.get("service"):
-        settings = {**_SERVICE_SETTINGS, **settings}
+        service = copy.deepcopy(_SERVICE_SETTINGS)
+        service["answered_by"]["choices"] = ["agent", *answerers()]
+        settings = {**service, **settings}
     if kind in ("agent", "provider"):
         settings = {**settings, **{k: v for k, v in _AGENT_SETTINGS.items() if k not in settings}}
     through = raw.get("through", "")
@@ -327,21 +336,20 @@ def setup_state(tool: Tool, step_with: dict | None = None) -> list[dict]:
             items.append({"what": f"The setting '{key}' is filled in", "check": f"setting:{key}", "done": False,
                           "how": f"Write it in config/{tool.name}.toml. It is: {spec['about']}"})
     declared = list(tool.setup)
-    if tool.service and values.get("answered_by") == "gemini":
-        declared.append({"what": "A Gemini key is available as GEMINI_API_KEY", "check": "secret:GEMINI_API_KEY",
-                         "how": "Make a free key at aistudio.google.com and put it in .env, or in the machine's environment."})
-    provider = provider_of(tool, values)
-    if provider is not None:
-        from . import providers
+    from . import providers
 
-        service = tool.through.split(".")[0]
+    provider, need = provider_of(tool, values), getattr(tool, "through", "")
+    if provider is None and (provider := providers.answerer_of(tool, values)) is not None:
+        need = "answering.answer"
+    if provider is not None:
+        service = need.split(".")[0]
         way = providers.chosen(provider, service)
         if provider.problems or way is None:
             for line in providers.lacking(provider, service=service):
                 items.append({"what": f"{provider.title} is set up", "check": f"provider:{provider.name}", "done": False,
                               "how": line.removeprefix("Needed first: ")})
         else:
-            for item in providers.setup_state(provider, way, tool.through):
+            for item in providers.setup_state(provider, way, need):
                 items.append({**item, "provider": provider.name})
     elif tool.kind == "provider" and not tool.problems and tool.provider_by != "sermon":
         items.append({"what": "A provider is named", "check": "setting:provider", "done": False,

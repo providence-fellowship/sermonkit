@@ -17,7 +17,7 @@
     uv run kit use TOOL SERMON        run one tool on one sermon, outside any flow
     uv run kit tools                  every tool, and whether it is set up
     uv run kit tool NAME              one tool: what it does, its settings in force, its set-up
-    uv run kit providers              every outside system the work reaches, and the way in chosen
+    uv run kit providers              every outside system the work reaches, the way in chosen, and who does what
     uv run kit provider NAME          one provider: its ways in and set-up; --check tries them
     uv run kit save "..."             save the church's work to its repository now, outside any flow
     uv run kit tell "..." | ask "..."   tell or ask the church, in the way it chose
@@ -172,14 +172,14 @@ def cmd_save(args) -> int:
     provider = tools.provider_of(tool)
     if provider is None:
         raise SystemExit("; ".join(tools.provider_problems(tool, tools.settings_for(tool), "config/send.toml")))
-    if lacking := providers.lacking(provider):
+    if lacking := providers.lacking(provider, service="repository"):
         raise SystemExit("\n".join(lacking))
     report = Report()
     for name in PUBLIC_FOLDERS:
         check_private(ROOT / name, report)
     if report.errors:
         raise SystemExit("Nothing was sent, because something private is written where the public can read it:\n  " + "\n  ".join(report.errors))
-    way = providers.chosen(provider)
+    way = providers.chosen(provider, "repository")
     message = " ".join(args.message)
     if way.kind == "program":
         providers.call(provider, way, "repository", "send", message=message, log=print)
@@ -215,14 +215,21 @@ def cmd_providers(args) -> int:
     for provider in found.values():
         by_service = {s: providers.chosen(provider, s) for s in provider.services}  # a way may serve some services only
         ways = [w for w in dict.fromkeys(by_service.values()) if w is not None]
+        needs_setup = any(providers.lacking(provider, w) for w in ways)
         state = ("has problems" if provider.problems or providers.config_problems(provider)
-                 else "not in use" if not ways and provider.name not in used
-                 else "not chosen" if not ways else "needs set-up" if any(providers.lacking(provider, w) for w in ways)
+                 else "not in use" if provider.name not in used and (not ways or needs_setup)
+                 else "not chosen" if not ways else "needs set-up" if needs_setup
                  else "to confirm" if any(i["done"] is None for w in ways for i in providers.setup_state(provider, w)) else "set up")
         shown = ("no way in chosen" if not ways else f"way: {ways[0].name}" if len(set(by_service.values())) == 1
                  else "; ".join(f"{s}: {w.name if w else 'none chosen'}" for s, w in by_service.items()))
         offers = ", ".join(f"{s} ({', '.join(spec['actions'])})" for s, spec in provider.services.items())
         print(f"{provider.name:22} {state:13} {shown:24} {offers}")
+    filled = providers.filling()
+    if filled:
+        print("\nWho does each thing this church's work needs, and why:")
+        for service, rows in filled.items():
+            for provider, why in rows:
+                print(f"  {service:12} {provider:20} {why}")
     print(f"\nThe church is told routine things through `{notify.chosen('routine')}`, urgent things through "
           f"`{notify.chosen('urgent')}`, and asked through `{notify.chosen('ask')}` (config/notify.toml; the chat when it is not there).")
     print("\"not in use\" means no step of the church's flows goes through it, so there is nothing to set up.")
@@ -234,12 +241,11 @@ def cmd_provider(args) -> int:
     from . import providers
 
     provider = providers.get(args.name)
-    first = providers.chosen(provider)
-    others = providers.fallbacks(provider)
     # A way may serve only some of the provider's services: the one each service uses.
     chosen = {w: s for s, w in reversed([(s, providers.chosen(provider, s)) for s in provider.services]) if w is not None}
     split = len(set(providers.chosen(provider, s) for s in provider.services)) > 1
-    others = [w for s in provider.services for w in providers.fallbacks(provider, s) if w not in chosen] or others
+    others = list(dict.fromkeys(w for s in provider.services for w in providers.fallbacks(provider, s) if w not in chosen))
+    listed = [str(n) for n in providers.config(provider.name).get("fallback") or []]
     if args.check:
         ways = list(dict.fromkeys([*chosen, *others]))
         if not ways:
@@ -267,7 +273,8 @@ def cmd_provider(args) -> int:
     print("\nWays in, in the order they are preferred:")
     for way in provider.ways:
         role = (("  <- THE WAY THIS CHURCH USES" + (f" for {chosen[way]}" if split else "")) if way in chosen
-                else "  <- a fallback" if way in others else "")
+                else "  <- a fallback" if way in others
+                else "  <- listed as a fallback, not yet checked" if way.name in listed else "")
         print(f"  {way.name} ({'a program' if way.kind == 'program' else 'instructions for the agent, ' + provider.where + '/' + way.name + '.md'}){role}")
         print(f"      {way.about}")
         if way.needs:
@@ -277,7 +284,7 @@ def cmd_provider(args) -> int:
             print(f"      [{mark}] {item['what']}")
             if not item["done"] and item.get("how"):
                 print(f"          {item['how']}")
-    if first is None and len(provider.ways) > 1:
+    if not chosen and len(provider.ways) > 1:
         print(f"\nNo way is chosen. Weigh them with the church, then write `way = \"...\"` in config/{provider.name}.toml,")
         print("and any other way that has been set up and checked as `fallback = [\"...\"]`.")
     values, own = providers.settings_for(provider), providers.config(provider.name)
@@ -413,7 +420,7 @@ def cmd_tool(args) -> int:
         able = ", ".join(p.name for p in providers.offering(service, action)) or "none"
         print(f"\nWorks through a provider ({tool.through}). Those that offer it: {able}.")
         if provider is not None:
-            way = providers.chosen(provider)
+            way = providers.chosen(provider, service)
             print(f"  With these settings: {provider.name}, by the way {way.name!r} ({'a program' if way.kind == 'program' else 'instructions for the agent'})."
                   if way else f"  With these settings: {provider.name}, with no way in chosen yet.")
             print(f"  `uv run kit provider {provider.name}` says everything about it.")

@@ -22,19 +22,38 @@ uv run kit provider youtube --check    # try the way chosen, and each fallback; 
 
 A provider offers one or more **services**, and each service has **actions**.
 
-| Service | What it is | Actions | Providers that offer it |
-| --- | --- | --- | --- |
-| `repository` | The church's own copy of its files, kept where its history is held. | `send` | `github` |
-| `posting` | Putting a sermon up where people watch or listen. | `post` | `youtube`, `spotify`, `facebook` |
-| `importing` | Bringing in sermons already posted somewhere: the list of what is there, and each recording. | `list`, `fetch` | `youtube`, `podcast` |
-| `notify` | Telling the church something, asking it something, and taking requests. | `tell`, `ask`, `requests` | `chat`, `email` |
+| Service | Title | What it is | Actions | Providers that offer it |
+| --- | --- | --- | --- | --- |
+| `repository` | Repository | The church's own copy of its files, kept where its history is held. | `send` | `github` |
+| `posting` | Publishing | Putting a sermon up where people watch or listen, and finding a post already there. | `post`, `find` | `youtube`, `spotify`, `facebook` |
+| `importing` | Importing | Bringing in sermons already posted somewhere: the list of what is there, and each recording. | `list`, `fetch` | `youtube`, `podcast` |
+| `notify` | Notifying | Telling the church something, asking it something, and taking requests. | `tell`, `ask`, `requests` | `chat`, `email` |
+| `storage` | Storage | Folders of the church's own where recordings arrive, and where they go when they are done. | `fetch`, `file` | `drive` |
+| `answering` | Answering | Doing a thinking step's job in the agent's place. | `answer` | `gemini` |
 
-Each service has a short title, the same in every provider that offers it, and
-[the providers](providers.md#by-what-they-give) are grouped under it. A service's name
-is shared. Two providers that offer `posting` can both be used by the one tool `post`, and a church that kept its files somewhere other than GitHub would
+Each service has a title, the one a church reads, the same in every provider that offers
+it, and [the providers](providers.md#by-what-they-give) are grouped under it. A
+service's name, the word in the files, is shared. Two providers that offer `posting` can both be used by the one tool `post`, and a church that kept its files somewhere other than GitHub would
 need only a provider that offers `repository`. A large system offers several services:
 a church management system might offer a rota, service plans and a song list, with one
 way of signing in for all three.
+
+## Which provider does each thing
+
+One rule says which provider a church's work goes through, the same for every service:
+
+- **A step's tool names its provider** in its `provider` setting: in the step's `with`,
+  or in `config/<tool>.toml` for every step that uses the tool.
+- **Left empty, it is the provider named like the step's place** (`post` with
+  `place = "youtube"` goes through `youtube`), **or the only provider that offers what
+  the tool needs** (`send` goes through `github`; `take-from-storage` through `drive`).
+- **A thinking step's `answered_by`** names the provider that answers it in the agent's
+  place, when one does ([Settings](settings.md#who-answers-a-thinking-step)).
+- **Telling and asking the church** is not a step, so `config/notify.toml` names who does
+  it (below).
+
+`uv run kit providers` prints, for each service the church's flows use, which provider
+does it and why, so nobody has to work it out.
 
 ## Ways in
 
@@ -116,9 +135,13 @@ The next run starts from the way the church chose, so a fallback never quietly b
 the usual way.
 
 A step that brings sermons in (`uv run kit start`, or `uv run kit go --start`) works
-the same way: when the feed or the playlist cannot be read, nothing is brought in, the
-job is written in `work/_kit/<step>/job.md`, and once it is repaired, running the
-command again brings in what is new.
+the same way: when the feed, the playlist or the storage folder cannot be read, nothing
+is brought in, the job is written in `work/_kit/<step>/job.md`, and once it is repaired,
+running the command again brings in what is new. Where the way the church chose for
+such a step is instructions (taking a recording from Drive by the website, say), the
+agent's job is written in the same place, with what to hand back; running the command
+again begins the sermon from what it handed back. Importing has no way in for the agent
+yet, so `import-youtube` and `import-podcast` need a program way.
 
 The ways an agent may fall back to are listed by the church:
 
@@ -136,7 +159,9 @@ Three limits hold whatever is listed:
   a sign-in code into the chat.
 - **Only a way that was set up and checked.** A way is listed in `fallback` after its
   own check has passed, so wherever it is cheap to do, set-up proves a second way as
-  well as the first.
+  well as the first. The kit holds to this: a way in `fallback` whose set-up is not all
+  done and confirmed is never fallen back on, and `uv run kit check` reports it as an
+  error until it is.
 
 A provider with no fallback listed leaves the step undone when its way cannot be
 repaired, and the agent says so.

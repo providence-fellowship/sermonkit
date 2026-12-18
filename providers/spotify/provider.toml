@@ -3,12 +3,16 @@ title = "Spotify"
 about = "Spotify for Creators, where the church's podcast is hosted and each sermon is put up as an episode. Spotify also publishes the podcast's feed, which other podcast apps read."
 
 [services.posting]
-title = "Posting"
+title = "Publishing"
 about = "Putting a sermon up where people watch or listen, and bringing back its link."
 
 [services.posting.actions.post]
 about = "Put the sermon up as an episode of the church's show, with its title, words and art."
 hands_back = "Under the place's name: `id` (the episode's id), `url` (the episode's page) and `at` (when it went up). With `also_feed`, an entry under `podcast` as well, once the feed shows the episode."
+
+[services.posting.actions.find]
+about = "Look in the place for this sermon's post, made by hand or by an earlier try, and bring back its link. Nothing is put up."
+hands_back = "Under the place's name: `id`, `url` and `at` of the post found, or nothing when it is not there."
 
 [[ways]]
 name = "website"

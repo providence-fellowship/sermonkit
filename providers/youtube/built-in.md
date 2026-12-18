@@ -20,3 +20,10 @@ there, do not upload again: hand back that one.
 
 List the channel's five newest videos through the connection and confirm they are the
 church's. Change nothing.
+
+## posting.find
+
+List the channel's recent videos through the connection, live streams and unlisted
+ones included, and look for this sermon: the title given, from about the sermon's date.
+If it is there, that is the video: hand back its `id`, its address as the `url`, and
+when it went up as `at`, and put nothing up. If it is not there, say so.

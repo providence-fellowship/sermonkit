@@ -1,7 +1,7 @@
 {
   "name": "take-in-a-recording",
   "title": "Take in a recording",
-  "about": "A person hands over a recording, with whatever details they have. This starts the sermon's record.",
+  "about": "A recording arrives, from a person who hands it over or from the church's own storage, with whatever details come with it. This starts the sermon's record.",
   "scope": "start",
   "needs": [],
   "uses": [],

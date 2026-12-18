@@ -124,22 +124,31 @@ schedule, a place for keys, a browser) and how each was turned on.
 
 ## Connections and keys
 
-One entry for each key, token, id or other private value. The steps are the part that
-matters: exact enough that another agent could follow them and have a working key in a
-few minutes.
+One entry for each way in to a provider that needs something set up outside this
+repository: a key, a token, a script's address, a connection the agent's product gives
+it, a browser kept signed in. The way chosen is in `config/<provider>.toml`; this says
+how it was made. The steps are the part that matters: exact enough that another agent
+could follow them and have it working again in a few minutes.
 
-### Repository token
+### GitHub, the way `token`
 
 - What it can do: save files to this repository, and nothing else.
+- Kept: as GITHUB_TOKEN in the machine's environment (or: in the agent's own store,
+  named as `credential` in `config/github.toml`).
 - Ends: never.
-- Used by: `git push`, which the flow's `publish` step runs.
+- Checked by: `uv run kit provider github --check`.
 - To make it again, with the person signed in to GitHub as the organisation's owner:
   1. Profile picture, Settings, Developer settings, Personal access tokens,
      Fine-grained tokens, Generate new token.
   2. Resource owner: the church's organisation. Repository access: only this
      repository. Permissions: Contents, read and write.
-  3. Generate, and give the token to git on the agent's machine as its password for
-     github.com.
+  3. Generate, and keep it as above.
+
+### YouTube, the way `website`
+
+- What it is: the agent's browser, signed in to the church's Google account.
+- If the sign-in is lost: the person signs the browser in again; the password is in
+  the church's own password manager.
 
 ## Programs on the agent's machine
 

@@ -16,8 +16,8 @@ Sermon Kit until version 0.5. It has three parts:
 
 - **The kit**: how an agent works here, the flows that say what is done in what order,
   and the **providers**, which are the outside systems the work reaches (GitHub,
-  YouTube, Spotify, Facebook, email, a church management system) and every way of
-  getting in to each.
+  YouTube, Spotify, Facebook, Google Drive, email, a language model, a church
+  management system) and every way of getting in to each.
 - **Sermons**: the first, and so far the only, set of data the kit keeps. The tasks and
   tools that take a sermon from a recording to everywhere it goes.
 - **Products** made from that data. The first is the
@@ -33,7 +33,8 @@ transcribed and summarized; a slide, a video, subtitles and the words for each p
 made; someone from the church says yes; and it goes up everywhere the church posts and
 onto the sermon website.
 
-Read [Automate the whole week](docs/automate-the-week.md).
+Read [Automate the whole week](docs/automate-the-week.md). If the recording is dropped
+into the church's Google Drive, read [The week from a Drive folder](docs/from-drive.md).
 
 ### "I already post my sermons, and want the website and the other tools."
 
@@ -161,6 +162,7 @@ the [Sermon Indexer's](products/sermon-index/README.md), published at
 | Guide | What it covers |
 | --- | --- |
 | [Automate the whole week](docs/automate-the-week.md) | One recording handed over; everything else done, approved and posted. |
+| [The week from a Drive folder](docs/from-drive.md) | The same week, starting from the newest recording in the church's Google Drive folder and ending by moving it to the done folder. |
 | [A website from what you already post](docs/website-from-posts.md) | A searchable sermon website from a podcast feed or a YouTube playlist, with nothing about your posting changed. |
 | [A sermon video out of the live stream](docs/from-a-live-stream.md) | Finding the sermon in a stream of the whole service, cutting it out and posting it by itself. |
 | [A podcast that posts video too](docs/podcast-to-video.md) | A slide and a video for each podcast episode, posted to YouTube. |

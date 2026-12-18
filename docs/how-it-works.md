@@ -54,9 +54,9 @@ kinds:
 | Kind | Who does the work | Examples |
 | --- | --- | --- |
 | A program | Code. It runs with nobody there. | `transcribe`, `level-audio`, `slide-plain`, `make-video` |
-| The agent's | The agent running the kit, following the tool's written description. For a few of these the kit can ask Google's Gemini instead, so that no agent is needed. | `read-transcript`, `write-posts`, `slide-designed` |
+| The agent's | The agent running the kit, following the tool's written description. For a few of these a provider that answers, such as Google's Gemini, can do it instead, so that no agent is needed. | `read-transcript`, `write-posts`, `slide-designed` |
 | A person's | Someone hands something over. | `take-in` (a recording), `plan` (what will be preached) |
-| Through a provider | Code or the agent, according to the way in the church chose to the outside system. | `post`, `send`, `import-youtube`, `import-podcast`, `fetch-recording` |
+| Through a provider | Code or the agent, according to the way in the church chose to the outside system. | `post`, `send`, `find-post`, `import-youtube`, `fetch-recording`, `take-from-storage` |
 
 More than one tool can do the same task. `slide-plain` draws the same clean layout every
 week with no set-up. `slide-designed` has the agent make each slide in a style the church
@@ -71,9 +71,10 @@ can be shaped the same way. [Settings](settings.md) explains.
 
 ## A provider is an outside system, and the ways in to it
 
-The church's files are kept on GitHub. Its sermons go to YouTube, Spotify and Facebook,
-and the ones already posted come in from YouTube or a podcast's feed. Its people are
-asked things by email. Each of those is a **provider**: a folder in
+The church's files are kept on GitHub. Its recordings arrive in a Google Drive folder.
+Its sermons go to YouTube, Spotify and Facebook, and the ones already posted come in from
+YouTube or a podcast's feed. Its people are asked things by email. Each of those is a
+**provider**: a folder in
 `providers/` that says what the system can be asked to do, and every way of getting in
 to it.
 
@@ -232,7 +233,7 @@ Run them from the top of the church's folder.
 | `uv run kit use TOOL SERMON` | Runs one tool on one sermon, outside any flow. |
 | `uv run kit tools` | Every tool, the kit's and the church's own, and whether it is set up here. |
 | `uv run kit tool NAME` | One tool or product: what it does, its settings in force, and its set-up. For a tool an agent does, `--prompt` prints what the agent is asked. |
-| `uv run kit providers` | Every provider, and the way in this church chose to each. |
+| `uv run kit providers` | Every provider, the way in this church chose to each, and which provider does each thing the church's flows need, and why. |
 | `uv run kit provider NAME` | One provider: what it offers, each way in, its set-up and its settings. `--check` tries the way chosen and each fallback, and changes nothing. |
 | `uv run kit save "..."` | Saves the church's work to its repository now, outside any flow, with that note: after a change to a flow, a setting or the agent's notes. |
 | `uv run kit tell "..."`, `uv run kit ask "..."` | What the agent is to do to tell the church something, or to ask it something, in the way the church chose. |
