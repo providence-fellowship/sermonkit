@@ -211,6 +211,21 @@ Each segment is `[start, end, text]`, with times in seconds from the start of th
 recording the transcript was made from. Segments are in order. Each is about a sentence;
 the website shows them as paragraphs and plays from a sentence when it is clicked.
 
+Two more keys say what was measured against the recording, in the same seconds:
+
+- `filled`: `[start, end]` for each stretch the transcriber found without words and
+  transcribed again. A transcript with this key was made by a transcriber that does so,
+  even when the list is empty.
+- `unheard`: `[start, end, seconds]` for each stretch that has sound and no words, with
+  how many seconds of it have sound. In a transcript with `filled`, it is what was still
+  without words afterwards (music, noise). In one without, `uv run kit transcripts` wrote
+  it, and `uv run kit check` warns about it ([Fixing things](fixing-things.md)).
+
+```json
+ "filled": [[1091.0, 1099.6]],
+ "unheard": [],
+```
+
 ## A picture
 
 `data/pictures/<id>.jpg`: a JPEG no larger than 1920 by 1080 and about 400 KB. The kit
