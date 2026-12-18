@@ -496,7 +496,8 @@ def _next_lines(flow: flows.Flow, record: dict) -> list[str]:
         label, who = flows._label(step), flows._DOERS[flows.doer(step)]
         if where["state"] == "ready" and step.is_pause:
             lines.append(f"  ready   {step_id}: a pause for a person. {step.pause.strip()}\n"
-                         f"            when it has happened: uv run kit pass {record['id']} {step_id} --by WHO")
+                         f"            when it has happened: uv run kit pass {record['id']} {step_id} --by WHO"
+                         + "".join(f"\n            and with what they say, {line}" for line in flows.at_approval(flow, step_id)))
         elif where["state"] == "ready":
             lines.append(f"  ready   {step_id}: {label} ({who})\n            uv run kit do {record['id']} {step_id}")
         elif where["state"] == "blocked":
@@ -595,6 +596,9 @@ def cmd_pass(args) -> int:
         raise SystemExit(f"'{args.step}' is not a pause in the flow {flow.name!r}. Its pauses: {pauses}.")
     outcome = runner.pass_pause(flow, step, record, args.by, args.note)
     print(f"{record['id']} {step.id}: {outcome}")
+    if outcome == "passed":
+        for line in flows.at_approval(flow, step.id):
+            print(f"  now, with what they said: {line}")
     return 0 if outcome in ("passed", "already passed") else 1
 
 

@@ -69,7 +69,8 @@ way = "website"            # or "built-in", where the agent's own connection can
 ```
 
 **Make the slide yours.** It works with nothing set, in the church's colours from
-`church.toml`. A background picture, a font and a logo go in `resources/slide-plain/`
+`church.toml`, light or dark; the words are always in a colour that can be read on the
+background. A background picture, a font and a logo go in `resources/slide-plain/`
 and are named in `config/slide-plain.toml`:
 
 ```toml

@@ -92,6 +92,7 @@ class Tool:
     place: str = ""
     through: str = ""  # "service.action", for a tool that works through a provider
     provider_by: str = ""  # "sermon": the tool's program chooses the provider for each sermon
+    at_approval: str = ""  # what to do with what the church says at the next pause
     settings: dict = field(default_factory=dict)
     takes: dict = field(default_factory=dict)
     setup: list = field(default_factory=list)
@@ -176,6 +177,7 @@ def _read(folder: Path, prefix: str = "") -> Tool:
         title=raw.get("title", folder.name), about=raw.get("about", ""), best=raw.get("best", ""),
         cost=raw.get("cost", ""), answer=raw.get("answer", "json"),
         service=bool(raw.get("service")), place=raw.get("place", ""), through=through, provider_by=provider_by, settings=settings,
+        at_approval=str(raw.get("at_approval", "")).strip(),
         takes=takes, setup=setup, problems=problems,
     )
 

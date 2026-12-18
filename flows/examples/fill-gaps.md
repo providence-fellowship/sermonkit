@@ -57,7 +57,7 @@ Skipped for a sermon that already has its transcript: nothing after it needs the
 
 ### 4. Make a plain slide
 
-- **Tool:** `slide-plain`. Draws the sermon's picture from its details: the title large, with the passage, the speaker and the date, on the church's colour or on a background picture of the church's. The same layout every week, with no one's judgement in it.
+- **Tool:** `slide-plain`. Draws the sermon's picture from its details: the title large, with the passage, the speaker and the date, on the church's colour or on a background picture of the church's. The words are always in a colour that can be read on the background, whether the church's colours are light or dark. The same layout every week, with no one's judgement in it.
 - **Who:** code runs it.
 - **Needs:** title (and uses, when there: passage, speaker, date).
 - **Gives:** picture.

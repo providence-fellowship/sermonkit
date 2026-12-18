@@ -59,8 +59,8 @@ kinds:
 | Through a provider | Code or the agent, according to the way in the church chose to the outside system. | `post`, `send`, `find-post`, `import-youtube`, `fetch-recording`, `take-from-storage` |
 
 More than one tool can do the same task. `slide-plain` draws the same clean layout every
-week with no set-up. `slide-designed` has the agent make each slide in a style the church
-has agreed with it. Both do "make a slide"; a church's flow names the one it wants.
+week with no set-up. `slide-designed` has the agent make each slide in the church's own style,
+starting from its colours and fonts and learning from what the church says at approval. Both do "make a slide"; a church's flow names the one it wants.
 
 Every tool says where it works best, what it costs, the settings it has, and the set-up
 it needs before it can run. [The tools](tools.md) lists all of them.

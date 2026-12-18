@@ -106,6 +106,27 @@ Show the person a draft for each place the first time, and put what they say int
 `voice`. The church's voice on Facebook is often not its YouTube description; say so
 under `[per_place.facebook]` if it matters ([Settings](settings.md)).
 
+## AI-generated or altered recordings
+
+YouTube asks of every upload whether it is altered or synthetic content: a voice, a
+face or a scene made or changed so that it seems real. A sermon recorded as it was
+preached is not, and nothing needs setting for it: the answer is no.
+
+A recording that is (a test sermon read by a made-up voice, say) is marked so, and the
+agent then answers yes and adds a line at the end of the video's description:
+
+```toml
+# config/youtube.toml
+altered = true            # every sermon this church posts
+altered_note = "This video contains AI-generated or altered content."
+```
+
+For one sermon alone, leave `altered` false and mark that sermon:
+
+```sh
+uv run kit set SERMON altered true
+```
+
 ## Spotify, and the podcast's feed
 
 Spotify is its own place, `spotify`, and it is unlike the others in two ways.

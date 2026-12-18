@@ -960,3 +960,222 @@ def test_the_churchs_work_is_saved_outside_a_flow_with_one_command(pushed, capsy
     conftest._forget_the_kit()
     code, said = church.kit("save", "Notes", capsys=capsys)
     assert code == 0 and "# Save the church's work" in said and 'Getting in to GitHub: the way "built-in"' in said
+
+
+@needs_ffmpeg
+def test_a_recording_taken_in_is_the_churchs_own_copy(church, capsys, tmp_path):
+    """Remaking or changing the file someone handed over leaves the kit's copy as it was."""
+    sound = tmp_path / "sermon.mp3"
+    ffmpeg("-f", "lavfi", "-i", "sine=frequency=330:duration=3", "-c:a", "libmp3lame", sound)
+    church.flow("copy", 'title = "Copy"\n[steps.take-in]\ntool = "take-in"\n')
+    church.kit("start", "copy", "--file", sound, "--date", "2026-03-08", "--title", "T", capsys=capsys)
+    record = church.records.read("2026-03-08-t")
+    kept = church.records.recording_path(record)
+    assert kept is not None and kept.parent == church.home / "work" / "2026-03-08-t"
+    before = kept.read_bytes()
+    with open(sound, "r+b") as changed:  # written in place, as a program remaking it would
+        changed.write(b"\0" * 64)
+    assert kept.read_bytes() == before
+    sound.unlink()
+    assert kept.exists()
+
+
+# --- The plain slide's colours -----------------------------------------------------------
+
+
+def _slide_settings(**changed) -> dict:
+    import tomllib
+
+    spec = tomllib.loads((conftest.REPO / "tools" / "slide-plain" / "tool.toml").read_text(encoding="utf-8"))
+    return {name: entry["default"] for name, entry in spec["settings"].items()} | changed
+
+
+def _looks():
+    """Each built-in theme's colours, light and dark, as a church would have them, and
+    a light church that set white words by mistake."""
+    from kit import settings
+    from kit.themes import THEMES
+
+    for theme in THEMES:
+        merged = settings.merge(settings.merge(settings.DEFAULTS, {"branding": THEMES[theme]}),
+                                tomllib_church(theme))["branding"]["colors"]
+        yield f"{theme}-light", merged, {}
+        yield f"{theme}-dark", {**merged, **merged.get("dark", {}), "dark": {}}, {}
+    bone = {"band": "#e8e4da", "band-text": "#070707", "accent": "#7d6019", "dark": {}}
+    yield "bone", bone, {}
+    yield "bone-white-words", bone, {"text": "#ffffff"}
+
+
+def tomllib_church(theme: str) -> dict:
+    """The starter's [branding.colors] for the classic theme (its colours are written
+    there), nothing for the others."""
+    if theme != "classic":
+        return {}
+    import tomllib
+
+    return {"branding": {"colors": tomllib.loads((conftest.REPO / "church.toml").read_text(encoding="utf-8"))["branding"]["colors"]}}
+
+
+def _brightest_difference(slide, box) -> float:
+    plain = tool("slide-plain")
+    behind = slide.getpixel((5, 5))
+    return max(plain.contrast(behind, pixel) for _, pixel in slide.crop(box).getcolors(1 << 20))
+
+
+@pytest.mark.parametrize("name,colors,set_", list(_looks()))
+def test_the_plain_slide_can_be_read_on_every_theme(name, colors, set_, tmp_path):
+    plain = tool("slide-plain")
+    job = SimpleNamespace(settings=_slide_settings(**set_), church={"branding": {"colors": colors}},
+                          needs={"title": "Scripture Alone", "passage": "2 Timothy 3:14-17", "speaker": "",
+                                 "date": "2026-11-22"},
+                          resources=tmp_path)
+    slide = plain.draw_slide(job)
+    chosen = plain.colours(job.settings, colors, slide.getpixel((5, 5)))
+    behind = slide.getpixel((5, 5))
+    assert plain.contrast(chosen["text"], behind) >= plain.READABLE
+    assert plain.contrast(chosen["passage"], behind) >= plain.READABLE_LARGE
+    assert plain.contrast(chosen["rule"], behind) >= plain.READABLE_LARGE
+    # And on the picture itself: the title's letters stand out from the background.
+    assert _brightest_difference(slide, (140, 300, 1780, 700)) >= plain.READABLE
+    if name.endswith("-light") and colors.get("band-text"):
+        assert chosen["text"] == colors["band-text"]  # the church's own colour, where it can be read
+
+
+def test_the_plain_slide_keeps_a_colour_the_church_set_when_it_can_be_read():
+    plain = tool("slide-plain")
+    chosen = plain.colours(_slide_settings(text="#f1eee4", accent="#e9cf6b"), {}, (0, 0, 0))
+    assert chosen["text"] == "#f1eee4" and chosen["passage"] == "#e9cf6b"
+    on_bone = plain.colours(_slide_settings(text="#ffffff"), {"band-text": "#070707"}, (232, 228, 218))
+    assert on_bone["text"] == "#070707"
+
+
+# --- Sermons with no speaker -------------------------------------------------------------
+
+
+@needs_ffmpeg
+def test_a_sermon_handed_over_with_no_speaker_takes_the_churchs_default_or_none(church, capsys, tmp_path):
+    sound = tmp_path / "sermon.mp3"
+    ffmpeg("-f", "lavfi", "-i", "sine=frequency=330:duration=2", "-c:a", "libmp3lame", sound)
+    church.flow("bare", 'title = "Bare"\n[steps.take-in]\ntool = "take-in"\n')
+    church.flow("default", 'title = "Default"\n[steps.take-in]\ntool = "take-in"\nwith = { speaker = "Sam Lee" }\n')
+    church.kit("start", "bare", "--file", sound, "--date", "2026-03-08", "--title", "None", capsys=capsys)
+    assert "speaker" not in church.records.read("2026-03-08-none")
+    other = tmp_path / "other.mp3"
+    ffmpeg("-f", "lavfi", "-i", "sine=frequency=330:duration=2", "-c:a", "libmp3lame", other)
+    church.kit("start", "default", "--file", other, "--date", "2026-03-15", "--title", "Some", capsys=capsys)
+    assert church.records.read("2026-03-15-some")["speaker"] == "Sam Lee"
+
+
+def test_the_reader_names_no_one_when_no_speaker_is_given():
+    reader = tool("read-transcript")
+    settings = {"preacher": "by first name only", "title_when_missing": "leave", "title_from": "details",
+                "whole_service": False}
+    job = lambda **needs: SimpleNamespace(settings=settings, needs={"transcript": {}, **needs}, gives=("summary",),
+                                          tool=__import__("kit.tools").tools.get("read-transcript"))
+    assert "by first name only" in reader.instructions(job(speaker="Sam Lee"), False)
+    told = reader.instructions(job(), False)
+    assert "first name" not in told and "never\nname one" in told
+
+
+def test_the_post_writer_is_told_what_to_do_with_no_speaker():
+    prompt = (conftest.REPO / "tools" / "write-posts" / "prompt.md").read_text(encoding="utf-8")
+    assert "the speaker\n  when the material names one" in prompt and "names no speaker, name no one" in prompt
+
+
+# --- Altered or AI-made recordings -------------------------------------------------------
+
+
+def test_youtube_is_told_about_an_altered_recording_and_a_real_one_is_left_alone():
+    from kit import contracts, providers
+
+    youtube = providers.get("youtube")
+    assert youtube.settings["altered"]["default"] is False
+    assert "altered" in contracts.tasks()["post-to-a-place"].uses
+    assert contracts.validate("altered", True) == [] and contracts.validate("altered", "yes") != []
+    for way in ("website", "built-in"):
+        text = (conftest.REPO / "providers" / "youtube" / f"{way}.md").read_text(encoding="utf-8")
+        assert "$altered_note" in text and "Altered or AI-made" in text and "add nothing" in text
+
+
+# --- The church's look, and slides that learn --------------------------------------------
+
+
+def _starter_branding() -> dict:
+    import tomllib
+
+    from kit import settings
+
+    given = tomllib.loads((conftest.REPO / "church.toml").read_text(encoding="utf-8"))
+    return settings.merge(settings.DEFAULTS, given)
+
+
+def _chosen_branding() -> dict:
+    from kit import settings
+    from kit.themes import THEMES
+
+    given = {"church": {"name": "Faith Alone Church", "timezone": "America/Chicago"},
+             "branding": {"wordmark_bold": "Faith Alone", "wordmark_plain": "Church", "theme": "paper",
+                          "colors": {"band": "#e8e4da", "band-text": "#070707", "accent": "#7d6019"},
+                          "fonts": {"display": '"Cormorant Garamond", Garamond, serif', "body": '"Inter", sans-serif'}}}
+    return settings.merge(settings.merge(settings.DEFAULTS, {"branding": THEMES["paper"]}), given)
+
+
+def test_the_starters_example_look_is_told_from_the_churchs_own():
+    from kit.themes import unchosen
+
+    said = unchosen(_starter_branding())
+    assert len(said) == 2 and "Grace Community Church" in said[0] and "colours" in said[1]
+    assert unchosen(_chosen_branding()) == []
+    assert unchosen({"church": {"name": "Grace Chapel"}, "branding": {"theme": "classic", "colors": {}}}) == []
+
+
+def test_kit_check_says_when_the_look_is_still_the_example(church, capsys):
+    church.write("church.toml", (conftest.REPO / "church.toml").read_text(encoding="utf-8"))
+    church.settings.settings.cache_clear()
+    report = church.check.check()
+    assert any("starter's example" in w and "docs/start.md" in w for w in report.warnings)
+
+
+def _designed_job(tmp_path, cfg, design=""):
+    from kit import tools
+
+    return SimpleNamespace(settings={"design": design, "options": 2, "width": 1920, "height": 1080, "instructions": ""},
+                           church=cfg, resources=tmp_path, tool=tools.get("slide-designed"),
+                           needs={"title": "Scripture Alone", "passage": "2 Timothy 3:14-17", "date": "2026-11-22"})
+
+
+def test_a_designed_slide_waits_for_the_churchs_own_look(tmp_path):
+    designed = tool("slide-designed")
+    with pytest.raises(SystemExit, match="Stage 6"):
+        designed.prepare(_designed_job(tmp_path, _starter_branding()))
+    agreed = designed.prepare(_designed_job(tmp_path, _starter_branding(), design="Gold on black, a cross."))
+    assert "Gold on black, a cross." in agreed["instructions"]
+
+
+def test_a_designed_slide_starts_from_the_branding_and_learns(tmp_path):
+    designed = tool("slide-designed")
+    asked = designed.prepare(_designed_job(tmp_path, _chosen_branding()))
+    told = asked["instructions"]
+    assert "#e8e4da" in told and "#7d6019" in told and "Cormorant Garamond" in told and "Inter" in told
+    assert "Make 2 different slides" in told and told.count("Nothing yet.") == 2
+    assert "Scripture Alone" in asked["material"]
+    (tmp_path / "brief.md").write_text("We like plain stone textures. Never stock photos of people.", encoding="utf-8")
+    (tmp_path / "learned.md").write_text("2026-12-20: the title was too small.", encoding="utf-8")
+    told = designed.prepare(_designed_job(tmp_path, _chosen_branding()))["instructions"]
+    assert "stone textures" in told and "the title was too small" in told and "Nothing yet." not in told
+
+
+def test_what_the_church_says_at_approval_is_written_back(church, capsys):
+    flow = church.flow("designed", 'title = "D"\n[steps.slide]\ntool = "slide-designed"\n'
+                                   '[steps.approve]\npause = "Someone looks."\nafter = ["slide"]\n')
+    lines = church.flows.at_approval(flow, "approve")
+    assert lines == ["slide: write what the person said about the slide, good or bad, as a dated line at the top of "
+                     "resources/slide-designed/learned.md, and copy the slide they chose into resources/slide-designed/ "
+                     "as an example."]
+    record = {"id": "2026-03-08-t", "title": "T", "date": "2026-03-08",
+              "flow": {"name": "designed", "steps": {"slide": {"at": "2026-03-08T10:00:00+00:00", "tool": "slide-designed", "by": "agent"}}}}
+    church.records.save(record)
+    code, said = church.kit("next", capsys=capsys)
+    assert "learned.md" in said
+    code, said = church.kit("pass", "2026-03-08-t", "approve", "--by", "the pastor", capsys=capsys)
+    assert code == 0 and "now, with what they said: slide: write what the person said" in said

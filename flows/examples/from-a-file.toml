@@ -1,0 +1,56 @@
+title = "One recording, with nothing else known"
+about = "Someone hands over a sermon's recording as a file, and nothing more: no title, no speaker, no passage. It is levelled, transcribed and read; the reader writes the title and finds the passage; a slide, a video and subtitles are made; the church says yes; it is posted to YouTube and the podcast, and goes onto the website."
+starts = "Run `uv run kit start from-a-file --file PATH --date YYYY-MM-DD`. The date can be left out when the file's name holds one. Then `uv run kit go` does every step code can do, and `uv run kit next` says what is waiting for the agent or for a person."
+
+[steps.take-in]
+tool = "take-in"
+note = "Only the file is needed. With no date given and none in the file's name, the sermon waits for one: `uv run kit set SERMON date 2026-03-08`. With no speaker given, it takes the speaker in config/take-in.toml, or names no one."
+
+[steps.level]
+tool = "level-audio"
+after = ["take-in"]
+
+[steps.transcribe]
+tool = "transcribe"
+after = ["take-in"]
+
+[steps.read]
+tool = "read-transcript"
+after = ["transcribe"]
+with = { title_when_missing = "write" }
+note = "Nobody gives a title with the recording; the reader writes one from the sermon and finds the passage, and the church sees both at the pause."
+
+[steps.slide]
+tool = "slide-plain"
+after = ["read"]
+
+[steps.subtitles]
+tool = "make-subtitles"
+after = ["transcribe"]
+
+[steps.video]
+tool = "make-video"
+after = ["level", "slide"]
+
+[steps.posts]
+tool = "write-posts"
+after = ["read"]
+with = { places = ["youtube", "spotify"] }
+
+[steps.approve]
+pause = "Someone from the church looks at the title, the passage, the summary, the slide and the posts, and says they can go out."
+after = ["slide", "posts"]
+
+[steps.youtube]
+tool = "post"
+with = { place = "youtube" }
+after = ["approve", "video", "subtitles"]
+
+[steps.spotify]
+tool = "post"
+with = { place = "spotify" }
+after = ["approve", "level"]
+
+[steps.publish]
+tool = "send"
+after = ["youtube", "spotify"]

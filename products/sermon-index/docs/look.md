@@ -1,7 +1,10 @@
 # Making it look like your church
 
 The look is `[branding]` in `church.toml`, plus files in the `branding/` folder. Both are
-at the top of the church's copy of ChurchKit. To try things on your own computer:
+at the top of the church's copy of ChurchKit. A new copy begins with the starter's
+example look, and `uv run kit check` says so until the church's own replaces it. The
+same look is used for the slides ChurchKit draws, so it is chosen once; with an agent,
+that is part of set-up (ChurchKit's `docs/start.md`, stage 6). To try things on your own computer:
 
 ```sh
 uv run kit build --no-pagefind
@@ -43,9 +46,11 @@ Change `accent` first: links, buttons and highlights follow it. `band` is the he
 `[branding.fonts]` sets the heading and body fonts and the stylesheet that loads them (a
 Google Fonts link works).
 
-ChurchKit's plain slide (the tool `slide-plain`) takes its background and accent from
-the same colours, unless its own settings say otherwise, so a sermon's picture and the
-website match.
+ChurchKit's plain slide (the tool `slide-plain`) takes its background, its words and its
+accent from the same colours (`band`, `band-text` and `accent`), unless its own settings
+say otherwise, so a sermon's picture and the website match. On a light band the words
+are dark, on a dark band light: a colour that could not be read on the background is
+passed over for one that can.
 
 ## Shape and layout
 

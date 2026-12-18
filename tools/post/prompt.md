@@ -3,7 +3,8 @@ Put this sermon up for $church in the place `$place`.
 What to use, all from the material below:
 
 - **The title and the words** are the wording written for the place `$place`. Use them
-  exactly. Do not rewrite them, shorten them or add to them.
+  exactly. Do not rewrite them, shorten them or add to them, unless what follows asks
+  for a line to be added.
 - **What goes up** is the sermon's video when the material lists one, and the recording
   otherwise, unless what follows says this place takes sound alone. Where a place needs
   a video and there is only sound, stop: a step that makes a video has to come first.

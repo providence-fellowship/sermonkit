@@ -140,3 +140,19 @@ def test_the_website_needs_its_title_and_address(church, capsys):
     church.sermon(places={"youtube": {"id": "abc12345678", "url": "https://www.youtube.com/watch?v=abc12345678"}})
     code, said = church.kit("build", "--no-pagefind", capsys=capsys)
     assert code == 1 and "config/sermon-index.toml" in said and "missing 'title'" in said
+
+
+def test_a_sermon_with_no_speaker_names_no_one(church, capsys):
+    church.write("config/sermon-index.toml", SITE)
+    record = {"id": AUDIO, "title": "The Good Shepherd", "date": AUDIO[:10], "passage": "John 10:1-18",
+              "places": {"youtube": {"id": "abc12345678", "url": "https://www.youtube.com/watch?v=abc12345678"}}}
+    church.records.put(record, "transcript", {"model": "test", "duration": 204.0, "segments": SHEPHERD}, by="tool", tool="transcribe")
+    church.records.save(record)
+    code, said = church.kit("build", "--no-pagefind", capsys=capsys)
+    assert code == 0, said
+    html = page(church, f"sermon/{AUDIO}/index.html")
+    assert '<meta property="og:title" content="The Good Shepherd · John 10:1-18">' in html
+    assert "The Good Shepherd, John 10:1-18." in html  # the description, with no dash for a missing name
+    assert "speakers/" not in html and not re.search(r"\b[Bb]y\s*<", html)
+    latest = json.loads((church.home / "dist" / "latest.json").read_text(encoding="utf-8"))
+    assert latest.get("speaker", "") == ""

@@ -255,3 +255,5 @@ Settings, in `config/youtube.toml` beside `way` and `fallback`:
 | `visibility` | Who can see the video once it is up: "public", "unlisted" or "private". | `"public"` |
 | `playlist` | A playlist to add the video to, by its address. Leave empty for none. | `""` |
 | `made_for_kids` | What to answer when YouTube asks whether the video is made for children. A sermon is not. | `false` |
+| `altered` | What to answer when YouTube asks whether the video is altered or synthetic content, for every sermon the church posts: true for a church whose recordings are all AI-generated or altered, such as test sermons with a made-up voice. Leave it false for real sermons; a single sermon is marked with `uv run kit set SERMON altered true`. | `false` |
+| `altered_note` | The line added at the end of the description of a video marked as altered or synthetic, so viewers are told too. | `"This video contains AI-generated or altered content."` |

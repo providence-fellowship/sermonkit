@@ -27,7 +27,7 @@ MARKER = DATA / "kit.json"
 KEYS = (
     "id", "title", "date", "speaker", "passage", "topical", "description", "summary",
     "topics", "sections", "duration", "published", "bounds", "recording", "video", "loudness",
-    "transcript", "picture", "subtitles", "places", "hidden", "note", "flow", "filled",
+    "transcript", "picture", "subtitles", "places", "altered", "hidden", "note", "flow", "filled",
 )
 PLACE_KEYS = ("id", "url", "audio", "bytes", "offset", "at", "hidden", "title", "words")
 
@@ -356,16 +356,22 @@ def store_picture(sermon_id: str, source: Path) -> dict:
 
 
 def _bring(source: Path, target: Path) -> None:
-    """Put a recording in a sermon's working folder without a second copy where the disk
-    allows it (a hard link), and with a copy where it does not."""
+    """Put a file in a sermon's working folder. A file from outside `work/` (a recording
+    someone handed over, or one from a folder of old recordings) is copied, so the
+    church's copy cannot change when the original is changed or remade. A file the kit
+    made itself in `work/` is linked where the disk allows it, to save space, as nothing
+    else writes to it."""
     if target.exists():
         if target.samefile(source):
             return
         target.unlink()
-    try:
-        os.link(source, target)
-    except OSError:
-        shutil.copy2(source, target)
+    if WORK.resolve() in source.resolve().parents:
+        try:
+            os.link(source, target)
+            return
+        except OSError:
+            pass
+    shutil.copy2(source, target)
 
 
 def put(record: dict, piece: str, value, *, by: str, tool: str = "", model: str = "",

@@ -2,7 +2,7 @@ name = "slide-plain"
 task = "make-a-slide"
 kind = "program"
 title = "Make a plain slide"
-about = "Draws the sermon's picture from its details: the title large, with the passage, the speaker and the date, on the church's colour or on a background picture of the church's. The same layout every week, with no one's judgement in it."
+about = "Draws the sermon's picture from its details: the title large, with the passage, the speaker and the date, on the church's colour or on a background picture of the church's. The words are always in a colour that can be read on the background, whether the church's colours are light or dark. The same layout every week, with no one's judgement in it."
 best = "A church that wants a clean, consistent picture for every sermon with nothing to set up. For slides with their own artwork each week, use slide-designed."
 cost = "Free. Instant."
 
@@ -19,11 +19,11 @@ about = "How much a background picture is darkened, from 0 (not at all) to 1 (bl
 default = 0.55
 
 [settings.text]
-about = "The colour of the words."
-default = "#ffffff"
+about = "The colour of the words. Leave empty to use the band-text colour from [branding.colors] in church.toml. Whatever is chosen, a colour that could not be read on the background is passed over for the church's other band-text colour, then for black or white."
+default = ""
 
 [settings.accent]
-about = "The colour of the line under the title and of the passage. Leave empty to use the accent colour from [branding.colors] in church.toml."
+about = "The colour of the line under the title and of the passage. Leave empty to use the accent colour from [branding.colors] in church.toml. If it could not be read on the background, the dark-mode accent is tried, then the colour of the words."
 default = ""
 
 [settings.show]

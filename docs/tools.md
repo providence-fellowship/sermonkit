@@ -85,7 +85,7 @@ Set-up:
 
 - **Task:** [Import an archive](tasks.md#import-an-archive).
 - **Works best for:** Years of recordings on a disk, named in a regular way. Run it on the machine that holds them.
-- **Cost:** Free. The recordings are linked into the working folder, not copied, where the disk allows it.
+- **Cost:** Free. The recordings are linked into the working folder, not copied, where the disk allows it, so they take no more space; leave the originals as they are.
 
 Given when a sermon is begun (`uv run kit start FLOW --name value`):
 
@@ -165,7 +165,7 @@ Set-up:
 
 ### <a id="slide-plain"></a>Make a plain slide
 
-`slide-plain`. Draws the sermon's picture from its details: the title large, with the passage, the speaker and the date, on the church's colour or on a background picture of the church's. The same layout every week, with no one's judgement in it.
+`slide-plain`. Draws the sermon's picture from its details: the title large, with the passage, the speaker and the date, on the church's colour or on a background picture of the church's. The words are always in a colour that can be read on the background, whether the church's colours are light or dark. The same layout every week, with no one's judgement in it.
 
 - **Task:** [Make a slide](tasks.md#make-a-slide).
 - **Works best for:** A church that wants a clean, consistent picture for every sermon with nothing to set up. For slides with their own artwork each week, use slide-designed.
@@ -178,8 +178,8 @@ Settings (the church's go in `config/slide-plain.toml`):
 | `background` | The background colour, such as "#0a0a0b". Leave empty to use the band colour from [branding.colors] in church.toml. | `""` |
 | `background_picture` | A picture to draw behind the words, as a file name in resources/slide-plain/. It is darkened so the words stay readable. Leave empty for a plain colour. | `""` |
 | `darken` | How much a background picture is darkened, from 0 (not at all) to 1 (black). | `0.55` |
-| `text` | The colour of the words. | `"#ffffff"` |
-| `accent` | The colour of the line under the title and of the passage. Leave empty to use the accent colour from [branding.colors] in church.toml. | `""` |
+| `text` | The colour of the words. Leave empty to use the band-text colour from [branding.colors] in church.toml. Whatever is chosen, a colour that could not be read on the background is passed over for the church's other band-text colour, then for black or white. | `""` |
+| `accent` | The colour of the line under the title and of the passage. Leave empty to use the accent colour from [branding.colors] in church.toml. If it could not be read on the background, the dark-mode accent is tried, then the colour of the words. | `""` |
 | `show` | What is written under the title, in this order. Any of "passage", "speaker", "date". | `["passage", "speaker", "date"]` |
 | `font` | A font file (.ttf or .otf) for the words, as a file name in resources/slide-plain/. Leave empty for the built-in font. | `""` |
 | `font_bold` | A font file for the title, as a file name in resources/slide-plain/. Leave empty to use 'font'. | `""` |
@@ -264,7 +264,7 @@ Settings (the church's go in `config/read-transcript.toml`):
 | --- | --- | --- |
 | `answered_by` | Who answers: "agent" (the agent running the kit, which is also the language model) or a provider that answers in the agent's place, such as "gemini" (`uv run kit providers`, the service `answering`). | `"agent"` |
 | `model` | With a provider that answers, the model to ask; left empty, the provider's own `model` setting. With the agent, a label saved with the answer. | `""` |
-| `preacher` | How summaries refer to the preacher. It completes the sentence "Refer to the preacher ...". | see `uv run kit tool read-transcript` |
+| `preacher` | How summaries refer to the preacher. It completes the sentence "Refer to the preacher ...". For a sermon with no speaker, the reader names no one, whatever this says. | see `uv run kit tool read-transcript` |
 | `title_from` | Where the sermon's title comes from: "details" keeps the title it has, tidied. "picture" reads the title shown in the sermon's picture, for a church whose recordings are all named alike ("Sunday Service - June 14"); when the picture shows none, the title it has is kept. | `"details"` |
 | `title_when_missing` | What to do when a sermon arrives with no title: "leave" gives none, and the sermon waits for a person to give one. "write" has the reader write one from the sermon (the preacher's own name for it when they say one). Use "write" only in a flow where someone from the church sees the title before it goes out. | `"leave"` |
 | `whole_service` | The recording is a whole service, so find where the sermon itself starts and stops. | `false` |
@@ -273,29 +273,29 @@ Settings (the church's go in `config/read-transcript.toml`):
 
 ### <a id="slide-designed"></a>Make a designed slide
 
-`slide-designed`. The agent makes the sermon's picture itself, following the design language the church has agreed with it: the style, the colours, where the words go, what kind of artwork suits a passage. Examples of slides the church likes are kept in resources/slide-designed/ for it to look at.
+`slide-designed`. The agent makes the sermon's picture itself, in the church's design language: the style, the colours, where the words go, what kind of artwork suits a passage. It starts on the first Sunday from a brief the kit writes from the church's branding (colours, fonts, logo, share picture), adds what the church said it likes at set-up, and gets better each week: whatever the church says about the slide at approval is written down, and the slides it chose are kept as examples.
 
 - **Task:** [Make a slide](tasks.md#make-a-slide).
 - **Works best for:** A church that wants each sermon's picture to have its own artwork in a consistent style, and whose agent can make pictures.
-- **Cost:** Whatever the agent's picture-making costs for one picture a sermon.
+- **Cost:** Whatever the agent's picture-making costs for a few pictures a sermon.
 
 Settings (the church's go in `config/slide-designed.toml`):
 
 | Setting | What it is | Default |
 | --- | --- | --- |
-| `design` | The church's design language for slides, written out in full with the church: style, colours, fonts, where the title, passage, speaker and date go, what artwork is wanted and what is never wanted. | none: the church gives it |
+| `design` | The church's design language for slides, once it is agreed: style, colours, fonts, where the title, passage, speaker and date go, what artwork is wanted and what is never wanted. Leave empty to work from a brief the kit writes from [branding] in church.toml, with resources/slide-designed/brief.md and learned.md. | `""` |
+| `options` | How many different slides to make for each sermon. The first is the sermon's picture; the others are shown beside it at approval, so the church can choose and the agent can learn what it likes. 1 once the look is settled. | `2` |
 | `width` | The slide's width in pixels. | `1920` |
 | `height` | The slide's height in pixels. | `1080` |
 | `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
 
 Set-up:
 
-- The church and the agent have talked through how slides should look, and the result is written in 'design'. Ask the church for slides it likes, put them in resources/slide-designed/, agree the design language together, make one or two slides to show, and write what was agreed in config/slide-designed.toml.
-- The agent can make pictures, and a slide it made has been shown to the church. Make a slide for a recent sermon and show it. If the agent cannot make pictures, use slide-plain.
+- The agent can make pictures, and a slide it made has been shown to the church. Ask the church once for slides it likes and anything it never wants, and write that in resources/slide-designed/brief.md, with any example slides beside it. Make a slide for a recent sermon and show it. If the agent cannot make pictures, use slide-plain.
 
 ### <a id="write-posts"></a>Write the posts
 
-`write-posts`. Writes the title and the words to post with the sermon in each place the church posts to, from the sermon's summary and details. The words are kept with the sermon, under each place.
+`write-posts`. Writes the title and the words to post with the sermon in each place the church posts to, from the sermon's summary and details. The words are kept with the sermon, under each place. A sermon with no speaker is posted naming no one.
 
 - **Task:** [Write the posts](tasks.md#write-the-posts).
 - **Works best for:** A church that posts sermons to places that each want a title and a description.
@@ -309,7 +309,7 @@ Settings (the church's go in `config/write-posts.toml`):
 | `model` | With a provider that answers, the model to ask; left empty, the provider's own `model` setting. With the agent, a label saved with the answer. | `""` |
 | `places` | The places to write for, by the names they have in a sermon's record, such as ["youtube", "facebook"]. | none: the church gives it |
 | `voice` | How the church's posts should sound, in a sentence or two. Written with the church. | see `uv run kit tool write-posts` |
-| `title` | How a post's title is made up, using {title}, {speaker}, {passage} and {date}. | `"{title} \| {passage}"` |
+| `title` | How a post's title is made up, using {title}, {speaker}, {passage} and {date}. A part the sermon does not have is left out with its punctuation, so a sermon with no speaker names no one. | `"{title} \| {passage}"` |
 | `per_place` | For a place whose posts differ from the rest: a table for that place with its own 'voice', its own 'title' pattern, or both. They stand in for the ones above for that place only. For example: per_place = { facebook = { voice = "Two short lines. No speaker, no link.", title = "{title}" } }. | `{}` |
 | `from_transcript` | Give the writer the whole transcript as well as the summary. Better words, for about fifty times the reading. | `false` |
 | `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
@@ -328,7 +328,7 @@ Something only a person can hand over.
 
 Given when it is run:
 
-- `--file` (required): The recording: an audio or a video file on this machine.
+- `--file` (required): The recording: an audio or a video file on this machine. The kit keeps a copy of its own in work/, so the original can be moved or changed afterwards.
 
 Set-up:
 
@@ -359,10 +359,10 @@ Given when a sermon is begun (`uv run kit start FLOW --name value`):
 
 Given when a sermon is begun (`uv run kit start FLOW --name value`):
 
-- `--file` (required): The recording: an audio or video file on this machine.
+- `--file` (required): The recording: an audio or video file on this machine. The kit keeps a copy of its own in work/, so the original can be moved or changed afterwards.
 - `--date`: The day it was preached, such as 2026-03-08.
 - `--title`: The sermon's title.
-- `--speaker`: Who preached.
+- `--speaker`: Who preached. Leave it out when nobody is to be named; the speaker setting stands in when it is set.
 - `--passage`: The passage it was preached from, such as "Ephesians 6:10-20".
 
 Settings (the church's go in `config/take-in.toml`):
@@ -370,6 +370,7 @@ Settings (the church's go in `config/take-in.toml`):
 | Setting | What it is | Default |
 | --- | --- | --- |
 | `date_when_missing` | What the sermon's date is when none is given and the file's name holds none: "ask" leaves it empty for someone to give, "last-sunday" takes the Sunday on or before the day the file is handed over, "today" takes that day. | `"ask"` |
+| `speaker` | Who preached, for a recording handed over with no speaker given. For a church with one regular preacher. Leave empty for none: the sermon then names no one, on the slide, in the posts or on the website. | `""` |
 
 Set-up:
 

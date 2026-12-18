@@ -64,6 +64,7 @@ Pick the page that is nearest to what you want, and follow its "Set it up":
 | --- | --- |
 | A website from sermons you already post | [A website from what you already post](website-from-posts.md) |
 | Everything done from one recording | [Automate the whole week](automate-the-week.md) |
+| A recording with nothing known about it | [One recording, with nothing else known](from-a-file.md) |
 | The sermon cut out of a live stream | [A sermon video out of the live stream](from-a-live-stream.md) |
 | Video for a podcast | [A podcast that posts video too](podcast-to-video.md) |
 | Old recordings online | [Years of old recordings, put online](old-recordings.md) |

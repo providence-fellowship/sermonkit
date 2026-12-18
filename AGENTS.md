@@ -30,7 +30,7 @@ the overview. (The kit was called Sermon Kit until version 0.5.)
 | `tools/`, `providers/`, `checks/`, `products/` | The kit's tools, its providers (the outside systems and the ways in to each), the checks a church can turn on (`docs/checks.md`), and what is made from the sermon data (the website is `products/sermon-index/`). | No. See "Leave the kit alone". |
 | `kit/`, `contracts/`, `docs/` | The kit's code, its contracts and its guides. | No. |
 | `.github/workflows/site.yml` | Checks the data and publishes the website on every push. | No. A schedule of the church's own goes in another file there (`docs/on-a-schedule.md`). |
-| `work/` | Recordings and working files. Never committed. | Yes. It is yours to work in. |
+| `work/` | Recordings and working files. Never committed. A recording taken in is the church's own copy here; nothing outside changes it. | Yes. It is yours to work in. |
 | `README.md`, `CHANGELOG.md`, `LICENSE`, `pyproject.toml`, `uv.lock` | The project's own files. | No. |
 
 ## What you can do here
@@ -240,7 +240,8 @@ sermon from recording to website without asking you anything.
   them) and the list in `data/topics.json`. Change those when the church asks.
 - **Never guess.** If a job asks for something you cannot find, hand back `null` for it.
   A title, a speaker, a passage or a date that nobody gave and the material does not
-  show is left empty for a person.
+  show is left empty for a person. A sermon with no speaker names no one, anywhere:
+  that is not a gap to fill.
 - **Use only what is in the transcript.** A summary or a post adds no doctrine, quote or
   detail the preacher did not say.
 - **A person's word stands.** The kit will not replace a piece a person gave with a

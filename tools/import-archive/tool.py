@@ -7,6 +7,7 @@ from datetime import datetime
 from pathlib import Path
 
 from kit import media
+
 from kit.bible import find_refs
 
 _WORDS = ("date", "title", "speaker", "passage")

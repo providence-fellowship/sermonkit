@@ -9,7 +9,7 @@ best = "Every sermon with a transcript. The agent running the kit can do it itse
 cost = "The agent's own effort (about 15,000 words of reading for an hour's sermon), or nothing on Gemini's free tier."
 
 [settings.preacher]
-about = "How summaries refer to the preacher. It completes the sentence \"Refer to the preacher ...\"."
+about = "How summaries refer to the preacher. It completes the sentence \"Refer to the preacher ...\". For a sermon with no speaker, the reader names no one, whatever this says."
 default = "by first name only, and never use a title such as Pastor, Elder, Brother or Dr."
 
 [settings.title_from]

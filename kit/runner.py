@@ -382,7 +382,8 @@ def do(flow: flows.Flow | None, step: flows.Step, record: dict, again: bool = Fa
     if step.is_pause:
         return {"state": "waiting", "notes": [f"a pause: {step.pause.strip()}",
                                                "to ask the church, in the way it chose: uv run kit ask \"...\"",
-                                               f"when it has happened: uv run kit pass {record['id']} {step.id} --by WHO"]}
+                                               f"when it has happened: uv run kit pass {record['id']} {step.id} --by WHO",
+                                               *(f"and with what they say, {line}" for line in flows.at_approval(flow, step.id))]}
     job = make_job(step, record, args)
     job.in_flow = in_flow
     if batch:

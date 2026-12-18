@@ -12,7 +12,8 @@
     "picture",
     "subtitles",
     "title",
-    "date"
+    "date",
+    "altered"
   ],
   "gives": [
     "places"

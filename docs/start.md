@@ -226,6 +226,7 @@ Read a way's guide before you offer it.
 | --- | --- |
 | "Take the recording and do everything." | [Automate the whole week](automate-the-week.md) |
 | "The recording goes in our Google Drive." | [The week from a Drive folder](from-drive.md) |
+| "All we have is the recording, nothing written down." | [One recording, with nothing else known](from-a-file.md) |
 | "We already post them. I just want the website." | [A website from what you already post](website-from-posts.md) |
 | "We live stream the whole service." | [A sermon video out of the live stream](from-a-live-stream.md) |
 | "We have a podcast and want video as well." | [A podcast that posts video too](podcast-to-video.md) |
@@ -246,8 +247,11 @@ posting:
   shared folder, a form.)
 - Which places should it be posted to? Who can sign in to each?
 - What should the sermon's picture look like? The kit can draw a plain, consistent slide
-  with nothing to set up. If they want artwork of their own each week, and you can make
-  pictures, ask for slides they like and the church's logo.
+  in the church's colours (the look is chosen in stage 6). If they want artwork of their
+  own each week, and you can make pictures, that is `slide-designed`: ask once for
+  slides they like and anything they never want, and write it in
+  `resources/slide-designed/brief.md`. From then on, what they say about each slide at
+  approval is written down, so the slides get closer to what they like.
 - How should the church's posts sound? Ask for a post they were pleased with.
 - Who says yes before something is posted? Begin with a person approving every sermon.
   They can drop that later.
@@ -270,12 +274,31 @@ who says yes. Each of those is a setting of a tool, and you write their answer t
 
 ### Stage 6. Set the church up
 
-1. **The church.** Fill in `church.toml`. Every setting is explained beside it.
-2. **The website.** In `config/sermon-index.toml`, set its `title` and `url`. Make it
-   look like their church: the name in the header, the logo and the colours
-   ([Making it look like your church](../products/sermon-index/docs/look.md)). Ask for the logo; take the colours from their website
-   and show them the result.
-3. **The flow.** Copy the nearest example into `flows/` under a name that suits, or have
+1. **The church.** Fill in `[church]` in `church.toml`. Every setting is explained beside
+   it.
+2. **The church's look.** Do this before anything is drawn or shown to anyone. The copy
+   begins with the starter's example look (a church called Grace Community Church, black
+   and blue), and until it is replaced the website and every slide wear it;
+   `uv run kit check` says so. One walk-through, done once, gives the website, the plain
+   slide and the designed slide the same answers, so the person is asked once.
+   - **Offer to take it from what they have first:** the address of the church's
+     website, a logo file, a style guide or a printed bulletin. Read the colours, the
+     fonts and the name from those, and ask only about what is missing.
+   - **Ask for, or confirm:** the name as it should appear (the bold part and the plain
+     part of the header), the colours (a main colour, a colour for the header band and
+     its words, an accent), the fonts for headings and for other words, the logo, the
+     small icons a browser shows (`favicon.svg`, `apple-touch-icon.png`), a picture for
+     when a link is shared (`share.png`), and whether the look is light or dark.
+   - **Write it** in `[branding]` in `church.toml`, starting from the theme nearest to
+     it, and put the files in `branding/`. Each setting is in
+     [Making it look like your church](../products/sermon-index/docs/look.md).
+   - **Show the result:** build the website on this computer
+     (`uv run kit build --no-pagefind`) and show them the home page, and make one slide
+     (`uv run kit use slide-plain latest` once there is a sermon, or the designed slide's
+     first draft). Change what they would change, and show again.
+   - `uv run kit check` no longer warns about the example look once it is done.
+3. **The website.** In `config/sermon-index.toml`, set its `title` and `url`.
+4. **The flow.** Copy the nearest example into `flows/` under a name that suits, or have
    the kit draft one (`uv run kit plan`), and change it until it is exactly what was
    agreed in stage 5. Each way's guide has the steps, and
    [Your own flow](your-own-flow.md) has how to change them. Put a pause before anything
@@ -288,7 +311,7 @@ who says yes. Each of those is a setting of a tool, and you write their answer t
      nothing set up but a sign-in; one that is a program is steadier but needs a key,
      and is only worth offering if you can make that key yourself or walk them through
      it with little for them to do.
-4. **Each tool's set-up.** Run `uv run kit flows`. It lists what every step of the flow
+5. **Each tool's set-up.** Run `uv run kit flows`. It lists what every step of the flow
    still needs: a program to install, a setting only the church can give, something to
    confirm. Do each one. `uv run kit tool NAME` shows a tool's settings and what each
    means; the church's answers go in `config/<tool>.toml` ([Settings](settings.md)).
@@ -309,14 +332,14 @@ who says yes. Each of those is a setting of a tool, and you write their answer t
    - **How the church is told and asked.** `config/notify.toml`: the chat by default,
      email where you can send it and the person would rather. Ask whether anyone but
      them may ask you for things; if so, write the rule in `config/requests.toml`.
-5. **Check and save.** `uv run kit flows write` writes the flow's page.
+6. **Check and save.** `uv run kit flows write` writes the flow's page.
    `uv run kit version --read` records the version of the kit the church is starting
    on, so that you are told when it changes. `uv run kit check` must report 0 errors.
    Commit and push.
-6. **Read it back.** Tell the person, in plain words and in order, what will now happen
+7. **Read it back.** Tell the person, in plain words and in order, what will now happen
    to each sermon, from the flow's page. Ask if it is right. Record each choice in
    `agent/decisions.md` with who made it.
-7. **The address.** The website is now at `https://<organisation>.github.io/sermonkit/`.
+8. **The address.** The website is now at `https://<organisation>.github.io/sermonkit/`.
    Give the person the link. An address of their own, such as
    `sermons.theirchurch.org`, is free if the church owns its domain;
    [Set up by yourself](by-yourself.md), "The website's address", has what to ask

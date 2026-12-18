@@ -115,7 +115,19 @@ def test_a_dry_run_says_what_would_change_and_changes_nothing(old, capsys):
     assert {p: p.read_bytes() for p in old.home.rglob("*") if p.is_file()} == before
 
 
-def test_a_church_is_moved(old, capsys):
+def as_if_set_up(monkeypatch):
+    """What the moved church's flow needs from the machine it runs on, given, so that the
+    check below sees the move and not this machine: the Whisper extra (transcribe), and a
+    Gemini key (read-transcript is answered by Gemini). Neither is part of the move."""
+    import importlib.util
+
+    find_spec = importlib.util.find_spec
+    monkeypatch.setattr(importlib.util, "find_spec", lambda name, *a: object() if name == "faster_whisper" else find_spec(name, *a))
+    monkeypatch.setenv("GEMINI_API_KEY", "a stand-in key")
+
+
+def test_a_church_is_moved(old, capsys, monkeypatch):
+    as_if_set_up(monkeypatch)
     code, said = old.kit("migrate", capsys=capsys)
     assert code == 0, said
     assert "note: data/overrides.json names 2020-01-01-gone, which has no record" in said

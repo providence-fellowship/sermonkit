@@ -26,7 +26,7 @@ def start(job) -> list[dict]:
         "recording": {"file": str(file), "original": file.name, "kind": info["kind"], "duration": info["duration"]},
         "date": day,
         "title": str(args.get("title") or "").strip(),
-        "speaker": str(args.get("speaker") or "").strip(),
+        "speaker": str(args.get("speaker") or "").strip() or job.settings["speaker"].strip(),
         "passage": str(args.get("passage") or "").strip(),
     }
     return [{"pieces": pieces, "match": {"original": file.name}}]
