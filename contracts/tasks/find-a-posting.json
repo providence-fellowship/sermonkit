@@ -1,0 +1,19 @@
+{
+  "name": "find-a-posting",
+  "title": "Find a posting",
+  "about": "Look in one place for this sermon's post, whether a person put it up by hand or an earlier try did, and bring back its link. Nothing is put up.",
+  "scope": "sermon",
+  "needs": [
+    "title"
+  ],
+  "uses": [
+    "wording",
+    "date",
+    "places"
+  ],
+  "gives": [
+    "places"
+  ],
+  "may_give": [],
+  "changes": []
+}

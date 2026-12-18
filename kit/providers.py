@@ -472,6 +472,9 @@ def instructions(provider: Provider, way: Way, service: str, action: str, more: 
     section = parts.get(f"{service}.{action}")
     if section:
         out.append(section)
+    looking = parts.get(f"{service}.find")
+    if looking and action != "find":  # what puts something up looks first, so nothing is done twice
+        out.append(f"**Before you do it, look first.**\n\n{looking}")
     own = notes(provider)
     where = notes_path(provider).relative_to(RESOURCES.parent).as_posix()
     if own:

@@ -4,10 +4,12 @@ downloading."""
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import time
 import urllib.request
+from datetime import date
 from pathlib import Path
 
 AGENT = "church-kit/1.0"
@@ -98,3 +100,18 @@ def picture(value: dict | None) -> tuple[str, bytes] | None:
         if mime in ("image/jpeg", "image/png", "image/webp"):
             return mime, data
     return None
+
+
+_ISO = re.compile(r"(?<!\d)(\d{4})[-_.]?(\d{2})[-_.]?(\d{2})(?!\d)")
+
+
+def date_in(name: str) -> str:
+    """A date written in a file's name as year, month, day (2026-03-08 or 20260308), or ""."""
+    for year, month, day in _ISO.findall(name):
+        try:
+            found = date(int(year), int(month), int(day))
+        except ValueError:
+            continue
+        if 1990 <= found.year <= 2100:
+            return found.isoformat()
+    return ""

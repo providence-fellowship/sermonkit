@@ -16,10 +16,16 @@ def run(job) -> dict:
     wording = (job.needs.get("wording") or {}).get(place) or {}
     if not wording.get("words"):
         raise SystemExit(f"There is no wording for the place '{place}'. A step that writes the posts has to come first, with '{place}' among its places.")
+    title = wording.get("title") or job.needs.get("title") or ""
+    # Look first, where the way in can: a post made by hand or by an earlier try is taken, not made again.
+    there = job.also("find", place=place, title=title, words=wording["words"], date=str(job.needs.get("date") or ""))
+    if there:
+        job.log(f"already in {place}, so it was not posted again: {there.get('url')}")
+        return {"places": {place: there}}
     file = (job.needs.get("video") or job.needs.get("recording") or {}).get("file") or ""
     handed = job.through(
         place=place,
-        title=wording.get("title") or job.needs.get("title") or "",
+        title=title,
         words=wording["words"],
         file=file,
         picture=(job.needs.get("picture") or {}).get("file") or "",

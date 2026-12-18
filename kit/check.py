@@ -59,9 +59,9 @@ PUBLIC_FOLDERS = ("agent", "config", "custom", "flows", "resources")
 # custom/ existed, and `uv run kit migrate` moves it there. tests/test_contracts.py holds
 # this list to the folder.
 KIT_TOOLS = (
-    "cut-recording", "fetch-recording", "grab-frame", "hand-over", "hide-stream", "import-archive", "import-podcast",
-    "import-youtube", "level-audio", "make-subtitles", "make-video", "plan", "post", "read-picture", "read-transcript", "send", "slide-designed",
-    "slide-plain", "take-in", "transcribe", "write-posts",
+    "cut-recording", "fetch-recording", "file-in-storage", "find-post", "grab-frame", "hand-over", "hide-stream", "import-archive",
+    "import-podcast", "import-youtube", "level-audio", "make-subtitles", "make-video", "plan", "post", "read-picture", "read-transcript",
+    "send", "slide-designed", "slide-plain", "take-from-storage", "take-in", "transcribe", "write-posts",
 )
 
 

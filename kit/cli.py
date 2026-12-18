@@ -215,7 +215,7 @@ def cmd_providers(args) -> int:
     for provider in found.values():
         way = providers.chosen(provider)
         state = ("has problems" if provider.problems or providers.config_problems(provider)
-                 else "not in use" if way is None and provider.name not in used
+                 else "not in use" if provider.name not in used and (way is None or providers.lacking(provider))
                  else "not chosen" if way is None else "needs set-up" if providers.lacking(provider)
                  else "to confirm" if any(i["done"] is None for i in providers.setup_state(provider, way)) else "set up")
         offers = ", ".join(f"{s} ({', '.join(spec['actions'])})" for s, spec in provider.services.items())

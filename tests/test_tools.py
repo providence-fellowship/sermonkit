@@ -701,10 +701,65 @@ def test_a_sermon_already_on_the_page_is_handed_back_and_not_posted_again(church
                               "permalink_url": "/1234567890/videos/555/", "created_time": "2026-03-08T19:00:00+0000"}])
     monkeypatch.setattr(code_of, "send", there)
     code, said = church.kit("do", record["id"], "facebook", capsys=capsys)
-    assert code == 0 and "already on the Page" in said
+    assert code == 0 and "already in facebook, so it was not posted again" in said  # the post tool looked first
     assert not any(method == "POST" for method, _, _ in there.asked)
     place = church.records.read(record["id"])["places"]["facebook"]
     assert place["id"] == "555" and place["at"] == "2026-03-08T19:00:00+00:00"
+
+
+FIND = '''title = "Posted by hand"
+expects = ["title"]
+[steps.facebook]
+tool = "find-post"
+with = { place = "facebook" }
+'''
+
+
+def test_a_post_made_by_hand_is_found_and_its_link_kept(church, capsys, monkeypatch):
+    """`find-post` puts nothing up: it waits until the post is there, then keeps its link."""
+    record, code_of = facebook_sermon(church)
+    church.flow("hand", FIND)
+    record["flow"] = {"name": "hand", "steps": {}}
+    church.records.save(record)
+    nothing = Facebook()
+    monkeypatch.setattr(code_of, "send", nothing)
+    code, said = church.kit("do", record["id"], "facebook", capsys=capsys)
+    assert code != 0 and "Not done" in said  # not there yet: the step waits
+    assert not any(method == "POST" for method, _, _ in nothing.asked)
+    there = Facebook(newest=[{"id": "777", "title": "The Good Shepherd", "permalink_url": "/1234567890/videos/777/",
+                              "created_time": "2026-03-08T19:00:00+0000"}])
+    monkeypatch.setattr(code_of, "send", there)
+    code, said = church.kit("do", record["id"], "facebook", capsys=capsys)
+    assert code == 0 and "found in facebook" in said
+    record = church.records.read(record["id"])
+    assert record["places"]["facebook"]["id"] == "777" and church.flows.finished(church.flows.get("hand"), record)
+
+
+def test_looking_for_a_post_by_the_website_is_the_agents_job(church, capsys):
+    church.write("config/youtube.toml", 'way = "website"\nchannel = "Grace Chapel"\n')
+    church.flow("hand", FIND.replace("facebook", "youtube"))
+    record = church.sermon(flow="hand")
+    code, said = church.kit("do", record["id"], "youtube", capsys=capsys)
+    assert "this one is the agent's" in said
+    job = (church.home / "work" / record["id"] / "youtube" / "job.md").read_text(encoding="utf-8")
+    assert "Put\nnothing up" in job and "YouTube Studio" in job and "look under **Videos** and **Live**" in job
+    assert "look first" not in job  # finding is the action itself here
+
+
+def test_a_posting_job_includes_how_to_look_first(church, capsys):
+    church.write("config/facebook.toml", 'way = "website"\npage = "Grace Chapel"\n')
+    church.flow("post", FACEBOOK)
+    record = church.sermon(flow="post")
+    work = church.home / "work" / record["id"]
+    work.mkdir(parents=True)
+    (work / "a.mp4").write_bytes(b"video")
+    record["recording"] = {"file": "a.mp4", "original": "a.mp4", "kind": "video"}
+    church.records.put(record, "wording", {"facebook": {"title": "T", "words": "W"}}, by="agent", tool="write-posts")
+    church.records.save(record)
+    church.kit("do", record["id"], "facebook", capsys=capsys)
+    job = (work / "facebook" / "job.md").read_text(encoding="utf-8")
+    assert "**Before you do it, look first.**" in job and "Meta Business Suite's\n**Content**" in job
+    assert job.index("Create post") < job.index("look first")
 
 
 def test_when_the_page_token_fails_the_step_becomes_the_agents(church, capsys, monkeypatch):

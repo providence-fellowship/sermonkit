@@ -7,13 +7,14 @@ This page is written from the files in `providers/`. `uv run kit providers` prin
 | Provider | What it is | Offers |
 | --- | --- | --- |
 | [chat](#chat) | The agent's own chat | `notify.tell`, `notify.ask`, `notify.requests` |
+| [drive](#drive) | Google Drive | `storage.fetch`, `storage.file` |
 | [email](#email) | Email | `notify.tell`, `notify.ask`, `notify.requests` |
-| [facebook](#facebook) | Facebook | `posting.post` |
+| [facebook](#facebook) | Facebook | `posting.post`, `posting.find` |
 | [gemini](#gemini) | Google Gemini | `answering.answer` |
 | [github](#github) | GitHub | `repository.send` |
 | [podcast](#podcast) | A podcast's feed | `feed.read` |
-| [spotify](#spotify) | Spotify | `posting.post` |
-| [youtube](#youtube) | YouTube | `posting.post` |
+| [spotify](#spotify) | Spotify | `posting.post`, `posting.find` |
+| [youtube](#youtube) | YouTube | `posting.post`, `posting.find` |
 
 ## <a id="chat"></a>The agent's own chat
 
@@ -26,6 +27,31 @@ This page is written from the files in `providers/`. `uv run kit providers` prin
 Ways in, in the order they are preferred:
 
 - **`chat`** (instructions for the agent, in `providers/chat/chat.md`). The agent writes in its chat with the church, and reads the answer there. *Needs:* Nothing to set up. It is slow when nobody is looking at the chat.
+
+## <a id="drive"></a>Google Drive
+
+`drive`. The church's Google Drive, where recordings are dropped into a folder to be taken in, and moved to another folder once the sermon is done.
+
+- **`storage.fetch`:** Get the newest recording in the folder recordings arrive in, leaving out any the church has already taken in, and download it to this machine. Hands back: `file` (where it was downloaded to on this machine) and `original` (its name in the folder), or nothing when there is no recording waiting.
+- **`storage.file`:** Move a recording, by its name, from the folder recordings arrive in to the folder for those that are done. It is moved, never copied or deleted. Hands back: `at`: when the move was confirmed, as an ISO time with its zone.
+
+Ways in, in the order they are preferred:
+
+- **`built-in`** (instructions for the agent, in `providers/drive/built-in.md`). The agent finds, downloads and moves the files through a connection to Google Drive that its own product gives it. *Needs:* An agent whose product has a connection to the church's Drive that can download a full-length recording and move a file. Some ask a person to approve every move; try the check before choosing it.
+  - Set-up: The agent has fetched a recording and filed one through its built-in connection, and the church has seen the file land in the done folder. Follow "Check" in providers/drive/built-in.md with a person watching, then write what you learned in resources/drive/notes.md.
+- **`website`** (instructions for the agent, in `providers/drive/website.md`). The agent works in a browser, at drive.google.com, signed in to the church's Google account. *Needs:* A browser the agent can use that stays signed in to the church's Google account, and that can save a downloaded file where the kit can read it.
+  - Set-up: The agent has fetched a recording and filed one in the browser, and the church has seen the file land in the done folder. Follow "Check" in providers/drive/website.md with a person watching, then write what you learned in resources/drive/notes.md.
+- **`apps-script`** (a program). A small script in the church's own Google account lists, downloads and moves recordings, and the kit asks it over the web. It can touch the two folders and nothing else. Nobody makes a key in Google Cloud: the script's address is the only key. *Needs:* The script in providers/drive/apps-script.gs, put in the church's Google account and deployed as a web app (the agent can do this in a browser), and its address kept as DRIVE_SCRIPT_URL in .env or the machine's environment.
+  - Set-up: The script's address is available to this machine as DRIVE_SCRIPT_URL. Deploy the script as providers/drive/apps-script.md says, and put its address in .env as DRIVE_SCRIPT_URL. Never write it in the repository.
+  - Set-up: The script answers, and has moved a test file from the arrivals folder to the done folder. Run `uv run kit provider drive --check`, which asks the script to list the folders and changes nothing. Then move one test file by hand through the script, as providers/drive/apps-script.md says, and see it land.
+
+Settings, in `config/drive.toml` beside `way` and `fallback`:
+
+| Setting | What it is | Unless the church says otherwise |
+| --- | --- | --- |
+| `inbox` | The folder recordings arrive in, by its name as the church sees it in Drive ("Sermon uploads"). Never its address or id: those are private. | `""` |
+| `done` | The folder recordings are moved to once the sermon is done, by its name ("Sermon uploads/Done"). Never its address or id. | `""` |
+| `kinds` | What counts as a recording in the arrivals folder: the endings of the files' names. Anything else there is left alone. | `["mp3", "m4a", "wav", "aac", "flac", "ogg", "mp4", "mov", "m4v", "mkv", "webm"]` |
 
 ## <a id="email"></a>Email
 
@@ -53,6 +79,7 @@ Settings, in `config/email.toml` beside `way` and `fallback`:
 `facebook`. The church's Facebook Page, where a sermon's video is put up as a post.
 
 - **`posting.post`:** Put the sermon's video up on the church's Page with its title, words, cover and captions. Hands back: Under the place's name: `id` (the post's id), `url` (its address) and `at` (when it went up).
+- **`posting.find`:** Look in the place for this sermon's post, made by hand or by an earlier try, and bring back its link. Nothing is put up. Hands back: Under the place's name: `id`, `url` and `at` of the post found, or nothing when it is not there.
 
 Ways in, in the order they are preferred:
 
@@ -132,6 +159,7 @@ Ways in, in the order they are preferred:
 `spotify`. Spotify for Creators, where the church's podcast is hosted and each sermon is put up as an episode. Spotify also publishes the podcast's feed, which other podcast apps read.
 
 - **`posting.post`:** Put the sermon up as an episode of the church's show, with its title, words and art. Hands back: Under the place's name: `id` (the episode's id), `url` (the episode's page) and `at` (when it went up). With `also_feed`, an entry under `podcast` as well, once the feed shows the episode.
+- **`posting.find`:** Look in the place for this sermon's post, made by hand or by an earlier try, and bring back its link. Nothing is put up. Hands back: Under the place's name: `id`, `url` and `at` of the post found, or nothing when it is not there.
 
 Ways in, in the order they are preferred:
 
@@ -152,6 +180,7 @@ Settings, in `config/spotify.toml` beside `way` and `fallback`:
 `youtube`. The church's YouTube channel, where a sermon's video is put up.
 
 - **`posting.post`:** Put the sermon's video up on the church's channel with its title, words, picture and captions. Hands back: Under the place's name: `id` (the video's id), `url` (its address) and `at` (when it went up).
+- **`posting.find`:** Look in the place for this sermon's post, made by hand or by an earlier try, and bring back its link. Nothing is put up. Hands back: Under the place's name: `id`, `url` and `at` of the post found, or nothing when it is not there.
 
 Ways in, in the order they are preferred:
 

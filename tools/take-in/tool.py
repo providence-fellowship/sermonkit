@@ -2,26 +2,12 @@
 
 from __future__ import annotations
 
-import re
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from kit import media
-
-_ISO = re.compile(r"(?<!\d)(\d{4})[-_.]?(\d{2})[-_.]?(\d{2})(?!\d)")
-
-
-def date_in(name: str) -> str:
-    """A date written in a file's name as year, month, day (2026-03-08 or 20260308), or ""."""
-    for year, month, day in _ISO.findall(name):
-        try:
-            found = date(int(year), int(month), int(day))
-        except ValueError:
-            continue
-        if 1990 <= found.year <= 2100:
-            return found.isoformat()
-    return ""
+from kit.media import date_in
 
 
 def start(job) -> list[dict]:

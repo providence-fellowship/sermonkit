@@ -114,6 +114,22 @@ class Job:
             raise WayFailed(str(failure) or type(failure).__name__) from None
 
 
+    def also(self, action: str, **what):
+        """Have the provider do another action of the same service by the same way, when
+        that way has a program for it (a post looks first with `find`). Returns what the
+        provider hands back, or None when the way has no program for the action."""
+        from . import providers
+
+        service = self.tool.through.split(".", 1)[0]
+        code = providers.module(self.provider) if self.provider.offers(service, action) else None
+        if code is None or not hasattr(code, providers._fn(self.way.name, service, action)):
+            return None
+        try:
+            return providers.call(self.provider, self.way, service, action, log=self.log, **what)
+        except (SystemExit, Exception) as failure:
+            raise WayFailed(str(failure) or type(failure).__name__) from None
+
+
 def close(record: dict) -> bool:
     """Note on a sermon that it has finished its flow, if it now has. See flows.close."""
     flow = flows.every().get((record.get("flow") or {}).get("name") or "")

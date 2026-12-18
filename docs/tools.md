@@ -14,6 +14,8 @@ A church can make tools of its own in `custom/tools/`, called with `custom-` in 
 | --- | --- | --- |
 | [cut-recording](#cut-recording) | Cut the recording to the sermon | code |
 | [fetch-recording](#fetch-recording) | Fetch the recording | code |
+| [file-in-storage](#file-in-storage) | File the recording in the church's storage | code or the agent, by the provider's way in |
+| [find-post](#find-post) | Find the sermon's post in a place | code or the agent, by the provider's way in |
 | [grab-frame](#grab-frame) | Grab a frame from the video | code |
 | [hand-over](#hand-over) | Hand over the recording | a person |
 | [hide-stream](#hide-stream) | Hide the live stream | the agent |
@@ -30,6 +32,7 @@ A church can make tools of its own in `custom/tools/`, called with `custom-` in 
 | [send](#send) | Save the church's work to its repository | code or the agent, by the provider's way in |
 | [slide-designed](#slide-designed) | Make a designed slide | the agent |
 | [slide-plain](#slide-plain) | Make a plain slide | code |
+| [take-from-storage](#take-from-storage) | Take in the newest recording from the church's storage | code or the agent, by the provider's way in |
 | [take-in](#take-in) | Take in a recording | a person |
 | [transcribe](#transcribe) | Transcribe with Whisper | code |
 | [write-posts](#write-posts) | Write the posts | the agent |
@@ -440,6 +443,37 @@ Set-up:
 
 What they do is the same for every church; how they get in to the outside system is the provider's, by the way in the church chose. Where that way is a program, code runs the step. Where it is instructions, the agent does it. [Providers](providers.md) lists them.
 
+### <a id="file-in-storage"></a>File the recording in the church's storage
+
+`file-in-storage`. Moves the sermon's original recording out of the folder it arrived in, into the folder for recordings that are done, so the arrivals folder holds only what is still to do. It is moved, never copied or deleted. How the folder is reached is the storage provider's, by the way in the church chose.
+
+- **Task:** [File the recording](tasks.md#file-the-recording).
+- **Works best for:** A church whose recordings arrive in a shared folder (take-from-storage), as the last step of the week, once the sermon is posted everywhere.
+- **Cost:** Free. The agent's own effort where the way in is the website or the agent's own connection.
+
+Settings (the church's go in `config/file-in-storage.toml`):
+
+| Setting | What it is | Default |
+| --- | --- | --- |
+| `provider` | The provider this is done through. Left empty, it is the provider named like the place, or the only one that offers what the tool needs. | `""` |
+| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
+
+### <a id="find-post"></a>Find the sermon's post in a place
+
+`find-post`. Looks in one place for this sermon's post and brings back its link, putting nothing up. For a place the church posts to by hand, so the website and the record still get the link; and for a post an earlier try made before it stopped. Until the post is there, the step waits. How the place is reached is the provider's, by the way in the church chose.
+
+- **Task:** [Find a posting](tasks.md#find-a-posting).
+- **Works best for:** A church that posts to a place itself, by hand, and wants the kit to pick the link up. The `post` tool already looks first before it puts anything up.
+- **Cost:** Free. The agent's own effort where the way in is the website or the agent's own connection.
+
+Settings (the church's go in `config/find-post.toml`):
+
+| Setting | What it is | Default |
+| --- | --- | --- |
+| `provider` | The provider the place is reached through. Left empty, it is the provider named like the place. | `""` |
+| `place` | The place to look in, as it is named in a sermon's record: "youtube", "spotify", "facebook", or the name of another the church has a provider for. Each step says its own: with = { place = "facebook" }. | none: the church gives it |
+| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
+
 ### <a id="post"></a>Post the sermon to a place
 
 `post`. Puts the sermon up in one place with the title and words written for that place, and brings back the link. A flow uses it once for each place: YouTube, Spotify, Facebook, or any other the church has a provider for. How the place is reached is the provider's, by the way in the church chose.
@@ -471,3 +505,23 @@ Settings (the church's go in `config/send.toml`):
 | `provider` | The provider that holds the church's repository. | `"github"` |
 | `message` | The note saved with the change. {title} stands for the sermon's title, or "12 sermons" when several go at once. | `"Sermon data: {title}"` |
 | `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
+
+### <a id="take-from-storage"></a>Take in the newest recording from the church's storage
+
+`take-from-storage`. Begins a sermon from the newest recording in the folder the church's recordings arrive in, such as a Google Drive folder the person who records drops each week's file into. A recording already taken in is left out, so running it twice begins nothing twice. How the folder is reached is the storage provider's, by the way in the church chose.
+
+- **Task:** [Take in a recording](tasks.md#take-in-a-recording).
+- **Works best for:** A church whose recording is dropped into a shared folder each week, so the week can start with nobody handing anything over.
+- **Cost:** Free. The agent's own effort where the way in is the website or the agent's own connection.
+
+Settings (the church's go in `config/take-from-storage.toml`):
+
+| Setting | What it is | Default |
+| --- | --- | --- |
+| `provider` | The provider this is done through. Left empty, it is the provider named like the place, or the only one that offers what the tool needs. | `""` |
+| `date_when_missing` | What the sermon's date is when the file's name holds none: "ask" leaves it empty for someone to give, "last-sunday" takes the Sunday on or before the day it is taken in, "today" takes that day. | `"ask"` |
+| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
+
+Set-up:
+
+- ffmpeg is installed (it tells the kit what kind of file arrived). Install ffmpeg from ffmpeg.org, or with the machine's package manager (`winget install ffmpeg`, `brew install ffmpeg`, `apt install ffmpeg`).

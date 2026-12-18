@@ -40,15 +40,19 @@ The episode's page opens, or it is at the top of Episodes. Its address is the `u
 The episode's id is the last part of that address. Processing a video takes some
 minutes; the page already exists.
 
-Before step 1, open **Episodes** and look for this title. If it is there, do not upload
-again: hand back that one.
-
 **The feed.** The setting `also_feed` is `$also_feed`. When it is true: the show's feed
 is `$feed`. After publishing, fetch the feed and find the item with this title. Hand back a second entry,
 under the place `podcast`: `id` (the item's guid), `url` (the item's link), `audio` (the
 address in its enclosure, beginning https://) and `at`. The feed can take up to an hour
 to show a new episode. If it is not there after a few minutes, hand back the `spotify`
 entry alone and say the feed had not caught up: the next sync from the feed adds it.
+
+## posting.find
+
+Open **Episodes** and look for this sermon: the title given, from about the sermon's
+date. A draft or a scheduled episode counts. If it is there, that is the episode: hand
+back its page's address as the `url`, the last part of that address as the `id`, and
+when it went up as `at`, and put nothing up. If it is not there, say so.
 
 ## Check
 

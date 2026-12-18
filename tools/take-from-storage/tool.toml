@@ -1,0 +1,18 @@
+name = "take-from-storage"
+task = "take-in-a-recording"
+kind = "provider"
+through = "storage.fetch"
+title = "Take in the newest recording from the church's storage"
+about = "Begins a sermon from the newest recording in the folder the church's recordings arrive in, such as a Google Drive folder the person who records drops each week's file into. A recording already taken in is left out, so running it twice begins nothing twice. How the folder is reached is the storage provider's, by the way in the church chose."
+best = "A church whose recording is dropped into a shared folder each week, so the week can start with nobody handing anything over."
+cost = "Free. The agent's own effort where the way in is the website or the agent's own connection."
+
+[settings.date_when_missing]
+about = "What the sermon's date is when the file's name holds none: \"ask\" leaves it empty for someone to give, \"last-sunday\" takes the Sunday on or before the day it is taken in, \"today\" takes that day."
+default = "ask"
+choices = ["ask", "last-sunday", "today"]
+
+[[setup]]
+what = "ffmpeg is installed (it tells the kit what kind of file arrived)"
+check = "program:ffprobe"
+how = "Install ffmpeg from ffmpeg.org, or with the machine's package manager (`winget install ffmpeg`, `brew install ffmpeg`, `apt install ffmpeg`)."

@@ -31,8 +31,13 @@ Signing in on a machine Facebook has not seen asks the account's owner to approv
 their own phone. An account that belongs to the church and manages the Page avoids
 asking one person every time.
 
-Before step 1, look down the Page's recent posts for this title. If it is there, do not
-post again: hand back that one.
+## posting.find
+
+Open the Page and look down its recent posts, or the videos in Meta Business Suite's
+**Content**, for this sermon: the title given, or the words, from about the sermon's
+date. If it is there, that is the post: open it, and hand back its address as the
+`url`, the number at the end as the `id`, and when it went up as `at`. Put nothing up.
+If it is not there, say so.
 
 ## Check
 

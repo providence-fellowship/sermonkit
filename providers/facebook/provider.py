@@ -208,6 +208,14 @@ def token_posting_post(settings: dict, log=print, title: str = "", words: str = 
     return posted
 
 
+def token_posting_find(settings: dict, log=print, title: str = "", words: str = "", **_) -> dict:
+    """This sermon among the Page's newest videos, by its title or its words. Reads only."""
+    there = already_there(settings, title, words)
+    if there:
+        log(f"found on the Page: {there['url']}")
+    return there or {}
+
+
 def token_check(settings: dict) -> str:
     """Read the Page back with the token. Changes nothing."""
     page = graph(settings, f"{page_id(settings)}?fields=id,name")
