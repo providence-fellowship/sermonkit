@@ -1,7 +1,74 @@
 # Changelog
 
-What changed in each version of Sermon Kit, newest first, and what a church has to do
+What changed in each version of ChurchKit (called Sermon Kit until 0.5), newest first, and what a church has to do
 when updating. See `docs/updating.md` for how to update.
+
+## 0.5.0: ChurchKit, and providers (December 2026)
+
+Sermon Kit is now **ChurchKit**. The sermon work is as it was; the name is wider
+because the kit now has a described way in to every outside system a church's work
+reaches, and can run work that is not a sermon's. `docs/how-it-works.md` is the new
+overview.
+
+### What a church has to do
+
+1. Merge, then `uv sync`.
+2. Run `uv run kit migrate --dry-run`, read what it would do, then `uv run kit migrate`.
+   It moves the church's flows and settings from the five tools that have gone to the
+   two that replace them, and writes how the church gets in to each provider
+   (`docs/updating.md`, "Moving from 0.4 to 0.5", has the table).
+3. Run `uv run kit check` and `uv run kit providers`. For each provider the church
+   uses, look at the way in the move wrote (`uv run kit provider NAME`). It writes
+   `website` for the places a sermon is posted, because it cannot tell how the agent
+   was posting: change it to `built-in` if the agent posts through a connection of its
+   own.
+4. An agent then does the steps in `AGENTS.md`, "Know which version you are on". It
+   should read `AGENTS.md` again from the top: it has two new sections and several
+   changed ones.
+
+A church's own repository and its website's address do not change. The project's
+repository is now `solafide-dev/church-kit`; the old address still works.
+
+### What changed
+
+- **Providers.** An outside system the work reaches is a provider: a folder in
+  `providers/` that says what the system can be asked to do, and every way of getting
+  in to it (a program with a key, the agent's own connection, the website with what
+  the agent will see written out). The kit comes with `github`, `youtube`, `spotify`,
+  `facebook`, `podcast`, `email` and `chat`. A church chooses one way in to each, in
+  `config/<provider>.toml`, and may list others as `fallback`. `uv run kit providers`
+  and `uv run kit provider NAME [--check]` (`docs/providers-and-ways-in.md`,
+  `docs/providers.md`).
+- **The agent's notes on each provider** are `resources/<provider>/notes.md`. The kit
+  gives them back with every job that uses the provider.
+- **When a way in fails, the work still gets done.** The step becomes the agent's, with
+  what failed, the steps to repair it, the next way the church set up, and an
+  instruction to tell the church.
+- **One tool posts to every place: `post`.** A flow uses it once for each place, with
+  `with = { place = "youtube" }`. It replaces `post-youtube`, `post-podcast` and
+  `post-facebook` (`docs/publishing.md`).
+- **Spotify is a place of its own, `spotify`.** `podcast` is the provider that reads any
+  podcast's feed. A sermon posted to Spotify can have both entries, and the Spotify
+  provider brings back the feed's entry too (`also_feed`).
+- **One tool saves the church's work: `send`.** It replaces `push-to-github` and
+  `send-to-github`, which are now two ways in to the `github` provider
+  (`docs/saving.md`).
+- **Telling and asking the church** go through a provider the church chooses
+  (`config/notify.toml`): `uv run kit tell "..."` and `uv run kit ask "..."`.
+- **Who may ask the agent for what** is the church's rule, in `config/requests.toml`,
+  by role: `uv run kit requests`.
+- **A sermon can begin before it is preached.** The tool `plan` begins a record from
+  what a person says will be preached (`uv run kit start FLOW --date ... --title ...`),
+  and `hand-over` files the recording with it afterwards
+  (`uv run kit do SERMON STEP --file PATH`). `docs/your-own-flow.md`.
+- **A flow can run for the church as a whole, on no sermon:** `on = "church"`, begun
+  with `uv run kit run FLOW` (`docs/flows.md`).
+- **A church can make providers of its own,** in `custom/providers/`
+  (`docs/custom.md`, "A provider").
+- `AGENTS.md` has new sections, "Getting in to outside systems: providers" and
+  "Telling, asking, and being asked".
+- The guides are grouped as the kit, and sermons. The Sermon Indexer keeps its name and
+  its own guides.
 
 ## 0.4.2: every version a church has missed (December 2026)
 

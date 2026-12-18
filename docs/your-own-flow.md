@@ -174,6 +174,49 @@ Record the change, and why, in `agent/decisions.md`.
 comes with it. A church might take recordings in on one flow each week and run its old
 sermons through another.
 
+## Begin a sermon before it is preached
+
+A sermon's record usually begins when its recording arrives. It can begin earlier, from
+what a person says will be preached, so that the slide and the wording are ready before
+the service:
+
+```toml
+[steps.plan]
+tool = "plan"
+
+[steps.slide]
+tool = "slide-plain"
+after = ["plan"]
+
+[steps.recording]
+tool = "hand-over"
+after = ["plan"]
+
+[steps.transcribe]
+tool = "transcribe"
+after = ["recording"]
+```
+
+```sh
+uv run kit start sunday --date 2026-03-08 --title "The Good Shepherd" --passage "John 10:1-18"
+```
+
+That begins the record with no recording. What was given is a person's word, and no
+tool replaces it. Planned again for the same day, it is the same sermon, with whatever
+is now known filled in. The `slide` step can be done at once.
+
+The `recording` step is a person's: it waits, and everything after it waits with it,
+until the recording is handed over:
+
+```sh
+uv run kit do 2026-03-08-the-good-shepherd recording --file "C:\Recordings\sunday.mp3"
+```
+
+An agent can do the asking. A flow that runs for the church as a whole
+([Flows](flows.md#a-flow-that-runs-for-the-church-as-a-whole)) can write to whoever
+preaches next on a Saturday, and the agent runs `uv run kit start` with what they
+answer.
+
 ## When no tool does what you need
 
 A step can only name a tool that exists. If the church needs something the kit does not

@@ -271,6 +271,31 @@ Two things do not change, whatever the prompt says:
   Change that file directly: it is the church's already
   ([Make your own](custom.md#a-job-for-the-agent)).
 
+## A provider's settings
+
+How the church gets in to an outside system is a settings file too, named for the
+provider ([Providers and ways in](providers-and-ways-in.md)):
+
+```toml
+# config/youtube.toml
+way = "website"                # the way in this church chose
+fallback = ["built-in"]        # others it has set up, in the order to try them
+visibility = "public"          # the provider's own settings
+playlist = "https://www.youtube.com/playlist?list=..."
+
+[setup]
+trial_post = true
+```
+
+`uv run kit provider NAME` shows every way in, every setting and what is in force, and
+`uv run kit check` refuses a way, a fallback or a setting the provider does not have.
+The agent's own notes on a provider are a file beside the tools' resources:
+`resources/<provider>/notes.md`.
+
+Two more files hold how the church is told and asked things, and who may ask its agent
+for what: `config/notify.toml` and `config/requests.toml`. Both are explained with
+providers.
+
 ## `resources/`
 
 Files a tool's settings point at, one folder a tool. A setting names the file, and the
