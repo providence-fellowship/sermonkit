@@ -489,7 +489,9 @@ def start(flow: flows.Flow, step: flows.Step, args: dict | None = None) -> dict:
         reasons += [f"{tool.name} is not set up."] + unset
     if reasons:
         raise Refused(reasons)
-    found = tools.module(tool).start(job)
+    module = tools.module(tool)
+    found = module.start(job)
+    link = bool(getattr(module, "LINK_RECORDINGS", False))
     used = {r["id"] for r in job.records}
     added = updated = 0
     touched: list[dict] = []
@@ -516,7 +518,7 @@ def start(flow: flows.Flow, step: flows.Step, args: dict | None = None) -> dict:
             mine = (record.get("filled") or {}).get(piece, {}).get("tool") == tool.name
             if not fresh and piece not in ("places",) and records.has(record, piece) and not mine:
                 continue  # someone else's: a person's word, or another tool's work
-            records.put(record, piece, value, by=by, tool=tool.name, at=at)
+            records.put(record, piece, value, by=by, tool=tool.name, at=at, link=link)
         if fresh or json.dumps(record, sort_keys=True) != before:
             records.save(record)
             touched.append(record)

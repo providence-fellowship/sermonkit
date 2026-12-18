@@ -7,6 +7,10 @@ from datetime import datetime
 from pathlib import Path
 
 from kit import media
+
+# Years of old recordings are linked into work/ where the disk allows it, not copied: a
+# copy of each would double the space they take, and an archive does not change.
+LINK_RECORDINGS = True
 from kit.bible import find_refs
 
 _WORDS = ("date", "title", "speaker", "passage")

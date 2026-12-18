@@ -354,16 +354,17 @@ def store_picture(sermon_id: str, source: Path) -> dict:
     return {"file": f"pictures/{sermon_id}.jpg"}
 
 
-def _bring(source: Path, target: Path) -> None:
+def _bring(source: Path, target: Path, link: bool = False) -> None:
     """Put a file in a sermon's working folder. A file from outside `work/` (a recording
     someone handed over) is copied, so the church's copy cannot change when the original
     is changed or remade. A file the kit made itself in `work/` is linked where the disk
-    allows it, to save space, as nothing else writes to it."""
+    allows it, to save space, as nothing else writes to it; so is a file from outside
+    when the tool asks for that (`link`: years of old recordings, which do not change)."""
     if target.exists():
         if target.samefile(source):
             return
         target.unlink()
-    if WORK.resolve() in source.resolve().parents:
+    if link or WORK.resolve() in source.resolve().parents:
         try:
             os.link(source, target)
             return
@@ -373,13 +374,15 @@ def _bring(source: Path, target: Path) -> None:
 
 
 def put(record: dict, piece: str, value, *, by: str, tool: str = "", model: str = "",
-        at: str | None = None, clear: bool = False, change: bool = False) -> str:
+        at: str | None = None, clear: bool = False, change: bool = False, link: bool = False) -> str:
     """Write one piece to a record, keeping the rules. Returns what happened: "set",
     "same", "kept" (a person's word stands), "none" (nothing was found) or "cleared".
 
     `change` is for a task that takes a piece and hands it back changed (a levelled
     recording, a transcript moved to match a cut). That is the task's whole purpose, so
     it goes ahead even on a piece a person gave, and the piece stays that person's.
+
+    `link` lets a recording from outside `work/` be linked rather than copied (see _bring).
 
     `value` is the piece as a task gives it. The transcript is written to its own file,
     a picture file is copied in compressed, and a recording is noted by its name in
@@ -428,7 +431,7 @@ def put(record: dict, piece: str, value, *, by: str, tool: str = "", model: str 
         folder = WORK / sermon_id
         if source.is_absolute() and source.parent.resolve() != folder.resolve():
             folder.mkdir(parents=True, exist_ok=True)
-            _bring(source, folder / source.name)
+            _bring(source, folder / source.name, link)
         old = record.get("recording") or {}
         stored = {"file": source.name, "original": value.get("original") or old.get("original") or source.name,
                   "kind": value["kind"]}
