@@ -3,6 +3,57 @@
 What changed in each version of ChurchKit (called Sermon Kit until 0.5), newest first, and what a church has to do
 when updating. See `docs/updating.md` for how to update.
 
+## 0.6.2: the transcriber gets its own model, one file at a time; the per-agent notes are gone (December 2026)
+
+### What a church has to do
+
+Nothing. Update as [Updating](docs/updating.md) says (merge, then `uv sync` with the
+extras the church uses, such as `uv sync --extra transcribe --extra youtube`). A model
+already on the machine is used as it is, whether faster-whisper fetched it or an agent
+did by hand, and so is a folder named in `model`. Do not fetch the model by hand again:
+the tool now does it in a way an approving machine can allow once.
+
+### What changed
+
+- **`transcribe` gets the Whisper model itself, in a way a machine that asks for approval
+  can allow once.** Before, the first run fetched the model through Hugging Face's newer
+  downloader, which opened about fifty connections at once to three sites (on this
+  kit's test machine: 45 to the download server alone), so an agent whose machine asks
+  its person to approve each request met an approval card for every piece, without end.
+  Now that downloader is off, the model's files come one at a time, from huggingface.co
+  and one Hugging Face download server (a name ending in hf.co): three connections in
+  the same test. The tool says first what it is fetching and how large. Once the model
+  is on the machine, it is loaded from disk and the tool makes no request at all;
+  before, every run asked huggingface.co once, even with the model there. A refused or
+  failed download ends in one plain message saying what to allow and to run the step
+  again, not a library traceback; a download that stopped carries on where it stopped.
+  The transcripts are the same as before.
+- **The tool's set-up says all of this where it is met.** `uv run kit tool transcribe`
+  lists two set-up steps: installing faster-whisper (`uv sync --extra transcribe`, with
+  `--extra gpu` on a machine with an NVIDIA card), and the model being on the machine,
+  with what the first run downloads, from where, and what an approving machine should
+  allow. `uv run kit check` warns until the model is there, and `uv run kit flows` names
+  it. Guides: [The tools](docs/tools.md#transcribe),
+  [Fixing things](docs/fixing-things.md#the-transcribers-model-will-not-download).
+- **A new kind of set-up check, `tool:`,** for what a tool does by itself on its first
+  run. It asks a function in the tool's own `tool.py`, does not stop a run, and is
+  reported until done. Guide: [Make your own](docs/custom.md).
+- **The pages "Notes for Meta's Muse" (`docs/with-muse.md`) and "Notes for xAI's
+  GrokBot" (`docs/with-grokbot.md`) are removed.** What an agent needs from them is
+  where the kit shows it at the moment of need, written for any agent by what its
+  machine does rather than by product: a tool's set-up, a provider's page, the message a
+  failed step gives. What is true of a whole kind of agent is in
+  [Working with an AI agent](docs/ai-agents.md#two-kinds-of-agent), in two new sections:
+  an agent whose machine asks its person to approve what it does (each site it will be
+  asked about, and that "always allow" is the answer), and an agent that keeps keys in a
+  secure store. The YouTube page now says how to fix yt-dlp's certificate error behind a
+  proxy ([YouTube](docs/providers/youtube.md)). Their advice to download the model by
+  hand is dropped: it is what kept going wrong. Start here sends every agent to Working
+  with an AI agent ([Start here](docs/start.md), stage 1), and says `pip install uv`
+  installs `uv` where it is missing (stage 4).
+- The `credential` setting of `github`, `facebook` and `gemini`, and the messages that
+  name it, describe a secure store without naming a product.
+
 ## 0.6.1: the church's agent is the answering provider, and Gemini is optional (December 2026)
 
 ### What a church has to do
@@ -33,8 +84,8 @@ that in `agent/decisions.md`.
   Guides: [The providers](docs/providers.md),
   [Providers and ways in](docs/providers-and-ways-in.md#what-a-provider-offers).
 - The README's "What the kit connects to" lists the church's agent before Gemini.
-  [Start here](docs/start.md), [Notes for Meta's Muse](docs/with-muse.md),
-  [Notes for xAI's GrokBot](docs/with-grokbot.md), [How it fits together](docs/how-it-works.md),
+  [Start here](docs/start.md), Notes for Meta's Muse (`docs/with-muse.md`, removed in 0.6.2),
+  Notes for xAI's GrokBot (`docs/with-grokbot.md`, removed in 0.6.2), [How it fits together](docs/how-it-works.md),
   [Make your own](docs/custom.md) and `config/README.md` say the same.
 
 ## 0.6.0: a page for every provider, sermons in through providers, Google Drive, Gemini, one recording with nothing known (December 2026)
@@ -128,7 +179,7 @@ on its website sets `readable = false` in `config/sermon-index.toml`.
   person, and ask only when nothing else will do; when a person must act in the agent's
   browser, leave that screen in front and wait. Start here names the copy `church-kit`,
   not `sermonkit`, and tells an agent arriving at an existing copy to switch on what
-  GitHub runs. [Notes for Meta's Muse](docs/with-muse.md): the three times Muse asks for
+  GitHub runs. Notes for Meta's Muse (`docs/with-muse.md`, removed in 0.6.2): the three times Muse asks for
   a yes, how a token reaches its secure store, and not to use deploy keys or SSH.
 
 ### Sermons come in through providers

@@ -86,8 +86,10 @@ For the agent:
 - **Importing from a server.** `yt-dlp` lists a playlist anywhere, but YouTube refuses a
   video's details and downloads from hosted servers. Import from a computer at home or
   in the church office.
-- **A certificate error** from `yt-dlp` on an agent's machine behind a proxy: the
-  machine's certificate has to be added where the kit's `.venv` looks
-  ([Notes for Meta's Muse](../with-muse.md#reading-and-downloading-from-youtube)).
+- **A certificate error** from `yt-dlp` on an agent's machine behind a proxy: yt-dlp
+  does not read `SSL_CERT_FILE`, so the machine's proxy certificate has to be added to
+  the certificate bundle inside the kit's `.venv`. `uv sync` makes the `.venv` again and
+  undoes it: write the fix in `agent/setup.md`, where the repair job sends the agent, and
+  what the error looks like in `resources/youtube/notes.md`.
 - **`playlist` and `import_from` are different.** `playlist` is where a posted video is
   added; `import_from` is where past sermons are read from.

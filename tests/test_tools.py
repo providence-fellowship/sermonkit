@@ -506,7 +506,7 @@ def test_the_token_comes_from_the_environment_and_goes_nowhere_but_github(pushed
     tool.authorise(request, settings)
     assert request.get_header("Authorization") == "Bearer a-token"
     with pytest.raises(SystemExit, match="secure store of its own"):
-        tool.authorise(request, {"credential": "custom.github-sermons"})  # Muse's store, on a machine that is not Muse
+        tool.authorise(request, {"credential": "custom.github-sermons"})  # an agent's store, on a machine without one
 
 
 @needs_git

@@ -193,7 +193,7 @@ Settings (the church's go in `config/slide-plain.toml`):
 
 - **Task:** [Transcribe](tasks.md#transcribe).
 - **Works best for:** Any machine with a few gigabytes of memory. With a graphics card an hour of preaching takes about a minute; on a processor alone, from a quarter of the recording's length on a recent laptop to all of it on a small hosted machine.
-- **Cost:** Free. The first run downloads the model (about 1.6 GB for the default).
+- **Cost:** Free. The first run downloads the model by itself (about 1.6 GB for the default), one file at a time, from huggingface.co and one Hugging Face download server.
 
 Settings (the church's go in `config/transcribe.toml`):
 
@@ -207,7 +207,8 @@ Settings (the church's go in `config/transcribe.toml`):
 
 Set-up:
 
-- The Whisper program (faster-whisper) is installed. Run `uv sync --extra transcribe` in the church's folder. Add `--extra gpu` on a machine with an NVIDIA graphics card.
+- The Whisper program (faster-whisper) is installed. Run `uv sync --extra transcribe` in the church's folder. On a machine with an NVIDIA graphics card, run `uv sync --extra transcribe --extra gpu` instead. Other extras the church uses go in the same command (`--extra youtube`), since `uv sync` takes away what it is not told to keep.
+- The Whisper model is on this machine. faster-whisper downloads the model (a CTranslate2 model, about 1.6 GB for the default) by itself the first time this tool runs: let it, and run the step. It comes one file at a time from huggingface.co and one Hugging Face download server (a name ending in hf.co), then loads from disk with no more requests. Do not download the model's files yourself. An agent whose machine asks its person to approve each network request asks them once, before the first run, to always allow huggingface.co and hf.co; a download that stopped carries on from where it stopped when the step is run again.
 
 ## Tools the agent does
 

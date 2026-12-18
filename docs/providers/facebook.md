@@ -198,8 +198,8 @@ either token where anyone can see it: write the answer straight to where it will
 kept.
 
 Where the token has to be pasted by hand into a secure store, do this part in the same
-browser as the store's page (on Muse, the person's own browser: see
-[Notes for Meta's Muse](../with-muse.md#keys-and-codes)). There, Meta's **Graph API
+browser as the store's page: for an agent that cannot copy text out of its own browser,
+the person's own browser ([Working with an AI agent](../ai-agents.md#an-agent-that-keeps-keys-in-a-secure-store)). There, Meta's **Graph API
 Explorer** (`https://developers.facebook.com/tools/explorer/`) asks the same question:
 choose the church's app, paste the system user's token into **Access Token**, ask for
 `PAGE_ID?fields=id,name,access_token`, and **Submit**. Copy the `access_token` it
@@ -331,5 +331,5 @@ In `config/facebook.toml`, beside `way` and `fallback`:
 | --- | --- | --- |
 | `page` | The church's Page, by its name, so the agent can tell it is posting as the Page and not as a person. | `""` |
 | `page_id` | For the way "token": the Page's id, as Meta's Business settings show it under Pages. It is public. It is not always the number in the Page's own address: a Page whose address is profile.php?id=... has another id, and Facebook's web address for programs answers only to that one. | `""` |
-| `credential` | For the way "token", on an agent that keeps the token in a secure store of its own: the name the token has there. On Muse it is written like custom.facebook-page, and Muse puts the token on each request itself. Left empty, the token is read from FACEBOOK_PAGE_TOKEN in the machine's environment. | `""` |
+| `credential` | For the way "token", on an agent that keeps the token in a secure store of its own: the name the token has there. A store that puts the token on each request itself names it like custom.facebook-page. Left empty, the token is read from FACEBOOK_PAGE_TOKEN in the machine's environment. | `""` |
 | `captions_locale` | For the way "token": the language the sermon's subtitle file is in, as Facebook names languages. | `"en_US"` |

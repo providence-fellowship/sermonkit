@@ -412,11 +412,11 @@ def cmd_tool(args) -> int:
     if items:
         print("\nSet-up:")
         for item in items:
-            mark = {True: "done", False: "TO DO", None: "TO CONFIRM"}[item["done"]]
+            mark = "FIRST RUN" if item.get("itself") else {True: "done", False: "TO DO", None: "TO CONFIRM"}[item["done"]]
             print(f"  [{mark}] {item['what']}")
             if not item["done"] and item.get("how"):
                 print(f"      {item['how']}")
-            if item["done"] is None:
+            if item["done"] is None and not item.get("itself"):
                 key = item["check"].partition(":")[2]
                 print(f"      When it is so, write `{key} = true` under [setup] in config/{tool.name}.toml.")
     if tool.kind == "provider":

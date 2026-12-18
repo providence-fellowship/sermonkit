@@ -61,7 +61,7 @@ about = "For the way \"token\": the Page's id, as Meta's Business settings show 
 default = ""
 
 [settings.credential]
-about = "For the way \"token\", on an agent that keeps the token in a secure store of its own: the name the token has there. On Muse it is written like custom.facebook-page, and Muse puts the token on each request itself. Left empty, the token is read from FACEBOOK_PAGE_TOKEN in the machine's environment."
+about = "For the way \"token\", on an agent that keeps the token in a secure store of its own: the name the token has there. A store that puts the token on each request itself names it like custom.facebook-page. Left empty, the token is read from FACEBOOK_PAGE_TOKEN in the machine's environment."
 default = ""
 
 [settings.captions_locale]

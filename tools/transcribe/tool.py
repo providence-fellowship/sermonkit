@@ -45,3 +45,11 @@ def run(job) -> dict:
         job.log(f"still without words, though there is sound (music, noise, or speech that cannot be made out; "
                 f"listen there if it matters): {unheard.describe(result['unheard'])}")
     return {"transcript": {"model": settings["model"], **result}}
+
+
+def model_here(settings) -> bool:
+    """For the set-up check: is the Whisper model on this machine? No network."""
+    try:
+        return whisper.model_path(settings["model"]) is not None
+    except (ImportError, SystemExit):  # faster-whisper not installed, or no such model: said elsewhere
+        return False

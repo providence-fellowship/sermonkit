@@ -137,4 +137,4 @@ In `config/github.toml`, beside `way` and `fallback`:
 | `paths` | The folders and files that are sent. | `["data", "flows", "config", "resources", "agent", "branding", "custom", "church.toml"]` |
 | `repository` | The church's repository on GitHub, as owner/name. Left empty, it is read from the folder's own `origin`. | `""` |
 | `branch` | The branch the website is built from. | `"main"` |
-| `credential` | For the way "token", on an agent that keeps the token in a secure store of its own: the name the token has there. On Muse it is written like custom.github-sermons, and Muse puts the token on each request itself. Left empty, the token is read from GITHUB_TOKEN in the machine's environment. | `""` |
+| `credential` | For the way "token", on an agent that keeps the token in a secure store of its own: the name the token has there. A store that puts the token on each request itself names it like custom.github-sermons. Left empty, the token is read from GITHUB_TOKEN in the machine's environment. | `""` |

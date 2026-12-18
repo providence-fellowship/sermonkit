@@ -84,8 +84,7 @@ Where the token is kept decides one setting:
 
 - **In the machine's environment,** as `GITHUB_TOKEN`, or in `.env` at the top of the
   folder, which git ignores. Nothing to set. Never write the token in the repository.
-- **In an agent's secure store** that puts the token on a request itself (Muse's
-  does): write the name the token has in the store.
+- **In an agent's secure store** that puts the token on a request itself: write the name the token has in the store.
 
   ```toml
   # config/github.toml

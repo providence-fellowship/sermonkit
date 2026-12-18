@@ -25,11 +25,62 @@ want to do the set-up.
 to do the work. It uses your machine, your files and your connection, so it can
 transcribe on your graphics card and download from YouTube. It works when you ask.
 
-**An agent with its own computer,** such as Meta's Muse or xAI's GrokBot. It has a
-machine, a browser and often an email address of its own, and it can work when nobody is
-there. It is the kind that can take over a church's whole week, and the kind
-[Start here](start.md) is written for. Each has its quirks, which we write down:
-[Notes for Meta's Muse](with-muse.md), [Notes for xAI's GrokBot](with-grokbot.md).
+**An agent with its own computer.** It has a machine, a browser and often an email
+address of its own, and it can work when nobody is there. It is the kind that can take
+over a church's whole week, and the kind [Start here](start.md) is written for.
+
+Agents differ in what their machines let them do. The kit meets that where it happens:
+each tool's set-up says what it needs and what it will reach (`uv run kit tool NAME`),
+each provider's page says which way in suits which kind of agent, and a step that fails
+says what to do next. Two kinds of agent are common enough to describe here.
+
+### An agent whose machine asks its person to approve what it does
+
+Some machines ask the person to approve each new site the agent reaches, and some of the
+agent's own programs. Tell the person beforehand that saying yes is right, and where
+there is a choice, ask for "always allow this site", so it is asked once:
+
+- **Getting the church's copy** (`git clone`) reaches github.com. "Always allow" there
+  covers github.com and its subdomains.
+- **Running the kit's programs** the first time. The machine's safety check may flag the
+  downloaded copy, since setting ChurchKit up means running the programs in it. Ask once,
+  plainly. Bringing in new commits (`git pull`, and each update of the kit) may be
+  flagged the same way each time.
+- **Installing** (`uv sync`) reaches pypi.org and files.pythonhosted.org, many files
+  at once, and github.com for Python itself on a machine without a recent one.
+- **The transcriber's first run** downloads its model, about 1.6 GB, from huggingface.co
+  and one Hugging Face download server (a name ending in hf.co). Ask for both to be
+  always allowed before the first run; the tool's set-up says so
+  (`uv run kit tool transcribe`). After that it makes no requests.
+- **Reading or fetching from YouTube** (`yt-dlp`) reaches youtube.com, and fetches each
+  video from a different name ending in googlevideo.com: always allow googlevideo.com.
+- **Each other site the work reaches** asks the first time: the church's Google account
+  for Drive, facebook.com for the Facebook check, and so on. Meet them at set-up, in
+  stage 9 of [Start here](start.md), not on a Sunday.
+
+A connection of the agent's own that asks the person to approve every post or save is
+different: it cannot be told to stop, and a card like that stops the week until someone
+presses it. Choose another way in for unattended work
+([Posting to places](publishing.md#when-a-way-in-asks-every-time)). And nothing outside
+can call an agent of this kind; [Running it on a schedule](on-a-schedule.md) says what
+starts its week.
+
+### An agent that keeps keys in a secure store
+
+Some agents keep each key in a secure store of their own, and the store puts the key on
+a request when it leaves the machine. The kit's providers that use a key (GitHub,
+Facebook, Gemini) take the name the key has there as their `credential` setting, and
+never read the key. Three things follow:
+
+- **The key is made where the store's page opens.** Where the agent cannot copy text out
+  of its own browser, and the store's page opens only in the person's own browser, the
+  person makes the key in their own browser, signed in as the church, and pastes it
+  into the store there: one copy and paste, inside one browser. Walk them through it a
+  screen at a time. Each provider's page says where its key is made.
+- **A key that sits in an address** (the Drive script's address) cannot go through such
+  a store. Keep it in `.env` on the machine ([Google Drive](providers/drive.md)).
+- **`git push` cannot use a stored key,** so saving uses the `github` provider's way
+  `token` ([Saving the church's work](saving.md#with-a-token)).
 
 ## What to tell it
 

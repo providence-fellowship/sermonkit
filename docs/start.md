@@ -3,8 +3,8 @@
 ChurchKit can be set up by an AI agent, with you answering its questions. You do not
 need to know anything about computers. You need:
 
-- **An AI agent that has its own computer and web browser,** such as Meta's Muse or
-  xAI's GrokBot. A free account is enough to begin.
+- **An AI agent that has its own computer and web browser.** A free account is enough
+  to begin.
 - **About an hour,** in which the agent will ask you about your church and now and then
   ask you to sign in somewhere or press a button.
 - **Your sermons,** wherever they are now: a podcast, a YouTube channel, or recordings on
@@ -104,15 +104,12 @@ sentences, what you found. Check each of these by trying it, not by assuming:
 If something is missing, say what it means for them in plain words ("I can build your
 sermon website, but I cannot post videos for you") and carry on with what you can do.
 
-**Then read the page for your own product,** before you go on. It holds what we have
-already met with an agent like you and how we got past it, so that you do not find it
-out in front of the person.
-
-| If you are | Read |
-| --- | --- |
-| Meta's Muse | [Notes for Meta's Muse](with-muse.md) |
-| xAI's GrokBot | [Notes for xAI's GrokBot](with-grokbot.md) |
-| Any other agent | There is no page yet. Take extra care over the table above, try everything in stage 9 before relying on it, and write what you find in `agent/hurdles.md`. |
+**Then read [Working with an AI agent](ai-agents.md)**, before you go on, and its
+section for any kind of agent you are: one whose machine asks its person to approve
+what it does, or one that keeps keys in a secure store of its own. What is particular to
+a system the work reaches is on that provider's page, and what a tool needs is in its
+own set-up (`uv run kit tool NAME`). Try everything in stage 9 before relying on it, and
+write what you find in `agent/hurdles.md`.
 
 **How to read these guides.** A sentence that says what happened ("Facebook showed it
 as a Reel", "this took ten minutes") is what we saw. It is not a step, and it does not
@@ -196,8 +193,10 @@ Tell the person the address of their copy. It is theirs.
    on, and its "Rules that must not be broken" are not optional.
 3. Read [How it fits together](how-it-works.md). It is short, and the rest of this page
    uses its words: piece, task, tool, flow.
-4. At the top of the repository run `uv sync`, then `uv run kit check`. It should report
-   0 errors.
+4. At the top of the repository run `uv sync` (where `uv` is missing, `pip install uv`
+   installs it), then `uv run kit check`. It should report 0 errors. Its warnings
+   include each tool's set-up still to do, with how to do it; `uv run kit tool NAME`
+   shows one tool's.
 5. From now on, what you learn and decide goes in `agent/`, in the formats given in
    `agent/README.md`. The repository is public: nothing private is ever written there.
 

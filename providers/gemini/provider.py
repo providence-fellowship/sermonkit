@@ -19,7 +19,7 @@ import urllib.request
 API = "https://generativelanguage.googleapis.com/v1beta/models"
 HOSTS = ["generativelanguage.googleapis.com"]
 KEY_NAME = "GEMINI_API_KEY"
-# Where Muse keeps the code that puts a stored key on a request.
+# Where one agent's secure store keeps the code that puts a stored key on a request.
 MUSE_HELPER = "/opt/muse/skills/custom-connector-setup/bin"
 TRIES = 4
 

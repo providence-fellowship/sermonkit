@@ -146,8 +146,6 @@ the [Sermon Indexer's](products/sermon-index/README.md), published at
 | Guide | What it covers |
 | --- | --- |
 | [Start here](docs/start.md) | One message to give an AI agent, and the whole set-up procedure the agent follows with you. No technical knowledge needed. |
-| [Notes for Meta's Muse](docs/with-muse.md) | For the agent: what we have found running the kit with Muse, provider by provider. |
-| [Notes for xAI's GrokBot](docs/with-grokbot.md) | For the agent: what we have found running the kit with GrokBot. |
 | [Set up by yourself](docs/by-yourself.md) | The same set-up done by hand, for someone at home with a terminal. |
 
 ### The kit

@@ -319,10 +319,12 @@ run:
 | `secret:NAME` | A key of that name is in the environment or in `.env`. |
 | `file:default.jpg` | That file is in `resources/<tool>/`. |
 | `confirm:trial_post` | Someone has written `trial_post = true` under `[setup]` in `config/<tool>.toml`. For what only a person can vouch for. |
+| `tool:model_here` | The function `model_here(settings)` in the tool's `tool.py` returns true. For what the tool does by itself on its first run, such as downloading a model: the `how` says what the first run will do and what to allow for it. |
 
 A step whose tool lacks set-up is not run; the kit says what is needed first. A
-`confirm:` item does not stop a run, since the trial it asks for is itself a run.
-`uv run kit check` warns until it is confirmed.
+`confirm:` item does not stop a run, since the trial it asks for is itself a run, and
+nor does a `tool:` item, since the run does it. `uv run kit check` warns until each is
+done.
 
 ### What a program is given
 

@@ -268,6 +268,8 @@ def unready(flow: Flow) -> list[str]:
         for item in tools.setup_state(tool, step.settings):
             if item["done"] is False:
                 out.append(f"step '{step.id}' cannot run yet ({tool.name}): {item['what'].rstrip('.')}. {item['how']}")
+            elif not item["done"] and item.get("itself"):
+                out.append(f"step '{step.id}' does this by itself on its first run ({tool.name}): {item['what'].rstrip('.')}. {item['how']}")
             elif not item["done"]:
                 name = item["check"].partition(":")[2]
                 where = item.get("provider") or tool.name

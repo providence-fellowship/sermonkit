@@ -23,7 +23,7 @@ import urllib.request
 from kit import ROOT
 
 API = "https://api.github.com"
-# Where Muse keeps the code that puts a stored token on a request.
+# Where one agent's secure store keeps the code that puts a stored token on a request.
 MUSE_HELPER = "/opt/muse/skills/custom-connector-setup/bin"
 
 
@@ -81,7 +81,7 @@ def authorise(request: urllib.request.Request, settings: dict) -> None:
     token = secret("GITHUB_TOKEN")
     if not token:
         raise SystemExit("There is no token. Set GITHUB_TOKEN in this machine's environment (docs/saving.md says how to make one), "
-                         "or on Muse name the stored token as 'credential' in config/github.toml.")
+                         "or, on an agent with a secure store of its own, name the stored token as 'credential' in config/github.toml.")
     request.add_header("Authorization", f"Bearer {token}")
 
 

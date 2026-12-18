@@ -23,7 +23,7 @@ from pathlib import Path
 
 GRAPH = "https://graph.facebook.com/v21.0"
 HOSTS = ["graph.facebook.com", "graph-video.facebook.com", "rupload.facebook.com"]
-# Where Muse keeps the code that puts a stored token on a request.
+# Where one agent's secure store keeps the code that puts a stored token on a request.
 MUSE_HELPER = "/opt/muse/skills/custom-connector-setup/bin"
 PART = 8 * 1024 * 1024  # how much of the video goes in one request
 WAIT = 15  # seconds between looks at a video Facebook is still processing
@@ -69,7 +69,7 @@ def authorise(request: urllib.request.Request, settings: dict) -> None:
     token = secret("FACEBOOK_PAGE_TOKEN")
     if not token:
         raise SystemExit("There is no Page token. Set FACEBOOK_PAGE_TOKEN in this machine's environment (docs/providers/facebook.md says how "
-                         "to make one), or on Muse name the stored token as 'credential' in config/facebook.toml.")
+                         "to make one), or, on an agent with a secure store of its own, name the stored token as 'credential' in config/facebook.toml.")
     request.add_header("Authorization", f"Bearer {token}")
 
 

@@ -196,8 +196,8 @@ either token where anyone can see it: write the answer straight to where it will
 kept.
 
 Where the token has to be pasted by hand into a secure store, do this part in the same
-browser as the store's page (on Muse, the person's own browser: see
-[Notes for Meta's Muse](../with-muse.md#keys-and-codes)). There, Meta's **Graph API
+browser as the store's page: for an agent that cannot copy text out of its own browser,
+the person's own browser ([Working with an AI agent](../ai-agents.md#an-agent-that-keeps-keys-in-a-secure-store)). There, Meta's **Graph API
 Explorer** (`https://developers.facebook.com/tools/explorer/`) asks the same question:
 choose the church's app, paste the system user's token into **Access Token**, ask for
 `PAGE_ID?fields=id,name,access_token`, and **Submit**. Copy the `access_token` it

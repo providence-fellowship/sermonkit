@@ -80,4 +80,4 @@ In `config/gemini.toml`, beside `way` and `fallback`:
 | Setting | What it is | Unless the church says otherwise |
 | --- | --- | --- |
 | `model` | The Gemini model to ask. A thinking tool's own `model` setting, when it has one, is asked instead. | `"gemini-4-hydrogen"` |
-| `credential` | On an agent that keeps the key in a secure store of its own: the name the key has there. On Muse it is written like custom.gemini, and Muse puts the key on each request itself. Left empty, the key is read from GEMINI_API_KEY in the machine's environment or .env. | `""` |
+| `credential` | On an agent that keeps the key in a secure store of its own: the name the key has there. A store that puts the key on each request itself names it like custom.gemini. Left empty, the key is read from GEMINI_API_KEY in the machine's environment or .env. | `""` |

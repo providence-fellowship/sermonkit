@@ -12,6 +12,66 @@ from pathlib import Path
 
 from kit import unheard
 
+# Hugging Face's newer downloader ("Xet") fetches a model in dozens of pieces at once,
+# from several hosts. An agent whose machine asks its person to approve each network
+# request then raises a card for every piece, and the cards never end. With it off, the
+# model's few files come one at a time from huggingface.co and one download server.
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+
+# The files of a CTranslate2 model that faster-whisper reads (its own list).
+MODEL_FILES = ["config.json", "preprocessor_config.json", "model.bin", "tokenizer.json", "vocabulary.*"]
+
+GET_MODEL = ("faster-whisper downloads the model by itself the first time `transcribe` runs: let it. "
+             "It comes one file at a time from huggingface.co and one Hugging Face download server "
+             "(a name ending in hf.co): about 1.6 GB for the default, large-v3-turbo. On a machine "
+             "that asks its person to approve network requests, ask them once to always allow "
+             "huggingface.co and hf.co, then run the step again.")
+
+
+SIZES = {"large-v3-turbo": "about 1.6 GB", "turbo": "about 1.6 GB", "large-v3": "about 3 GB", "large": "about 3 GB",
+         "large-v2": "about 3 GB", "medium": "about 1.5 GB", "medium.en": "about 1.5 GB", "small": "about 0.5 GB",
+         "small.en": "about 0.5 GB", "base": "about 150 MB", "base.en": "about 150 MB", "tiny": "about 75 MB", "tiny.en": "about 75 MB"}
+
+
+def _repo(model_name: str) -> str:
+    from faster_whisper.utils import _MODELS
+
+    return model_name if "/" in model_name else _MODELS.get(model_name, model_name)
+
+
+def model_path(model_name: str) -> str | None:
+    """Where the model is on this machine, or None when it is not here yet. Makes no
+    network request."""
+    if Path(model_name).is_dir():
+        return model_name
+    from faster_whisper.utils import download_model
+
+    try:
+        return download_model(model_name, local_files_only=True)
+    except ValueError:
+        raise SystemExit(f"There is no Whisper model called {model_name!r}. Set `model` in config/transcribe.toml "
+                         "to one faster-whisper knows, such as large-v3-turbo (`uv run kit tool transcribe`).")
+    except Exception:  # not in the Hugging Face cache
+        return None
+
+
+def get_model(model_name: str) -> str:
+    """Download the model, one file at a time, saying first what comes from where. Any
+    failure ends with what to do, not a traceback."""
+    import huggingface_hub
+    from huggingface_hub import constants
+
+    constants.HF_HUB_DISABLE_XET = True  # in case huggingface_hub was imported before the line above
+    repo = _repo(model_name)
+    print(f"The Whisper model {model_name} is not on this machine yet. faster-whisper downloads it now, once, "
+          f"from huggingface.co ({repo}), one file at a time: {SIZES.get(model_name, 'up to 3 GB')}.", flush=True)
+    try:
+        return huggingface_hub.snapshot_download(repo, allow_patterns=MODEL_FILES, max_workers=1)
+    except Exception as failure:
+        said = str(failure).strip().splitlines()[0] if str(failure).strip() else type(failure).__name__
+        raise SystemExit(f"The Whisper model could not be downloaded ({said}). {GET_MODEL} A download that "
+                         "stopped part way carries on from where it stopped.") from None
+
 
 def _add_cuda_dlls() -> None:
     """Make pip-installed cuBLAS/cuDNN DLLs loadable on Windows."""
@@ -38,8 +98,9 @@ def load_model(model_name: str, device: str):
     if device == "auto":
         device = "cuda" if ctranslate2.get_cuda_device_count() > 0 else "cpu"
     compute_type = "float16" if device == "cuda" else "int8"
+    path = model_path(model_name) or get_model(model_name)
     print(f"loading {model_name} on {device} ({compute_type})", flush=True)
-    model = WhisperModel(model_name, device=device, compute_type=compute_type)
+    model = WhisperModel(path, device=device, compute_type=compute_type)  # from disk: no requests
     return BatchedInferencePipeline(model), device
 
 

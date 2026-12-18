@@ -206,7 +206,7 @@ def test_a_church_is_moved(old, capsys, monkeypatch):
 
     report = church.check.check()
     assert report.errors == []
-    assert [w for w in report.warnings if "campus" not in w and "to be confirmed" not in w] == []
+    assert [w for w in report.warnings if "campus" not in w and "to be confirmed" not in w and "on its first run" not in w] == []
 
 
 def test_a_second_run_does_nothing(old, capsys):

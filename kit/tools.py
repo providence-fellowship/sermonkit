@@ -373,6 +373,12 @@ def setup_state(tool: Tool, step_with: dict | None = None) -> list[dict]:
             done = (resources(tool) / arg).exists()
         elif kind == "confirm":
             done = True if confirmed.get(arg) else None
+        elif kind == "tool":
+            # Something the tool does by itself on its first run (a model it downloads):
+            # it does not stop a run, and `check` says so until it is done.
+            code = module(tool)
+            done = True if code is not None and hasattr(code, arg) and getattr(code, arg)(values) else None
+            item = {**item, "itself": done is None}
         else:
             done = None
         items.append({**item, "done": done})
@@ -380,7 +386,7 @@ def setup_state(tool: Tool, step_with: dict | None = None) -> list[dict]:
 
 
 def ready(tool: Tool, step_with: dict | None = None) -> bool:
-    return not tool.problems and all(item["done"] for item in setup_state(tool, step_with))
+    return not tool.problems and all(item["done"] or item.get("itself") for item in setup_state(tool, step_with))
 
 
 @lru_cache(maxsize=None)

@@ -147,6 +147,19 @@ hint = "John Smith, Habakkuk, propitiation"
 The church's name, and the sermon's title, speaker and passage when they are known, are
 always given to it without being listed.
 
+## The transcriber's model will not download
+
+`transcribe` needs the Whisper model on the machine. The first time it runs,
+faster-whisper downloads it by itself: about 1.6 GB for the default, one file at a
+time, from huggingface.co and one Hugging Face download server (a name ending in hf.co).
+After that it loads from disk and asks the network nothing. `uv run kit tool transcribe`
+says whether the model is there.
+
+If the download is refused or fails, the step says so in a line, with what to do. Let
+the machine reach those two sites (on a machine that asks its person to approve each
+site, ask them once to always allow both), and run the step again. A download that
+stopped carries on from where it stopped. Do not fetch the model's files yourself.
+
 ## Words missing from a transcript
 
 Whisper, the transcriber, sometimes leaves a stretch of the recording without words:
