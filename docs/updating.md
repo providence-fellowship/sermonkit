@@ -139,6 +139,7 @@ uv run kit migrate --dry-run     # says what it would do, and changes nothing
 uv run kit migrate
 uv run kit check
 uv run kit providers
+uv run kit build                 # and look at dist/index.html
 uv run kit save "Move to ChurchKit 0.5"     # or `git push`, where that is how you save
 ```
 
@@ -154,13 +155,17 @@ What `uv run kit migrate` does:
 | `config/push-to-github.toml`, `config/send-to-github.toml` | `config/github.toml`, with the way in that tool was (`git-push`, `token`), and `config/send.toml` for the note saved with each change. |
 | `"podcast"` among the places `write-posts` writes for, and `[per_place.podcast]` | `"spotify"`, where the church posted there. Wording already written for a sermon half way through is kept for it. |
 
-Then look at three things yourself:
+Then look at four things yourself:
 
 - **The way in to each place.** The move writes `way = "website"`, because it cannot
   tell how the agent was posting. If your agent posts through a connection of its own,
   change it to `"built-in"`. `uv run kit provider youtube` describes each.
 - **A fallback.** Where a second way in is set up and checked, list it as `fallback`,
   so the work goes on when the first fails.
+- **How the church is told and asked.** Nothing is written for this, so it is the
+  agent's chat. A church whose person approves by email wants `ask = "email"` in
+  `config/notify.toml`, and who is written to in `config/email.toml`
+  ([Providers and ways in](providers-and-ways-in.md#telling-and-asking-the-church)).
 - **`also_feed` and `feed` in `config/spotify.toml`,** so that a sermon posted to
   Spotify also gets its audio file's address from the show's feed
   ([Posting to places](publishing.md#spotify-and-the-podcasts-feed)).

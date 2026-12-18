@@ -162,6 +162,40 @@ def offering(service: str, action: str = "") -> list[Provider]:
     return [p for p in every().values() if p.offers(service, action)]
 
 
+def in_use() -> set[str]:
+    """The providers this church's work goes through: those a step of one of its flows
+    reaches, those it is told and asked through, and any it has a settings file for."""
+    from . import flows, notify, tools
+
+    used = {name for name in every() if config(name)}
+    used.update(notify.chosen(kind) for kind in notify.KINDS)
+    for flow in flows.every().values():
+        for step in flow.steps.values():
+            tool = flows.tool_of(step)
+            if tool is None:
+                continue
+            if tool.name == "import-podcast":
+                used.add("podcast")
+            provider = tools.provider_of(tool, tools.settings_for(tool, step.settings))
+            if provider is not None:
+                used.add(provider.name)
+    return used
+
+
+def in_flows() -> set[str]:
+    """The providers a step of one of the church's flows reaches."""
+    from . import flows, tools
+
+    out = set()
+    for flow in flows.every().values():
+        for step in flow.steps.values():
+            tool = flows.tool_of(step)
+            provider = tools.provider_of(tool, tools.settings_for(tool, step.settings)) if tool else None
+            if provider is not None:
+                out.add(provider.name)
+    return out
+
+
 # The church's side -------------------------------------------------------------------
 
 
@@ -286,12 +320,12 @@ def lacking(provider: Provider, way: Way | None = None) -> list[str]:
     return [f"Needed first: {item['what'].rstrip('.')}. {item['how']}" for item in setup_state(provider, way) if item["done"] is False]
 
 
-def unconfirmed(provider: Provider) -> list[str]:
+def unconfirmed(provider: Provider, fallbacks_only: bool = False) -> list[str]:
     """Set-up of the chosen way, and of each fallback, that only a person can vouch for
     and nobody has yet."""
     out = []
     first = chosen(provider)
-    for way in ([first] if first else []) + fallbacks(provider):
+    for way in ([first] if first and not fallbacks_only else []) + fallbacks(provider):
         for item in setup_state(provider, way):
             if item["done"] is None:
                 arg = item["check"].partition(":")[2]

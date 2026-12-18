@@ -276,7 +276,8 @@ def check_tools(report: Report) -> None:
         for problem in providers.config_problems(provider):
             report.errors.append(problem)
         if providers.config(provider.name):
-            for line in providers.unconfirmed(provider):
+            # The way chosen is reported with its step where a flow reaches the provider.
+            for line in providers.unconfirmed(provider, fallbacks_only=provider.name in providers.in_flows()):
                 report.warnings.append(line)
     for tool in tools.every().values():  # a tool's own settings file may name a provider that is not one
         if tool.kind == "provider" and tools.config(tool.name).get("provider"):

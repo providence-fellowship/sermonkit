@@ -3,6 +3,29 @@
 What changed in each version of ChurchKit (called Sermon Kit until 0.5), newest first, and what a church has to do
 when updating. See `docs/updating.md` for how to update.
 
+## 0.5.1: what a church's first move to 0.5 turned up (December 2026)
+
+### What a church has to do
+
+Decide how the church is told and asked things, if it has not: with no
+`config/notify.toml`, everything goes through the agent's chat. A church whose person
+approves by email wants `ask = "email"` there, and `to` and `answers_from` in
+`config/email.toml`, by role (`docs/providers-and-ways-in.md`, "Telling and asking the
+church"). `uv run kit providers` now says which is in force. Otherwise nothing.
+
+### What changed
+
+- `uv run kit providers` says which provider the church is told and asked through, and
+  marks a provider none of the church's flows goes through as "not in use", so that it
+  does not read as set-up still to do. A place a church posts to with a tool of its own
+  is one of these.
+- A trial that is still to be confirmed is reported once, with its step, where it was
+  reported for the provider as well.
+- `uv run kit migrate` says to choose how the church is told and asked.
+- Fixed: `uv run kit version` still called the kit Sermon Kit.
+- `docs/updating.md`, "Moving from 0.4 to 0.5", has the build and the choice of
+  notifying among its steps.
+
 ## 0.5.0: ChurchKit, and providers (December 2026)
 
 Sermon Kit is now **ChurchKit**. The sermon work is as it was; the name is wider

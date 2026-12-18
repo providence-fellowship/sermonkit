@@ -118,7 +118,7 @@ def cmd_version(args) -> int:
         print(f"Recorded in agent/kit-version: this church has taken in version {now}. Save it with the church's other files.")
         return 0
     was = version.seen()
-    print(f"Sermon Kit {now}")
+    print(f"ChurchKit {now}")
     print(f"This church has taken in: {was or 'nothing is recorded'}")
     if was == now:
         print("Nothing has changed since.")
@@ -206,17 +206,24 @@ def cmd_requests(args) -> int:
 def cmd_providers(args) -> int:
     from . import providers
 
+    from . import notify
+
     found = providers.every()
     if not found:
         print("There are no providers.")
+    used = providers.in_use()
     for provider in found.values():
         way = providers.chosen(provider)
         state = ("has problems" if provider.problems or providers.config_problems(provider)
+                 else "not in use" if way is None and provider.name not in used
                  else "not chosen" if way is None else "needs set-up" if providers.lacking(provider)
                  else "to confirm" if any(i["done"] is None for i in providers.setup_state(provider, way)) else "set up")
         offers = ", ".join(f"{s} ({', '.join(spec['actions'])})" for s, spec in provider.services.items())
         print(f"{provider.name:22} {state:13} {'way: ' + way.name if way else 'no way in chosen':24} {offers}")
-    print("\n`uv run kit provider NAME` says everything about one: its ways in, and how each is set up.")
+    print(f"\nThe church is told routine things through `{notify.chosen('routine')}`, urgent things through "
+          f"`{notify.chosen('urgent')}`, and asked through `{notify.chosen('ask')}` (config/notify.toml; the chat when it is not there).")
+    print("\"not in use\" means no step of the church's flows goes through it, so there is nothing to set up.")
+    print("`uv run kit provider NAME` says everything about one: its ways in, and how each is set up.")
     return 0
 
 

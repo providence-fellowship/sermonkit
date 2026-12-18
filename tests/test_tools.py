@@ -566,7 +566,11 @@ def test_a_provider_is_described_and_its_settings_are_checked(church, capsys):
     report = church.check.check()
     assert report.errors == []
     said = "\n".join(report.warnings)
-    assert "github, the way 'token', is still to be confirmed" in said and "github, the way 'git-push', is still to be confirmed" in said
+    assert "is still to be confirmed (github)" in said and said.count("can_send = true") == 1  # once, with its step
+    assert "github, the way 'git-push', is still to be confirmed" in said  # a fallback has to have been checked too
+    code, said = church.kit("providers", capsys=capsys)
+    assert "told routine things through `chat`" in said and "asked through `chat`" in said
+    assert [line for line in said.splitlines() if line.startswith("facebook")][0].split()[1:3] == ["not", "in"]
     code, said = church.kit("provider", "github", capsys=capsys)
     assert "<- THE WAY THIS CHURCH USES" in said and "<- a fallback" in said
 
