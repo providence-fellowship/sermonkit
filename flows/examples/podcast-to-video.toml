@@ -37,7 +37,8 @@ after = ["read"]
 with = { places = ["youtube"] }
 
 [steps.post]
-tool = "post-youtube"
+tool = "post"
+with = { place = "youtube" }
 after = ["video", "subtitles", "posts"]
 
 [steps.publish]

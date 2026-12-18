@@ -22,9 +22,7 @@ A church can make tools of its own in `custom/tools/`, called with `custom-` in 
 | [level-audio](#level-audio) | Level the audio | code |
 | [make-subtitles](#make-subtitles) | Make subtitles from the transcript | code |
 | [make-video](#make-video) | Make a video from the audio and the picture | code |
-| [post-facebook](#post-facebook) | Post to Facebook | the agent |
-| [post-podcast](#post-podcast) | Post to the podcast | the agent |
-| [post-youtube](#post-youtube) | Post to YouTube | the agent |
+| [post](#post) | Post the sermon to a place | code or the agent, by the provider's way in |
 | [read-picture](#read-picture) | Read the sermon's details from its picture | the agent |
 | [read-transcript](#read-transcript) | Read the transcript | the agent |
 | [send](#send) | Save the church's work to its repository | code or the agent, by the provider's way in |
@@ -295,69 +293,6 @@ Set-up:
 
 - The church has said that its live streams may be hidden once the sermon is posted. Ask the church. Some churches keep the whole service up on purpose.
 
-### <a id="post-facebook"></a>Post to Facebook
-
-`post-facebook`. The agent puts the video up on Facebook with the title and words written for it, in the way this church posts there, and brings back the link. The kit does not hold the account: the agent uses the connection or the tool the church gave it.
-
-- **Task:** [Post to a place](tasks.md#post-to-a-place).
-- **Works best for:** A church whose agent has been given a way to post to Facebook: a connector, or a small tool of the church's own in tools/.
-- **Cost:** The agent's own effort. Facebook is free to post to.
-
-Settings (the church's go in `config/post-facebook.toml`):
-
-| Setting | What it is | Default |
-| --- | --- | --- |
-| `place` | The name this place has in a sermon's record. | `"facebook"` |
-| `how` | How this church posts to Facebook, written out step by step when it was set up: which connection or tool is used, which account or page, and anything that must be chosen on the way. | none: the church gives it |
-| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
-
-Set-up:
-
-- The agent has posted to Facebook once as a trial, and the church has seen it. Post one sermon as a trial (unlisted or private where the place allows), show the church, and write down in 'how' exactly what was done.
-
-### <a id="post-podcast"></a>Post to the podcast
-
-`post-podcast`. The agent puts the sermon up on the podcast with the title and words written for it, in the way this church posts there, and brings back the link. The kit does not hold the account: the agent uses the connection or the tool the church gave it.
-
-- **Task:** [Post to a place](tasks.md#post-to-a-place).
-- **Works best for:** A church whose agent has been given a way to post to the podcast: a connector, or a small tool of the church's own in tools/.
-- **Cost:** The agent's own effort. Whatever the church already pays its podcast host.
-
-Settings (the church's go in `config/post-podcast.toml`):
-
-| Setting | What it is | Default |
-| --- | --- | --- |
-| `place` | The name this place has in a sermon's record. | `"podcast"` |
-| `send` | What goes up as the episode: "audio" (the recording's sound), or "video" for a podcast host that takes video. | `"audio"` |
-| `how` | How this church posts to the podcast, written out step by step when it was set up: which connection or tool is used, which account or page, and anything that must be chosen on the way. | none: the church gives it |
-| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
-
-Set-up:
-
-- The agent has posted to the podcast once as a trial, and the church has seen it. Post one sermon as a trial (unlisted or private where the place allows), show the church, and write down in 'how' exactly what was done.
-
-### <a id="post-youtube"></a>Post to YouTube
-
-`post-youtube`. The agent puts the video up on YouTube with the title and words written for it, in the way this church posts there, and brings back the link. The kit does not hold the account: the agent uses the connection or the tool the church gave it.
-
-- **Task:** [Post to a place](tasks.md#post-to-a-place).
-- **Works best for:** A church whose agent has been given a way to post to YouTube: a connector, or a small tool of the church's own in tools/.
-- **Cost:** The agent's own effort. YouTube is free to post to.
-
-Settings (the church's go in `config/post-youtube.toml`):
-
-| Setting | What it is | Default |
-| --- | --- | --- |
-| `place` | The name this place has in a sermon's record. | `"youtube"` |
-| `how` | How this church posts to YouTube, written out step by step when it was set up: which connection or tool is used, which account or page, and anything that must be chosen on the way. | none: the church gives it |
-| `visibility` | Who can see the video once it is up: "public", "unlisted" or "private". | `"public"` |
-| `playlist` | A playlist to add the video to, by its address. Leave empty for none. | `""` |
-| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
-
-Set-up:
-
-- The agent has posted to YouTube once as a trial, and the church has seen it. Post one sermon as a trial (unlisted or private where the place allows), show the church, and write down in 'how' exactly what was done.
-
 ### <a id="read-picture"></a>Read the sermon's details from its picture
 
 `read-picture`. Looks at the sermon's picture (a title slide, a thumbnail, a frame of the video) and reads the title, the speaker and the passage that are written on it. What the picture does not show is left empty.
@@ -471,6 +406,22 @@ Set-up:
 ## Tools that work through a provider
 
 What they do is the same for every church; how they get in to the outside system is the provider's, by the way in the church chose. Where that way is a program, code runs the step. Where it is instructions, the agent does it. [Providers](providers.md) lists them.
+
+### <a id="post"></a>Post the sermon to a place
+
+`post`. Puts the sermon up in one place with the title and words written for that place, and brings back the link. A flow uses it once for each place: YouTube, Spotify, Facebook, or any other the church has a provider for. How the place is reached is the provider's, by the way in the church chose.
+
+- **Task:** [Post to a place](tasks.md#post-to-a-place).
+- **Works best for:** A church that wants its sermons posted for it. Each place needs its provider set up, and a trial post the church has seen.
+- **Cost:** The agent's own effort where the way in is the website or the agent's own connection. The places themselves are free to post to.
+
+Settings (the church's go in `config/post.toml`):
+
+| Setting | What it is | Default |
+| --- | --- | --- |
+| `provider` | The provider the place is reached through. Left empty, it is the provider named like the place. | `""` |
+| `place` | The place this step posts to, as it is named in a sermon's record: "youtube", "spotify", "facebook", or the name of another the church has a provider for. Each step that posts says its own: with = { place = "youtube" }. | none: the church gives it |
+| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
 
 ### <a id="send"></a>Save the church's work to its repository
 

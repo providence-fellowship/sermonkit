@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import json
 
-from . import FLOWS, contracts, flows, tools
+from . import FLOWS, contracts, flows, providers, tools
 
 # Short names for the steps of the kit's own tools. Any other tool's step takes its name.
 STEP_IDS = {
@@ -25,7 +25,6 @@ STEP_IDS = {
     "slide-plain": "slide", "slide-designed": "slide", "grab-frame": "frame",
     "make-video": "video", "make-subtitles": "subtitles", "level-audio": "level",
     "cut-recording": "cut", "write-posts": "posts", "send": "publish",
-    "post-youtube": "youtube", "post-podcast": "podcast", "post-facebook": "facebook",
     "hide-stream": "hide",
 }
 # Where several tools give a piece, the one a draft starts with. A church picks another
@@ -116,14 +115,17 @@ class Planner:
             return next(iter(self.steps))  # the first step gives it when it can; no step is added to get it
         return self.add(self.choose(piece))
 
-    def add(self, tool: tools.Tool, step_id: str = "") -> str:
+    def add(self, tool: tools.Tool, step_id: str = "", place: str = "") -> str:
+        if tool.name == "post":  # one step for each place, named for the place
+            place = place or step_id or "youtube"
+            step_id = place
         step_id = step_id or STEP_IDS.get(tool.name, tool.name)
         if step_id in self.steps:
             if self.steps[step_id]["tool"] == tool.name:
                 return step_id
             step_id = tool.name
         task = tool.contract
-        self.steps[step_id] = {"tool": tool.name, "after": [], "with": {}, "note": ""}
+        self.steps[step_id] = {"tool": tool.name, "after": [], "with": {"place": place} if place else {}, "note": ""}
         for piece in task.needs:
             earlier = self.need(piece)
             if earlier:
@@ -138,10 +140,10 @@ class Planner:
         if goal == "website":
             return  # handled last: the push comes after everything else
         every = tools.every()
-        by_place = {t.place: t for t in every.values() if t.place and t.contract and t.contract.name == "post-to-a-place"}
+        by_place = [p.name for p in providers.offering("posting", "post")]
         if goal in by_place:
             self.places.append(goal)
-            self.add(by_place[goal])
+            self.add(self.tool("post"), place=goal)
         elif goal in every:
             self.add(self.tool(goal))
         elif goal in contracts.pieces():

@@ -17,9 +17,9 @@ flowchart TD
   video["Make a video from the audio and the picture"]:::code
   posts["Write the posts"]:::agent
   approve{{"Pause: Someone from the church looks at the title, the summary,..."}}:::person
-  youtube["Post to YouTube"]:::agent
-  podcast["Post to the podcast"]:::agent
-  facebook["Post to Facebook"]:::agent
+  youtube["Post the sermon to a place"]:::agent
+  spotify["Post the sermon to a place"]:::agent
+  facebook["Post the sermon to a place"]:::agent
   publish["Save the church's work to its repository"]:::agent
   take_in --> level
   take_in --> transcribe
@@ -34,13 +34,13 @@ flowchart TD
   approve --> youtube
   video --> youtube
   subtitles --> youtube
-  approve --> podcast
-  level --> podcast
+  approve --> spotify
+  level --> spotify
   approve --> facebook
   video --> facebook
   subtitles --> facebook
   youtube --> publish
-  podcast --> publish
+  spotify --> publish
   facebook --> publish
   classDef code fill:#dbeafe,stroke:#2563eb,color:#0f172a
   classDef agent fill:#fef3c7,stroke:#d97706,color:#0f172a
@@ -119,7 +119,7 @@ When nobody gave a title with the recording, the reader writes one here, and the
 - **Who:** the agent does it, following the tool's description.
 - **Needs:** title (and uses, when there: summary, transcript, speaker, passage, sections).
 - **Gives:** wording.
-- **Set for this step:** `places` = `['youtube', 'podcast', 'facebook']`.
+- **Set for this step:** `places` = `['youtube', 'spotify', 'facebook']`.
 - **Comes after:** Read the transcript.
 
 ### 9. Pause: Someone from the church looks at the title, the summary,...
@@ -129,28 +129,31 @@ Someone from the church looks at the title, the summary, the slide and the posts
 - **Who:** a person. Nothing after this step happens until someone records that it is done.
 - **Comes after:** Make a plain slide, Write the posts.
 
-### 10. Post to YouTube
+### 10. Post the sermon to a place
 
-- **Tool:** `post-youtube`. The agent puts the video up on YouTube with the title and words written for it, in the way this church posts there, and brings back the link. The kit does not hold the account: the agent uses the connection or the tool the church gave it.
+- **Tool:** `post`. Puts the sermon up in one place with the title and words written for that place, and brings back the link. A flow uses it once for each place: YouTube, Spotify, Facebook, or any other the church has a provider for. How the place is reached is the provider's, by the way in the church chose.
 - **Who:** the agent does it, following the tool's description.
 - **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date).
 - **Gives:** places.
+- **Set for this step:** `place` = `youtube`.
 - **Comes after:** Pause: Someone from the church looks at the title, the summary,..., Make a video from the audio and the picture, Make subtitles from the transcript.
 
-### 11. Post to the podcast
+### 11. Post the sermon to a place
 
-- **Tool:** `post-podcast`. The agent puts the sermon up on the podcast with the title and words written for it, in the way this church posts there, and brings back the link. The kit does not hold the account: the agent uses the connection or the tool the church gave it.
+- **Tool:** `post`. Puts the sermon up in one place with the title and words written for that place, and brings back the link. A flow uses it once for each place: YouTube, Spotify, Facebook, or any other the church has a provider for. How the place is reached is the provider's, by the way in the church chose.
 - **Who:** the agent does it, following the tool's description.
 - **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date).
 - **Gives:** places.
+- **Set for this step:** `place` = `spotify`.
 - **Comes after:** Pause: Someone from the church looks at the title, the summary,..., Level the audio.
 
-### 12. Post to Facebook
+### 12. Post the sermon to a place
 
-- **Tool:** `post-facebook`. The agent puts the video up on Facebook with the title and words written for it, in the way this church posts there, and brings back the link. The kit does not hold the account: the agent uses the connection or the tool the church gave it.
+- **Tool:** `post`. Puts the sermon up in one place with the title and words written for that place, and brings back the link. A flow uses it once for each place: YouTube, Spotify, Facebook, or any other the church has a provider for. How the place is reached is the provider's, by the way in the church chose.
 - **Who:** the agent does it, following the tool's description.
 - **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date).
 - **Gives:** places.
+- **Set for this step:** `place` = `facebook`.
 - **Comes after:** Pause: Someone from the church looks at the title, the summary,..., Make a video from the audio and the picture, Make subtitles from the transcript.
 
 ### 13. Save the church's work to its repository
@@ -158,4 +161,4 @@ Someone from the church looks at the title, the summary, the slide and the posts
 - **Tool:** `send`. Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository, as one saved change. The website is then rebuilt from it. How it gets there is the repository provider's: by `git push`, by a token, or by the agent's own connection.
 - **Who:** the agent does it, following the tool's description.
 - **Needs:** nothing (and uses, when there: title).
-- **Comes after:** Post to YouTube, Post to the podcast, Post to Facebook.
+- **Comes after:** Post the sermon to a place, Post the sermon to a place, Post the sermon to a place.

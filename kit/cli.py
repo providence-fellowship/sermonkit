@@ -160,7 +160,8 @@ def cmd_providers(args) -> int:
     for provider in found.values():
         way = providers.chosen(provider)
         state = ("has problems" if provider.problems or providers.config_problems(provider)
-                 else "not chosen" if way is None else "needs set-up" if providers.lacking(provider) else "set up")
+                 else "not chosen" if way is None else "needs set-up" if providers.lacking(provider)
+                 else "to confirm" if any(i["done"] is None for i in providers.setup_state(provider, way)) else "set up")
         offers = ", ".join(f"{s} ({', '.join(spec['actions'])})" for s, spec in provider.services.items())
         print(f"{provider.name:22} {state:13} {'way: ' + way.name if way else 'no way in chosen':24} {offers}")
     print("\n`uv run kit provider NAME` says everything about one: its ways in, and how each is set up.")

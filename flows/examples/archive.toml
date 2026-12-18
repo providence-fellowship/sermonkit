@@ -31,9 +31,10 @@ after = ["read"]
 with = { places = ["youtube"] }
 
 [steps.post]
-tool = "post-youtube"
+tool = "post"
+with = { place = "youtube" }
 after = ["video", "posts"]
-note = "A sermon needs somewhere to play before the website can show it. To post old recordings to a podcast instead, name `post-podcast` here and write for the place \"podcast\" in the step before."
+note = "A sermon needs somewhere to play before the website can show it. To post old recordings to Spotify instead, give this step `place = \"spotify\"` and write for the place \"spotify\" in the step before."
 
 [steps.publish]
 tool = "send"

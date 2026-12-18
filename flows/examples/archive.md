@@ -15,7 +15,7 @@ flowchart TD
   slide["Make a plain slide"]:::code
   video["Make a video from the audio and the picture"]:::code
   posts["Write the posts"]:::agent
-  post["Post to YouTube"]:::agent
+  post["Post the sermon to a place"]:::agent
   publish["Save the church's work to its repository"]:::agent
   import --> level
   import --> transcribe
@@ -95,19 +95,20 @@ Blue steps are done by code. Yellow steps are done by the agent. Green steps wai
 - **Set for this step:** `places` = `['youtube']`.
 - **Comes after:** Read the transcript.
 
-### 8. Post to YouTube
+### 8. Post the sermon to a place
 
-- **Tool:** `post-youtube`. The agent puts the video up on YouTube with the title and words written for it, in the way this church posts there, and brings back the link. The kit does not hold the account: the agent uses the connection or the tool the church gave it.
+- **Tool:** `post`. Puts the sermon up in one place with the title and words written for that place, and brings back the link. A flow uses it once for each place: YouTube, Spotify, Facebook, or any other the church has a provider for. How the place is reached is the provider's, by the way in the church chose.
 - **Who:** the agent does it, following the tool's description.
 - **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date).
 - **Gives:** places.
+- **Set for this step:** `place` = `youtube`.
 - **Comes after:** Make a video from the audio and the picture, Write the posts.
 
-A sermon needs somewhere to play before the website can show it. To post old recordings to a podcast instead, name `post-podcast` here and write for the place "podcast" in the step before.
+A sermon needs somewhere to play before the website can show it. To post old recordings to Spotify instead, give this step `place = "spotify"` and write for the place "spotify" in the step before.
 
 ### 9. Save the church's work to its repository
 
 - **Tool:** `send`. Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository, as one saved change. The website is then rebuilt from it. How it gets there is the repository provider's: by `git push`, by a token, or by the agent's own connection.
 - **Who:** the agent does it, following the tool's description.
 - **Needs:** nothing (and uses, when there: title).
-- **Comes after:** Post to YouTube.
+- **Comes after:** Post the sermon to a place.

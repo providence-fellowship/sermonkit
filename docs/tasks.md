@@ -134,7 +134,7 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 - **Needs:** [recording](#recording), [wording](#wording).
 - **Uses when the sermon has them:** [video](#video), [picture](#picture), [subtitles](#subtitles), [title](#title), [date](#date).
 - **Gives:** [places](#places).
-- **Tools that do it:** [post-facebook](tools.md#post-facebook), [post-podcast](tools.md#post-podcast), [post-youtube](tools.md#post-youtube).
+- **Tools that do it:** [post](tools.md#post).
 
 ### Publish the data
 

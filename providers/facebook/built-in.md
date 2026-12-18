@@ -1,0 +1,19 @@
+Use the connection to Facebook that your own product gives you. The church's Page is:
+$page. Make sure the connection posts as the Page and not as a person.
+
+Know what your connection does with a video before you rely on it. Some post every
+video as a Reel, with the text cut short. That will not do for a sermon: if yours does,
+tell the church, and set up the way "website" instead.
+
+## posting.post
+
+Post the video to the Page with the title and the words exactly as given, the sermon's
+picture as its cover, and its subtitle file as captions.
+
+Before you post, list the Page's recent posts and look for this title. If it is there,
+do not post again: hand back that one.
+
+## Check
+
+Read the Page's name and its five newest posts through the connection, and confirm they
+are the church's. Change nothing.

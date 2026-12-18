@@ -60,8 +60,7 @@ PUBLIC_FOLDERS = ("agent", "config", "custom", "flows", "resources")
 # this list to the folder.
 KIT_TOOLS = (
     "cut-recording", "fetch-recording", "grab-frame", "hide-stream", "import-archive", "import-podcast",
-    "import-youtube", "level-audio", "make-subtitles", "make-video", "post-facebook", "post-podcast",
-    "post-youtube", "read-picture", "read-transcript", "send", "slide-designed",
+    "import-youtube", "level-audio", "make-subtitles", "make-video", "post", "read-picture", "read-transcript", "send", "slide-designed",
     "slide-plain", "take-in", "transcribe", "write-posts",
 )
 
