@@ -3,6 +3,7 @@ title = "GitHub"
 about = "Where the church's repository is kept: its sermon data, flows, settings and the agent's notes. Sending a change there is what saves the church's work, and GitHub then rebuilds the website."
 
 [services.repository]
+title = "Repository"
 about = "The church's own copy of its files, kept where others can read it and where its history is held."
 
 [services.repository.actions.send]

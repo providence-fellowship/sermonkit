@@ -131,6 +131,10 @@ explains them; `uv run kit providers` lists them.
   waiting to be asked; then tell the church that you fell back and what needs fixing
   (`uv run kit tell`), and write it in `agent/hurdles.md`. The next run starts from the
   way the church chose.
+- **Bringing sermons in goes through providers too.** `import-youtube`, `import-podcast`
+  and `fetch-recording` read through `youtube` and `podcast`. When a feed or a playlist
+  cannot be read, `uv run kit start` says so and writes the job in
+  `work/_kit/<step>/job.md`; when it is repaired, run `uv run kit start` again.
 - **Three limits on falling back.** Look at the place itself first, and finish a try
   that got part of the way: never do it twice. Never fall back to something that costs
   money, or that needs a person to type a password or a sign-in code into the chat.

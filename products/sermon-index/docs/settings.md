@@ -2,7 +2,7 @@
 
 # Every setting
 
-The settings of `sermon-index`. Each has a default. A church changes one by writing it in `config/sermon-index.toml` at the top of its copy of Sermon Kit. `uv run kit tool sermon-index` shows the settings in force, and `uv run kit check` refuses a setting that is misspelt or has the wrong kind of value.
+The settings of `sermon-index`. Each has a default. A church changes one by writing it in `config/sermon-index.toml` at the top of its copy of ChurchKit. `uv run kit tool sermon-index` shows the settings in force, and `uv run kit check` refuses a setting that is misspelt or has the wrong kind of value.
 
 | Setting | What it is | Default |
 | --- | --- | --- |

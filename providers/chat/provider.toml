@@ -3,6 +3,7 @@ title = "The agent's own chat"
 about = "The conversation the church already has with its agent. The simplest way to tell the church something or to ask it something, and the one every agent has. It only reaches a person when they next open the chat."
 
 [services.notify]
+title = "Notifying"
 about = "Telling the church something, asking it something and waiting for the answer, and taking requests from its people."
 
 [services.notify.actions.tell]

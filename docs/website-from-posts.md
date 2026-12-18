@@ -19,7 +19,7 @@ first. It covers the same set-up from that side.
 
 | Step | What it does | Who |
 | --- | --- | --- |
-| `import` | Reads the podcast feed (or the YouTube playlist) and begins a record for each sermon it finds: title, date, speaker, passage, picture, and where it plays. | Code |
+| `import` | Reads the podcast feed (or the YouTube playlist or channel) and begins a record for each sermon it finds: title, date, speaker, passage, picture, and where it plays. | Code |
 | `fetch` | Downloads the recording into `work/` on the machine doing the work, so it can be transcribed. | Code |
 | `transcribe` | Turns it into a transcript of timed sentences. | Code |
 | `read` | Reads the transcript: a summary, topics, the passage, a tidy title. | The agent, or Gemini |
@@ -31,7 +31,8 @@ podcast host or from YouTube.
 ## What you need
 
 - **Your sermons online:** a podcast with an RSS feed (Spotify for Creators, Buzzsprout,
-  Subsplash and most other hosts give you one), or a YouTube playlist of sermons.
+  Subsplash and most other hosts give you one), or a YouTube playlist or channel of
+  sermons.
 - **The church's copy of the kit,** set up: [Start here](start.md) with an agent, or
   [Set up by yourself](by-yourself.md).
 - **A machine to transcribe on.** Any computer works. With a graphics card an hour of
@@ -41,8 +42,7 @@ podcast host or from YouTube.
 
 **A podcast feed is the easier of the two.** It can be read and downloaded from
 anywhere. YouTube refuses requests for a video's details and its audio from GitHub and
-other hosted servers, so a YouTube playlist has to be worked on from a home or office
-connection.
+other hosted servers, so YouTube has to be worked on from a home or office connection.
 
 ## Set it up
 
@@ -51,22 +51,35 @@ cp flows/examples/website.toml flows/website.toml
 uv sync --extra transcribe        # add --extra gpu on a machine with an NVIDIA card
 ```
 
-**For a podcast,** give the feed's address:
+Sermons come in through a [provider](providers-and-ways-in.md): `podcast` reads a
+feed, and `youtube` reads a playlist or a channel. Where they come from is the
+provider's setting; what the import makes of each one is the tool's.
+
+**For a podcast,** give the feed's address to the provider `podcast`:
+
+```toml
+# config/podcast.toml
+feed = "https://example.org/your-feed.xml"
+```
 
 ```toml
 # config/import-podcast.toml
-feed = "https://example.org/your-feed.xml"
 # For a church with one regular preacher, when the episodes do not name one:
 speaker = "John Smith"
 ```
 
-**For a YouTube playlist,** change the first step of `flows/website.toml` to
-`tool = "import-youtube"`, run `uv sync --extra youtube` as well, and give the playlist:
+**For YouTube,** change the first step of `flows/website.toml` to
+`tool = "import-youtube"`, run `uv sync --extra youtube` as well (it installs yt-dlp,
+the program the provider reads YouTube with; there is no account to sign in to), and
+give the playlist or the channel:
 
 ```toml
-# config/import-youtube.toml
-playlist = "https://www.youtube.com/playlist?list=..."
+# config/youtube.toml
+import_from = "https://www.youtube.com/playlist?list=..."   # or the channel: https://www.youtube.com/@yourchurch
 ```
+
+A channel brings in its videos and its past live streams. A playlist of sermons alone
+is better where the channel holds other things too.
 
 **Name the website** in `config/sermon-index.toml`: its `title`, its `url`, and where
 people follow your sermons (`listen_label`, `listen_url`). The website is the
@@ -89,8 +102,9 @@ uv run kit go                          # fetch and transcribe them
 uv run kit next                        # the reading is waiting
 ```
 
-From a podcast, `--limit 3` takes the three newest episodes. From a playlist it takes the
-first three in the playlist's own order, which may be the oldest.
+From a podcast, `--limit 3` takes the three newest episodes. From YouTube it takes the
+first three in the order YouTube lists them: a channel lists its newest first, a
+playlist in its own order, which may be the oldest.
 
 The agent then does each `read` step (`uv run kit do SERMON read`;
 [Working with an AI agent](ai-agents.md) shows how), or `go` does them itself when
@@ -108,7 +122,7 @@ When it looks right, `uv run kit go` once more pushes it, and GitHub publishes t
 ## The rest of the back catalogue
 
 ```sh
-uv run kit start website               # every sermon in the feed or playlist
+uv run kit start website               # every sermon in the feed, playlist or channel
 ```
 
 Every sermon now has a record, and as soon as that is pushed, each has a page with its
@@ -128,7 +142,7 @@ uv run kit go --limit 10               # the ten newest that are not finished
   Once a sermon has finished the flow its folder is no longer needed, and a few hundred
   sermons are several gigabytes.
 - **A long YouTube playlist takes a while to import:** each new video is looked up two
-  seconds apart, so that YouTube does not refuse. `--limit 20` on `start` takes the
+  seconds apart (`pause` in `config/youtube.toml`), so that YouTube does not refuse. `--limit 20` on `start` takes the
   first twenty.
 
 ## Each week

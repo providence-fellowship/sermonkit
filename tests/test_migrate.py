@@ -136,7 +136,8 @@ def test_a_church_is_moved(old, capsys):
         "listen_url": "https://open.spotify.com/show/abc",
         "bible": {"display": "kjv", "link": {"label": "ESV", "url": "https://www.esv.org/{ref}/"}},
     }
-    assert config("import-podcast") == {"feed": "https://example.org/podcast/feed.xml", "speaker": "John Smith"}
+    assert config("import-podcast") == {"speaker": "John Smith"}
+    assert config("podcast") == {"feed": "https://example.org/podcast/feed.xml"}  # the feed is the provider's
     assert config("transcribe") == {"model": "medium", "hint": "Pastor John preaches."}
     assert config("read-transcript") == {"preacher": "as Pastor John", "answered_by": "gemini"}
     assert not (home / "config" / "import-youtube.toml").exists()
@@ -211,7 +212,9 @@ def test_a_run_that_stopped_after_the_settings_is_finished_by_the_next(old, caps
     old.write("config/import-podcast.toml", 'feed = "https://example.org/other.xml"\n')
     code, said = old.kit("migrate", capsys=capsys)
     assert code == 0 and "leave config/import-podcast.toml as it is (it already exists)" in said
-    assert (old.home / "config" / "import-podcast.toml").read_text(encoding="utf-8") == 'feed = "https://example.org/other.xml"\n'
+    # Its feed, the one setting it held, is the podcast provider's now.
+    assert not (old.home / "config" / "import-podcast.toml").exists()
+    assert tomllib.loads((old.home / "config" / "podcast.toml").read_text(encoding="utf-8")) == {"feed": "https://example.org/other.xml"}
     assert reload(old).records.read(FIRST)["title"] == "I Am the Door"
 
 
@@ -238,7 +241,8 @@ def test_a_youtube_church_is_moved(old, capsys):
     assert church.kit("migrate", capsys=capsys)[0] == 0
     church = reload(church)
     config = lambda tool: tomllib.loads((church.home / "config" / f"{tool}.toml").read_text(encoding="utf-8"))  # noqa: E731
-    assert config("import-youtube") == {"playlist": "https://www.youtube.com/playlist?list=PLabc123", "speaker": "John Smith"}
+    assert config("import-youtube") == {"speaker": "John Smith"}
+    assert config("youtube") == {"import_from": "https://www.youtube.com/playlist?list=PLabc123"}  # the provider's now
     assert config("sermon-index")["listen_label"] == "YouTube"
     assert config("sermon-index")["listen_url"] == "https://www.youtube.com/playlist?list=PLabc123"
     assert config("read-transcript") == {"preacher": "as Pastor John", "whole_service": True}
@@ -309,3 +313,38 @@ after = ["youtube", "podcast"]
     assert report.errors == []
     code, said = church.kit("migrate", capsys=capsys)
     assert "Nothing to move" in said  # run again, it finds nothing to do
+
+
+def test_where_sermons_come_from_moves_to_the_providers(church, capsys):
+    """0.6: the playlist and pause import-youtube kept, and the feed import-podcast and
+    Spotify each kept, are their providers' settings. A step that gave one gives it no
+    more, and the provider's settings file keeps what it had."""
+    church.write("config/import-youtube.toml", 'playlist = "PLabc1234567"\npause = 3.0\nspeaker = "Sam Lee"\n')
+    church.write("config/youtube.toml", 'way = "website"\nplaylist = "https://www.youtube.com/playlist?list=PLposted"\n\n[setup]\ntrial_post = true\n')
+    church.write("config/import-podcast.toml", 'feed = "https://example.org/feed.xml"\n')
+    church.write("config/spotify.toml", 'way = "website"\nfeed = "https://example.org/feed.xml"\nshow = "Grace"\n')
+    church.flow("old", 'title = "Old"\n[steps.import]\ntool = "import-youtube"\nwith = { playlist = "PLabc1234567", speaker = "Sam Lee" }\n')
+    code, said = church.kit("migrate", "--dry-run", capsys=capsys)
+    assert "would: config/youtube.toml: `import_from`" in said and "would: config/podcast.toml: `feed`" in said
+    assert "playlist = \"PLabc1234567\"" in (church.home / "config" / "import-youtube.toml").read_text(encoding="utf-8")
+    code, said = church.kit("migrate", capsys=capsys)
+    assert code == 0, said
+    config = lambda name: tomllib.loads((church.home / "config" / f"{name}.toml").read_text(encoding="utf-8"))  # noqa: E731
+    assert config("youtube") == {"way": "website", "playlist": "https://www.youtube.com/playlist?list=PLposted",
+                                 "import_from": "PLabc1234567", "pause": 3.0, "setup": {"trial_post": True}}
+    assert config("import-youtube") == {"speaker": "Sam Lee"}
+    assert config("podcast") == {"feed": "https://example.org/feed.xml"}
+    assert not (church.home / "config" / "import-podcast.toml").exists()
+    assert config("spotify") == {"way": "website", "show": "Grace"}
+    step = tomllib.loads((church.home / "flows" / "old.toml").read_text(encoding="utf-8"))["steps"]["import"]
+    assert step["with"] == {"speaker": "Sam Lee"}
+    code, said = church.kit("migrate", capsys=capsys)
+    assert "Nothing to move" in said  # it can be run again
+
+
+def test_two_different_feeds_are_not_merged_silently(church, capsys):
+    church.write("config/import-podcast.toml", 'feed = "https://example.org/feed.xml"\n')
+    church.write("config/spotify.toml", 'way = "website"\nfeed = "https://anchor.fm/s/other/podcast/rss"\n')
+    code, said = church.kit("migrate", capsys=capsys)
+    assert "config/podcast.toml keeps the second. Check it is the right one." in said
+    assert tomllib.loads((church.home / "config" / "podcast.toml").read_text(encoding="utf-8")) == {"feed": "https://example.org/feed.xml"}

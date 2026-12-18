@@ -114,12 +114,16 @@ Loading the Whisper model by name opens many downloads at once, and each asks th
 for approval. Download the model's files once, in a single connection, into the Hugging
 Face cache folder, then load it offline.
 
-## Downloading from YouTube
+## Reading and downloading from YouTube
 
-Downloading failed with a certificate error until the machine's proxy certificate was
-added to the certificate bundle inside the kit's `.venv` (yt-dlp does not read
-`SSL_CERT_FILE`). The `.venv` is at the top of the repository, and it is made again by
-`uv sync`, so note the fix in `agent/setup.md`.
+The kit reads YouTube through the provider `youtube`, by its way in `yt-dlp`, for
+importing from a playlist or channel and for fetching a recording. On Muse it failed
+with a certificate error until the machine's proxy certificate was added to the
+certificate bundle inside the kit's `.venv` (yt-dlp does not read `SSL_CERT_FILE`). The
+`.venv` is at the top of the repository, and it is made again by `uv sync`, so the fix
+comes undone. Write it in `agent/setup.md`: when the way fails, the kit's repair job
+sends the agent there. A line in `resources/youtube/notes.md` saying what the error
+looks like saves the next agent the search.
 
 ## The thinking steps
 

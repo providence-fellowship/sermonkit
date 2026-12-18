@@ -122,10 +122,15 @@ brings back both when it can:
 # config/spotify.toml
 send = "audio"          # or "video"
 also_feed = true
+```
+
+```toml
+# config/podcast.toml
 feed = "https://example.org/the-shows-feed.xml"
 ```
 
-With `also_feed`, the agent reads the feed after publishing and hands back the
+The feed's address is held once, by the provider `podcast`: `also_feed` reads it, and
+so does `import-podcast`. With `also_feed`, the agent reads the feed after publishing and hands back the
 `podcast` entry as well. If the feed has not caught up, it hands back `spotify` alone,
 and the next run of `import-podcast` adds the rest. The step is done either way: the
 feed never holds back the steps after it.

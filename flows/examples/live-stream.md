@@ -8,7 +8,7 @@ The church streams its whole service to YouTube. The sermon is found in the stre
 
 ```mermaid
 flowchart TD
-  import["Import from a YouTube playlist"]:::code
+  import["Import from YouTube"]:::code
   fetch["Fetch the recording"]:::code
   transcribe["Transcribe with Whisper"]:::code
   read["Read the transcript"]:::agent
@@ -47,25 +47,25 @@ Blue steps are done by code. Yellow steps are done by the agent. Green steps wai
 
 ## The steps
 
-### 1. Import from a YouTube playlist
+### 1. Import from YouTube
 
-- **Tool:** `import-youtube`. Reads a YouTube playlist and begins a record for each video: its title, date, the passage named in its title or description, its thumbnail, and where it plays. Private, deleted, upcoming and live videos are left for a later run.
+- **Tool:** `import-youtube`. Reads the church's YouTube playlist or channel and begins a record for each video: its title, date, the passage named in its title or description, its thumbnail, and where it plays. Private, deleted, upcoming and live videos are left for a later run. What it reads from is the `youtube` provider's setting `import_from`; reading YouTube is the provider's, by the program yt-dlp, with no account.
 - **Who:** code runs it.
 - **Needs:** nothing.
 - **Gives:** title, date, places.
 - **Gives when it is there to be found:** speaker, passage, description, length, published, picture.
 - **Set for this step:** `place` = `stream`.
 
-Set this tool's playlist to the church's live streams, and set `since` in config/import-youtube.toml to the day to begin from, or every past stream is brought in. The stream is recorded as the place called "stream", so the sermon's own video can be the place called "youtube".
+Set `import_from` in config/youtube.toml to the playlist of the church's live streams (or its channel), and set `since` in config/import-youtube.toml to the day to begin from, or every past stream is brought in. The stream is recorded as the place called "stream", so the sermon's own video can be the place called "youtube".
 
 ### 2. Fetch the recording
 
-- **Tool:** `fetch-recording`. Downloads a sermon's recording from a place it is already posted (a podcast's audio file, or a YouTube video) into the working folder, so other steps can work on it.
+- **Tool:** `fetch-recording`. Downloads a sermon's recording from a place it is already posted into the working folder, so other steps can work on it. A YouTube video is fetched through the provider `youtube` (by the program yt-dlp, with no account), a podcast episode's audio through `podcast`, and any other place through the provider named like it. An address that belongs to no provider, such as an audio file on the church's own site, is downloaded directly. It says which it did.
 - **Who:** code runs it.
 - **Needs:** somewhere to play it.
 - **Gives:** recording.
 - **Set for this step:** `want` = `video`, `place` = `stream`.
-- **Comes after:** Import from a YouTube playlist.
+- **Comes after:** Import from YouTube.
 
 ### 3. Transcribe with Whisper
 

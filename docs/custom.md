@@ -462,6 +462,7 @@ title = "ChurchTrac"
 about = "The church's management system: who is serving when, and the plan for each service."
 
 [services.rota]
+title = "Rota"
 about = "Who is down to do what, on which day."
 
 [services.rota.actions.read]
@@ -507,11 +508,11 @@ What goes where:
 | In `provider.toml` | What it is |
 | --- | --- |
 | `title`, `about` | What the system is, in a sentence. |
-| `[services.<name>]` | Something it offers, with an `about`. Use a name the kit already has where one fits (`repository`, `posting`, `feed`, `notify`), so the kit's tools can use your provider. |
+| `[services.<name>]` | Something it offers, with a short `title` and an `about`. Use a name the kit already has where one fits (`repository`, `posting`, `importing`, `notify`), with the same title as the kit's providers give it (`uv run kit check` says when two differ), so the kit's tools can use your provider. |
 | `[services.<name>.actions.<action>]` | One thing that can be asked of it: `about`, and `hands_back` in words. |
-| `[[ways]]` | A way in: `name`, `kind` (`"agent"` for instructions, `"program"` for code), `about`, and `needs`, which says what a church must have for it. List them in the order you would prefer them. |
+| `[[ways]]` | A way in: `name`, `kind` (`"agent"` for instructions, `"program"` for code), `about`, and `needs`, which says what a church must have for it. List them in the order you would prefer them. A way for only some of the services lists them: `services = ["importing"]`. |
 | `[[ways.setup]]` | What must be true before that way is used: `what`, `check` and `how`, as for a tool. |
-| `[settings.<key>]` | A setting of the provider: `about` and `default`. `way`, `fallback` and `setup` are the kit's own words. |
+| `[settings.<key>]` | A setting of the provider: `about` and `default`, and `needed_for = ["service.action"]` for one that only those actions cannot do without. `way`, `fallback` and `setup` are the kit's own words. |
 
 A way whose kind is `agent` needs a file named for it beside `provider.toml`:
 `website.md`, `built-in.md`. What stands before its first heading applies to every
@@ -555,7 +556,11 @@ A program is given the provider's settings, and whatever the tool that works thr
 passes. `post` passes `place`, the `title` and `words` written for that place, `file`
 (the video, or the recording when there is no video), `picture`, `subtitles` and `date`,
 each a full path or empty; it files what comes back under the place's name. `send`
-passes `message`. Take what you use by name and let `**what` hold the rest.
+passes `message`. `import-podcast` passes nothing and reads the feed that comes back.
+`import-youtube` passes `skip` (the ids it already has) and `limit`, and reads back
+`listed`, `videos`, `skipped`, `left` and `held`, as [the providers](providers.md#youtube)
+describes. `fetch-recording` passes `url`, `want` (`"audio"` or `"video"`), `height`
+and `folder`, and takes back the downloaded file's path. Take what you use by name and let `**what` hold the rest.
 `providers/facebook/provider.py` in the kit is a whole one to read.
 
 `<way>_check` is what `uv run kit provider NAME --check` runs for that way. A program

@@ -3,6 +3,7 @@ title = "Facebook"
 about = "The church's Facebook Page, where a sermon's video is put up as a post."
 
 [services.posting]
+title = "Posting"
 about = "Putting a sermon up where people watch or listen, and bringing back its link."
 
 [services.posting.actions.post]

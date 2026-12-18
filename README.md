@@ -105,8 +105,9 @@ Read [Providers and ways in](docs/providers-and-ways-in.md) and [Flows](docs/flo
   written out so that any agent does them the same way. Some are a person handing
   something over.
 - **A provider is an outside system and the ways in to it.** A tool that posts a
-  sermon knows what is to be posted; the YouTube provider knows how to get in to
-  YouTube. A church chooses one way in for each provider when it is set up: a program
+  sermon knows what is to be posted, and one that brings sermons in knows what a post
+  says about its sermon; the YouTube provider knows how to get in to YouTube, both
+  ways. A church chooses one way in for each provider when it is set up: a program
   with a key, the agent's own connection, or the website. When that way fails, the
   agent repairs it, or falls back to another the church set up, and says so.
 - **The sermon's data is the heart of the sermon work.** Each sermon has one small file

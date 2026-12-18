@@ -56,7 +56,7 @@ kinds:
 | A program | Code. It runs with nobody there. | `transcribe`, `level-audio`, `slide-plain`, `make-video` |
 | The agent's | The agent running the kit, following the tool's written description. For a few of these the kit can ask Google's Gemini instead, so that no agent is needed. | `read-transcript`, `write-posts`, `slide-designed` |
 | A person's | Someone hands something over. | `take-in` (a recording), `plan` (what will be preached) |
-| Through a provider | Code or the agent, according to the way in the church chose to the outside system. | `post`, `send` |
+| Through a provider | Code or the agent, according to the way in the church chose to the outside system. | `post`, `send`, `import-youtube`, `import-podcast`, `fetch-recording` |
 
 More than one tool can do the same task. `slide-plain` draws the same clean layout every
 week with no set-up. `slide-designed` has the agent make each slide in a style the church
@@ -71,14 +71,15 @@ can be shaped the same way. [Settings](settings.md) explains.
 
 ## A provider is an outside system, and the ways in to it
 
-The church's files are kept on GitHub. Its sermons go to YouTube, Spotify and Facebook.
-Its people are asked things by email. Each of those is a **provider**: a folder in
+The church's files are kept on GitHub. Its sermons go to YouTube, Spotify and Facebook,
+and the ones already posted come in from YouTube or a podcast's feed. Its people are
+asked things by email. Each of those is a **provider**: a folder in
 `providers/` that says what the system can be asked to do, and every way of getting in
 to it.
 
 A tool that reaches outside does not carry that knowledge itself. `post` knows which
-video, which title and which words; the `youtube` provider knows how to get in to
-YouTube. So one `post` tool serves every place, and a new place needs a provider and
+video, which title and which words; `import-youtube` knows what a video says about its
+sermon; the `youtube` provider knows how to get in to YouTube, for both. So one `post` tool serves every place, and a new place needs a provider and
 nothing else.
 
 A provider's ways in are of three kinds: a program with a key, the agent's own built-in

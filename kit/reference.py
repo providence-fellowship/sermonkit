@@ -185,7 +185,7 @@ def product_page(product: products.Product) -> str:
         "# Every setting",
         "",
         f"The settings of `{product.name}`. Each has a default. A church changes one by writing it in "
-        f"`config/{product.name}.toml` at the top of its copy of Sermon Kit. `uv run kit tool {product.name}` shows the settings "
+        f"`config/{product.name}.toml` at the top of its copy of ChurchKit. `uv run kit tool {product.name}` shows the settings "
         "in force, and `uv run kit check` refuses a setting that is misspelt or has the wrong kind of value.",
         "",
         "| Setting | What it is | Default |",
@@ -226,14 +226,27 @@ def providers_page() -> str:
         "this church chose, and `uv run kit provider NAME` everything about one. A church can make providers of its own in "
         "`custom/providers/`, called with `custom-` in front of their names: [make your own](custom.md).",
         "",
-        "| Provider | What it is | Offers |",
-        "| --- | --- | --- |",
+        "## By what they give",
+        "",
+        "Each provider offers one or more **services**, and a service is the same thing whichever provider gives it: "
+        "a tool asks for the service, and the church's settings say which provider that is.",
     ]
+    by_service: dict[str, list] = {}
     for provider in every:
-        offers = ", ".join(f"`{s}.{a}`" for s, spec in provider.services.items() for a in spec["actions"])
-        out.append(f"| [{provider.name}](#{provider.name}) | {_cell(provider.title)} | {offers} |")
+        for service in provider.services:
+            by_service.setdefault(service, []).append(provider)
+    for service, givers in sorted(by_service.items(), key=lambda kv: (kv[1][0].services[kv[0]]["title"] or kv[0]).lower()):
+        first = givers[0].services[service]
+        actions = sorted({a for p in givers for a in p.services[service]["actions"]})
+        out += ["", f"### {first['title'] or service}", "",
+                f"`{service}`. {first['about']} Its actions: {', '.join(f'`{a}`' for a in actions)}.", "",
+                "| Provider | What it is | Its actions here |", "| --- | --- | --- |"]
+        for provider in givers:
+            mine = ", ".join(f"`{service}.{a}`" for a in provider.services[service]["actions"])
+            out.append(f"| [{provider.name}](#{provider.name}) | {_cell(provider.title)} | {mine} |")
+    out += ["", "## Each provider"]
     for provider in every:
-        out += ["", f"## <a id=\"{provider.name}\"></a>{provider.title}", "", f"`{provider.name}`. {provider.about}", ""]
+        out += ["", f"### <a id=\"{provider.name}\"></a>{provider.title}", "", f"`{provider.name}`. {provider.about}", ""]
         for service, spec in provider.services.items():
             for action, what in spec["actions"].items():
                 back = f" Hands back: {what['hands_back']}" if what.get("hands_back") else ""
@@ -241,6 +254,8 @@ def providers_page() -> str:
         out += ["", "Ways in, in the order they are preferred:", ""]
         for way in provider.ways:
             kind = "a program" if way.kind == "program" else f"instructions for the agent, in `providers/{provider.folder.name}/{way.name}.md`"
+            if way.services and len(way.services) < len(provider.services):
+                kind += "; for " + ", ".join(provider.services[s]["title"].lower() or s for s in way.services) + " only"
             out.append(f"- **`{way.name}`** ({kind}). {way.about}" + (f" *Needs:* {way.needs}" if way.needs else ""))
             for item in way.setup:
                 out.append(f"  - Set-up: {item['what'].rstrip('.')}. {item.get('how', '')}".rstrip())
