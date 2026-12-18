@@ -211,6 +211,13 @@ if (player) {
     const start = Number(document.getElementById("transcript")?.dataset.start) || 0;
     if (start) player.cue(start);
   }
+} else {
+  // A sermon shown to read, with nowhere to play yet: a time leads to the words said then.
+  document.addEventListener("click", (event) => {
+    const target = event.target.closest("button[data-t]");
+    if (target) show(Number(target.dataset.t));
+  });
+  if (params.has("t")) requestAnimationFrame(() => show(Number(params.get("t")) || 0));
 }
 
 // ?highlight=term from search: highlight matches and step through them.

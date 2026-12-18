@@ -4,7 +4,8 @@ about = "Builds the church's sermon website from its sermon data: a page for eve
 best = "Every church. GitHub builds and serves it for free each time the sermon data changes."
 cost = "Free on GitHub Pages."
 # The pieces of a sermon's data the website shows. A sermon is on the website once it has
-# the first three. A block (below) can show any other piece, the church's own included.
+# a title, a date, and somewhere to play or a transcript to read (see `readable`). A block
+# (below) can show any other piece, the church's own included.
 reads = ["title", "date", "plays_at", "speaker", "passage", "topical", "summary", "description", "topics", "sections", "transcript", "picture", "bounds", "duration", "places"]
 
 [settings.title]
@@ -16,6 +17,10 @@ required = true
 about = "The website's full address, such as https://sermons.example.org."
 default = ""
 required = true
+
+[settings.readable]
+about = "Show a sermon that has a title, a date and a transcript but nowhere to play yet, as something to read: its page has the transcript, the Scripture, the summary and the topics, and no player, and it is in the lists, search, topics and Scripture pages like any other. When a place to play is added later, its page gains the player and keeps its address. Set it to false to show only sermons that can be played."
+default = true
 
 [settings.player]
 about = "For a sermon that can be both listened to and watched, which the page shows first: \"audio\" or \"video\"."

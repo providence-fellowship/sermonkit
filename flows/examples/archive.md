@@ -104,7 +104,7 @@ Blue steps are done by code. Yellow steps are done by the agent. Green steps wai
 - **Set for this step:** `place` = `youtube`.
 - **Comes after:** Make a video from the audio and the picture, Write the posts.
 
-A sermon needs somewhere to play before the website can show it. To post old recordings to Spotify instead, give this step `place = "spotify"` and write for the place "spotify" in the step before.
+Posting gives the sermon's page a player; without it the website shows the sermon to be read. To post old recordings to Spotify instead, give this step `place = "spotify"` and write for the place "spotify" in the step before.
 
 ### 9. Save the church's work to its repository
 

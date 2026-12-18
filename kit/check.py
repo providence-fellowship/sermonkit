@@ -442,6 +442,12 @@ def check(report: Report | None = None) -> Report:
                 unmeasured += not measured(json.loads(path.read_text(encoding="utf-8")))
             except (OSError, ValueError):
                 pass  # check_transcript reports it
+    try:
+        none_ready = not any(records.is_public(r) for r in records.every(include_hidden=False))
+    except (OSError, ValueError):
+        none_ready = False  # a record that cannot be read is reported above
+    if none_ready:
+        report.notes.append(records.NONE_READY + " The website is still built, with a home page that says sermons will appear there.")
     if unmeasured:
         report.notes.append(f"{unmeasured} transcript{' was' if unmeasured == 1 else 's were'} made before 0.6 and "
                             f"{'has' if unmeasured == 1 else 'have'} never been measured for words left out. "

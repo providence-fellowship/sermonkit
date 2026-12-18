@@ -26,9 +26,9 @@ If your old sermons are already on a podcast or YouTube, this is not the page: r
 | `post` | Posts it to YouTube and brings back the link. | The agent |
 | `publish` | Sends the data to GitHub, which rebuilds the website. | Code |
 
-**Why it has to be posted somewhere.** The website does not store recordings; it plays
-each sermon from where the church posted it. So an old recording needs a home before it
-can have a page. The example posts to YouTube, which is free and has no limit on how
+**Why it is posted somewhere.** The website does not store recordings; it plays each
+sermon from where the church posted it. An old recording that is only transcribed is on
+the website to be read, with no player; posting it gives its page the player. The example posts to YouTube, which is free and has no limit on how
 much a channel holds. Spotify works as well: give the `post` step `place = "spotify"`,
 and write for the place `"spotify"` in the `posts` step.
 

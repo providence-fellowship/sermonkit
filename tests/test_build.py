@@ -129,11 +129,65 @@ def test_a_place_holding_a_longer_recording_plays_from_its_offset(site, capsys):
     assert 'data-player="youtube" data-offset="600"' in page(site, f"sermon/{AUDIO}/index.html")
 
 
-def test_nothing_ready_is_said_plainly(church, capsys):
+READ = "2026-04-05-the-door"
+
+
+def test_a_sermon_with_a_transcript_and_nowhere_to_play_is_shown_to_read(site, capsys):
+    site.records.put(record := {"id": READ, "title": "The Door", "date": "2026-04-05", "passage": "John 10:1-10",
+                                "summary": "Jesus is the door.", "topics": ["Grace"]},
+                     "transcript", {"model": "test", "duration": 204.0, "segments": SHEPHERD}, by="tool", tool="transcribe")
+    site.records.save(record)
+    assert site.kit("build", "--no-pagefind", capsys=capsys)[0] == 0
+    sermon = page(site, f"sermon/{READ}/index.html")
+    assert players(sermon) == [] and "<audio" not in sermon and "data-video" not in sermon
+    assert "This sermon is here to read. It has no recording to play." in sermon
+    assert "I am the good shepherd." in sermon and "Jesus is the door." in sermon and 'href="/scripture/john/' in sermon
+    assert 'aria-label="Go to 1:10"' in sermon and "Click a time" not in sermon
+    assert "The Door" in page(site, "index.html") and "The Door" in page(site, "all/index.html")
+    assert "The Door" in page(site, "topics/grace/index.html")
+    assert any(e["id"] == READ for e in json.loads(page(site, "refs/john.json"))["10"]["preached"])
+    assert json.loads(page(site, "latest.json"))["id"] == READ  # the newest
+    assert "Not Yet" not in page(site, "index.html")  # no transcript and nowhere to play: not shown
+    code, said = site.kit("show", READ, capsys=capsys)
+    assert "on the website: yes, to read (nowhere to play yet)" in said
+
+    # A place to play arrives: the same address, now with the player.
+    record = site.records.read(READ)
+    record["places"] = {"youtube": {"id": "doo12345678", "url": "https://www.youtube.com/watch?v=doo12345678"}}
+    site.records.save(record)
+    assert site.kit("build", "--no-pagefind", capsys=capsys)[0] == 0
+    sermon = page(site, f"sermon/{READ}/index.html")
+    assert players(sermon) == [("youtube", False)] and "here to read" not in sermon
+
+
+def test_the_church_can_show_only_sermons_that_play(site, capsys):
+    site.records.put(record := {"id": READ, "title": "The Door", "date": "2026-04-05"},
+                     "transcript", {"model": "test", "duration": 204.0, "segments": SHEPHERD}, by="tool", tool="transcribe")
+    site.records.save(record)
+    site.write("config/sermon-index.toml", SITE + "readable = false\n")
+    assert site.kit("build", "--no-pagefind", capsys=capsys)[0] == 0
+    assert not (site.home / "dist" / "sermon" / READ).exists()
+
+
+def test_with_no_sermon_ready_the_site_is_still_built(church, capsys):
     church.write("config/sermon-index.toml", SITE)
-    church.sermon()  # a title and a date, and nowhere to play
+    church.write("church.toml", church.home.joinpath("church.toml").read_text(encoding="utf-8") + 'url = "https://grace.example.org"\n')
+    church.sermon()  # a title and a date, and nowhere to play or read
     code, said = church.kit("build", "--no-pagefind", capsys=capsys)
-    assert code == 1 and "No sermon is ready for the website yet" in said
+    assert code == 0 and "No sermon is ready for the website yet" in said and "the site was built" in said.lower()
+    home = page(church, "index.html")
+    assert "Sermons from Grace Chapel will appear here" in home and 'href="https://grace.example.org"' in home
+    assert 'id="search-form"' not in home and "search.js" not in home
+    for where in ("assets/style.css", "assets/sermon.js", "assets/favicon.svg", "all/index.html", "scripture/index.html",
+                  "topics/index.html", "refs/john.json", "bible/john/3.json", ".nojekyll"):
+        assert (church.home / "dist" / where).is_file(), where
+    assert "Sermons will appear here." in page(church, "all/index.html")
+    assert json.loads(page(church, "refs/john.json")) == {}
+    latest = json.loads(page(church, "latest.json"))
+    assert latest["count"] == 0 and latest["id"] is None and latest["topics"] == []
+    report = church.check.check()
+    assert report.errors == [] and any("No sermon is ready for the website yet" in n for n in report.notes)
+    assert not any("No sermon is ready" in w for w in report.warnings)
 
 
 def test_the_website_needs_its_title_and_address(church, capsys):

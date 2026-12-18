@@ -4,7 +4,7 @@
 {% block hero %}
 <div class="wrap hero slim">
   <h1>All sermons</h1>
-  <p class="lede">{{ total }} sermons, newest first.</p>
+  <p class="lede">{% if total %}{{ total }} sermons, newest first.{% else %}Sermons will appear here.{% endif %}</p>
 </div>
 {% endblock %}
 {% block main %}

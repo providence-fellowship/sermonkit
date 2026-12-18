@@ -46,7 +46,8 @@ already posts its sermons and you only want this, read
 - **A copy of ChurchKit,** which is where the sermon data lives and what builds the
   site. An AI agent can set it up and run it, or a person with a terminal can.
 
-A sermon appears on the site as soon as it has a title, a date and somewhere to play.
+A sermon appears on the site as soon as it has a title, a date, and somewhere to play or
+a transcript to read.
 The transcript, the summary, the topics and the Scripture index fill in as that data is
 made. [The data it reads](docs/data.md) says what each piece of data adds to a page.
 

@@ -29,6 +29,11 @@ deployment**, set **Source** to **GitHub Actions**.
 A run has two jobs. `build` checks the data and builds the site; `publish` puts the
 built site up.
 
+A church with no sermon ready yet still gets a site, from its first push: a home page in
+the church's look that says its sermons will appear there, with a link to the church's
+own website (`url` under `[church]` in `church.toml`). `uv run kit check` and the build
+each say so in one line, and neither fails for it.
+
 - **When `build` fails,** its log names the file to fix. Nothing is published, and the
   site stays as it was.
 - **When `build` passes and `publish` fails,** nothing is wrong with the church's files:
@@ -70,7 +75,8 @@ needs a link.
 - **The newest sermon, shown on the main website.** The site publishes a small file,
   `latest.json`, at its top (`https://sermons.yourchurch.org/latest.json`). It holds the
   newest sermon's `id`, `title`, `date`, `speaker`, `passage`, `minutes`, `summary`,
-  `topics` and `url`, and `count`, the number of sermons. Whoever looks after the main website
+  `topics` and `url`, and `count`, the number of sermons. Before the first sermon is
+  ready, `count` is 0, `topics` is empty and the rest are `null`. Whoever looks after the main website
   can read it to show "This week's sermon" with a link.
 - **A link to one sermon** is its page's address. Add `?t=` and a number of seconds
   (`.../sermon/2026-03-08-the-good-shepherd/?t=754`) to open it at that moment, as the

@@ -150,8 +150,10 @@ The kit treats a sermon as having its recording only on the machine where the fi
 with an `id` (the place named `youtube`, or any place whose `url` is a YouTube address),
 and that place is not hidden.
 
-**A sermon is on the website** once it has a title, a date and somewhere to play, and is
-not hidden.
+**A sermon is on the website** once it has a title, a date, and somewhere to play or a
+transcript to read, and is not hidden. A sermon with a transcript and nowhere to play is
+shown to be read, with no player, unless the website's setting `readable` is turned off
+([Settings](../products/sermon-index/docs/settings.md)).
 
 ### Other keys
 

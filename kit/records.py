@@ -241,9 +241,37 @@ def playable(record: dict) -> list[dict]:
     return out
 
 
-def is_public(record: dict) -> bool:
-    """A sermon is on the website once it has a title, a date and somewhere to play."""
-    return bool(record.get("title") and record.get("date") and playable(record)) and not record.get("hidden")
+NONE_READY = ("No sermon is ready for the website yet. A sermon is shown once it has a title, a date, and "
+              "somewhere to play or a transcript to read. `uv run kit next` says what each one is waiting for.")
+
+
+def is_public(record: dict, readable: bool | None = None) -> bool:
+    """A sermon is on the website once it has a title, a date, and somewhere to play or a
+    transcript to read. A sermon with nowhere to play is shown to read unless the website's
+    setting `readable` is off; `readable` given here stands in for that setting."""
+    if record.get("hidden") or not (record.get("title") and record.get("date")):
+        return False
+    if playable(record):
+        return True
+    if readable is None:
+        readable = shown_to_read()
+    return readable and has(record, "transcript")
+
+
+def to_read_only(record: dict) -> bool:
+    """On the website to be read, with nowhere to play yet."""
+    return is_public(record) and not playable(record)
+
+
+def shown_to_read() -> bool:
+    """The website's setting `readable`: whether a sermon with a transcript and nowhere to
+    play is shown, to be read. On unless the church turned it off."""
+    from . import products
+
+    try:
+        return bool(products.settings_for("sermon-index").get("readable", True))
+    except Exception:  # no website, or its settings cannot be read: the default
+        return True
 
 
 def recording_path(record: dict) -> Path | None:

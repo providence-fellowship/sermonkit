@@ -714,7 +714,7 @@ def cmd_show(args) -> int:
               f"   {by(piece.name)}")
     plays = ", ".join(f"{p['kind']} ({p['place']})" for p in records.playable(record))
     print(f"  plays from: {plays or 'nowhere yet'}")
-    print(f"  on the website: {'yes' if records.is_public(record) else 'not yet'}")
+    print(f"  on the website: {('yes, to read (nowhere to play yet)' if records.to_read_only(record) else 'yes') if records.is_public(record) else 'not yet'}")
     if (record.get("flow") or {}).get("name") in flows.every():
         print("\n".join(_next_lines(flows.get(record["flow"]["name"]), record)) or "  every step of its flow is done")
     return 0

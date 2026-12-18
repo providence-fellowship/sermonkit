@@ -147,7 +147,9 @@ and you carry on.
    The copy must stay public; free hosting needs that.
 4. **Switch on what GitHub runs.** In the copy: the **Actions** tab, and press the button
    that enables workflows. Then **Settings**, **Pages**, and under **Build and
-   deployment** set **Source** to **GitHub Actions**.
+   deployment** set **Source** to **GitHub Actions**. From the next push the sermon
+   website is up at its address, with a home page that says the church's sermons will
+   appear there until the first one is ready.
 5. **Access for you.** You need to be able to save files to the copy, and, if you will
    work with nobody watching, to do it without a person pressing "approve" each time.
    Find out which of these your product can do, and test it by pushing a small change:

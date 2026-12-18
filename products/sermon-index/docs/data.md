@@ -8,12 +8,19 @@ feeding the site from a system of their own.
 
 ## Which sermons are on the site
 
-A sermon has a page once it has a **title**, a **date** and **somewhere to play**, and is
-not hidden. Everything else is shown when the sermon has it.
+A sermon has a page once it has a **title**, a **date**, and **somewhere to play** or a
+**transcript** to read, and is not hidden. Everything else is shown when the sermon has
+it.
 
 So a sermon brought in from a podcast has a page at once, with its player, and gains its
-transcript and summary when those are made. Nothing has to be finished for the site to
-be worth looking at. `uv run kit show SERMON` says whether a sermon is on the website
+transcript and summary when those are made. A sermon that has been transcribed but not
+yet posted anywhere has a page too, to be read: the transcript, the Scripture, the
+summary and the topics, with a line where the player would be, saying there is no
+recording to play. It is in the lists, search, the topics and the Scripture pages like
+any other. When it is posted, its page gains the player and keeps its address. A church
+that wants only sermons that can be played turns this off with `readable = false` in
+`config/sermon-index.toml`. Nothing has to be finished for the site to be worth looking
+at. `uv run kit show SERMON` says whether a sermon is on the website
 yet, and why not when it is not.
 
 ## What each piece adds
