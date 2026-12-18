@@ -281,7 +281,8 @@ provider ([Providers and ways in](providers-and-ways-in.md)):
 way = "website"                # the way in this church chose
 fallback = ["built-in"]        # others it has set up, in the order to try them
 visibility = "public"          # the provider's own settings
-playlist = "https://www.youtube.com/playlist?list=..."
+playlist = "https://www.youtube.com/playlist?list=..."      # the one a posted video is added to
+import_from = "https://www.youtube.com/@yourchurch"         # where sermons are brought in from
 
 [setup]
 trial_post = true

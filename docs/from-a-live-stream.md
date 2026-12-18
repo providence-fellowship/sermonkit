@@ -38,8 +38,10 @@ This is the example flow `live-stream`. Its page, with a picture, is
   to three gigabytes, so it needs the disk space and a connection that can carry it.
 - **An agent that can post to YouTube and change a video there,** signed in as the
   church's channel. [Posting to places](publishing.md) explains.
-- **A playlist that the streams land in.** YouTube can add every stream to a playlist
-  automatically; the kit reads that playlist.
+- **A playlist that the streams land in,** or the channel itself. YouTube can add every
+  stream to a playlist automatically; the kit reads that playlist through the provider
+  `youtube`, by the program yt-dlp, with no account. Given the channel instead, it reads
+  the channel's videos and past streams, which suits a channel that holds only services.
 
 ## Set it up
 
@@ -50,17 +52,20 @@ uv sync --extra transcribe --extra youtube     # add --extra gpu with an NVIDIA 
 
 ```toml
 # config/import-youtube.toml
-playlist = "https://www.youtube.com/playlist?list=..."     # the live streams
-since = "2026-12-01"                                       # the day to begin from
+since = "2026-12-01"       # the day to begin from
 ```
 
 **Set `since` before the first run.** Without it, every past stream in the playlist is
 brought in, downloaded and cut. With it, anything streamed before that day is left
 alone. To do some older services as well, move the day back.
 
+Both of YouTube's playlists are the provider's settings, side by side: the one the
+streams are read from, and the one each sermon's video is added to.
+
 ```toml
 # config/youtube.toml
-way = "website"            # or "built-in", where the agent's own connection can upload
+way = "website"            # how the agent posts: or "built-in", where its own connection can upload
+import_from = "https://www.youtube.com/playlist?list=..."  # the live streams, read by yt-dlp
 playlist = "https://www.youtube.com/playlist?list=..."     # the sermons, if there is one
 ```
 

@@ -124,6 +124,34 @@ what is in force for your church. [The tools](tools.md) lists them all. When a s
 tool cannot work without is missing, `uv run kit check` says which, and where to write
 it.
 
+## Moving from 0.5 to 0.6
+
+In 0.6 sermons come **in** through providers too, as they already went out: the tools
+that import from YouTube and from a podcast, and the one that fetches a recording, ask
+the provider `youtube` or `podcast` to read or download, and where sermons come from is
+the provider's setting. A failed read now becomes the agent's job to repair, as a
+failed post does ([Providers and ways in](providers-and-ways-in.md#when-a-way-in-fails)).
+Merge, `uv sync` (with the extras you use), then:
+
+```sh
+uv run kit migrate
+uv run kit check
+```
+
+What `uv run kit migrate` moves:
+
+| Before | After |
+| --- | --- |
+| `playlist` in `config/import-youtube.toml` | `import_from` in `config/youtube.toml`. `playlist` there stays what it was: the playlist a posted video is added to. |
+| `pause` in `config/import-youtube.toml` | `pause` in `config/youtube.toml`. |
+| `feed` in `config/import-podcast.toml` | `feed` in `config/podcast.toml`. |
+| `feed` in `config/spotify.toml` | The same `feed` in `config/podcast.toml`, which `also_feed` now reads. Where the two addresses differed, the move keeps the import's and says so: check it. |
+| A step's `with` that gave one of these | The same, in the provider's file. |
+
+A settings file left with nothing in it is removed. Nothing else needs doing: a church
+that posts to YouTube by the website still imports by the program yt-dlp, because that
+is the only way in that brings sermons in.
+
 ## Moving from 0.4 to 0.5
 
 Version 0.5 is the first called ChurchKit. Two things changed shape: every outside
@@ -166,8 +194,9 @@ Then look at four things yourself:
   agent's chat. A church whose person approves by email wants `ask = "email"` in
   `config/notify.toml`, and who is written to in `config/email.toml`
   ([Providers and ways in](providers-and-ways-in.md#telling-and-asking-the-church)).
-- **`also_feed` and `feed` in `config/spotify.toml`,** so that a sermon posted to
-  Spotify also gets its audio file's address from the show's feed
+- **`also_feed` in `config/spotify.toml`, and the show's `feed` in
+  `config/podcast.toml`,** so that a sermon posted to Spotify also gets its audio file's
+  address from the show's feed
   ([Posting to places](publishing.md#spotify-and-the-podcasts-feed)).
 
 If `uv run kit` then stops with "attempted relative import with no known parent

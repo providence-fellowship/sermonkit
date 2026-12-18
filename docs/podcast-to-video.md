@@ -46,8 +46,12 @@ uv sync --extra transcribe        # add --extra gpu on a machine with an NVIDIA 
 ```
 
 ```toml
+# config/podcast.toml
+feed = "https://example.org/your-feed.xml"     # read by the provider podcast
+```
+
+```toml
 # config/import-podcast.toml
-feed = "https://example.org/your-feed.xml"
 since = "2026-12-01"          # make videos for episodes posted from this day on
 ```
 
