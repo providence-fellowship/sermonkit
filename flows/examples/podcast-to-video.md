@@ -17,7 +17,7 @@ flowchart TD
   subtitles["Make subtitles from the transcript"]:::code
   posts["Write the posts"]:::agent
   post["Post the sermon to a place"]:::agent
-  publish["Save the church's work to its repository"]:::agent
+  publish["Save the church's work to its repository"]:::code
   import --> fetch
   fetch --> transcribe
   transcribe --> read
@@ -121,6 +121,6 @@ The slide comes after the reading so that it shows the tidied title and the exac
 ### 10. Save the church's work to its repository
 
 - **Tool:** `send`. Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository, as one saved change. The website is then rebuilt from it. How it gets there is the repository provider's: by `git push`, by a token, or by the agent's own connection.
-- **Who:** the agent does it, following the tool's description.
+- **Who:** code runs it.
 - **Needs:** nothing (and uses, when there: title).
 - **Comes after:** Post the sermon to a place.

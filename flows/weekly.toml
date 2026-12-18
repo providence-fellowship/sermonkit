@@ -25,7 +25,7 @@ note = "Renders a few options; the first choice becomes the sermon's picture and
 [steps.posts]
 tool = "write-posts"
 after = ["read"]
-with = { places = ["youtube", "podcast", "facebook"] }
+with = { places = ["youtube", "spotify", "facebook"] }
 
 [steps.propose]
 tool = "custom-send-proposal"
@@ -54,11 +54,13 @@ after = ["level", "slide", "approve"]
 note = "One still-slide video file for YouTube, Spotify and Facebook: 30 frames a second, a keyframe every 10 seconds."
 
 [steps.youtube]
-tool = "post-youtube"
+tool = "post"
+with = { place = "youtube" }
 after = ["approve", "video", "subtitles"]
 
 [steps.podcast]
-tool = "post-podcast"
+tool = "post"
+with = { place = "spotify" }
 after = ["approve", "video"]
 note = "Spotify takes the video file, not audio alone."
 
@@ -72,6 +74,6 @@ after = ["youtube", "podcast", "facebook"]
 note = "The original recording is moved from the upload folder to the done folder, never deleted. Do this before `publish`, so that the note of it is sent with the rest. If the move fails, publish anyway; this step is tried again on the next run."
 
 [steps.publish]
-tool = "send-to-github"
+tool = "send"
 after = ["youtube", "podcast", "facebook"]
 note = "After this step the agent opens the sermon's page and checks it plays, and writes the run log."

@@ -1,6 +1,6 @@
 # What this work depends on
 
-Last checked: 2026-12-15, taking in Sermon Kit 0.4.1.
+Last checked: 2026-12-17, taking in ChurchKit 0.5.0.
 
 ## The agent
 
@@ -23,11 +23,11 @@ replies from that mailbox. Only replies from the church mailbox count.
 
 ## Connections and keys
 
-### Repository token (send-to-github)
+### Repository token (send)
 
 - What it can do: save files to this repository, and nothing else.
 - Ends: within a year of 2026-12-13; renew when sends start failing with 401.
-- Used by: `send-to-github`, both flows' `publish` step.
+- Used by: `send`, both flows' `publish` step.
   `git push` does not work from the agent's machine (no credential, SSH
   blocked) and the built-in GitHub connection asks for approval every save.
 - Where it lives: the agent's secure store (`custom.github-sermonkit`),
@@ -124,7 +124,7 @@ the note of it is sent with the rest; if the move fails, publish anyway
 and the step is tried again next run. After `publish`, the agent opens
 the sermon's page and checks it plays, writes the run log in
 `agent/log/`, and saves any log/notes change with
-`send-to-github` after `uv run kit check` reports
+`send` after `uv run kit check` reports
 0 errors. Every push rebuilds the live website.
 
 ## Starting again from nothing

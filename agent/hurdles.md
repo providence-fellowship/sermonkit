@@ -24,7 +24,7 @@ in words. Started 2026-12-13; moved here from `agent/log/` the same day.
   port. Do not spend time on SSH.
 - Works instead: a fine-grained token limited to this repository only
   (Contents read/write), kept in the agent's secure store, used by the kit's
-  `send-to-github` (the church's own publish tool was retired 2026-12-15
+  `send` (the church's own publish tool was retired 2026-12-15
   after a real send through the kit's worked). It sends changed files (pictures, deletions
   and renames included) onto the current remote head with
   no approval card. After pushing, pull the local clone fast-forward; remove
@@ -141,4 +141,4 @@ in words. Started 2026-12-13; moved here from `agent/log/` the same day.
 - 2026-12-15. `uv run kit version` with nothing recorded prints only the
   newest changelog entry, not every entry since the church last took one
   in. Read CHANGELOG.md itself as well, or a version's main change (for
-  0.4.0, `send-to-github`) is missed.
+  0.4.0, `send`) is missed.

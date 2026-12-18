@@ -16,7 +16,7 @@ flowchart TD
   video["Make a video from the audio and the picture"]:::code
   posts["Write the posts"]:::agent
   post["Post the sermon to a place"]:::agent
-  publish["Save the church's work to its repository"]:::agent
+  publish["Save the church's work to its repository"]:::code
   import --> level
   import --> transcribe
   transcribe --> read
@@ -109,6 +109,6 @@ A sermon needs somewhere to play before the website can show it. To post old rec
 ### 9. Save the church's work to its repository
 
 - **Tool:** `send`. Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository, as one saved change. The website is then rebuilt from it. How it gets there is the repository provider's: by `git push`, by a token, or by the agent's own connection.
-- **Who:** the agent does it, following the tool's description.
+- **Who:** code runs it.
 - **Needs:** nothing (and uses, when there: title).
 - **Comes after:** Post the sermon to a place.

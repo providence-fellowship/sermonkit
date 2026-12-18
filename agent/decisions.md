@@ -201,3 +201,28 @@ Changed: `config/send-to-github.toml`, `flows/weekly.toml`,
 `custom/pieces/proposal-sent.json`, `agent/setup.md`, `agent/hurdles.md`;
 deleted `custom/tools/publish-github-api/` and
 `config/custom-publish-github-api.toml`.
+
+## 2026-12-17: ChurchKit 0.5.0 taken in; providers
+
+Decided by: the owner (repository moved upstream; migration run before
+Sunday's first live sermon).
+What changes: Sermon Kit is ChurchKit. Posting and saving work through
+providers. The weekly flow's youtube and podcast steps are now the kit's
+`post` tool for places youtube and spotify (Spotify is its own place;
+`podcast` is the feed), publish is `send`, and the website flow's publish
+is `send`. Ways in: github `token` (same fine-grained token, credential
+setting moved to `config/github.toml`), youtube `website`, spotify
+`website` with `send = "video"` and the show feed set so `also_feed`
+brings back the audio address. The old `how` texts are now
+`resources/youtube/notes.md` and `resources/spotify/notes.md`.
+`write-posts` and `posted-everywhere` name spotify where they named
+podcast. The church's own Facebook poster, slide, drive mover, intake
+and proposal tools carry on unchanged; no facebook provider way is
+chosen. Notify/requests defaults were left as they are for the owner to
+choose.
+Changed: `flows/weekly.toml`, `flows/website.toml`, `config/github.toml`,
+`config/youtube.toml`, `config/spotify.toml`, `config/write-posts.toml`,
+`config/posted-everywhere.toml`, `resources/youtube/notes.md`,
+`resources/spotify/notes.md`, `agent/setup.md`, `agent/hurdles.md`;
+deleted `config/post-youtube.toml`, `config/post-podcast.toml`,
+`config/send-to-github.toml`.

@@ -12,7 +12,7 @@ flowchart TD
   fetch["Fetch the recording"]:::code
   transcribe["Transcribe with Whisper"]:::code
   read["Read the transcript"]:::agent
-  publish["Save the church's work to its repository"]:::agent
+  publish["Save the church's work to its repository"]:::code
   import --> fetch
   fetch --> transcribe
   transcribe --> read
@@ -64,7 +64,7 @@ For a church that posts to YouTube, name the tool `import-youtube` here instead.
 ### 5. Save the church's work to its repository
 
 - **Tool:** `send`. Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository, as one saved change. The website is then rebuilt from it. How it gets there is the repository provider's: by `git push`, by a token, or by the agent's own connection.
-- **Who:** the agent does it, following the tool's description.
+- **Who:** code runs it.
 - **Needs:** nothing (and uses, when there: title).
 - **Comes after:** Read the transcript.
 

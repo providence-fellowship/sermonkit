@@ -1,0 +1,7 @@
+# How this church gets in to the provider `spotify`, and its settings for it.
+# `uv run kit provider spotify` shows every way in, every setting and what is in force.
+# Moved here from config/post-podcast.toml by `uv run kit migrate`.
+
+way = "website"
+send = "video"
+feed = "https://anchor.fm/s/74aab30/podcast/rss"

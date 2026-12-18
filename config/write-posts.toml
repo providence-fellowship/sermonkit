@@ -1,6 +1,6 @@
 # This church's settings for the tool `write-posts`.
 answered_by = "agent"
-places = ["youtube", "podcast", "facebook"]
+places = ["youtube", "spotify", "facebook"]
 voice = """
 Short, warm, in the church's own voice ("This week we're in...", "we talk about..."). Talk about the sermon itself, not a report of an event. No hype.
 """
@@ -15,7 +15,7 @@ Short, warm, in the church's own voice ("This week we're in...", "we talk about.
 Description: a short summary, a "Scripture:" line, a "Preacher:" line, chapter times checked against the transcript (keep chapters going), then the church's name and https://www.providencefellowship.org.
 """
 
-[per_place.podcast]
+[per_place.spotify]
 title = "{title}"
 voice = """
 Short, warm, in the church's own voice ("This week we're in...", "we talk about..."). Talk about the sermon itself, not a report of an event. No hype.

@@ -14,7 +14,7 @@ flowchart TD
   transcribe["Transcribe with Whisper"]:::code
   read["Read the transcript"]:::agent
   slide["Make a plain slide"]:::code
-  publish["Save the church's work to its repository"]:::agent
+  publish["Save the church's work to its repository"]:::code
   fetch --> transcribe
   transcribe --> read
   read --> slide
@@ -66,6 +66,6 @@ Skipped for a sermon that already has its transcript: nothing after it needs the
 ### 5. Save the church's work to its repository
 
 - **Tool:** `send`. Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository, as one saved change. The website is then rebuilt from it. How it gets there is the repository provider's: by `git push`, by a token, or by the agent's own connection.
-- **Who:** the agent does it, following the tool's description.
+- **Who:** code runs it.
 - **Needs:** nothing (and uses, when there: title).
 - **Comes after:** Read the transcript, Make a plain slide.

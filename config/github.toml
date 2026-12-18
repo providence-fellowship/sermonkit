@@ -1,0 +1,9 @@
+# How this church gets in to the provider `github`, and its settings for it.
+# `uv run kit provider github` shows every way in, every setting and what is in force.
+# Moved here by `uv run kit migrate` from the tool this church saved with.
+
+way = "token"
+credential = "custom.github-sermonkit"
+
+[setup]
+can_send = true

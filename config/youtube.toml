@@ -1,0 +1,6 @@
+# How this church gets in to the provider `youtube`, and its settings for it.
+# `uv run kit provider youtube` shows every way in, every setting and what is in force.
+# Moved here from config/post-youtube.toml by `uv run kit migrate`.
+
+way = "website"
+visibility = "public"

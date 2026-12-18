@@ -18,6 +18,6 @@ tool = "read-transcript"
 after = ["transcribe"]
 
 [steps.publish]
-tool = "send-to-github"
+tool = "send"
 after = ["read"]
 note = "Leave this step out if someone commits and pushes the church's folder by hand."
