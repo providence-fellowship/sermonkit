@@ -347,6 +347,7 @@ def do(flow: flows.Flow | None, step: flows.Step, record: dict, again: bool = Fa
             return {"state": "not ready", "notes": [where["why"]]}
     if step.is_pause:
         return {"state": "waiting", "notes": [f"a pause: {step.pause.strip()}",
+                                               "to ask the church, in the way it chose: uv run kit ask \"...\"",
                                                f"when it has happened: uv run kit pass {record['id']} {step.id} --by WHO"]}
     job = make_job(step, record)
     job.in_flow = in_flow

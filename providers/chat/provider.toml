@@ -1,0 +1,22 @@
+name = "chat"
+title = "The agent's own chat"
+about = "The conversation the church already has with its agent. The simplest way to tell the church something or to ask it something, and the one every agent has. It only reaches a person when they next open the chat."
+
+[services.notify]
+about = "Telling the church something, asking it something and waiting for the answer, and taking requests from its people."
+
+[services.notify.actions.tell]
+about = "Tell the church something. No answer is needed."
+
+[services.notify.actions.ask]
+about = "Ask the church something and wait for the answer of the person who may give it."
+hands_back = "What was answered, who answered, and when."
+
+[services.notify.actions.requests]
+about = "Take what the church's people ask for."
+
+[[ways]]
+name = "chat"
+kind = "agent"
+about = "The agent writes in its chat with the church, and reads the answer there."
+needs = "Nothing to set up. It is slow when nobody is looking at the chat."

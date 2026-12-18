@@ -18,6 +18,8 @@
     uv run kit tool NAME              one tool: what it does, its settings in force, its set-up
     uv run kit providers              every outside system the work reaches, and the way in chosen
     uv run kit provider NAME          one provider: its ways in and set-up; --check tries them
+    uv run kit tell "..." | ask "..."   tell or ask the church, in the way it chose
+    uv run kit requests               who may ask the agent for what
     uv run kit tasks | pieces         the contracts
     uv run kit plan ...               draft a flow from what the church wants
     uv run kit migrate                bring a church from the earlier layout to this one
@@ -148,6 +150,20 @@ def cmd_build(args) -> int:
     names = [args.product] if args.product else sorted(products.every(), key=lambda n: n != "sermon-index")
     for name in names:
         products.build(name, base=args.base, search=not args.no_pagefind)
+    return 0
+
+
+def cmd_tell(args) -> int:
+    from . import notify
+
+    print(notify.job("ask" if args.command == "ask" else "tell", " ".join(args.message), urgent=getattr(args, "urgent", False)))
+    return 0
+
+
+def cmd_requests(args) -> int:
+    from . import notify
+
+    print(notify.requests_text())
     return 0
 
 
@@ -687,6 +703,14 @@ def commands() -> argparse.ArgumentParser:
     p.set_defaults(run=cmd_tool)
     sub.add_parser("products", help="every product made from the sermon data").set_defaults(run=cmd_products)
     sub.add_parser("providers", help="every outside system the work reaches, and the way in chosen").set_defaults(run=cmd_providers)
+    p = sub.add_parser("tell", help="tell the church something, in the way it chose to be told")
+    p.add_argument("message", nargs="+")
+    p.add_argument("--urgent", action="store_true", help="use the way the church chose for what cannot wait")
+    p.set_defaults(run=cmd_tell)
+    p = sub.add_parser("ask", help="ask the church something, in the way it chose to be asked")
+    p.add_argument("message", nargs="+")
+    p.set_defaults(run=cmd_tell)
+    sub.add_parser("requests", help="who may ask the agent for what").set_defaults(run=cmd_requests)
     p = sub.add_parser("provider", help="one provider: what it offers, its ways in, its set-up")
     p.add_argument("name")
     p.add_argument("--check", action="store_true", help="try the way chosen and each fallback; changes nothing")

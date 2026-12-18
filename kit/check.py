@@ -22,7 +22,7 @@ import re
 from pathlib import Path
 
 from . import CONFIG, CUSTOM_PREFIX, DATA, FLOWS, FORMAT, KIT, PICTURE_DIR, RESOURCES, ROOT, SERMON_DIR, TRANSCRIPT_DIR
-from . import contracts, flows, products, providers, records, rules, tools, version
+from . import contracts, flows, notify, products, providers, records, rules, tools, version
 from .settings import settings
 
 # Pieces that sit on the record under their own name, in the shape the contract gives.
@@ -282,6 +282,8 @@ def check_tools(report: Report) -> None:
         if tool.kind == "provider" and tools.config(tool.name).get("provider"):
             for problem in tools.provider_problems(tool, tools.settings_for(tool), f"config/{tool.name}.toml"):
                 report.errors.append(problem)
+    for problem in notify.problems():
+        report.errors.append(problem)
     known = {**tools.every(), **products.every()}
     clash = sorted(set(providers.every()) & set(known))
     for name in clash:
@@ -300,6 +302,8 @@ def check_tools(report: Report) -> None:
                 continue  # what the church says of one of the kit's checks; rules.py reads it
             if tool is None and path.stem in providers.every():
                 continue  # how the church gets in to a provider; checked above
+            if tool is None and path.stem in ("notify", "requests"):
+                continue  # how the church is told and asked, and who may ask; notify.py reads them
             if tool is None:
                 hint = (f" A tool of the church's own is called {CUSTOM_PREFIX}{path.stem}, so its settings are in "
                         f"config/{CUSTOM_PREFIX}{path.stem}.toml." if (CUSTOM_PREFIX + path.stem) in known else "")

@@ -6,11 +6,46 @@ This page is written from the files in `providers/`. `uv run kit providers` prin
 
 | Provider | What it is | Offers |
 | --- | --- | --- |
+| [chat](#chat) | The agent's own chat | `notify.tell`, `notify.ask`, `notify.requests` |
+| [email](#email) | Email | `notify.tell`, `notify.ask`, `notify.requests` |
 | [facebook](#facebook) | Facebook | `posting.post` |
 | [github](#github) | GitHub | `repository.send` |
 | [podcast](#podcast) | A podcast's feed | `feed.read` |
 | [spotify](#spotify) | Spotify | `posting.post` |
 | [youtube](#youtube) | YouTube | `posting.post` |
+
+## <a id="chat"></a>The agent's own chat
+
+`chat`. The conversation the church already has with its agent. The simplest way to tell the church something or to ask it something, and the one every agent has. It only reaches a person when they next open the chat.
+
+- **`notify.tell`:** Tell the church something. No answer is needed.
+- **`notify.ask`:** Ask the church something and wait for the answer of the person who may give it. Hands back: What was answered, who answered, and when.
+- **`notify.requests`:** Take what the church's people ask for.
+
+Ways in, in the order they are preferred:
+
+- **`chat`** (instructions for the agent, in `providers/chat/chat.md`). The agent writes in its chat with the church, and reads the answer there. *Needs:* Nothing to set up. It is slow when nobody is looking at the chat.
+
+## <a id="email"></a>Email
+
+`email`. Email between the agent and the church's people. It reaches a person wherever they are, and the thread is a record of what was asked and what was answered. An email's sender can be faked, so who may ask for what is the church's rule, not the email's word.
+
+- **`notify.tell`:** Tell the church something. No answer is needed.
+- **`notify.ask`:** Ask the church something and wait for the answer of the person who may give it. Hands back: What was answered, who answered, and when.
+- **`notify.requests`:** Take what the church's people ask for by email.
+
+Ways in, in the order they are preferred:
+
+- **`built-in`** (instructions for the agent, in `providers/email/built-in.md`). The agent sends and reads email through a mailbox or a connection its own product gives it. *Needs:* An agent that can send email and read the replies. The addresses are kept in the agent's own settings, never in the repository.
+  - Set-up: The agent has sent the church an email and read its reply. Send the person a short test, have them reply, and read the reply back to them in the chat.
+
+Settings, in `config/email.toml` beside `way` and `fallback`:
+
+| Setting | What it is | Unless the church says otherwise |
+| --- | --- | --- |
+| `to` | Who is written to, in words and by role: "the pastor", "the church mailbox". Never an address: the repository is public. | `""` |
+| `answers_from` | Whose reply counts as the church's answer, in words and by role. Never an address. | `""` |
+| `subject` | How the subject line begins, so the church can find these emails. | `"Sermons"` |
 
 ## <a id="facebook"></a>Facebook
 
