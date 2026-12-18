@@ -59,12 +59,18 @@ Ways in, in the order they are preferred:
   - Set-up: The agent has posted to the Page once as a trial by its built-in connection, and the church has seen it. Post one sermon as a trial, show the church, and write what you learned in resources/facebook/notes.md.
 - **`website`** (instructions for the agent, in `providers/facebook/website.md`). The agent posts in a browser, on the Page itself or in Meta Business Suite, signed in as someone who manages the Page. *Needs:* A browser the agent can use that stays signed in to an account that manages the church's Page, and that can choose a file to upload.
   - Set-up: The agent has posted to the Page once as a trial in the browser, and the church has seen it. Post one sermon as a trial, show the church, and write what you learned in resources/facebook/notes.md.
+- **`token`** (a program). A program sends the video to Facebook's own web address with a token for the Page, waits while Facebook processes it, and brings back the link. Nobody is asked to approve each post. *Needs:* A Page token that can post to the church's Page (docs/publishing.md, "Facebook with a Page token"), and the Page's id. For a church whose agent's own connection asks a person to approve every post, or cuts a sermon down to a Reel.
+  - Set-up: The token reads the church's Page. Make the token, keep it as docs/publishing.md says, write page_id in config/facebook.toml, and run `uv run kit provider facebook --check`. It reads the Page back and changes nothing.
+  - Set-up: A sermon has been posted to the Page once as a trial with the token, and the church has seen it. Post one sermon as a trial and show the church. Look at the post signed out as well: a post only its makers can see means the Meta app is not yet live.
 
 Settings, in `config/facebook.toml` beside `way` and `fallback`:
 
 | Setting | What it is | Unless the church says otherwise |
 | --- | --- | --- |
 | `page` | The church's Page, by its name, so the agent can tell it is posting as the Page and not as a person. | `""` |
+| `page_id` | For the way "token": the Page's id, the long number in the Page's own address or under About, then Page transparency. It is public. | `""` |
+| `credential` | For the way "token", on an agent that keeps the token in a secure store of its own: the name the token has there. On Muse it is written like custom.facebook-page, and Muse puts the token on each request itself. Left empty, the token is read from FACEBOOK_PAGE_TOKEN in the machine's environment. | `""` |
+| `captions_locale` | For the way "token": the language the sermon's subtitle file is in, as Facebook names languages. | `"en_US"` |
 
 ## <a id="github"></a>GitHub
 

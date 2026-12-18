@@ -540,7 +540,7 @@ from __future__ import annotations
 from kit.settings import secret
 
 
-def token_posting_post(settings: dict, log=print, **what) -> dict:
+def token_posting_post(settings: dict, log=print, title="", words="", file="", picture="", subtitles="", **what) -> dict:
     key = secret("VIMEO_TOKEN")
     ...  # look for it first: never post twice
     return {"id": "...", "url": "https://vimeo.com/...", "at": "..."}
@@ -550,6 +550,13 @@ def token_check(settings: dict) -> str:
     """Read the account back. Changes nothing."""
     return "signed in as the church's account"
 ```
+
+A program is given the provider's settings, and whatever the tool that works through it
+passes. `post` passes `place`, the `title` and `words` written for that place, `file`
+(the video, or the recording when there is no video), `picture`, `subtitles` and `date`,
+each a full path or empty; it files what comes back under the place's name. `send`
+passes `message`. Take what you use by name and let `**what` hold the rest.
+`providers/facebook/provider.py` in the kit is a whole one to read.
 
 `<way>_check` is what `uv run kit provider NAME --check` runs for that way. A program
 takes its key with `secret("NAME")`, which reads the machine's environment and `.env`,

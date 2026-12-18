@@ -612,6 +612,125 @@ with = { place = "spotify" }
     assert places["spotify"]["id"] == "abc123" and places["podcast"]["audio"] == "https://example.org/e/1.mp3"
 
 
+FACEBOOK = '''title = "Post"
+expects = ["title", "recording", "wording"]
+[steps.facebook]
+tool = "post"
+with = { place = "facebook" }
+'''
+
+
+def facebook_sermon(church):
+    """A church that posts to Facebook with a Page token, and a sermon ready to go up."""
+    church.write("config/facebook.toml", 'way = "token"\npage = "Grace Chapel"\npage_id = "1234567890"\n\n[setup]\ntoken_reads = true\ntrial_post = true\n')
+    conftest._forget_the_kit()
+    church.flow("post", FACEBOOK)
+    record = church.sermon(flow="post")
+    work = church.home / "work" / record["id"]
+    work.mkdir(parents=True)
+    (work / "a.mp4").write_bytes(b"0123456789" * 3)
+    (work / "a.srt").write_text("1\n00:00:00,000 --> 00:00:01,000\nHello.\n", encoding="utf-8")
+    record["recording"] = {"file": "a.mp4", "original": "a.mp4", "kind": "video"}
+    record["subtitles"] = {"file": "a.srt"}
+    church.records.put(record, "wording", {"facebook": {"title": "The Good Shepherd", "words": "Jesus knows his sheep. John 10."}}, by="agent", tool="write-posts")
+    church.records.save(record)
+    return record, church.providers.module(church.providers.get("facebook"))
+
+
+class Facebook:
+    """Facebook's side of the conversation, for the Page's videos."""
+
+    def __init__(self, newest=(), fail=""):
+        self.newest, self.fail, self.asked, self.sent = list(newest), fail, [], b""
+
+    def __call__(self, settings, request):
+        url, body = request.full_url, request.data or b""
+        self.asked.append((request.get_method(), url.split("/v21.0/")[1], body))
+        if self.fail:
+            raise SystemExit(self.fail)
+        if "videos?fields=" in url:
+            return {"data": self.newest}
+        if url.endswith("/1234567890/videos"):
+            if b"upload_phase=start" in body:
+                return {"upload_session_id": "s1", "video_id": "777", "start_offset": "0", "end_offset": "20"}
+            if b"transfer" in body:
+                part = body.split(b"application/octet-stream\r\n\r\n")[1].rsplit(b"\r\n--", 1)[0]
+                self.sent += part
+                return {"start_offset": str(len(self.sent)), "end_offset": "30"}
+            return {"success": True}
+        if url.endswith("/777/captions"):
+            return {"success": True}
+        if "/777?fields=status" in url:
+            return {"status": {"video_status": "ready"}, "permalink_url": "/1234567890/videos/777/"}
+        raise AssertionError(url)
+
+
+def test_a_sermon_goes_up_on_facebook_by_the_page_token(church, capsys, monkeypatch):
+    """The church's way in to Facebook is the program: the video is sent in parts with its
+    title and words, its captions are added, and the post's address is filed."""
+    record, code_of = facebook_sermon(church)
+    there = Facebook()
+    monkeypatch.setattr(code_of, "send", there)
+    code, said = church.kit("do", record["id"], "facebook", capsys=capsys)
+    assert code == 0, said
+    assert there.sent == b"0123456789" * 3  # the whole file, in two parts
+    finish = [body for _, path, body in there.asked if b"upload_phase=finish" in body][0]
+    assert b"title=The+Good+Shepherd" in finish and b"description=Jesus+knows+his+sheep.+John+10." in finish
+    captions = [body for _, path, body in there.asked if path == "777/captions"][0]
+    assert b'filename="a.en_US.srt"' in captions and b"Hello." in captions
+    record = church.records.read(record["id"])
+    assert record["places"]["facebook"]["url"] == "https://www.facebook.com/1234567890/videos/777/"
+    assert record["places"]["facebook"]["id"] == "777" and record["flow"]["steps"]["facebook"]["by"] == "tool"
+    # A second run never posts twice.
+    code, said = church.kit("do", record["id"], "facebook", "--again", capsys=capsys)
+    assert "already posted to facebook" in said and "Nothing was posted" in said
+
+
+def test_a_sermon_already_on_the_page_is_handed_back_and_not_posted_again(church, capsys, monkeypatch):
+    record, code_of = facebook_sermon(church)
+    there = Facebook(newest=[{"id": "555", "title": "the good shepherd", "description": "Other words.",
+                              "permalink_url": "/1234567890/videos/555/", "created_time": "2026-03-08T19:00:00+0000"}])
+    monkeypatch.setattr(code_of, "send", there)
+    code, said = church.kit("do", record["id"], "facebook", capsys=capsys)
+    assert code == 0 and "already on the Page" in said
+    assert not any(method == "POST" for method, _, _ in there.asked)
+    place = church.records.read(record["id"])["places"]["facebook"]
+    assert place["id"] == "555" and place["at"] == "2026-03-08T19:00:00+00:00"
+
+
+def test_when_the_page_token_fails_the_step_becomes_the_agents(church, capsys, monkeypatch):
+    record, code_of = facebook_sermon(church)
+    monkeypatch.setattr(code_of, "send", Facebook(fail="Facebook answered 401. The token was refused: it has run out or was withdrawn."))
+    code, said = church.kit("do", record["id"], "facebook", capsys=capsys)
+    assert "The token was refused" in said and "this one is now the agent's" in said
+    job = (church.home / "work" / record["id"] / "facebook" / "job.md").read_text(encoding="utf-8")
+    assert 'the way "token" failed' in job and "uv run kit provider facebook --check" in job
+    assert "facebook" not in (church.records.read(record["id"]).get("places") or {}) or "url" not in church.records.read(record["id"])["places"]["facebook"]
+
+
+def test_the_page_token_is_checked_by_reading_the_page(church, capsys, monkeypatch):
+    record, code_of = facebook_sermon(church)
+
+    def page(settings, request):
+        return {"data": [{"id": "1"}]} if "videos" in request.full_url else {"id": "1234567890", "name": "Grace Chapel"}
+
+    monkeypatch.setattr(code_of, "send", page)
+    code, said = church.kit("provider", "facebook", "--check", capsys=capsys)
+    assert code == 0 and "Page: Grace Chapel (1234567890)" in said and "do the trial post" in said
+    import urllib.request
+
+    request = urllib.request.Request("https://graph.facebook.com/v21.0/1234567890")
+    monkeypatch.delenv("FACEBOOK_PAGE_TOKEN", raising=False)
+    settings = church.providers.settings_for(church.providers.get("facebook"))
+    with pytest.raises(SystemExit, match="There is no Page token"):
+        code_of.authorise(request, settings)
+    monkeypatch.setenv("FACEBOOK_PAGE_TOKEN", "a-token")
+    code_of.authorise(request, settings)
+    assert request.get_header("Authorization") == "Bearer a-token"
+    with pytest.raises(SystemExit, match="page_id"):
+        code_of.page_id({"page_id": ""})
+
+
 def test_the_church_is_told_and_asked_in_the_way_it_chose(church, capsys):
     """With nothing set, the church is told and asked in the agent's chat. A church that
     chose email is asked there, with the provider's rules for what counts as an answer."""

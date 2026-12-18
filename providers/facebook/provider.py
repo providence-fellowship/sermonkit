@@ -1,0 +1,221 @@
+"""Facebook: putting a sermon's video up on the church's Page with a Page token.
+
+The way "token" posts through Meta's Graph API: the video goes to the Page's videos in
+parts, Facebook processes it, and the post's address comes back. A sermon is a
+full-length widescreen video, so this is the Page's videos and never its Reels, which
+take only short upright clips. Facebook may still show the post among the Page's Reels.
+
+The token is never printed, and never written anywhere by this code.
+"""
+
+from __future__ import annotations
+
+import json
+import ssl
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+GRAPH = "https://graph.facebook.com/v21.0"
+HOSTS = ["graph.facebook.com", "graph-video.facebook.com", "rupload.facebook.com"]
+# Where Muse keeps the code that puts a stored token on a request.
+MUSE_HELPER = "/opt/muse/skills/custom-connector-setup/bin"
+PART = 8 * 1024 * 1024  # how much of the video goes in one request
+WAIT = 15  # seconds between looks at a video Facebook is still processing
+PATIENCE = 30 * 60  # how long processing is waited for
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args):  # a token must never follow a redirect to another address
+        raise SystemExit("Facebook answered with a redirect, so nothing was sent.")
+
+
+def _trust() -> ssl.SSLContext:
+    try:
+        import certifi
+
+        return ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        return ssl.create_default_context()
+
+
+def page_id(settings: dict) -> str:
+    found = str(settings.get("page_id") or "").strip()
+    if not found.isdigit():
+        raise SystemExit("The Page's id is not set. Write page_id = \"...\" in config/facebook.toml: it is the long number "
+                         "in the Page's own address, or under About, then Page transparency.")
+    return found
+
+
+def authorise(request: urllib.request.Request, settings: dict) -> None:
+    """Put the Page's token on a request, from wherever this machine keeps it."""
+    credential = settings.get("credential") or ""
+    if credential:
+        sys.path.insert(0, MUSE_HELPER)
+        try:
+            from dynamic_credentials import add_surrogate_to_request
+        except ImportError:
+            raise SystemExit(f"'credential' is set to {credential!r}, which is for an agent with a secure store of its own, and this "
+                             "machine has none this code knows. Remove it from config/facebook.toml and set FACEBOOK_PAGE_TOKEN instead.") from None
+        add_surrogate_to_request(request, credential, allowed_hosts=HOSTS)
+        return
+    from kit.settings import secret
+
+    token = secret("FACEBOOK_PAGE_TOKEN")
+    if not token:
+        raise SystemExit("There is no Page token. Set FACEBOOK_PAGE_TOKEN in this machine's environment (docs/publishing.md says how "
+                         "to make one), or on Muse name the stored token as 'credential' in config/facebook.toml.")
+    request.add_header("Authorization", f"Bearer {token}")
+
+
+def send(settings: dict, request: urllib.request.Request) -> dict:
+    """One request to Facebook, with the token on it."""
+    authorise(request, settings)
+    opener = urllib.request.build_opener(_NoRedirect(), urllib.request.HTTPSHandler(context=_trust()))
+    try:
+        with opener.open(request, timeout=600) as answer:
+            return json.loads(answer.read().decode() or "{}")
+    except urllib.error.HTTPError as err:
+        said = err.read().decode(errors="replace")[:400]
+        hint = {400: " If it speaks of the session or the token, the token has run out or was withdrawn: make it again.",
+                401: " The token was refused: it has run out or was withdrawn.",
+                403: " The token may not do this: it needs pages_manage_posts and pages_read_engagement for this Page."}.get(err.code, "")
+        raise SystemExit(f"Facebook answered {err.code}.{hint} {said}") from None
+    except (urllib.error.URLError, TimeoutError) as err:
+        raise SystemExit(f"Facebook could not be reached ({getattr(err, 'reason', err)}).") from None
+
+
+def graph(settings: dict, path: str, fields: dict | None = None, files: dict | None = None, method: str = "") -> dict:
+    """Ask the Graph API. `fields` are sent as a form; with `files` ({name: (file name,
+    bytes)}) it is a multipart form."""
+    url = f"{GRAPH}/{path}"
+    if files:
+        mark = uuid.uuid4().hex
+        body = b""
+        for name, value in (fields or {}).items():
+            body += f"--{mark}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{value}\r\n".encode()
+        for name, (filename, data) in files.items():
+            body += (f"--{mark}\r\nContent-Disposition: form-data; name=\"{name}\"; filename=\"{filename}\"\r\n"
+                     "Content-Type: application/octet-stream\r\n\r\n").encode() + data + b"\r\n"
+        body += f"--{mark}--\r\n".encode()
+        kind = f"multipart/form-data; boundary={mark}"
+    elif fields is not None:
+        body, kind = urllib.parse.urlencode(fields).encode(), "application/x-www-form-urlencoded"
+    else:
+        return send(settings, urllib.request.Request(url, method=method or "GET"))
+    return send(settings, urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": kind, "Content-Length": str(len(body))}))
+
+
+def _when(text: str) -> str:
+    """Facebook's time (2026-03-08T19:00:00+0000) as an ISO time with its zone."""
+    try:
+        return datetime.strptime(text, "%Y-%m-%dT%H:%M:%S%z").isoformat()
+    except (TypeError, ValueError):
+        return datetime.now(timezone.utc).isoformat()
+
+
+def _address(permalink: str) -> str:
+    return permalink if permalink.startswith("http") else f"https://www.facebook.com{permalink}"
+
+
+def already_there(settings: dict, title: str, words: str) -> dict | None:
+    """This sermon among the Page's newest videos: one with the same title, or the same
+    words. So that a second try never posts it twice."""
+    newest = graph(settings, f"{page_id(settings)}/videos?fields=id,title,description,permalink_url,created_time&limit=25")
+    for video in newest.get("data", []):
+        same_title = title and (video.get("title") or "").strip().lower() == title.strip().lower()
+        same_words = words and (video.get("description") or "").strip() == words.strip()
+        if (same_title or same_words) and video.get("permalink_url"):
+            return {"id": str(video["id"]), "url": _address(video["permalink_url"]), "at": _when(video.get("created_time"))}
+    return None
+
+
+def wait_until_ready(settings: dict, video: str) -> dict:
+    until = time.time() + PATIENCE
+    while True:
+        about = graph(settings, f"{video}?fields=status,permalink_url")
+        state = (about.get("status") or {}).get("video_status")
+        if state == "ready":
+            return about
+        if state in ("error", "upload_failed", "expired"):
+            raise SystemExit(f"Facebook took the video and then could not process it ({state}). Look at the Page before trying again.")
+        if time.time() > until:
+            raise SystemExit("Facebook is still processing the video after half an hour. It may yet appear: look at the Page before trying again.")
+        time.sleep(WAIT)
+
+
+def upload(settings: dict, file: Path, title: str, words: str, picture: Path | None, log=print) -> dict:
+    """Send the video in parts, finish the post, and wait for Facebook to process it."""
+    page, size = page_id(settings), file.stat().st_size
+    began = graph(settings, f"{page}/videos", {"upload_phase": "start", "file_size": str(size)})
+    session, video = began["upload_session_id"], began.get("video_id")
+    start, end = int(began.get("start_offset", 0)), int(began.get("end_offset", size))
+    with file.open("rb") as source:
+        while start < size:
+            source.seek(start)
+            part = source.read(min(end - start, PART) or PART)
+            if not part:
+                break
+            said = graph(settings, f"{page}/videos", {"upload_phase": "transfer", "upload_session_id": session, "start_offset": str(start)},
+                         files={"video_file_chunk": ("part.mp4", part)})
+            start, end = int(said.get("start_offset", start + len(part))), int(said.get("end_offset", size))
+    finish = {"upload_phase": "finish", "upload_session_id": session, "description": words}
+    if title:
+        finish["title"] = title
+    cover = {"thumb": (picture.name, picture.read_bytes())} if picture else None
+    done = graph(settings, f"{page}/videos", finish, files=cover)
+    if not done.get("success", True):
+        raise SystemExit(f"Facebook did not finish the post: {json.dumps(done)[:300]}")
+    video = str(video or done.get("id") or done.get("video_id") or "")
+    log("uploaded; waiting for Facebook to process it")
+    about = wait_until_ready(settings, video)
+    return {"id": video, "url": _address(about.get("permalink_url") or f"/{page}/videos/{video}"), "at": datetime.now(timezone.utc).isoformat()}
+
+
+def captions(settings: dict, video: str, file: Path, log=print) -> None:
+    """Add the subtitle file as captions. The post is already up, so a failure here is
+    said and the post stands."""
+    locale = settings.get("captions_locale") or "en_US"
+    try:
+        graph(settings, f"{video}/captions", {"default_locale": locale}, files={"captions_file": (f"{file.stem}.{locale}.srt", file.read_bytes())})
+        log("captions added")
+    except SystemExit as failure:
+        log(f"the post is up, but its captions were not added: {failure}")
+
+
+# The way "token" ---------------------------------------------------------------------
+
+
+def token_posting_post(settings: dict, log=print, title: str = "", words: str = "", file: str = "",
+                       picture: str = "", subtitles: str = "", **_) -> dict:
+    there = already_there(settings, title, words)
+    if there:
+        log(f"already on the Page, so it was not posted again: {there['url']}")
+        return there
+    video = Path(file)
+    if not file or not video.is_file():
+        raise SystemExit("There is no video file to post. A step that makes the video has to come first.")
+    cover = Path(picture) if picture and Path(picture).is_file() else None
+    posted = upload(settings, video, title, words, cover, log=log)
+    if subtitles and Path(subtitles).is_file() and Path(subtitles).suffix.lower() == ".srt":
+        captions(settings, posted["id"], Path(subtitles), log=log)
+    log(f"posted to Facebook: {posted['url']}")
+    return posted
+
+
+def token_check(settings: dict) -> str:
+    """Read the Page back with the token. Changes nothing."""
+    page = graph(settings, f"{page_id(settings)}?fields=id,name")
+    newest = graph(settings, f"{page_id(settings)}/videos?fields=id&limit=5").get("data", [])
+    named = settings.get("page") or ""
+    lines = [f"Page: {page.get('name')} ({page.get('id')})",
+             f"the token reads the Page's videos: yes ({len(newest)} of its newest seen)"]
+    if named and named.strip().lower() != str(page.get("name") or "").strip().lower():
+        lines.append(f"config/facebook.toml names the Page \"{named}\". Make sure this is the same Page.")
+    lines.append("Whether it can post is only shown by posting: do the trial post (docs/publishing.md).")
+    return "\n".join(lines)
