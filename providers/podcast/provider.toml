@@ -1,0 +1,16 @@
+name = "podcast"
+title = "A podcast's feed"
+about = "Any podcast, read through its feed: the public address every podcast host publishes, which lists each episode with its audio file. It is how sermons that are already posted are brought in, whichever host the church uses. Nothing can be posted through a feed; posting is the host's own provider (Spotify has one)."
+
+[services.feed]
+about = "The list of what has been published, each with its audio file, read from a public address."
+
+[services.feed.actions.read]
+about = "Fetch the feed as it stands now."
+hands_back = "The feed itself, for a tool to read the episodes from."
+
+[[ways]]
+name = "feed"
+kind = "program"
+about = "The kit fetches the feed's address. A feed is public, so there is nothing to sign in to."
+needs = "The feed's address. A podcast host shows it in the show's settings, as the RSS feed."

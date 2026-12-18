@@ -211,8 +211,49 @@ def product_page(product: products.Product) -> str:
     return "\n".join(out) + "\n"
 
 
+def providers_page() -> str:
+    from . import providers
+
+    every = [p for p in providers.every().values() if not p.custom]
+    out = [
+        "# The providers",
+        "",
+        "A provider is one outside system the church's work reaches: where its files are kept, where its sermons are posted, "
+        "how its people are told things. It says what the system can be asked to do, and every way of getting in to it. "
+        "[Providers](providers-and-ways-in.md) explains how they work and how a church chooses a way in.",
+        "",
+        "This page is written from the files in `providers/`. `uv run kit providers` prints the same list with the way in "
+        "this church chose, and `uv run kit provider NAME` everything about one. A church can make providers of its own in "
+        "`custom/providers/`, called with `custom-` in front of their names: [make your own](custom.md).",
+        "",
+        "| Provider | What it is | Offers |",
+        "| --- | --- | --- |",
+    ]
+    for provider in every:
+        offers = ", ".join(f"`{s}.{a}`" for s, spec in provider.services.items() for a in spec["actions"])
+        out.append(f"| [{provider.name}](#{provider.name}) | {_cell(provider.title)} | {offers} |")
+    for provider in every:
+        out += ["", f"## <a id=\"{provider.name}\"></a>{provider.title}", "", f"`{provider.name}`. {provider.about}", ""]
+        for service, spec in provider.services.items():
+            for action, what in spec["actions"].items():
+                back = f" Hands back: {what['hands_back']}" if what.get("hands_back") else ""
+                out.append(f"- **`{service}.{action}`:** {what['about']}{back}")
+        out += ["", "Ways in, in the order they are preferred:", ""]
+        for way in provider.ways:
+            kind = "a program" if way.kind == "program" else f"instructions for the agent, in `providers/{provider.folder.name}/{way.name}.md`"
+            out.append(f"- **`{way.name}`** ({kind}). {way.about}" + (f" *Needs:* {way.needs}" if way.needs else ""))
+            for item in way.setup:
+                out.append(f"  - Set-up: {item['what'].rstrip('.')}. {item.get('how', '')}".rstrip())
+        if provider.settings:
+            out += ["", f"Settings, in `config/{provider.name}.toml` beside `way` and `fallback`:", "", "| Setting | What it is | Unless the church says otherwise |", "| --- | --- | --- |"]
+            for key, spec in provider.settings.items():
+                out.append(f"| `{key}` | {_cell(spec['about'])} | `{json.dumps(spec.get('default'), ensure_ascii=False)}` |")
+    return "\n".join(out) + "\n"
+
+
 def pages() -> dict:
-    found = {KIT / "docs" / "tasks.md": tasks_page(), KIT / "docs" / "tools.md": tools_page()}
+    found = {KIT / "docs" / "tasks.md": tasks_page(), KIT / "docs" / "tools.md": tools_page(),
+             KIT / "docs" / "providers.md": providers_page()}
     for product in products.every().values():
         if not product.custom and not product.problems:
             found[product.folder / "docs" / "settings.md"] = product_page(product)

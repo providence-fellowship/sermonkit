@@ -118,7 +118,7 @@ Set-up:
 
 ### <a id="import-podcast"></a>Import from a podcast feed
 
-`import-podcast`. Reads the church's podcast feed and begins a record for each episode: its title, date, speaker and passage (read from the episode's description), its picture, and where it plays.
+`import-podcast`. Reads the church's podcast feed and begins a record for each episode: its title, date, speaker and passage (read from the episode's description), its picture, and where it plays. It works with any podcast host, because every host publishes a feed. Run again, it adds what is new and fills in what the feed has since gained, such as the audio file of an episode the agent posted to Spotify.
 
 - **Task:** [Import what is already posted](tasks.md#import-what-is-already-posted).
 - **Works best for:** A church that already posts each sermon to a podcast. Runs anywhere, GitHub included.
