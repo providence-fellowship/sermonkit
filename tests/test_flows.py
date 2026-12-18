@@ -97,7 +97,8 @@ def test_a_step_whose_tool_lacks_set_up_is_blocked(church):
     flow = church.flow("post", '''title = "Post"
 expects = ["title", "recording", "wording"]
 [steps.youtube]
-tool = "post-youtube"
+tool = "post"
+with = { place = "youtube" }
 ''')
     record = church.sermon(flow="post", places={"youtube": {"title": "T", "words": "W"}})
     work = church.home / "work" / record["id"]
@@ -105,16 +106,23 @@ tool = "post-youtube"
     (work / "a.mp3").write_bytes(b"sound")
     record["recording"] = {"file": "a.mp3", "original": "a.mp3", "kind": "audio"}
     where = church.flows.state(flow, record)["youtube"]
-    assert where["state"] == "blocked" and "'how'" in where["why"] and "config/post-youtube.toml" in where["why"]
-    church.write("config/post-youtube.toml", 'how = "Upload with the church\'s connector."\n')
-    church.tools.config.cache_clear()
+    # The church has not chosen how it gets in to YouTube.
+    assert where["state"] == "blocked" and "choose how this church gets in to YouTube" in where["why"] and "config/youtube.toml" in where["why"]
+    church.write("config/youtube.toml", 'way = "website"\n')
+    church.providers.config.cache_clear()
     church.tools._lacking.cache_clear()
     assert church.flows.state(flow, record)["youtube"]["state"] == "ready"
+    assert church.flows.doer(flow.steps["youtube"]) == "agent"  # the website is instructions, so the agent does it
     # A trial the church has seen is for a person to vouch for: it is reported, and does not block.
-    assert any("still to be confirmed" in line and "trial_post = true" in line for line in church.flows.unready(flow))
+    assert any("still to be confirmed (youtube)" in line and "trial_post = true" in line and "config/youtube.toml" in line
+               for line in church.flows.unready(flow))
+    # A step that does not say which place cannot run.
+    bare = church.flow("bare", 'title = "Bare"\nexpects = ["title", "recording", "wording"]\n[steps.put]\ntool = "post"\n')
+    assert any("'place' is filled in" in line for line in church.flows.unready(bare))
 
 
 def test_a_pause_holds_back_what_follows_and_is_asked_again_when_its_work_is_redone(church):
+    church.write("config/github.toml", 'way = "git-push"\n')
     flow = church.flow("approve", '''title = "Approve"
 expects = ["title"]
 [steps.slide]
@@ -123,7 +131,7 @@ tool = "slide-plain"
 pause = "The church looks at the slide."
 after = ["slide"]
 [steps.publish]
-tool = "push-to-github"
+tool = "send"
 after = ["approve"]
 ''')
     record = church.sermon(flow="approve")

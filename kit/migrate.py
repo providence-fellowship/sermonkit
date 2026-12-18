@@ -242,7 +242,7 @@ tool = "read-transcript"
 after = ["transcribe"]
 
 [steps.publish]
-tool = "push-to-github"
+tool = "send"
 after = ["read"]
 note = "Leave this step out if someone commits and pushes the church's folder by hand."
 '''
@@ -361,7 +361,7 @@ def convert(old: dict, stored: dict, corrected: set[str], transcript: dict | Non
         steps["transcribe"] = {"at": at, "tool": "transcribe", "by": "tool", "note": NOTE}
     if stored.get("summary"):
         steps["read"] = {"at": at, "tool": "read-transcript", "by": "agent", "note": NOTE}
-        steps["publish"] = {"at": at, "tool": "push-to-github", "by": "tool", "note": NOTE}
+        steps["publish"] = {"at": at, "tool": "send", "by": "tool", "note": NOTE}
     new["flow"] = {"name": ctx["flow"], "steps": steps}
     if {"fetch", "transcribe", "read", "publish"} <= steps.keys():
         new["flow"]["finished"] = at
@@ -465,6 +465,203 @@ def move_custom(dry_run: bool) -> bool:
     return did
 
 
+# From tools that each knew their own outside system, to providers (0.5) ---------------
+
+# The posting tools that have gone, and the place each now posts to through `post`.
+WAS_POSTING = {"post-youtube": "youtube", "post-podcast": "spotify", "post-facebook": "facebook"}
+# The two tools that saved to GitHub, and the way in to the provider each was.
+WAS_SAVING = {"push-to-github": ("git-push", "can_push"), "send-to-github": ("token", "can_send")}
+# Which of a posting tool's settings is now the provider's.
+PROVIDER_SETTINGS = {"youtube": ("visibility", "playlist"), "spotify": ("send",), "facebook": ()}
+
+
+def _provider_text(provider: str, values: dict, why: str) -> str:
+    lines = [f"# How this church gets in to the provider `{provider}`, and its settings for it.",
+             f"# `uv run kit provider {provider}` shows every way in, every setting and what is in force.",
+             f"# {why}", ""]
+    lines += [f"{key} = {_toml(value)}" for key, value in values.items() if not isinstance(value, dict)]
+    for key, table in values.items():
+        if isinstance(table, dict) and table:
+            lines += ["", f"[{key}]"] + [f"{k} = {_toml(v)}" for k, v in table.items()]
+    return "\n".join(lines) + "\n"
+
+
+def _step_blocks(text: str) -> list[tuple[int, int, str]]:
+    """Each [steps.<id>] block of a flow file: where it starts and ends, and its id."""
+    heads = list(re.finditer(r"^\[steps\.([^\]]+)\][^\n]*\n", text, re.M))
+    tables = [m.start() for m in re.finditer(r"^\[", text, re.M)]
+    out = []
+    for head in heads:
+        end = next((t for t in tables if t > head.start()), len(text))
+        out.append((head.start(), end, head.group(1)))
+    return out
+
+
+def _flow_to_providers(text: str) -> tuple[str, set[str], dict]:
+    """A flow file with the tools that have gone renamed. Returns it, the old tools it
+    named, and what its steps gave those tools that is now a provider's to hold:
+    {provider: {setting: value}}."""
+    named: set[str] = set()
+    moved: dict[str, dict] = {}
+    try:
+        steps = tomllib.loads(text).get("steps", {})
+    except tomllib.TOMLDecodeError:
+        return text, named, moved
+    for start, end, step_id in reversed(_step_blocks(text)):
+        block = text[start:end]
+        tool = re.search(r'^(\s*tool\s*=\s*)(["\'])([^"\']+)\2[ \t]*$', block, re.M)
+        if not tool:
+            continue
+        old = tool.group(3)
+        if old in WAS_SAVING:
+            named.add(old)
+            block = block[:tool.start()] + f'{tool.group(1)}"send"' + block[tool.end():]
+        elif old in WAS_POSTING:
+            named.add(old)
+            place = WAS_POSTING[old]
+            block = block[:tool.start()] + f'{tool.group(1)}"post"' + block[tool.end():]
+            given = re.search(r"^(\s*with\s*=\s*)\{[^\n]*\}[ \t]*$", block, re.M)
+            had = dict((steps.get(step_id) or {}).get("with") or {})
+            had.pop("place", None)
+            theirs = {k: had.pop(k) for k in ("how", *PROVIDER_SETTINGS[place]) if k in had}
+            if theirs:
+                moved.setdefault(place, {}).update(theirs)
+            if given:
+                inner = ", ".join([f'place = "{place}"', *[f"{k} = {_toml(v)}" for k, v in had.items()]])
+                block = block[:given.start()] + given.group(1) + "{ " + inner + " }" + block[given.end():]
+            else:
+                at = block.index("\n", block.index(f'{tool.group(1)}"post"')) + 1
+                block = block[:at] + f'with = {{ place = "{place}" }}\n' + block[at:]
+        text = text[:start] + block + text[end:]
+    if "post-podcast" in named:  # what is written for the place is written for Spotify now
+        for start, end, _ in reversed(_step_blocks(text)):
+            block = text[start:end]
+            if re.search(r'^\s*tool\s*=\s*["\']write-posts["\']', block, re.M):
+                block = re.sub(r'^(\s*with\s*=.*)$', lambda m: m.group(1).replace('"podcast"', '"spotify"'), block, flags=re.M)
+                text = text[:start] + block + text[end:]
+    return text, named, moved
+
+
+def to_providers(dry_run: bool) -> bool:
+    """Move a church from the tools that each knew their own outside system (post-youtube,
+    post-podcast, post-facebook, push-to-github, send-to-github) to `post` and `send`,
+    which work through providers. Returns whether there was anything to do."""
+    def say(line: str) -> None:
+        print(("would: " if dry_run else "") + line)
+
+    did = False
+    named: set[str] = set()
+    from_steps: dict[str, dict] = {}
+    for path in sorted(FLOWS.glob("*.toml")):
+        text = path.read_text(encoding="utf-8")
+        new_text, found, theirs = _flow_to_providers(text)
+        named |= found
+        for provider, values in theirs.items():
+            from_steps.setdefault(provider, {}).update(values)
+        if new_text != text:
+            did = True
+            say(f"flows/{path.name}: " + ", ".join(
+                f"{old} becomes `{'send' if old in WAS_SAVING else 'post'}`"
+                + (f" for the place \"{WAS_POSTING[old]}\"" if old in WAS_POSTING else "") for old in sorted(found)))
+            if not dry_run:
+                path.write_text(new_text, encoding="utf-8", newline="\n")
+
+    resources = ROOT / "resources"
+    for old, provider in WAS_POSTING.items():
+        path = CONFIG / f"{old}.toml"
+        if not path.exists() and not (old in named or provider in from_steps):
+            continue
+        did = True
+        given = tomllib.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        given = {**from_steps.get(provider, {}), **given}  # what a step gave the tool; the church's own file wins
+        values: dict = {"way": "website"}
+        values.update({k: given[k] for k in PROVIDER_SETTINGS[provider] if k in given})
+        confirmed = {k: v for k, v in (given.get("setup") or {}).items() if k == "trial_post"}
+        if confirmed:
+            values["setup"] = confirmed
+        notes = [str(given[k]).strip() for k in ("how", "instructions") if str(given.get(k) or "").strip()]
+        say(f"{'config/' + old + '.toml becomes' if path.exists() else 'write'} config/{provider}.toml (the way in is set to \"website\"; change it if this church "
+            f"posts through its agent's own connection)" + (f", and what it said of how this church posts there becomes "
+            f"resources/{provider}/notes.md" if notes else ""))
+        if dry_run:
+            continue
+        target = CONFIG / f"{provider}.toml"
+        if not target.exists():
+            target.write_text(_provider_text(provider, values, f"Moved here from config/{old}.toml by `uv run kit migrate`."), encoding="utf-8", newline="\n")
+        if notes:
+            note = resources / provider / "notes.md"
+            note.parent.mkdir(parents=True, exist_ok=True)
+            before = note.read_text(encoding="utf-8").rstrip() + "\n\n" if note.exists() else f"# This church's notes on getting in to {provider}\n\n"
+            note.write_text(before + f"## How this church posts here (written for {old}, before providers)\n\n" + "\n\n".join(notes) + "\n",
+                            encoding="utf-8", newline="\n")
+        path.unlink(missing_ok=True)
+
+    saving = [old for old in WAS_SAVING if (CONFIG / f"{old}.toml").exists()]
+    used = [old for old in WAS_SAVING if old in named]
+    if saving or used:
+        did = True
+        first = next((old for old in ("send-to-github", "push-to-github") if old in used), (saving or used)[0])
+        values = {"way": WAS_SAVING[first][0]}
+        setup, message = {}, None
+        for old in saving:
+            given = tomllib.loads((CONFIG / f"{old}.toml").read_text(encoding="utf-8"))
+            values.update({k: given[k] for k in ("paths", "repository", "branch", "credential") if k in given})
+            message = given.get("message", message)
+            if any((given.get("setup") or {}).values()):
+                setup[WAS_SAVING[old][1]] = True
+                if old != first:
+                    values["fallback"] = [WAS_SAVING[old][0]]
+        if setup:
+            values["setup"] = setup
+        say(f"config/github.toml: this church saved its work with {first}, so its way in to GitHub is \"{values['way']}\""
+            + (f"; {', '.join('config/' + old + '.toml' for old in saving)} is folded into it" if saving else ""))
+        if not dry_run:
+            target = CONFIG / "github.toml"
+            if not target.exists():
+                CONFIG.mkdir(parents=True, exist_ok=True)
+                target.write_text(_provider_text("github", values, "Moved here by `uv run kit migrate` from the tool this church saved with."),
+                                  encoding="utf-8", newline="\n")
+            if message is not None and not (CONFIG / "send.toml").exists():
+                (CONFIG / "send.toml").write_text(config_text("send", {"message": message}), encoding="utf-8", newline="\n")
+            for old in saving:
+                (CONFIG / f"{old}.toml").unlink()
+
+    if "post-podcast" in named or (CONFIG / "spotify.toml").exists() or (dry_run and (CONFIG / "post-podcast.toml").exists()):
+        for name, what in (("write-posts", "what is written for the podcast is written for the place \"spotify\""),
+                           ("posted-everywhere", "the place it holds sermons to is \"spotify\"")):
+            path = CONFIG / f"{name}.toml"
+            if not path.exists():
+                continue
+            text = path.read_text(encoding="utf-8")
+            new_text = re.sub(r"^(\s*places\s*=.*)$", lambda m: m.group(1).replace('"podcast"', '"spotify"'), text, flags=re.M)
+            new_text = new_text.replace("[per_place.podcast]", "[per_place.spotify]")
+            if new_text != text:
+                did = True
+                say(f"config/{name}.toml: {what}")
+                if not dry_run:
+                    path.write_text(new_text, encoding="utf-8", newline="\n")
+        waiting = 0
+        for path in sorted(SERMON_DIR.glob("*.json")):
+            record = json.loads(path.read_text(encoding="utf-8"))
+            wording = record.get("wording")
+            if (isinstance(wording, dict) and "podcast" in wording and "spotify" not in wording
+                    and not (record.get("flow") or {}).get("finished") and "spotify" not in (record.get("places") or {})):
+                waiting += 1
+                if not dry_run:
+                    wording["spotify"] = wording["podcast"]
+                    filled = record.get("filled") or {}
+                    if "wording.podcast" in filled:
+                        filled["wording.spotify"] = filled["wording.podcast"]
+                    records.save(record)
+        if waiting:
+            did = True
+            say(f"{waiting} sermon(s) not yet through their flow have wording written for the podcast: copy it for \"spotify\"")
+    if did:
+        print("note: posting and saving now work through providers. `uv run kit providers` lists them with the way in chosen "
+              "for each; `uv run kit provider NAME` says what each way needs. Read docs/providers-and-ways-in.md.")
+    return did
+
+
 # The whole move ----------------------------------------------------------------------
 
 
@@ -480,6 +677,7 @@ def main(dry_run: bool = False) -> int:
                 or (records.data_format() is None and bool(sermon_files)))
     if not old_settings and not old_data:
         did = move_custom(dry_run)
+        did = to_providers(dry_run) or did
         if records.data_format() is None:
             if not dry_run:
                 records.mark_format()
@@ -537,6 +735,13 @@ def main(dry_run: bool = False) -> int:
         if not dry_run:
             flow_path.parent.mkdir(parents=True, exist_ok=True)
             flow_path.write_text(flow_text(import_tool), encoding="utf-8", newline="\n")
+    github = CONFIG / "github.toml"
+    if not github.exists():
+        say("write config/github.toml: this church saved its work with `git push`, so that is the way in chosen")
+        if not dry_run:
+            github.parent.mkdir(parents=True, exist_ok=True)
+            github.write_text("# How this church gets in to GitHub. `uv run kit provider github` describes each way.\n"
+                              "way = \"git-push\"\n", encoding="utf-8", newline="\n")
 
     # 2. Sermon data.
     corrections = json.loads(OVERRIDES.read_text(encoding="utf-8")) if OVERRIDES.exists() else {}
@@ -595,6 +800,7 @@ def main(dry_run: bool = False) -> int:
         print("note: agent/tools/ holds tools the agent wrote. A church's own tools now live in custom/tools/, "
               "each in a folder with a tool.toml (docs/custom.md). Move them there.")
     move_custom(dry_run)
+    to_providers(dry_run)
 
     if dry_run:
         print("Nothing was changed. Run `uv run kit migrate` to do it.")

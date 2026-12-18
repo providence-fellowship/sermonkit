@@ -1,75 +1,20 @@
 # How it fits together
 
-Sermon Kit is four ideas, each built on the one before: **pieces**, **tasks**, **tools**
-and **flows**. Together they make and keep a church's sermon data. **Products** are what
-is then made from that data for people to use, and the sermon website is the first.
-This page explains them, says who does which work, and lists the commands.
+ChurchKit is a way of writing a church's work down so that an agent, a person or a
+schedule can do it the same way every week. This page explains the ideas it is built
+from, says who does which work, and lists the commands.
 
-## The sermon's data is the heart
+There are three parts:
 
-Everything else in the kit exists to fill in, check or use one thing: what the church
-knows about each sermon.
+- **The kit itself:** **flows**, which say what is done in what order; **tools**, which
+  do each step; and **providers**, which are the outside systems the work reaches and
+  the ways in to each. None of these knows what a sermon is.
+- **Sermons:** the data the kit keeps, in **pieces**, and the **tasks** done on it.
+  It is the first set of data the kit keeps, and so far the only one.
+- **Products:** what is made from that data for people to use. The sermon website is
+  the first.
 
-Each sermon has a **record**, a small file in `data/sermons/`. It holds the sermon's
-title, date, speaker and passage, its summary and topics, where it is posted, and so on.
-Each of those is a **piece**. A piece has one fixed shape, so every tool and every agent
-reads and writes it the same way. Larger pieces have a file of their own that the record
-points to: the transcript in `data/transcripts/`, the picture in `data/pictures/`.
-Recordings and videos are too large for a repository, so they stay in `work/` on the
-machine doing the work and are never pushed.
-
-Beside each piece, the record notes **what filled it**: a person, a tool, or an agent
-(and which model). Three rules follow from that, and they hold everywhere:
-
-- **Nothing is guessed.** A piece a tool cannot find is left empty, and the sermon waits
-  for another tool or a person.
-- **A person's word stands.** If a person gave a sermon its title, no tool replaces it.
-- **Everything handed back is checked** against the piece's shape before it is saved. An
-  answer that does not fit is refused, with the reason.
-
-[Pieces and tasks](tasks.md) lists every piece. [The data format](data-format.md) shows
-a whole record.
-
-## A task is one job, with a contract
-
-A **task** is one job done on a sermon: "transcribe", "level the audio", "make a slide",
-"post to a place". Its **contract** says:
-
-- what it **needs** before it can run (transcribing needs a recording);
-- what it **uses** when the sermon has it (transcribing uses the speaker's name as a
-  hint);
-- what it **gives** (a transcript), and what it gives only when it is there to be found
-  (reading a transcript always gives a summary, and gives a passage when the sermon is
-  preached from one);
-- what it **changes** (levelling changes the recording).
-
-A task says nothing about how the job is done. That is a tool's business.
-
-## A tool does a task
-
-A **tool** is a folder in `tools/`. It names the task it does, and it is one of three
-kinds:
-
-| Kind | Who does the work | Examples |
-| --- | --- | --- |
-| A program | Code. It runs with nobody there. | `transcribe`, `level-audio`, `slide-plain`, `make-video` |
-| The agent's | The agent running the kit, following the tool's written description. For a few of these the kit can ask Google's Gemini instead, so that no agent is needed. | `read-transcript`, `write-posts`, `post-youtube`, `slide-designed` |
-| A person's | Someone hands something over. | `take-in` (a recording) |
-
-More than one tool can do the same task. `slide-plain` draws the same clean layout every
-week with no set-up. `slide-designed` has the agent make each slide in a style the church
-has agreed with it. Both do "make a slide"; a church's flow names the one it wants.
-
-Every tool says where it works best, what it costs, the
-settings it has, and the set-up it needs before it can run. Set-up can be a program to
-install, a setting only the church can give, or a conversation to have (a church's
-design language for slides). [The tools](tools.md) lists all of them.
-
-A tool's settings have defaults. A church changes one in `config/<tool>.toml`, and a
-single step of a flow can change it again for that step alone. What an agent is asked
-can be shaped the same way. [Settings](settings.md) explains.
-
-## A flow puts tools in order
+## A flow puts the work in order
 
 A **flow** is a file in `flows/`, such as `flows/weekly.toml`. Each step names the tool
 that does it and the steps it comes after:
@@ -94,9 +39,99 @@ until a person says yes.
 
 The flow is the church's actual job. An agent reads it and follows it. A program reads
 it with no thinking at all: to check that every step has what it needs, to say what is
-next for a sermon, to run the steps that are programs, and to draw the picture on the
-flow's page. [Flows](flows.md) has every detail, and six examples come with the kit in
-`flows/examples/`.
+next, to run the steps that are programs, and to draw the picture on the flow's page.
+
+Most flows work on a sermon: each sermon goes through the steps, and its record notes
+each one as it is done. A flow that says `on = "church"` runs for the church as a
+whole, on no sermon: a reminder to whoever preaches next, a rota. [Flows](flows.md) has
+every detail, and six examples come with the kit in `flows/examples/`.
+
+## A tool does a step
+
+A **tool** is a folder in `tools/`. It names the task it does, and it is one of four
+kinds:
+
+| Kind | Who does the work | Examples |
+| --- | --- | --- |
+| A program | Code. It runs with nobody there. | `transcribe`, `level-audio`, `slide-plain`, `make-video` |
+| The agent's | The agent running the kit, following the tool's written description. For a few of these the kit can ask Google's Gemini instead, so that no agent is needed. | `read-transcript`, `write-posts`, `slide-designed` |
+| A person's | Someone hands something over. | `take-in` (a recording), `plan` (what will be preached) |
+| Through a provider | Code or the agent, according to the way in the church chose to the outside system. | `post`, `send` |
+
+More than one tool can do the same task. `slide-plain` draws the same clean layout every
+week with no set-up. `slide-designed` has the agent make each slide in a style the church
+has agreed with it. Both do "make a slide"; a church's flow names the one it wants.
+
+Every tool says where it works best, what it costs, the settings it has, and the set-up
+it needs before it can run. [The tools](tools.md) lists all of them.
+
+A tool's settings have defaults. A church changes one in `config/<tool>.toml`, and a
+single step of a flow can change it again for that step alone. What an agent is asked
+can be shaped the same way. [Settings](settings.md) explains.
+
+## A provider is an outside system, and the ways in to it
+
+The church's files are kept on GitHub. Its sermons go to YouTube, Spotify and Facebook.
+Its people are asked things by email. Each of those is a **provider**: a folder in
+`providers/` that says what the system can be asked to do, and every way of getting in
+to it.
+
+A tool that reaches outside does not carry that knowledge itself. `post` knows which
+video, which title and which words; the `youtube` provider knows how to get in to
+YouTube. So one `post` tool serves every place, and a new place needs a provider and
+nothing else.
+
+A provider's ways in are of three kinds: a program with a key, the agent's own built-in
+connection, or the website, with what the agent will see written out in order. **The
+church chooses one way in to each provider when it is set up**, in
+`config/<provider>.toml`. What the agent learns there it writes in
+`resources/<provider>/notes.md`, and the kit hands those notes back with every job.
+
+When the way a church chose fails, the work is not dropped. The agent is given what
+failed and what to do: repair it, or fall back to another way the church has set up,
+and tell the church. [Providers and ways in](providers-and-ways-in.md) explains all of
+it, including how the church is told and asked things, and who may ask the agent for
+what. [The providers](providers.md) lists them.
+
+## The sermon's data is the heart of the sermon work
+
+Everything else in the kit exists to fill in, check or use one thing: what the church
+knows about each sermon.
+
+Each sermon has a **record**, a small file in `data/sermons/`. It holds the sermon's
+title, date, speaker and passage, its summary and topics, where it is posted, and so on.
+Each of those is a **piece**. A piece has one fixed shape, so every tool and every agent
+reads and writes it the same way. Larger pieces have a file of their own that the record
+points to: the transcript in `data/transcripts/`, the picture in `data/pictures/`.
+Recordings and videos are too large for a repository, so they stay in `work/` on the
+machine doing the work and are never sent to the repository.
+
+Beside each piece, the record notes **what filled it**: a person, a tool, or an agent
+(and which model). Three rules follow from that, and they hold everywhere:
+
+- **Nothing is guessed.** A piece a tool cannot find is left empty, and the sermon waits
+  for another tool or a person.
+- **A person's word stands.** If a person gave a sermon its title, no tool replaces it.
+- **Everything handed back is checked** against the piece's shape before it is saved. An
+  answer that does not fit is refused, with the reason.
+
+[Pieces and tasks](tasks.md) lists every piece. [The data format](data-format.md) shows
+a whole record.
+
+## A task is one job on a sermon, with a contract
+
+A **task** is one job done on a sermon: "transcribe", "level the audio", "make a slide",
+"post to a place". Its **contract** says:
+
+- what it **needs** before it can run (transcribing needs a recording);
+- what it **uses** when the sermon has it (transcribing uses the speaker's name as a
+  hint);
+- what it **gives** (a transcript), and what it gives only when it is there to be found
+  (reading a transcript always gives a summary, and gives a passage when the sermon is
+  preached from one);
+- what it **changes** (levelling changes the recording).
+
+A task says nothing about how the job is done. That is a tool's business.
 
 ## A product is made from the data
 
@@ -116,24 +151,25 @@ data, and the data's shape is the kit's to define. Shipping them together means 
 website a church has always fits the data its tools make, and one update moves both.
 
 GitHub builds and publishes the website each time the church's repository changes: the
-last step of most flows is `push-to-github`, which sends the new data, and a few minutes
+last step of most flows is `send`, which saves the new data to the repository, and a few minutes
 later the page is live
 ([Putting it online](../products/sermon-index/docs/online.md)).
 
-Other people's products, such as YouTube and a podcast host, are different again. The
-kit posts to them with tools, and notes on the sermon's record where each post is.
+Other people's products, such as YouTube and Spotify, are different again. They are
+providers: the kit posts to them, and notes on the sermon's record where each post is.
 
 ## What a church makes for itself
 
-The kit's pieces, tasks, tools and product cover the usual work, and no kit covers every
-church. A church makes its own in the folder `custom/`, in the same formats as the
-kit's:
+The kit's pieces, tasks, tools, providers and product cover the usual work, and no kit
+covers every church. A church makes its own in the folder `custom/`, in the same
+formats as the kit's:
 
 | In `custom/` | What it is |
 | --- | --- |
 | `pieces/` | A piece of sermon data of the church's own, held to its shape like any other. |
 | `tasks/` | A job the kit has no task for. |
 | `tools/` | A tool: for one of the kit's tasks, done the church's way, or for a task of its own. |
+| `providers/` | An outside system the kit has no provider for, such as the church's management system, and the ways in to it. |
 | `checks/` | A rule of the church's own that every sermon is held to before the website is published. |
 | `products/` | Something else made from the data. |
 
@@ -178,14 +214,15 @@ Run them from the top of the church's folder.
 
 | Command | What it does |
 | --- | --- |
-| `uv run kit check` | Checks the settings, the data, the tools, the flows and everything in `custom/`, and holds every sermon to the church's checks. Changes nothing. |
+| `uv run kit check` | Checks the settings, the data, the tools, the providers, the flows and everything in `custom/`, and holds every sermon to the church's checks. Changes nothing. |
 | `uv run kit build` | Builds the website, and any product of the church's own, into `dist/`. `--no-pagefind` skips the search index for a quick look. `uv run kit build NAME` builds one product. |
 | `uv run kit flows` | Lists the church's flows and whether each is ready to run. |
 | `uv run kit flows write` | Writes each flow's page, and `flows/README.md`. |
-| `uv run kit start FLOW --name value` | Begins sermons on a flow: takes in a recording, or imports from a feed, a playlist or a folder. |
+| `uv run kit start FLOW --name value` | Begins sermons on a flow: takes in a recording, plans a sermon that is yet to be preached, or imports from a feed, a playlist or a folder. |
+| `uv run kit run FLOW` | Begins a run of a flow that works for the church as a whole. |
 | `uv run kit next [SERMON]` | What is next, and who does it. |
 | `uv run kit go [SERMON...]` | Does every next step that a program can do. `--start` first looks for new sermons, on every flow or on the one named with `--flow`; `--limit N` works on the newest N. |
-| `uv run kit do SERMON STEP` | Does one step. For an agent's step: writes the job, or takes the answer. `--again` does a finished step over. |
+| `uv run kit do SERMON STEP` | Does one step. For an agent's step: writes the job, or takes the answer. `--again` does a finished step over. `--file PATH` hands over a file at a step that is a person's. |
 | `uv run kit pass SERMON STEP --by WHO` | Records that a pause has happened, and who said yes. |
 | `uv run kit set SERMON PIECE VALUE` | A person's word for one piece of a sermon. |
 | `uv run kit unset SERMON PIECE` | Takes a piece off a sermon, so that a tool can fill it again. |
@@ -194,14 +231,20 @@ Run them from the top of the church's folder.
 | `uv run kit use TOOL SERMON` | Runs one tool on one sermon, outside any flow. |
 | `uv run kit tools` | Every tool, the kit's and the church's own, and whether it is set up here. |
 | `uv run kit tool NAME` | One tool or product: what it does, its settings in force, and its set-up. For a tool an agent does, `--prompt` prints what the agent is asked. |
+| `uv run kit providers` | Every provider, and the way in this church chose to each. |
+| `uv run kit provider NAME` | One provider: what it offers, each way in, its set-up and its settings. `--check` tries the way chosen and each fallback, and changes nothing. |
+| `uv run kit tell "..."`, `uv run kit ask "..."` | What the agent is to do to tell the church something, or to ask it something, in the way the church chose. |
+| `uv run kit requests` | Who may ask the agent for what. |
 | `uv run kit products` | Every product. |
 | `uv run kit tasks`, `uv run kit pieces` | The contracts, the kit's and the church's own. |
 | `uv run kit checks` | The checks: the church's own, and those that come with the kit, on or off. |
 | `uv run kit plan NAME --from START --want GOAL...` | Drafts a flow from what the church wants to end with. |
-| `uv run kit migrate` | Brings a church from an earlier layout to this one. |
+| `uv run kit version` | The kit's version, and what changed since the church last took one in. |
+| `uv run kit migrate` | Brings a church from an earlier version's layout to this one. |
 
 `SERMON` is a sermon's id (`2026-03-08-the-good-shepherd`), any part of it that no other
-sermon shares (`good-shepherd`), or `latest`.
+sermon shares (`good-shepherd`), or `latest`. For a flow that runs for the church as a
+whole, it is the flow's name.
 
 ## Where everything is
 
@@ -209,6 +252,8 @@ sermon shares (`good-shepherd`), or `latest`.
 | --- | --- |
 | `church.toml` | Who the church is, and how its pages and pictures look. |
 | `config/<tool>.toml` | The church's settings for one tool or product. |
+| `config/<provider>.toml` | How the church gets in to one provider: the way chosen, any fallback, and the provider's settings. |
+| `config/notify.toml`, `config/requests.toml` | How the church is told and asked things, and who may ask the agent for what. |
 | `config/<tool>.prompt.md` | A prompt of the church's own for a tool an agent does, when it has one. |
 | `config/<check>.toml` | What turns on one of the kit's checks, and what the church says of it. |
 | `flows/<name>.toml` | A flow. `flows/<name>.md` is its page, written by the kit. |
@@ -216,12 +261,15 @@ sermon shares (`good-shepherd`), or `latest`.
 | `data/transcripts/<id>.json` | Its transcript. |
 | `data/pictures/<id>.jpg` | Its picture. |
 | `data/topics.json` | The church's list of topics. |
+| `data/flows/<flow>.json` | The current run of a flow that works for the church as a whole. |
 | `resources/<tool>/` | Files a tool's settings point at. |
+| `resources/<provider>/notes.md` | The agent's own notes on getting in to a provider. |
 | `branding/` | The church's logo, icons and styling for the website. |
-| `custom/` | What the church has made for itself: pieces, tasks, tools, checks and products. |
-| `work/<id>/` | A sermon's recording and working files. Never pushed. |
+| `custom/` | What the church has made for itself: pieces, tasks, tools, providers, checks and products. |
+| `work/<id>/` | A sermon's recording and working files. Never sent to the repository. |
 | `agent/` | What the church's agent has learned and decided. |
 | `tools/<name>/` | One of the kit's tools: `tool.toml`, and its code or its description. |
+| `providers/<name>/` | One of the kit's providers: `provider.toml`, and a program or instructions for each way in. |
 | `products/<name>/` | One of the kit's products: the website is `products/sermon-index/`. |
 | `checks/<name>.toml` | One of the kit's checks: a rule a church can turn on ([Checks](checks.md)). |
 | `contracts/` | The shape of every piece of the kit's, and every task's contract. |

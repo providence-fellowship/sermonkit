@@ -53,7 +53,7 @@ def test_places_and_wording_are_kept_and_noted_place_by_place(church):
     assert not records.has(record, "places", {"place": "youtube"})  # words are written, nothing is posted
     assert records.has(record, "wording", {"places": ["youtube", "podcast"]})
     records.put(record, "places", {"youtube": {"id": "abc12345678", "url": "https://www.youtube.com/watch?v=abc12345678"}},
-                by="agent", tool="post-youtube")
+                by="agent", tool="post")
     assert records.has(record, "places", {"place": "youtube"}) and not records.has(record, "places", {"place": "podcast"})
     assert record["places"]["youtube"]["words"] == "W"  # posting did not disturb the wording
     assert set(record["filled"]) == {"wording.youtube", "wording.podcast", "places.youtube"}
@@ -133,5 +133,5 @@ def test_a_tool_that_works_on_one_place_is_given_the_wording_for_that_place(chur
     assert get(record, "wording", {"place": "stream"}) is None
     assert set(get(record, "wording", {"places": ["youtube", "facebook"]})) == {"youtube", "facebook"}
 
-    step = church.flows.Step(id="youtube", tool="post-youtube", settings={"how": "By the church's connection."})
+    step = church.flows.Step(id="youtube", tool="post", settings={"place": "youtube"})
     assert church.runner.make_job(step, record).needs["wording"] == {"youtube": {"title": "T", "words": "W"}}

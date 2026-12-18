@@ -7,7 +7,7 @@ There are two reasons it is kept here and not in the agent's memory or on its ma
 
 - **The church can change agents.** A new one reads this folder and carries on.
 - **Someone can help.** When something goes wrong, the church, or the people who maintain
-  Sermon Kit, can read what was done and why.
+  ChurchKit, can read what was done and why.
 
 `AGENTS.md` at the top of the repository has the rules. This file has the layout and the
 formats.
@@ -28,9 +28,11 @@ them:
 | What | Where it lives |
 | --- | --- |
 | How the work is done, step by step | `flows/<name>.toml`, and the page the kit writes beside it. |
-| How a tool is set for this church (a voice for posts, a design for slides, how to post to a place) | `config/<tool>.toml` |
+| How a tool is set for this church (a voice for posts, a design for slides) | `config/<tool>.toml` |
+| How the church gets in to an outside system: the way chosen, and any fallback | `config/<provider>.toml` (`docs/providers-and-ways-in.md`) |
+| What the agent has learned about getting in to an outside system: the account to be in, a button that moved, an order that works | `resources/<provider>/notes.md`. The kit gives it back with every job that uses the provider. |
 | Files a tool needs (example slides, a font, a background) | `resources/<tool>/` |
-| A tool the agent wrote, and anything else it built for the church (a task, a piece of sermon data, a check) | `custom/`, made as `docs/custom.md` says |
+| A tool the agent wrote, and anything else it built for the church (a provider, a task, a piece of sermon data, a check) | `custom/`, made as `docs/custom.md` says |
 | What the agent is asked in one of the kit's jobs, when the church wants it changed | `instructions` in `config/<tool>.toml`, or `config/<tool>.prompt.md` (`docs/settings.md`) |
 
 ## Nothing private, ever
@@ -90,8 +92,8 @@ tool, name the tool.
 
 - 2026-03-08. The built-in GitHub connection asks a person to approve every save, and
   cannot be told to stop asking. Works instead: `git push` with a token limited to this
-  repository, made by the steps in `agent/setup.md`. The flow's `publish` step
-  (`push-to-github`) uses it. Solved.
+  repository, made by the steps in `agent/setup.md`. The church's way in to GitHub is
+  now `git-push` (`config/github.toml`), and the flow's `publish` step uses it. Solved.
 ```
 
 ## `setup.md`

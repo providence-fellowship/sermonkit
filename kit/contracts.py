@@ -34,7 +34,7 @@ class Task:
     name: str
     title: str
     about: str
-    scope: str  # "sermon", "start" (begins sermons) or "collection" (works on all of them)
+    scope: str  # "sermon", "start" (begins sermons), "collection" (works on all of them) or "church" (on no sermon)
     needs: tuple[str, ...]
     uses: tuple[str, ...]
     gives: tuple[str, ...]  # what it always hands back when the work is done
@@ -167,8 +167,11 @@ def problems() -> list[str]:
                     hint = (f" A piece of the church's own is named with {CUSTOM_PREFIX!r} in front."
                             if (CUSTOM_PREFIX + name) in known else "")
                     found.append(f"{spot}: names a piece {name!r} that is not a piece of sermon data.{hint}")
-        if task.scope not in ("sermon", "start", "collection"):
-            found.append(f"{spot}: 'scope' is {task.scope!r}. It should be \"sermon\", \"start\" or \"collection\".")
+        if task.scope not in ("sermon", "start", "collection", "church"):
+            found.append(f"{spot}: 'scope' is {task.scope!r}. It should be \"sermon\", \"start\", \"collection\" or \"church\".")
+        if task.scope == "church" and (task.needs or task.uses or task.can_give or task.changes):
+            found.append(f"{spot}: a task whose scope is \"church\" works for the church as a whole and on no sermon, "
+                         "so it names no pieces of sermon data.")
     return found
 
 

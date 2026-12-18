@@ -14,7 +14,7 @@ kit's jobs.
 | A slide with its own artwork | An agent that can make pictures. |
 | Setting the whole thing up for someone who is not technical | An agent with its own computer and browser. |
 
-So an agent is not required to run Sermon Kit. A person can run every command, and a
+So an agent is not required to run ChurchKit. A person can run every command, and a
 schedule can run the ones that are programs. An agent is the easiest way to do the steps
 that take judgement or a signed-in account, and it is the only way most people will
 want to do the set-up.
@@ -198,15 +198,23 @@ That is a rule in `AGENTS.md`, not a preference, and it is worth holding an agen
 If you see an agent work something out afresh every week, or run the same string of
 commands, ask it: "Make that a tool, name it in the flow, and use it from now on."
 
-**A tool is not always a program.** Posting to a place can be done by a tool that has
-the agent work through the place's website, or by a program that uses a key. The
-program is steadier week to week. The website needs nothing set up but a sign-in. An
-agent weighs the two for your church, and a program is only the better choice when the
-agent can make the key itself, or walk you through it with little for you to do.
+**Getting in to an outside system is written down too.** Each system the work reaches
+(GitHub, YouTube, Spotify, Facebook, email) is a provider, with every way of getting in
+to it: a program that uses a key, the agent's own connection, or the system's website,
+with what the agent will see written out in order
+([Providers and ways in](providers-and-ways-in.md)). A program is steadier week to
+week. The website needs nothing set up but a sign-in. An agent weighs them for your
+church, and a program is only the better choice when the agent can make the key itself,
+or walk you through it with little for you to do. What the agent learns there it writes
+in the church's own notes on that provider, so it does not learn it twice.
 
-**Where more than one tool can do a job, the choice is yours.** At set-up, when a flow
-changes, and when an update brings a new tool, the agent tells you what the choices
-are, what each would ask of you, and which it recommends. It asks only where you would
+**When the way in fails, the work still gets done.** The agent repairs it if it can.
+If it cannot, it uses another way you have set up, and tells you that it did and what
+needs fixing.
+
+**Where more than one way can do a job, the choice is yours.** At set-up, when a flow
+changes, and when an update brings a new tool or a new way in, the agent tells you what
+the choices are, what each would ask of you, and which it recommends. It asks only where you would
 feel the difference. If it has chosen something for you that you were not asked about,
 ask it what the other ways were.
 

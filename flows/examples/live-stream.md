@@ -19,9 +19,9 @@ flowchart TD
   subtitles["Make subtitles from the transcript"]:::code
   posts["Write the posts"]:::agent
   video["Make a video from the audio and the picture"]:::code
-  post["Post to YouTube"]:::agent
+  post["Post the sermon to a place"]:::agent
   hide["Hide the live stream"]:::agent
-  publish["Push to GitHub"]:::code
+  publish["Save the church's work to its repository"]:::agent
   import --> fetch
   fetch --> transcribe
   transcribe --> read
@@ -144,12 +144,13 @@ Someone looks at where the sermon was found to start and stop (`uv run kit show 
 
 The recording is a video already, so this only marks it as the sermon's video. It is here so the same flow works on a week when only audio was captured.
 
-### 12. Post to YouTube
+### 12. Post the sermon to a place
 
-- **Tool:** `post-youtube`. The agent puts the video up on YouTube with the title and words written for it, in the way this church posts there, and brings back the link. The kit does not hold the account: the agent uses the connection or the tool the church gave it.
+- **Tool:** `post`. Puts the sermon up in one place with the title and words written for that place, and brings back the link. A flow uses it once for each place: YouTube, Spotify, Facebook, or any other the church has a provider for. How the place is reached is the provider's, by the way in the church chose.
 - **Who:** the agent does it, following the tool's description.
 - **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date).
 - **Gives:** places.
+- **Set for this step:** `place` = `youtube`.
 - **Comes after:** Make a video from the audio and the picture, Make subtitles from the transcript, Write the posts.
 
 ### 13. Hide the live stream
@@ -158,11 +159,11 @@ The recording is a video already, so this only marks it as the sermon's video. I
 - **Who:** the agent does it, following the tool's description.
 - **Needs:** places.
 - **Changes:** places.
-- **Comes after:** Post to YouTube.
+- **Comes after:** Post the sermon to a place.
 
-### 14. Push to GitHub
+### 14. Save the church's work to its repository
 
-- **Tool:** `push-to-github`. Commits what has changed in the church's folder (the sermon data, flows, settings, branding, the agent's notes and everything in custom/) and pushes it to the church's repository with git. GitHub then rebuilds the website.
-- **Who:** code runs it.
+- **Tool:** `send`. Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository, as one saved change. The website is then rebuilt from it. How it gets there is the repository provider's: by `git push`, by a token, or by the agent's own connection.
+- **Who:** the agent does it, following the tool's description.
 - **Needs:** nothing (and uses, when there: title).
 - **Comes after:** Hide the live stream.

@@ -10,7 +10,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-AGENT = "sermon-kit/1.0"
+AGENT = "church-kit/1.0"
 
 
 class MediaError(RuntimeError):

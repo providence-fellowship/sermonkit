@@ -1,0 +1,43 @@
+Work in a browser, at https://studio.youtube.com, signed in to the church's Google
+account. The church's channel is: $channel (nothing here means the account has one
+channel). If the account has several channels, check the one named at the top right is
+the church's before you do anything, and switch to it if it is not.
+
+YouTube Studio can open on an identity that has no channel, and offer to create one.
+**Never create a channel.** Switch account to the church's channel.
+
+If you are asked to sign in, stop and tell a person. Do not ask anyone to type a
+password or a sign-in code into the chat.
+
+## posting.post
+
+What you will see, in order. Names of buttons change; the order has not.
+
+1. **Create**, then **Upload videos**. A window asks for a file. Choose the video.
+   The upload starts at once and carries on while you fill in the rest.
+2. **Details.** The title box and the description box. Paste the title and the words
+   exactly as given. Under them, **Thumbnail**: upload the sermon's picture when it
+   has one. Under that, **Playlists**: choose `$playlist` when one is named. Then
+   the question about children: answer "made for kids" as `$made_for_kids`. Under
+   "Show more" is **Recording date**: set it to the sermon's date.
+3. **Video elements.** Add subtitles here when the sermon has a subtitle file:
+   **Add subtitles**, then **Upload file**, "with timing". Skip the rest. While the
+   video is still uploading this button is often greyed out. If it is, carry on, and
+   after publishing open the video's own **Subtitles** page and add the file there.
+4. **Checks.** YouTube looks for copyright matches. A match on a hymn or a song is
+   common in a whole service and rare in a sermon alone. If one is reported, finish
+   the upload, and tell the church what it says. Do not dispute it yourself.
+5. **Visibility.** Choose `$visibility`. Then **Publish** (or **Save** when it is not
+   public).
+
+A window then shows the video's link. The video's id is the part after `youtu.be/` or
+`v=`. A long video goes on processing for some minutes after this, and YouTube's own
+checks can take ten; that is expected, and the link already works.
+
+Before step 1, open **Content** and look for a video with this title. If it is there,
+do not upload again: hand back that one.
+
+## Check
+
+Open https://studio.youtube.com. You are in if you see the channel's dashboard, with
+the church's channel named at the top right, and a **Create** button. Change nothing.

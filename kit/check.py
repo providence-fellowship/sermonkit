@@ -22,7 +22,7 @@ import re
 from pathlib import Path
 
 from . import CONFIG, CUSTOM_PREFIX, DATA, FLOWS, FORMAT, KIT, PICTURE_DIR, RESOURCES, ROOT, SERMON_DIR, TRANSCRIPT_DIR
-from . import contracts, flows, products, records, rules, tools, version
+from . import contracts, flows, notify, products, providers, records, rules, tools, version
 from .settings import settings
 
 # Pieces that sit on the record under their own name, in the shape the contract gives.
@@ -59,9 +59,8 @@ PUBLIC_FOLDERS = ("agent", "config", "custom", "flows", "resources")
 # custom/ existed, and `uv run kit migrate` moves it there. tests/test_contracts.py holds
 # this list to the folder.
 KIT_TOOLS = (
-    "cut-recording", "fetch-recording", "grab-frame", "hide-stream", "import-archive", "import-podcast",
-    "import-youtube", "level-audio", "make-subtitles", "make-video", "post-facebook", "post-podcast",
-    "post-youtube", "push-to-github", "read-picture", "read-transcript", "send-to-github", "slide-designed",
+    "cut-recording", "fetch-recording", "grab-frame", "hand-over", "hide-stream", "import-archive", "import-podcast",
+    "import-youtube", "level-audio", "make-subtitles", "make-video", "plan", "post", "read-picture", "read-transcript", "send", "slide-designed",
     "slide-plain", "take-in", "transcribe", "write-posts",
 )
 
@@ -271,7 +270,24 @@ def check_tools(report: Report) -> None:
     for product in products.every().values():
         for problem in product.problems:
             report.error(f"{product.where}/product.toml", problem)
+    for provider in providers.every().values():
+        for problem in provider.problems:
+            report.error(f"{provider.where}/provider.toml", problem)
+        for problem in providers.config_problems(provider):
+            report.errors.append(problem)
+        if providers.config(provider.name):
+            for line in providers.unconfirmed(provider):
+                report.warnings.append(line)
+    for tool in tools.every().values():  # a tool's own settings file may name a provider that is not one
+        if tool.kind == "provider" and tools.config(tool.name).get("provider"):
+            for problem in tools.provider_problems(tool, tools.settings_for(tool), f"config/{tool.name}.toml"):
+                report.errors.append(problem)
+    for problem in notify.problems():
+        report.errors.append(problem)
     known = {**tools.every(), **products.every()}
+    clash = sorted(set(providers.every()) & set(known))
+    for name in clash:
+        report.error(f"{providers.every()[name].where}", f"shares the name {name!r} with a tool or a product, and they share config/{name}.toml. Rename one.")
     kit_checks = {name for name, rule in rules.every().items() if rule.kit}
     if (ROOT / "tools").is_dir():
         for folder in sorted(p for p in (ROOT / "tools").iterdir() if p.is_dir() and p.name not in KIT_TOOLS and p.name not in WAS_A_TOOL and p.name != "__pycache__"):
@@ -284,25 +300,31 @@ def check_tools(report: Report) -> None:
             tool = known.get(path.stem)
             if tool is None and path.stem in kit_checks:
                 continue  # what the church says of one of the kit's checks; rules.py reads it
+            if tool is None and path.stem in providers.every():
+                continue  # how the church gets in to a provider; checked above
+            if tool is None and path.stem in ("notify", "requests"):
+                continue  # how the church is told and asked, and who may ask; notify.py reads them
             if tool is None:
                 hint = (f" A tool of the church's own is called {CUSTOM_PREFIX}{path.stem}, so its settings are in "
                         f"config/{CUSTOM_PREFIX}{path.stem}.toml." if (CUSTOM_PREFIX + path.stem) in known else "")
-                report.error(path, f"is named for {path.stem!r}, which is not a tool or a product. `uv run kit tools` lists the tools, and `uv run kit checks` the checks.{hint}")
+                if path.stem in ("post-youtube", "post-podcast", "post-facebook", "push-to-github", "send-to-github"):
+                    hint = " Posting and saving work through providers now: run `uv run kit migrate`."
+                report.error(path, f"is named for {path.stem!r}, which is not a tool, a provider or a product. `uv run kit tools` lists the tools, `uv run kit providers` the providers, and `uv run kit checks` the checks.{hint}")
                 continue
             for problem in tools.settings_problems(tool, tools.config(tool.name), _name(path)):
                 report.errors.append(problem)
         for path in sorted(p for p in CONFIG.iterdir() if p.is_file() and p.suffix != ".toml" and p.name != "README.md"):
             if path.name.endswith(".prompt.md"):
                 tool = tools.every().get(path.name[: -len(".prompt.md")])
-                if tool is None or tool.kind != "agent":
+                if tool is None or tool.kind not in ("agent", "provider"):
                     report.error(path, "is a prompt for a tool that is not there, or that no agent does. A prompt of the "
                                  "church's own is config/<tool>.prompt.md, for a tool an agent does.")
                 continue
             report.warn(path, "is not a settings file (config/<tool>.toml) or a prompt (config/<tool>.prompt.md), so nothing reads it.")
     if RESOURCES.is_dir():
         for folder in sorted(p for p in RESOURCES.iterdir() if p.is_dir()):
-            if folder.name not in known:
-                report.warn(folder, f"is named for {folder.name!r}, which is not a tool or a product.")
+            if folder.name not in known and folder.name not in providers.every():
+                report.warn(folder, f"is named for {folder.name!r}, which is not a tool, a provider or a product.")
 
 
 def check_rules(found: dict[str, dict], report: Report) -> None:

@@ -106,7 +106,7 @@ def test_a_piece_is_taken_off_so_that_a_tool_can_fill_it_again(church, capsys):
     three(church)
     record = church.records.read(FIRST)
     assert church.records.put(record, "summary", "A tool's.", by="agent", tool="read-transcript") == "kept"  # a person's stands
-    church.records.put(record, "places", {"youtube": {"id": "abc12345678", "url": "https://www.youtube.com/watch?v=abc12345678"}}, by="agent", tool="post-youtube")
+    church.records.put(record, "places", {"youtube": {"id": "abc12345678", "url": "https://www.youtube.com/watch?v=abc12345678"}}, by="agent", tool="post")
     church.records.put(record, "wording", {"youtube": {"title": "The Door", "words": "Jesus is the door."},
                                            "podcast": {"title": "The Door", "words": "Listen."}}, by="agent", tool="write-posts")
     church.records.save(record)

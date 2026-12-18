@@ -1,0 +1,49 @@
+name = "youtube"
+title = "YouTube"
+about = "The church's YouTube channel, where a sermon's video is put up."
+
+[services.posting]
+about = "Putting a sermon up where people watch or listen, and bringing back its link."
+
+[services.posting.actions.post]
+about = "Put the sermon's video up on the church's channel with its title, words, picture and captions."
+hands_back = "Under the place's name: `id` (the video's id), `url` (its address) and `at` (when it went up)."
+
+[[ways]]
+name = "built-in"
+kind = "agent"
+about = "The agent uploads through a connection to YouTube that its own product gives it."
+needs = "An agent whose product has a connection to YouTube that can upload a video and set its title, description, thumbnail, captions and who can see it. Few do."
+
+[[ways.setup]]
+what = "The agent has posted to YouTube once as a trial by its built-in connection, and the church has seen it"
+check = "confirm:trial_post"
+how = "Post one sermon as a trial, set so that only people with the link can see it, show the church, and write what you learned in resources/youtube/notes.md."
+
+[[ways]]
+name = "website"
+kind = "agent"
+about = "The agent uploads in a browser, in YouTube Studio, signed in to the church's channel."
+needs = "A browser the agent can use that stays signed in to the church's Google account, and that can choose a file to upload. Nothing else to set up."
+
+[[ways.setup]]
+what = "The agent has posted to YouTube once as a trial in the browser, and the church has seen it"
+check = "confirm:trial_post"
+how = "Post one sermon as a trial, set so that only people with the link can see it, show the church, and write what you learned in resources/youtube/notes.md."
+
+[settings.channel]
+about = "The church's channel, in words or by its public address, so the agent can tell it is in the right one."
+default = ""
+
+[settings.visibility]
+about = "Who can see the video once it is up: \"public\", \"unlisted\" or \"private\"."
+default = "public"
+choices = ["public", "unlisted", "private"]
+
+[settings.playlist]
+about = "A playlist to add the video to, by its address. Leave empty for none."
+default = ""
+
+[settings.made_for_kids]
+about = "What to answer when YouTube asks whether the video is made for children. A sermon is not."
+default = false

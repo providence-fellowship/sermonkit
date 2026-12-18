@@ -35,24 +35,27 @@ after = ["level", "slide"]
 [steps.posts]
 tool = "write-posts"
 after = ["read"]
-with = { places = ["youtube", "podcast", "facebook"] }
+with = { places = ["youtube", "spotify", "facebook"] }
 
 [steps.approve]
 pause = "Someone from the church looks at the title, the summary, the slide and the posts, and says they can go out."
 after = ["slide", "posts"]
 
 [steps.youtube]
-tool = "post-youtube"
+tool = "post"
+with = { place = "youtube" }
 after = ["approve", "video", "subtitles"]
 
-[steps.podcast]
-tool = "post-podcast"
+[steps.spotify]
+tool = "post"
+with = { place = "spotify" }
 after = ["approve", "level"]
 
 [steps.facebook]
-tool = "post-facebook"
+tool = "post"
+with = { place = "facebook" }
 after = ["approve", "video", "subtitles"]
 
 [steps.publish]
-tool = "push-to-github"
-after = ["youtube", "podcast", "facebook"]
+tool = "send"
+after = ["youtube", "spotify", "facebook"]

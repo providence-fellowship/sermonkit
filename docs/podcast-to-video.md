@@ -60,12 +60,8 @@ a video for each.
 - **All of them:** leave `since` out, and see "Episodes that are already out" below.
 
 ```toml
-# config/post-youtube.toml
-how = """
-Through the agent's YouTube connection, on the church's channel. Upload the video, set
-the title and description from the wording, the thumbnail from the sermon's picture,
-and add the subtitle file.
-"""
+# config/youtube.toml
+way = "website"            # or "built-in", where the agent's own connection can upload
 ```
 
 **Make the slide yours.** It works with nothing set, in the church's colours from
@@ -123,13 +119,13 @@ videos one account can post in a day.
 ## The first one
 
 Do the first one with the person watching, and with `visibility = "unlisted"` in
-`config/post-youtube.toml` until they have seen it.
+`config/youtube.toml` until they have seen it.
 
 ## Make it yours
 
 - **The church says yes first:** add a pause before `post`, as the weekly example does.
 - **Facebook as well:** add `"facebook"` to the places on the `posts` step, and a
-  `post-facebook` step beside `post`.
+  second `post` step with `place = "facebook"` beside the first.
 - **A slide with its own artwork:** name `slide-designed` in the `slide` step.
 - **Uneven sound from week to week:** add a `level-audio` step after `fetch`, and make
   `video` come after it.

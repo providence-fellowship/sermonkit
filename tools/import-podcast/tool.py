@@ -2,14 +2,12 @@
 
 from __future__ import annotations
 
-import urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from kit.details import https, parse_description, since_day
-from kit.media import AGENT
 
 ITUNES = "{http://www.itunes.com/dtds/podcast-1.0.dtd}"
 
@@ -24,9 +22,11 @@ def _duration(value: str | None) -> int:
 
 
 def fetch_feed(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": AGENT})
-    with urllib.request.urlopen(request, timeout=60) as resp:
-        return resp.read()
+    """The feed as it stands, through the provider that reads feeds."""
+    from kit import providers
+
+    podcast = providers.get("podcast")
+    return providers.call(podcast, providers.chosen(podcast), "feed", "read", feed=url)
 
 
 def parse_feed(xml: bytes, timezone: str, place: str = "podcast", speaker: str = "") -> list[dict]:

@@ -1,0 +1,36 @@
+name = "facebook"
+title = "Facebook"
+about = "The church's Facebook Page, where a sermon's video is put up as a post."
+
+[services.posting]
+about = "Putting a sermon up where people watch or listen, and bringing back its link."
+
+[services.posting.actions.post]
+about = "Put the sermon's video up on the church's Page with its title, words, cover and captions."
+hands_back = "Under the place's name: `id` (the post's id), `url` (its address) and `at` (when it went up)."
+
+[[ways]]
+name = "built-in"
+kind = "agent"
+about = "The agent posts through a connection to Facebook that its own product gives it."
+needs = "An agent whose product has a connection to the church's Page that can post a full-length video. Some can post only a short Reel with little text, which will not do for a sermon; try the check before choosing it."
+
+[[ways.setup]]
+what = "The agent has posted to the Page once as a trial by its built-in connection, and the church has seen it"
+check = "confirm:trial_post"
+how = "Post one sermon as a trial, show the church, and write what you learned in resources/facebook/notes.md."
+
+[[ways]]
+name = "website"
+kind = "agent"
+about = "The agent posts in a browser, on the Page itself or in Meta Business Suite, signed in as someone who manages the Page."
+needs = "A browser the agent can use that stays signed in to an account that manages the church's Page, and that can choose a file to upload."
+
+[[ways.setup]]
+what = "The agent has posted to the Page once as a trial in the browser, and the church has seen it"
+check = "confirm:trial_post"
+how = "Post one sermon as a trial, show the church, and write what you learned in resources/facebook/notes.md."
+
+[settings.page]
+about = "The church's Page, by its name, so the agent can tell it is posting as the Page and not as a person."
+default = ""

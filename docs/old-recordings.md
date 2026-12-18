@@ -29,8 +29,8 @@ If your old sermons are already on a podcast or YouTube, this is not the page: r
 **Why it has to be posted somewhere.** The website does not store recordings; it plays
 each sermon from where the church posted it. So an old recording needs a home before it
 can have a page. The example posts to YouTube, which is free and has no limit on how
-much a channel holds. A podcast host works as well: name `post-podcast` in the `post`
-step and write for the place `"podcast"` in the `posts` step.
+much a channel holds. Spotify works as well: give the `post` step `place = "spotify"`,
+and write for the place `"spotify"` in the `posts` step.
 
 ## What you need
 
@@ -75,8 +75,8 @@ Underscores are read as spaces. A file name cannot hold a colon, so `Luke 24.1-1
 taken in if its name holds a date written year first; its title is then left for the
 reading step or for a person.
 
-**Give the posting tool what it needs,** as in
-[Automate the whole week](automate-the-week.md): `how` in `config/post-youtube.toml`.
+**Choose the way in to the place,** as in
+[Automate the whole week](automate-the-week.md): `way` in `config/youtube.toml`.
 
 ```sh
 uv run kit flows
@@ -114,7 +114,7 @@ anything is posted.
 ## The first few
 
 Start with a handful, with the person watching, and with
-`visibility = "unlisted"` in `config/post-youtube.toml` until they have seen the first
+`visibility = "unlisted"` in `config/youtube.toml` until they have seen the first
 ones. Write what you find in `agent/hurdles.md`.
 
 ## Make it yours

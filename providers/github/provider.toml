@@ -1,0 +1,69 @@
+name = "github"
+title = "GitHub"
+about = "Where the church's repository is kept: its sermon data, flows, settings and the agent's notes. Sending a change there is what saves the church's work, and GitHub then rebuilds the website."
+
+[services.repository]
+about = "The church's own copy of its files, kept where others can read it and where its history is held."
+
+[services.repository.actions.send]
+about = "Send what has changed in the church's folder as one saved change."
+hands_back = "The name of the saved change (the commit), or nothing when nothing had changed."
+
+[[ways]]
+name = "git-push"
+kind = "program"
+about = "git itself commits what changed and pushes it."
+needs = "A machine where `git push` to the church's repository works: a person's own computer signed in to GitHub, or a machine that has been given the church's token for git."
+
+[[ways.setup]]
+what = "git is installed"
+check = "program:git"
+how = "Install git from git-scm.com."
+
+[[ways.setup]]
+what = "`git push` to the church's repository works from this machine"
+check = "confirm:can_push"
+how = "Run `uv run kit provider github --check`. It asks GitHub whether a push would be accepted, and pushes nothing."
+
+[[ways]]
+name = "token"
+kind = "program"
+about = "The changed files go to GitHub's own web address with a token, as one saved change: text, pictures, removals and renames. git is used only on the machine itself, to see what has changed."
+needs = "A fine-grained token for the church's repository alone, with Contents set to read and write. For a machine where git cannot be given the token, such as an agent that keeps it in a secure store of its own."
+
+[[ways.setup]]
+what = "git is installed (it is only used to see what has changed)"
+check = "program:git"
+how = "Install git from git-scm.com."
+
+[[ways.setup]]
+what = "The token can write to the church's repository"
+check = "confirm:can_send"
+how = "Make the token, keep it as docs/saving.md says, and run `uv run kit provider github --check`. It reads the repository back and changes nothing."
+
+[[ways]]
+name = "built-in"
+kind = "agent"
+about = "The agent sends the changed files through a connection to GitHub that its own product gives it."
+needs = "An agent whose built-in connection to GitHub can send every changed file, pictures and removals included. Many cannot; try the check before choosing it."
+
+[[ways.setup]]
+what = "The agent has sent a change through its built-in connection, pictures and a removal included, and the repository shows it"
+check = "confirm:can_send"
+how = "Follow \"Check\" in providers/github/built-in.md with a person watching."
+
+[settings.paths]
+about = "The folders and files that are sent."
+default = ["data", "flows", "config", "resources", "agent", "branding", "custom", "church.toml"]
+
+[settings.repository]
+about = "The church's repository on GitHub, as owner/name. Left empty, it is read from the folder's own `origin`."
+default = ""
+
+[settings.branch]
+about = "The branch the website is built from."
+default = "main"
+
+[settings.credential]
+about = "For the way \"token\", on an agent that keeps the token in a secure store of its own: the name the token has there. On Muse it is written like custom.github-sermons, and Muse puts the token on each request itself. Left empty, the token is read from GITHUB_TOKEN in the machine's environment."
+default = ""
