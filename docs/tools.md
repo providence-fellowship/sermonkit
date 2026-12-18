@@ -25,10 +25,9 @@ A church can make tools of its own in `custom/tools/`, called with `custom-` in 
 | [post-facebook](#post-facebook) | Post to Facebook | the agent |
 | [post-podcast](#post-podcast) | Post to the podcast | the agent |
 | [post-youtube](#post-youtube) | Post to YouTube | the agent |
-| [push-to-github](#push-to-github) | Push to GitHub | code |
 | [read-picture](#read-picture) | Read the sermon's details from its picture | the agent |
 | [read-transcript](#read-transcript) | Read the transcript | the agent |
-| [send-to-github](#send-to-github) | Send to GitHub without git push | code |
+| [send](#send) | Save the church's work to its repository | code or the agent, by the provider's way in |
 | [slide-designed](#slide-designed) | Make a designed slide | the agent |
 | [slide-plain](#slide-plain) | Make a plain slide | code |
 | [take-in](#take-in) | Take in a recording | a person |
@@ -224,49 +223,6 @@ Settings (the church's go in `config/make-video.toml`):
 Set-up:
 
 - ffmpeg is installed. Install ffmpeg from ffmpeg.org, or with the machine's package manager (`winget install ffmpeg`, `brew install ffmpeg`, `apt install ffmpeg`).
-
-### <a id="push-to-github"></a>Push to GitHub
-
-`push-to-github`. Commits what has changed in the church's folder (the sermon data, flows, settings, branding, the agent's notes and everything in custom/) and pushes it to the church's repository with git. GitHub then rebuilds the website.
-
-- **Task:** [Publish the data](tasks.md#publish-the-data).
-- **Works best for:** Any machine where `git push` already works for the church's repository: a person's computer, or an agent that was given a way to push.
-- **Cost:** Free.
-
-Settings (the church's go in `config/push-to-github.toml`):
-
-| Setting | What it is | Default |
-| --- | --- | --- |
-| `paths` | The folders and files that are sent. | see `uv run kit tool push-to-github` |
-| `message` | The note saved with the change. {title} stands for the sermon's title, or "12 sermons" when several go at once. | `"Sermon data: {title}"` |
-
-Set-up:
-
-- git is installed. Install git from git-scm.com.
-- This machine can push to the church's repository. Run `git push` in the church's folder once. If it asks to sign in, follow docs/publishing.md.
-
-### <a id="send-to-github"></a>Send to GitHub without git push
-
-`send-to-github`. Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository through GitHub's own web address, as one saved change: text, pictures, removals and renames. GitHub then rebuilds the website. It does the same job as push-to-github for a machine where `git push` cannot be made to work.
-
-- **Task:** [Publish the data](tasks.md#publish-the-data).
-- **Works best for:** An agent whose machine cannot `git push`: one that keeps its GitHub token in a secure store git cannot reach (Muse), or that cannot sign in to git at all. Where `git push` works, use push-to-github.
-- **Cost:** Free. Seconds to a minute.
-
-Settings (the church's go in `config/send-to-github.toml`):
-
-| Setting | What it is | Default |
-| --- | --- | --- |
-| `paths` | The folders and files that are sent. | see `uv run kit tool send-to-github` |
-| `message` | The note saved with the change. {title} stands for the sermon's title, or "12 sermons" when several go at once. | `"Sermon data: {title}"` |
-| `repository` | The church's repository on GitHub, as owner/name. Left empty, it is read from the folder's own `origin`. | `""` |
-| `branch` | The branch the website is built from. | `"main"` |
-| `credential` | Where the token is, on an agent that keeps it in a secure store of its own. On Muse: the name the token has in Muse's store, like custom.github-sermons, and Muse puts the token on each request itself. Left empty, the token is read from GITHUB_TOKEN in the machine's environment. | `""` |
-
-Set-up:
-
-- git is installed (it is only used to see what has changed). Install git from git-scm.com.
-- This machine can send to the church's repository. Make a fine-grained token on GitHub for the church's repository alone, with Contents set to read and write, and keep it as docs/publishing.md says. Then run `uv run python tools/send-to-github/tool.py --check`: it reads the repository back and changes nothing.
 
 ### <a id="slide-plain"></a>Make a plain slide
 
@@ -511,3 +467,23 @@ Settings (the church's go in `config/take-in.toml`):
 Set-up:
 
 - ffmpeg is installed (it tells the kit what kind of file it was given). Install ffmpeg from ffmpeg.org, or with the machine's package manager (`winget install ffmpeg`, `brew install ffmpeg`, `apt install ffmpeg`).
+
+## Tools that work through a provider
+
+What they do is the same for every church; how they get in to the outside system is the provider's, by the way in the church chose. Where that way is a program, code runs the step. Where it is instructions, the agent does it. [Providers](providers.md) lists them.
+
+### <a id="send"></a>Save the church's work to its repository
+
+`send`. Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository, as one saved change. The website is then rebuilt from it. How it gets there is the repository provider's: by `git push`, by a token, or by the agent's own connection.
+
+- **Task:** [Publish the data](tasks.md#publish-the-data).
+- **Works best for:** Every church. It is the last step of a flow.
+- **Cost:** Free. Seconds to a minute.
+
+Settings (the church's go in `config/send.toml`):
+
+| Setting | What it is | Default |
+| --- | --- | --- |
+| `provider` | The provider that holds the church's repository. | `"github"` |
+| `message` | The note saved with the change. {title} stands for the sermon's title, or "12 sermons" when several go at once. | `"Sermon data: {title}"` |
+| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |

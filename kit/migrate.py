@@ -537,6 +537,13 @@ def main(dry_run: bool = False) -> int:
         if not dry_run:
             flow_path.parent.mkdir(parents=True, exist_ok=True)
             flow_path.write_text(flow_text(import_tool), encoding="utf-8", newline="\n")
+    github = CONFIG / "github.toml"
+    if not github.exists():
+        say("write config/github.toml: this church saved its work with `git push`, so that is the way in chosen")
+        if not dry_run:
+            github.parent.mkdir(parents=True, exist_ok=True)
+            github.write_text("# How this church gets in to GitHub. `uv run kit provider github` describes each way.\n"
+                              "way = \"git-push\"\n", encoding="utf-8", newline="\n")
 
     # 2. Sermon data.
     corrections = json.loads(OVERRIDES.read_text(encoding="utf-8")) if OVERRIDES.exists() else {}

@@ -141,7 +141,7 @@ def test_a_church_is_moved(old, capsys):
 
     # The job the church was doing is a flow, with its page.
     flow = church.flows.get("website")
-    assert [step.tool for step in flow.steps.values()] == ["import-podcast", "fetch-recording", "transcribe", "read-transcript", "push-to-github"]
+    assert [step.tool for step in flow.steps.values()] == ["import-podcast", "fetch-recording", "transcribe", "read-transcript", "send"]
     assert (home / "flows" / "website.md").exists() and (home / "flows" / "README.md").exists()
 
     # Data: summaries folded in, corrections applied as a person's word, the old files gone.

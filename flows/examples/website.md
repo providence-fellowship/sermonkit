@@ -12,7 +12,7 @@ flowchart TD
   fetch["Fetch the recording"]:::code
   transcribe["Transcribe with Whisper"]:::code
   read["Read the transcript"]:::agent
-  publish["Push to GitHub"]:::code
+  publish["Save the church's work to its repository"]:::agent
   import --> fetch
   fetch --> transcribe
   transcribe --> read
@@ -61,10 +61,10 @@ For a church that posts to YouTube, name the tool `import-youtube` here instead.
 - **Gives when it is there to be found:** topics, sections, passage, topical, title, where the sermon is.
 - **Comes after:** Transcribe with Whisper.
 
-### 5. Push to GitHub
+### 5. Save the church's work to its repository
 
-- **Tool:** `push-to-github`. Commits what has changed in the church's folder (the sermon data, flows, settings, branding, the agent's notes and everything in custom/) and pushes it to the church's repository with git. GitHub then rebuilds the website.
-- **Who:** code runs it.
+- **Tool:** `send`. Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository, as one saved change. The website is then rebuilt from it. How it gets there is the repository provider's: by `git push`, by a token, or by the agent's own connection.
+- **Who:** the agent does it, following the tool's description.
 - **Needs:** nothing (and uses, when there: title).
 - **Comes after:** Read the transcript.
 

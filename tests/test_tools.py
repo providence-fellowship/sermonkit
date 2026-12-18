@@ -315,9 +315,14 @@ def test_a_push_that_fails_leaves_the_step_to_be_done(pushed, capsys):
     church.sermon(flow="push", summary="Jesus knows his sheep.")
     git(church.home, "remote", "set-url", "origin", str(church.home / "nowhere.git"))
     code, said = church.kit("go", capsys=capsys)
-    assert code == 1 and "git pull failed" in said or "git push failed" in said
+    assert 'GitHub, the way "git-push", failed: git' in said and "so this one is now the agent's" in said
     record = church.records.read("2026-03-08-the-good-shepherd")
     assert "publish" not in record["flow"]["steps"] and not church.flows.finished(flow, record)
+    # The work still has to be done: the agent is told what failed, to repair it, and
+    # that this church has set up no other way.
+    job = (church.home / "work" / record["id"] / "publish" / "job.md").read_text(encoding="utf-8")
+    assert "Repair it." in job and "agent/setup.md" in job and "uv run kit provider github --check" in job
+    assert "There is no other way set up for GitHub" in job and "Tell the church" in job
 
 
 @needs_git
@@ -367,7 +372,7 @@ def test_a_folder_of_old_recordings_is_taken_in(church, capsys, tmp_path):
 
 # --- Sending the data to GitHub without git push -------------------------------------------
 
-SEND = PUSH.replace("push-to-github", "send-to-github")
+SEND = PUSH
 
 
 class GitHub:
@@ -473,7 +478,7 @@ def test_nothing_is_sent_when_github_has_changes_this_folder_does_not(sending, c
     git(church.github.clone, "push", "-q")
     church.sermon(flow="send", summary="Jesus knows his sheep.")
     code, said = church.kit("go", capsys=capsys)
-    assert code == 1 and "GitHub has changes this folder does not" in said and "git pull" in said
+    assert "GitHub has changes this folder does not" in said and "git pull" in said
     assert git(church.remote, "log", "-1", "--format=%s") == "Elsewhere"
     record = church.records.read("2026-03-08-the-good-shepherd")
     assert "publish" not in record["flow"]["steps"] and not church.flows.finished(flow, record)
@@ -500,3 +505,67 @@ def test_the_token_comes_from_the_environment_and_goes_nowhere_but_github(pushed
     assert request.get_header("Authorization") == "Bearer a-token"
     with pytest.raises(SystemExit, match="secure store of its own"):
         tool.authorise(request, {"credential": "custom.github-sermons"})  # Muse's store, on a machine that is not Muse
+
+
+@needs_git
+def test_when_the_way_in_fails_the_agent_is_given_the_next_way_and_does_the_work(sending, capsys):
+    """The church chose the token and set up its agent's own connection to fall back on.
+    The token fails: the step becomes the agent's, with the fallback's instructions and
+    this church's notes; the agent does it and hands it in, and the step is done."""
+    church = sending
+    church.write("config/github.toml", 'way = "token"\nfallback = ["built-in"]\n\n[setup]\ncan_send = true\n')
+    church.write("resources/github/notes.md", "The connection is under Settings, then Apps.\n")
+    conftest._forget_the_kit()
+
+    def refused(*args, **kwargs):
+        raise SystemExit("GitHub answered 401 to GET /git/ref/heads/main. The token was refused.")
+
+    church.sermon(flow="send", summary="Jesus knows his sheep.")
+    flow = church.flow("send", SEND)
+    import pytest as _pytest
+
+    patch = _pytest.MonkeyPatch()
+    patch.setattr(github(church), "call", refused)
+    try:
+        code, said = church.kit("go", capsys=capsys)
+    finally:
+        patch.undo()
+    assert "The token was refused" in said
+    record = church.records.read("2026-03-08-the-good-shepherd")
+    assert "publish" not in record["flow"]["steps"]
+    job = (church.home / "work" / record["id"] / "publish" / "job.md").read_text(encoding="utf-8")
+    assert 'the way "token" failed' in job and "The token was refused" in job
+    assert "fall back" in job and 'Getting in to GitHub: the way "built-in"' in job
+    assert "The connection is under Settings, then Apps." in job  # this church's notes
+    assert "never do it twice" in job and "costs money" in job and "uv run kit tell" in job
+    # The agent did it by the other way, and hands it in.
+    (church.home / "work" / record["id"] / "publish" / "answer.json").write_text("{}", encoding="utf-8")
+    code, said = church.kit("do", record["id"], "publish", capsys=capsys)
+    assert code == 0, said
+    record = church.records.read("2026-03-08-the-good-shepherd")
+    assert record["flow"]["steps"]["publish"]["by"] == "agent" and church.flows.finished(flow, record)
+
+
+def test_a_provider_is_described_and_its_settings_are_checked(church, capsys):
+    code, said = church.kit("providers", capsys=capsys)
+    assert code == 0 and "github" in said and "no way in chosen" in said and "repository (send)" in said
+    code, said = church.kit("provider", "github", capsys=capsys)
+    assert "git-push (a program)" in said and "built-in (instructions for the agent" in said and "No way is chosen" in said
+    assert church.check.check().errors == []
+    flow = church.flow("save", 'title = "Save"\n[steps.publish]\ntool = "send"\n')
+    assert any("choose how this church gets in to GitHub" in line for line in church.flows.unready(flow))
+
+    church.write("config/github.toml", 'way = "carrier-pigeon"\nfallback = ["token", "smoke"]\ncolour = "red"\n')
+    conftest._forget_the_kit()
+    errors = "\n".join(church.check.check().errors)
+    assert "config/github.toml: 'way' is 'carrier-pigeon'. GitHub's ways in: git-push, token, built-in." in errors
+    assert "'fallback' names 'smoke'" in errors and "'colour' is not a setting of github" in errors
+
+    church.write("config/github.toml", 'way = "token"\nfallback = ["git-push"]\n')
+    conftest._forget_the_kit()
+    report = church.check.check()
+    assert report.errors == []
+    said = "\n".join(report.warnings)
+    assert "github, the way 'token', is still to be confirmed" in said and "github, the way 'git-push', is still to be confirmed" in said
+    code, said = church.kit("provider", "github", capsys=capsys)
+    assert "<- THE WAY THIS CHURCH USES" in said and "<- a fallback" in said

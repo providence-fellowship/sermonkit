@@ -52,7 +52,7 @@ def test_the_weekly_job(church):
     # Everything made is seen by the church before any of it goes out.
     assert steps["approve"] == ("pause", ["posts", "subtitles", "video"], {})
     assert all(steps[post][1] == ["approve"] for post in ("youtube", "podcast", "facebook"))
-    assert steps["publish"] == ("push-to-github", ["facebook", "podcast", "youtube"], {})
+    assert steps["publish"] == ("send", ["facebook", "podcast", "youtube"], {})
     # Nobody may have given a title with the recording; the church sees the one written at the pause.
     assert steps["read"][2] == {"title_when_missing": "write"}
     assert "For the picture, slide-plain was chosen. It could also come from: grab-frame, slide-designed." in said

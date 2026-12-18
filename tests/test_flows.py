@@ -115,6 +115,7 @@ tool = "post-youtube"
 
 
 def test_a_pause_holds_back_what_follows_and_is_asked_again_when_its_work_is_redone(church):
+    church.write("config/github.toml", 'way = "git-push"\n')
     flow = church.flow("approve", '''title = "Approve"
 expects = ["title"]
 [steps.slide]

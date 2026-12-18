@@ -16,7 +16,7 @@ flowchart TD
   video["Make a video from the audio and the picture"]:::code
   posts["Write the posts"]:::agent
   post["Post to YouTube"]:::agent
-  publish["Push to GitHub"]:::code
+  publish["Save the church's work to its repository"]:::agent
   import --> level
   import --> transcribe
   transcribe --> read
@@ -105,9 +105,9 @@ Blue steps are done by code. Yellow steps are done by the agent. Green steps wai
 
 A sermon needs somewhere to play before the website can show it. To post old recordings to a podcast instead, name `post-podcast` here and write for the place "podcast" in the step before.
 
-### 9. Push to GitHub
+### 9. Save the church's work to its repository
 
-- **Tool:** `push-to-github`. Commits what has changed in the church's folder (the sermon data, flows, settings, branding, the agent's notes and everything in custom/) and pushes it to the church's repository with git. GitHub then rebuilds the website.
-- **Who:** code runs it.
+- **Tool:** `send`. Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository, as one saved change. The website is then rebuilt from it. How it gets there is the repository provider's: by `git push`, by a token, or by the agent's own connection.
+- **Who:** the agent does it, following the tool's description.
 - **Needs:** nothing (and uses, when there: title).
 - **Comes after:** Post to YouTube.

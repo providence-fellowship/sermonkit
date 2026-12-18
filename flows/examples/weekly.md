@@ -20,7 +20,7 @@ flowchart TD
   youtube["Post to YouTube"]:::agent
   podcast["Post to the podcast"]:::agent
   facebook["Post to Facebook"]:::agent
-  publish["Push to GitHub"]:::code
+  publish["Save the church's work to its repository"]:::agent
   take_in --> level
   take_in --> transcribe
   transcribe --> read
@@ -153,9 +153,9 @@ Someone from the church looks at the title, the summary, the slide and the posts
 - **Gives:** places.
 - **Comes after:** Pause: Someone from the church looks at the title, the summary,..., Make a video from the audio and the picture, Make subtitles from the transcript.
 
-### 13. Push to GitHub
+### 13. Save the church's work to its repository
 
-- **Tool:** `push-to-github`. Commits what has changed in the church's folder (the sermon data, flows, settings, branding, the agent's notes and everything in custom/) and pushes it to the church's repository with git. GitHub then rebuilds the website.
-- **Who:** code runs it.
+- **Tool:** `send`. Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository, as one saved change. The website is then rebuilt from it. How it gets there is the repository provider's: by `git push`, by a token, or by the agent's own connection.
+- **Who:** the agent does it, following the tool's description.
 - **Needs:** nothing (and uses, when there: title).
 - **Comes after:** Post to YouTube, Post to the podcast, Post to Facebook.
