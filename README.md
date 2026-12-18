@@ -16,8 +16,8 @@ Sermon Kit until version 0.5. It has three parts:
 
 - **The kit**: how an agent works here, the flows that say what is done in what order,
   and the **providers**, which are the outside systems the work reaches (GitHub,
-  YouTube, Spotify, Facebook, email, a church management system) and every way of
-  getting in to each.
+  YouTube, Spotify, Facebook, Google Drive, email, a language model, a church
+  management system) and every way of getting in to each.
 - **Sermons**: the first, and so far the only, set of data the kit keeps. The tasks and
   tools that take a sermon from a recording to everywhere it goes.
 - **Products** made from that data. The first is the

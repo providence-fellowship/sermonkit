@@ -234,8 +234,11 @@ def filling() -> dict[str, list[tuple[str, str]]]:
             if answerer is not None:
                 named_in = where if "answered_by" in step.settings else f"config/{tool.name}.toml"
                 add("answering", answerer.name, f"`answered_by` in {named_in}, for {tool.name}")
+    given = notify._read("notify")
     for kind in notify.KINDS:
-        add("notify", notify.chosen(kind), f"{kind}, in config/notify.toml" if notify._read("notify").get(kind) else f"{kind}, the chat by default")
+        why = ("in config/notify.toml" if given.get(kind) else "as routine things, in config/notify.toml" if given.get("routine")
+               else "the chat, when config/notify.toml does not say")
+        add("notify", notify.chosen(kind), f"{kind}: {why}")
     return out
 
 

@@ -17,7 +17,7 @@
     uv run kit use TOOL SERMON        run one tool on one sermon, outside any flow
     uv run kit tools                  every tool, and whether it is set up
     uv run kit tool NAME              one tool: what it does, its settings in force, its set-up
-    uv run kit providers              every outside system the work reaches, and the way in chosen
+    uv run kit providers              every outside system the work reaches, the way in chosen, and who does what
     uv run kit provider NAME          one provider: its ways in and set-up; --check tries them
     uv run kit save "..."             save the church's work to its repository now, outside any flow
     uv run kit tell "..." | ask "..."   tell or ask the church, in the way it chose
