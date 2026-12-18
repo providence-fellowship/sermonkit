@@ -394,15 +394,31 @@ def do(flow: flows.Flow | None, step: flows.Step, record: dict, again: bool = Fa
             output = module.run_all(job) if task.scope == "collection" else module.run(job)
             notes = accept(job, output or {}, by="tool", in_flow=in_flow)
             return {"state": "done", "notes": notes}
-        answered_by = job.settings.get("answered_by", "agent")
-        if answered_by != "agent":
-            from . import llm
+        if job.settings.get("answered_by", "agent") != "agent" and not done and read_answer(job) is None:
+            # A provider answers in the agent's place. If it fails, the job is the agent's.
+            from . import providers
 
             asked = prepare(job)
-            service = llm.service(answered_by, job.settings.get("model") or "")
-            text = service.generate(asked["instructions"] + ("" if tool.answer == "text" else "\n\n" + _shape(job)
-                                    + "\n\nReply with the JSON object and nothing else."), asked["material"], asked.get("image"))
-            notes = accept(job, parse_answer(job, text), by="agent", model=service.model, in_flow=in_flow)
+            answerer = providers.answerer_of(tool, job.settings)
+            way = providers.chosen(answerer) if answerer else None
+            try:
+                if way is None or way.kind != "program":
+                    raise SystemExit(f"{job.settings['answered_by']!r} has no way in that a program can use to answer.")
+                handed = providers.call(answerer, way, "answering", "answer", log=job.log, model=job.settings.get("model") or "",
+                                        system=asked["instructions"] + ("" if tool.answer == "text" else "\n\n" + _shape(job)
+                                                                        + "\n\nReply with the JSON object and nothing else."),
+                                        prompt=asked["material"], image=asked.get("image"))
+            except (SystemExit, Exception) as failure:
+                said = str(failure) or type(failure).__name__
+                title = answerer.title if answerer else job.settings["answered_by"]
+                asked["instructions"] = (f"{asked['instructions'].rstrip()}\n\n### {title} could not answer this\n\n"
+                                         f"This church has {title} answer this step, and it failed just now:\n\n    {said}\n\n"
+                                         "Answer it yourself, as above. Then tell the church (`uv run kit tell`) what failed, so "
+                                         "the key or the setting can be put right; the next run asks it again.")
+                path = write_job(job, asked)
+                return {"state": "waiting", "job": str(path),
+                        "notes": [f"{title} failed: {said}", f"so this one is now the agent's. The job is written in {path}"]}
+            notes = accept(job, parse_answer(job, handed["text"]), by="agent", model=handed.get("model") or "", in_flow=in_flow)
             return {"state": "done", "notes": notes}
         text = "{}" if done else read_answer(job)
         if text is None:

@@ -561,13 +561,22 @@ def test_a_provider_is_described_and_its_settings_are_checked(church, capsys):
     assert "config/github.toml: 'way' is 'carrier-pigeon'. GitHub's ways in: git-push, token, built-in." in errors
     assert "'fallback' names 'smoke'" in errors and "'colour' is not a setting of github" in errors
 
+    # A fallback has to have passed its own check at set-up, or it is not fallen back on.
     church.write("config/github.toml", 'way = "token"\nfallback = ["git-push"]\n')
+    conftest._forget_the_kit()
+    errors = "\n".join(church.check.check().errors)
+    assert "'fallback' names 'git-push', which has not passed its own check" in errors
+    assert church.providers.fallbacks(church.providers.get("github")) == []
+    code, said = church.kit("provider", "github", capsys=capsys)
+    assert "<- listed as a fallback, not yet checked" in said
+
+    church.write("config/github.toml", 'way = "token"\nfallback = ["git-push"]\n\n[setup]\ncan_push = true\n')
     conftest._forget_the_kit()
     report = church.check.check()
     assert report.errors == []
     said = "\n".join(report.warnings)
     assert "is still to be confirmed (github)" in said and said.count("can_send = true") == 1  # once, with its step
-    assert "github, the way 'git-push', is still to be confirmed" in said  # a fallback has to have been checked too
+    assert [w.name for w in church.providers.fallbacks(church.providers.get("github"))] == ["git-push"]
     code, said = church.kit("providers", capsys=capsys)
     assert "told routine things through `chat`" in said and "asked through `chat`" in said
     assert [line for line in said.splitlines() if line.startswith("facebook")][0].split()[1:3] == ["not", "in"]

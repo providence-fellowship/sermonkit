@@ -176,10 +176,67 @@ def in_use() -> set[str]:
                 continue
             if tool.name == "import-podcast":
                 used.add("podcast")
+            answerer = answerer_of(tool, tools.settings_for(tool, step.settings))
+            if answerer is not None:
+                used.add(answerer.name)
             provider = tools.provider_of(tool, tools.settings_for(tool, step.settings))
             if provider is not None:
                 used.add(provider.name)
     return used
+
+
+def answerer_of(tool, values: dict):
+    """The provider that answers a thinking tool's jobs in the agent's place, when its
+    `answered_by` names one. None when the agent answers them itself."""
+    named = str(values.get("answered_by") or "agent")
+    if not getattr(tool, "service", False) or named == "agent":
+        return None
+    found = every().get(named)
+    return found if found is not None and found.offers("answering", "answer") else None
+
+
+def filling() -> dict[str, list[tuple[str, str]]]:
+    """Which provider does each service this church's work uses, and why: by service,
+    each (provider, why). The one rule: a step's tool names its provider in its
+    `provider` setting (the step's `with`, or config/<tool>.toml); left empty, it is the
+    provider named like the step's place, or the only one that offers the service. A
+    thinking tool's `answered_by` names the provider that answers for it, and
+    config/notify.toml names who tells and asks the church."""
+    from . import flows, notify, tools
+
+    out: dict[str, list[tuple[str, str]]] = {}
+
+    def add(service: str, provider: str, why: str) -> None:
+        rows = out.setdefault(service, [])
+        if (provider, why) not in rows:
+            rows.append((provider, why))
+
+    for flow in flows.every().values():
+        for step in flow.steps.values():
+            tool = flows.tool_of(step)
+            if tool is None:
+                continue
+            where = f"the step `{step.id}` in flows/{flow.name}.toml"
+            values = tools.settings_for(tool, step.settings)
+            provider = tools.provider_of(tool, values)
+            if provider is not None:
+                service = tool.through.split(".", 1)[0]
+                if step.settings.get("provider"):
+                    why = f"{where} names it"
+                elif tools.config(tool.name).get("provider"):
+                    why = f"config/{tool.name}.toml names it, for {where}"
+                elif provider.name in (values.get("place"), CUSTOM_PREFIX + str(values.get("place") or "")):
+                    why = f"named like the place in {where}"
+                else:
+                    why = f"the only provider that offers {tool.through}, for {where}"
+                add(service, provider.name, why)
+            answerer = answerer_of(tool, values)
+            if answerer is not None:
+                named_in = where if "answered_by" in step.settings else f"config/{tool.name}.toml"
+                add("answering", answerer.name, f"`answered_by` in {named_in}, for {tool.name}")
+    for kind in notify.KINDS:
+        add("notify", notify.chosen(kind), f"{kind}, in config/notify.toml" if notify._read("notify").get(kind) else f"{kind}, the chat by default")
+    return out
 
 
 def in_flows() -> set[str]:
@@ -228,7 +285,7 @@ def fallbacks(provider: Provider) -> list[Way]:
     """The other ways the church has set up to fall back on, in order."""
     first = chosen(provider)
     named = config(provider.name).get("fallback") or []
-    return [w for w in (provider.way(str(n)) for n in named) if w is not None and w is not first]
+    return [w for w in (provider.way(str(n)) for n in named) if w is not None and w is not first and not unproven(provider, w)]
 
 
 def notes_path(provider: Provider) -> Path:
@@ -256,6 +313,9 @@ def config_problems(provider: Provider) -> list[str]:
             out.append(f"{where}: 'fallback' names {name!r}. {provider.title}'s ways in: {names}.")
         elif name == given.get("way"):
             out.append(f"{where}: 'fallback' names {name!r}, which is the way already chosen.")
+        elif not provider.problems and (missing := unproven(provider, provider.way(str(name)))):
+            out.append(f"{where}: 'fallback' names {name!r}, which has not passed its own check, so it is not fallen back on: "
+                       f"{'; '.join(missing)}. Set it up and check it (`uv run kit provider {provider.name}`), or take it off the list.")
     for key, value in given.items():
         if key in ("way", "fallback", "setup"):
             continue
@@ -297,12 +357,20 @@ def setup_state(provider: Provider, way: Way) -> list[dict]:
             done = values.get(arg) not in (None, "", [], {})
         elif kind == "secret":
             done = bool(secret(arg))
+        elif kind == "credential":  # a key in the environment, or named in the agent's own secure store
+            done = bool(values.get("credential")) or bool(secret(arg))
         elif kind == "confirm":
             done = True if confirmed.get(arg) else None
         else:
             done = None
         items.append({**item, "done": done})
     return items
+
+
+def unproven(provider: Provider, way: Way) -> list[str]:
+    """The set-up of a way that is not yet done or confirmed. A way may be fallen back
+    on only when this is empty: it has passed its own check at set-up."""
+    return [item["what"].rstrip(".") for item in setup_state(provider, way) if item["done"] is not True]
 
 
 def lacking(provider: Provider, way: Way | None = None) -> list[str]:

@@ -220,6 +220,12 @@ def cmd_providers(args) -> int:
                  else "to confirm" if any(i["done"] is None for i in providers.setup_state(provider, way)) else "set up")
         offers = ", ".join(f"{s} ({', '.join(spec['actions'])})" for s, spec in provider.services.items())
         print(f"{provider.name:22} {state:13} {'way: ' + way.name if way else 'no way in chosen':24} {offers}")
+    filled = providers.filling()
+    if filled:
+        print("\nWho does each thing this church's work needs, and why:")
+        for service, rows in filled.items():
+            for provider, why in rows:
+                print(f"  {service:12} {provider:20} {why}")
     print(f"\nThe church is told routine things through `{notify.chosen('routine')}`, urgent things through "
           f"`{notify.chosen('urgent')}`, and asked through `{notify.chosen('ask')}` (config/notify.toml; the chat when it is not there).")
     print("\"not in use\" means no step of the church's flows goes through it, so there is nothing to set up.")
@@ -259,7 +265,9 @@ def cmd_provider(args) -> int:
             print(f"      {service}.{action}: {what['about']}" + (f" Hands back: {what['hands_back']}" if what.get("hands_back") else ""))
     print("\nWays in, in the order they are preferred:")
     for way in provider.ways:
-        role = "  <- THE WAY THIS CHURCH USES" if way is first else "  <- a fallback" if way in others else ""
+        listed = [str(n) for n in providers.config(provider.name).get("fallback") or []]
+        role = ("  <- THE WAY THIS CHURCH USES" if way is first else "  <- a fallback" if way in others
+                else "  <- listed as a fallback, not yet checked" if way.name in listed else "")
         print(f"  {way.name} ({'a program' if way.kind == 'program' else 'instructions for the agent, ' + provider.where + '/' + way.name + '.md'}){role}")
         print(f"      {way.about}")
         if way.needs:

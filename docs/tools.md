@@ -307,8 +307,8 @@ Settings (the church's go in `config/read-picture.toml`):
 
 | Setting | What it is | Default |
 | --- | --- | --- |
-| `answered_by` | Who answers: "agent" (the agent running the kit, which is also the language model) or a language-model service the kit calls itself ("gemini"). | `"agent"` |
-| `model` | With a service, the model to ask. With an agent, a label saved with the answer. | `""` |
+| `answered_by` | Who answers: "agent" (the agent running the kit, which is also the language model) or a provider that answers in the agent's place, such as "gemini" (`uv run kit providers`, the service `answering`). | `"agent"` |
+| `model` | With a provider that answers, the model to ask; left empty, the provider's own `model` setting. With the agent, a label saved with the answer. | `""` |
 | `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
 
 ### <a id="read-transcript"></a>Read the transcript
@@ -323,8 +323,8 @@ Settings (the church's go in `config/read-transcript.toml`):
 
 | Setting | What it is | Default |
 | --- | --- | --- |
-| `answered_by` | Who answers: "agent" (the agent running the kit, which is also the language model) or a language-model service the kit calls itself ("gemini"). | `"agent"` |
-| `model` | With a service, the model to ask. With an agent, a label saved with the answer. | `""` |
+| `answered_by` | Who answers: "agent" (the agent running the kit, which is also the language model) or a provider that answers in the agent's place, such as "gemini" (`uv run kit providers`, the service `answering`). | `"agent"` |
+| `model` | With a provider that answers, the model to ask; left empty, the provider's own `model` setting. With the agent, a label saved with the answer. | `""` |
 | `preacher` | How summaries refer to the preacher. It completes the sentence "Refer to the preacher ...". | see `uv run kit tool read-transcript` |
 | `title_from` | Where the sermon's title comes from: "details" keeps the title it has, tidied. "picture" reads the title shown in the sermon's picture, for a church whose recordings are all named alike ("Sunday Service - June 14"); when the picture shows none, the title it has is kept. | `"details"` |
 | `title_when_missing` | What to do when a sermon arrives with no title: "leave" gives none, and the sermon waits for a person to give one. "write" has the reader write one from the sermon (the preacher's own name for it when they say one). Use "write" only in a flow where someone from the church sees the title before it goes out. | `"leave"` |
@@ -366,8 +366,8 @@ Settings (the church's go in `config/write-posts.toml`):
 
 | Setting | What it is | Default |
 | --- | --- | --- |
-| `answered_by` | Who answers: "agent" (the agent running the kit, which is also the language model) or a language-model service the kit calls itself ("gemini"). | `"agent"` |
-| `model` | With a service, the model to ask. With an agent, a label saved with the answer. | `""` |
+| `answered_by` | Who answers: "agent" (the agent running the kit, which is also the language model) or a provider that answers in the agent's place, such as "gemini" (`uv run kit providers`, the service `answering`). | `"agent"` |
+| `model` | With a provider that answers, the model to ask; left empty, the provider's own `model` setting. With the agent, a label saved with the answer. | `""` |
 | `places` | The places to write for, by the names they have in a sermon's record, such as ["youtube", "facebook"]. | none: the church gives it |
 | `voice` | How the church's posts should sound, in a sentence or two. Written with the church. | see `uv run kit tool write-posts` |
 | `title` | How a post's title is made up, using {title}, {speaker}, {passage} and {date}. | `"{title} \| {passage}"` |

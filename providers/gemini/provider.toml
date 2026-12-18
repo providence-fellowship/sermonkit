@@ -1,0 +1,30 @@
+name = "gemini"
+title = "Google Gemini"
+about = "A language model from Google that a program can ask. It answers the thinking steps (reading a transcript, reading a picture, writing the posts) in the agent's place, for a church with no agent or one that wants to save its agent's effort. Its free tier is enough for a church's week."
+
+[services.answering]
+title = "Answering"
+about = "Doing a thinking step's job in the agent's place: the same instructions and material the agent would be given, sent to a language model, and its answer checked the same way."
+
+[services.answering.actions.answer]
+about = "Send a step's instructions and material, and a picture when the step has one, and bring back the model's reply."
+hands_back = "`text` (the model's reply) and `model` (the model that wrote it, saved with the answer)."
+
+[[ways]]
+name = "key"
+kind = "program"
+about = "The kit sends the job to Gemini's own web address with a key. Nobody needs to be signed in, and nothing is asked of the agent."
+needs = "A free Gemini key, made at aistudio.google.com with a Google account. On a machine of its own it goes in .env or the environment as GEMINI_API_KEY; on an agent that keeps keys in a secure store of its own, it is named there instead."
+
+[[ways.setup]]
+what = "A Gemini key is available to this machine"
+check = "credential:GEMINI_API_KEY"
+how = "Make a free key at aistudio.google.com and put it in .env as GEMINI_API_KEY, or in the machine's environment. On an agent with a secure store of its own, keep it there and write its name as 'credential' in config/gemini.toml. Then run `uv run kit provider gemini --check`."
+
+[settings.model]
+about = "The Gemini model to ask. A thinking tool's own `model` setting, when it has one, is asked instead."
+default = "gemini-4-hydrogen"
+
+[settings.credential]
+about = "On an agent that keeps the key in a secure store of its own: the name the key has there. On Muse it is written like custom.gemini, and Muse puts the key on each request itself. Left empty, the key is read from GEMINI_API_KEY in the machine's environment or .env."
+default = ""

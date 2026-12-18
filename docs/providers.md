@@ -9,6 +9,7 @@ This page is written from the files in `providers/`. `uv run kit providers` prin
 | [chat](#chat) | The agent's own chat | `notify.tell`, `notify.ask`, `notify.requests` |
 | [email](#email) | Email | `notify.tell`, `notify.ask`, `notify.requests` |
 | [facebook](#facebook) | Facebook | `posting.post` |
+| [gemini](#gemini) | Google Gemini | `answering.answer` |
 | [github](#github) | GitHub | `repository.send` |
 | [podcast](#podcast) | A podcast's feed | `feed.read` |
 | [spotify](#spotify) | Spotify | `posting.post` |
@@ -71,6 +72,24 @@ Settings, in `config/facebook.toml` beside `way` and `fallback`:
 | `page_id` | For the way "token": the Page's id, the long number in the Page's own address or under About, then Page transparency. It is public. | `""` |
 | `credential` | For the way "token", on an agent that keeps the token in a secure store of its own: the name the token has there. On Muse it is written like custom.facebook-page, and Muse puts the token on each request itself. Left empty, the token is read from FACEBOOK_PAGE_TOKEN in the machine's environment. | `""` |
 | `captions_locale` | For the way "token": the language the sermon's subtitle file is in, as Facebook names languages. | `"en_US"` |
+
+## <a id="gemini"></a>Google Gemini
+
+`gemini`. A language model from Google that a program can ask. It answers the thinking steps (reading a transcript, reading a picture, writing the posts) in the agent's place, for a church with no agent or one that wants to save its agent's effort. Its free tier is enough for a church's week.
+
+- **`answering.answer`:** Send a step's instructions and material, and a picture when the step has one, and bring back the model's reply. Hands back: `text` (the model's reply) and `model` (the model that wrote it, saved with the answer).
+
+Ways in, in the order they are preferred:
+
+- **`key`** (a program). The kit sends the job to Gemini's own web address with a key. Nobody needs to be signed in, and nothing is asked of the agent. *Needs:* A free Gemini key, made at aistudio.google.com with a Google account. On a machine of its own it goes in .env or the environment as GEMINI_API_KEY; on an agent that keeps keys in a secure store of its own, it is named there instead.
+  - Set-up: A Gemini key is available to this machine. Make a free key at aistudio.google.com and put it in .env as GEMINI_API_KEY, or in the machine's environment. On an agent with a secure store of its own, keep it there and write its name as 'credential' in config/gemini.toml. Then run `uv run kit provider gemini --check`.
+
+Settings, in `config/gemini.toml` beside `way` and `fallback`:
+
+| Setting | What it is | Unless the church says otherwise |
+| --- | --- | --- |
+| `model` | The Gemini model to ask. A thinking tool's own `model` setting, when it has one, is asked instead. | `"gemini-4-hydrogen"` |
+| `credential` | On an agent that keeps the key in a secure store of its own: the name the key has there. On Muse it is written like custom.gemini, and Muse puts the key on each request itself. Left empty, the key is read from GEMINI_API_KEY in the machine's environment or .env. | `""` |
 
 ## <a id="github"></a>GitHub
 
