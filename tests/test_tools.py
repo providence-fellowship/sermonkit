@@ -753,3 +753,22 @@ after = ["remind"]
     assert any("works on a sermon, and this flow runs for the church as a whole" in p for p in church.flows.problems(mixed))
     other = church.flow("other", 'title = "Other"\n[steps.remind]\ntool = "custom-remind"\n')
     assert any("works for the church as a whole, on no sermon" in p for p in church.flows.problems(other))
+
+
+@needs_git
+def test_the_churchs_work_is_saved_outside_a_flow_with_one_command(pushed, capsys):
+    church = pushed
+    church.write("agent/decisions.md", "# Decisions\n\n## 2026-03-08: Approvals by email\n")
+    code, said = church.kit("save", "Choose", "email for approvals", capsys=capsys)
+    assert code == 0, said
+    assert git(church.remote, "log", "-1", "--format=%s") == "Choose email for approvals"
+    assert git(church.home, "status", "--porcelain") == ""
+    church.write("agent/hurdles.md", "Codes arrive at pastor.john@firstchurch.org\n")
+    code, said = church.kit("save", "Notes", capsys=capsys)
+    assert code != 0 and "Nothing was sent, because something private" in said
+    # Where the way in is the agent's own connection, it is told what to do.
+    church.write("agent/hurdles.md", "Nothing yet.\n")
+    church.write("config/github.toml", 'way = "built-in"\n')
+    conftest._forget_the_kit()
+    code, said = church.kit("save", "Notes", capsys=capsys)
+    assert code == 0 and "# Save the church's work" in said and 'Getting in to GitHub: the way "built-in"' in said

@@ -80,6 +80,7 @@ uv run kit set SERMON PIECE VALUE                 # a person's word for one piec
 uv run kit unset SERMON PIECE                     # take a piece off, so a tool can fill it again
 uv run kit run FLOW              # begin a run of a flow that works for the church as a whole
 uv run kit providers             # every outside system the work reaches, and the way in chosen
+uv run kit save "..."            # save the church's work to its repository now, with that note
 uv run kit tell "..."            # tell the church something, in the way it chose
 uv run kit ask "..."             # ask the church something, in the way it chose
 uv run kit check                 # check everything; changes nothing
@@ -176,7 +177,7 @@ people who maintain ChurchKit may need to see what was done when something goes 
   each step, when it was done and what did it. The log holds what the record cannot:
   what was handed over, who approved and how, what went wrong, and what was left undone.
 
-Save `agent/` with the work it describes. Work that is not written down here is not
+Save `agent/` with the work it describes (`uv run kit save "..."` saves outside a flow). Work that is not written down here is not
 finished.
 
 ## Stay replaceable

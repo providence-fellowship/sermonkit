@@ -19,6 +19,7 @@
     uv run kit tool NAME              one tool: what it does, its settings in force, its set-up
     uv run kit providers              every outside system the work reaches, and the way in chosen
     uv run kit provider NAME          one provider: its ways in and set-up; --check tries them
+    uv run kit save "..."             save the church's work to its repository now, outside any flow
     uv run kit tell "..." | ask "..."   tell or ask the church, in the way it chose
     uv run kit requests               who may ask the agent for what
     uv run kit tasks | pieces         the contracts
@@ -158,6 +159,33 @@ def cmd_build(args) -> int:
     names = [args.product] if args.product else sorted(products.every(), key=lambda n: n != "sermon-index")
     for name in names:
         products.build(name, base=args.base, search=not args.no_pagefind)
+    return 0
+
+
+def cmd_save(args) -> int:
+    """Save the church's work to its repository now, outside any flow: after a change to
+    a flow, a setting or the agent's notes."""
+    from . import ROOT, providers
+    from .check import PUBLIC_FOLDERS, Report, check_private
+
+    tool = tools.get("send")
+    provider = tools.provider_of(tool)
+    if provider is None:
+        raise SystemExit("; ".join(tools.provider_problems(tool, tools.settings_for(tool), "config/send.toml")))
+    if lacking := providers.lacking(provider):
+        raise SystemExit("\n".join(lacking))
+    report = Report()
+    for name in PUBLIC_FOLDERS:
+        check_private(ROOT / name, report)
+    if report.errors:
+        raise SystemExit("Nothing was sent, because something private is written where the public can read it:\n  " + "\n  ".join(report.errors))
+    way = providers.chosen(provider)
+    message = " ".join(args.message)
+    if way.kind == "program":
+        providers.call(provider, way, "repository", "send", message=message, log=print)
+        return 0
+    print(f"# Save the church's work\n\nSend what has changed, as one saved change, with this note:\n\n    {message}\n\n"
+          + providers.instructions(provider, way, "repository", "send"))
     return 0
 
 
@@ -730,6 +758,9 @@ def commands() -> argparse.ArgumentParser:
     p.set_defaults(run=cmd_tool)
     sub.add_parser("products", help="every product made from the sermon data").set_defaults(run=cmd_products)
     sub.add_parser("providers", help="every outside system the work reaches, and the way in chosen").set_defaults(run=cmd_providers)
+    p = sub.add_parser("save", help="save the church's work to its repository now, outside any flow")
+    p.add_argument("message", nargs="+", help="the note saved with the change")
+    p.set_defaults(run=cmd_save)
     p = sub.add_parser("tell", help="tell the church something, in the way it chose to be told")
     p.add_argument("message", nargs="+")
     p.add_argument("--urgent", action="store_true", help="use the way the church chose for what cannot wait")
