@@ -18,7 +18,8 @@
  "transcript": {
   "file": "transcripts/2026-11-08-the-people-of-god.json",
   "model": "large-v3-turbo",
-  "duration": 2494.02
+  "duration": 2494.02,
+  "made": "sha256:28a1fc1f6788178abf0b109b5d1ef840a69368efb00bfc438111ce9f919614e3"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
@@ -55,6 +56,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T04:48:29+00:00"}
  }
 }

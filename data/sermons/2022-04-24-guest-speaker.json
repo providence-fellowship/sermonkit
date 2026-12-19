@@ -21,7 +21,8 @@
  "transcript": {
   "file": "transcripts/2022-04-24-guest-speaker.json",
   "model": "large-v3-turbo",
-  "duration": 2900.36
+  "duration": 2900.36,
+  "made": "sha256:ffb768714f2302f23aee064f22e77e1ee90933f3bc6d17152f219d60ff928631"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
@@ -58,6 +59,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:11:46+00:00"}
  }
 }

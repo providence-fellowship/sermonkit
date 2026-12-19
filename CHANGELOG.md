@@ -3,6 +3,60 @@
 What changed in each version of ChurchKit (called Sermon Kit until 0.5), newest first, and what a church has to do
 when updating. See `docs/updating.md` for how to update.
 
+## 0.6.4: older transcripts found, and a person's transcript kept (December 2026)
+
+### What a church has to do
+
+1. **Update:** `uv run kit update`, then `uv sync` with the extras the church uses, and
+   send it with `uv run kit save "Take in ChurchKit 0.6.4"`.
+2. **A transcript a person corrected by hand, before 0.6.4:** tell the kit it is theirs,
+   `uv run kit transcripts --corrected SERMON`, before anything below. One the kit can
+   tell was not its own alone (its model is not a plain model name) is left anyway.
+3. **Run `uv run kit transcripts`, then `uv run kit transcripts --fix`.** Transcripts made
+   by 0.6.0 to 0.6.2 are now found and transcribed again: those versions could leave out
+   a sentence of two or three seconds, and measuring cannot find it. The kit tells them by
+   the version in the commit that last saved each transcript, so one saved with 0.6.3 is
+   left alone. Transcripts made before 0.6 that were measured are measured again, for
+   stretches of two seconds. On a graphics card a sermon takes about 45 seconds; a run
+   that is stopped carries on where it stopped. Then `uv run kit save`.
+4. **`hint` in `config/transcribe.toml`, if it is set:** try it with
+   `uv run kit transcripts --hint SERMON SERMON` on two or three sermons, and keep it only
+   if it says to ([Fixing things](docs/fixing-things.md#a-wrong-word-in-the-transcript)).
+
+Nothing to migrate: the new keys are added as transcripts are made.
+
+### What changed
+
+- **`kit transcripts` finds transcripts made by 0.6.0 to 0.6.2.** They carry `filled`, so
+  0.6.3 counted them whole and measured nothing, though "5 measured" said otherwise. Now
+  a new transcript notes how short a stretch its transcriber looked for (`refill`), one
+  without that note is taken to be 0.6.3's only when git shows it was saved with 0.6.3 or
+  later, and the rest are transcribed again with `--fix`. Older transcripts are measured
+  for stretches of two seconds, as the transcriber looks for them, and noted
+  (`measured`). The last line says how many were measured now and how many were already
+  known. `kit check` notes each kind. ([Fixing things](docs/fixing-things.md#words-missing-from-a-transcript))
+- **A person's transcript is never replaced without asking.** The record keeps a
+  fingerprint of the sentences the kit wrote (`made`). A transcript whose words were
+  changed since is a person's: a transcribing step done again leaves it, and the record
+  says from then on that it is theirs. `kit transcripts` neither measures a person's
+  transcript nor offers to replace it, and `kit check` asks for what it lacks to be added
+  by hand. One made before 0.6.4 by anything but the kit's transcriber alone is listed
+  and left. `--fix --replace SERMON` replaces one by name; `--corrected SERMON` marks one
+  as a person's.
+- **Transcribing again no longer changes the sermon's recording.** A recording fetched
+  from the feed is used and removed, and never put on the record, so the church's own
+  recording stays named there, and a run stopped part-way (even killed) leaves the record
+  as it was. Before, a sermon whose recording was on another machine came out naming the
+  feed's MP3.
+- **`uv run kit transcripts --hint SERMON`** transcribes a sermon with the church's hint
+  (or `--words "..."`) and without, saves nothing, and says how often each name came out
+  as written, how many stretches the first pass left out each way, where the two differ,
+  and whether to keep the hint.
+- **Guides:** "A wrong word in the transcript" no longer says the church's name and the
+  sermon's title, speaker and passage are sent to the transcriber (not since 0.6.3), and
+  says how to try a hint and how to mark a corrected transcript as a person's.
+  ([Fixing things](docs/fixing-things.md#a-wrong-word-in-the-transcript))
+
 ## 0.6.3: recordings told apart by what is in them, a key per machine, and fewer words lost (December 2026)
 
 ### What a church has to do

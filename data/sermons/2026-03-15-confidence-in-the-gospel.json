@@ -17,7 +17,8 @@
  "transcript": {
   "file": "transcripts/2026-03-15-confidence-in-the-gospel.json",
   "model": "large-v3-turbo",
-  "duration": 2184.47
+  "duration": 2184.47,
+  "made": "sha256:8bb144e74f2f6b3626d77789a2e8f589fbe84d81925e08bc9fe5c9aabd9bc488"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
@@ -54,6 +55,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T04:52:14+00:00"}
  }
 }

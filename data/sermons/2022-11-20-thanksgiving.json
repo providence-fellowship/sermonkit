@@ -19,7 +19,8 @@
  "transcript": {
   "file": "transcripts/2022-11-20-thanksgiving.json",
   "model": "large-v3-turbo",
-  "duration": 2186.74
+  "duration": 2186.74,
+  "made": "sha256:8b61290859f2869ada3143a7c901976a1cbce973dbf7be04cced961ad92d91ca"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
@@ -57,6 +58,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:07:20+00:00"}
  }
 }

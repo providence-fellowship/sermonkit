@@ -17,7 +17,8 @@
  "transcript": {
   "file": "transcripts/2026-10-04-speak-the-truth-part-2.json",
   "model": "large-v3-turbo",
-  "duration": 2082.82
+  "duration": 2082.82,
+  "made": "sha256:325604120bc363325cdd7f7fc5e1c0e04c5cfd868a9521dc77c99c60c9da5480"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
@@ -54,6 +55,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T04:49:40+00:00"}
  }
 }

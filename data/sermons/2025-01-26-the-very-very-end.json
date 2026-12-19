@@ -18,7 +18,8 @@
  "transcript": {
   "file": "transcripts/2025-01-26-the-very-very-end.json",
   "model": "large-v3-turbo",
-  "duration": 1773.01
+  "duration": 1773.01,
+  "made": "sha256:c3dd6a4cadd9df300090ec7544aad7aa4db2898c5d620aa2221e7f10283605db"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
@@ -55,6 +56,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:00:35+00:00"}
  }
 }

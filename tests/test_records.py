@@ -94,7 +94,9 @@ def test_a_record_is_written_in_a_fixed_order_with_bookkeeping_on_one_line(churc
 def test_a_transcript_is_a_file_of_its_own_with_a_sentence_on_each_line(church):
     records = church.records
     record = church.sermon(transcript=True)
+    made = record["transcript"].pop("made")  # a fingerprint of the sentences as the kit wrote them
     assert record["transcript"] == {"file": "transcripts/2026-03-08-the-good-shepherd.json", "model": "test", "duration": 204.0}
+    assert made == records.words_fingerprint({"segments": SEGMENTS}) and made.startswith("sha256:")
     lines = (church.home / "data" / record["transcript"]["file"]).read_text(encoding="utf-8").splitlines()
     assert '  [70.0, 75.0, "The shepherd knows his sheep."],' in lines
     assert records.get(record, "transcript")["segments"] == SEGMENTS

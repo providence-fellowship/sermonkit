@@ -18,7 +18,8 @@
  "transcript": {
   "file": "transcripts/2026-10-18-disordered-love-of-money.json",
   "model": "large-v3-turbo",
-  "duration": 2608.85
+  "duration": 2608.85,
+  "made": "sha256:a183fe8ff04563cb4c63cd02a957abdec6d689e826c607d5bb1fdde1cd941c2f"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
@@ -55,6 +56,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T04:49:04+00:00"}
  }
 }

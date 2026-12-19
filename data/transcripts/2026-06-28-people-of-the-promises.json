@@ -2,6 +2,7 @@
  "model": "large-v3-turbo",
  "duration": 2078.7,
  "unheard": [],
+ "measured": 2.0,
  "segments": [
   [0.0, 6.44, "You may be seated. We're going to be in the book of Jeremiah."],
   [18.74, 22.26, "If you found the book of Psalms, it will be Proverbs."],

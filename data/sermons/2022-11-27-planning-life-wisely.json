@@ -18,7 +18,8 @@
  "transcript": {
   "file": "transcripts/2022-11-27-planning-life-wisely.json",
   "model": "large-v3-turbo",
-  "duration": 2287.12
+  "duration": 2287.12,
+  "made": "sha256:564dd89e4d57a48aa9aec8a0727b2e4f6501a03e812a73eaccf1b45d42b8e8c6"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
@@ -56,6 +57,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:06:49+00:00"}
  }
 }

@@ -21,7 +21,8 @@
  "transcript": {
   "file": "transcripts/2022-09-04-holding-on-well.json",
   "model": "large-v3-turbo",
-  "duration": 2883.9
+  "duration": 2883.9,
+  "made": "sha256:913b852f80438e84f812e6059fc367b9848368f9b6cd9ce5691b84b7463de9f6"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
@@ -59,6 +60,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:09:15+00:00"}
  }
 }

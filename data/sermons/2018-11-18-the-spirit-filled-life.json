@@ -18,7 +18,8 @@
  "transcript": {
   "file": "transcripts/2018-11-18-the-spirit-filled-life.json",
   "model": "large-v3-turbo",
-  "duration": 1980.15
+  "duration": 1980.15,
+  "made": "sha256:40b887274bc64662e0f213e329ee70f215ed660d040a27acaa4d4afdcd698230"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
@@ -56,6 +57,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:27:57+00:00"}
  }
 }

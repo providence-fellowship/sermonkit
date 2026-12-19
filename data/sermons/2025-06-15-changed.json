@@ -18,7 +18,8 @@
  "transcript": {
   "file": "transcripts/2025-06-15-changed.json",
   "model": "large-v3-turbo",
-  "duration": 2145.75
+  "duration": 2145.75,
+  "made": "sha256:6b53d7aff796369843c5dddc37f834a47213b3f9e49b2146763b2634648c5a2f"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
@@ -55,6 +56,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T04:57:56+00:00"}
  }
 }

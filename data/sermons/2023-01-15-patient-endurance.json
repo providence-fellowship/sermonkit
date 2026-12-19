@@ -19,7 +19,8 @@
  "transcript": {
   "file": "transcripts/2023-01-15-patient-endurance.json",
   "model": "large-v3-turbo",
-  "duration": 2720.51
+  "duration": 2720.51,
+  "made": "sha256:5d9f89d09d1e003e89329fa8f4c6f3862e12606c8fc90d74e908a58e17e9dac3"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
@@ -57,6 +58,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:06:10+00:00"}
  }
 }

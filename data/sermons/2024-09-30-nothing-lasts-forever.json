@@ -18,7 +18,8 @@
  "transcript": {
   "file": "transcripts/2024-09-30-nothing-lasts-forever.json",
   "model": "large-v3-turbo",
-  "duration": 2662.92
+  "duration": 2662.92,
+  "made": "sha256:55989f234a3730191916a605d86624dd8c8ad809f67e0afb1d448d0e9763bcbe"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1727719689402-eba552b507dec.jpg"
@@ -56,6 +57,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:02:01+00:00"}
  }
 }

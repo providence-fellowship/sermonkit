@@ -14,7 +14,8 @@
  "transcript": {
   "file": "transcripts/2022-10-23-kingdom-suffering-to-the-church-in-smyrna.json",
   "model": "large-v3-turbo",
-  "duration": 238.52
+  "duration": 238.52,
+  "made": "sha256:38358e8a85cb5efbb74822d5877f869ff03f8e19d7bdd2884589a9c5c393b124"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
@@ -52,6 +53,6 @@
   "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:08:31+00:00"}
  }
 }

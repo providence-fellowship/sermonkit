@@ -16,7 +16,8 @@
  "transcript": {
   "file": "transcripts/2026-04-26-a-special-sermon-for-children.json",
   "model": "large-v3-turbo",
-  "duration": 1015.04
+  "duration": 1015.04,
+  "made": "sha256:4f8507b286cc19d78188660c42c6ac47f1fd9a43e9191704d18673affb4994c6"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
@@ -53,6 +54,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T04:51:32+00:00"}
  }
 }

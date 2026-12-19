@@ -19,7 +19,8 @@
  "transcript": {
   "file": "transcripts/2019-06-23-the-better-covenant.json",
   "model": "large-v3-turbo",
-  "duration": 2265.62
+  "duration": 2265.62,
+  "made": "sha256:133ecec1479a2b67be8817e5718bbd54ab0292c92b1b5e799f9088e4f959a5cc"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
@@ -57,6 +58,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:26:16+00:00"}
  }
 }

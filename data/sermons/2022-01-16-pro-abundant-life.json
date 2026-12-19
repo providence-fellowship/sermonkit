@@ -14,7 +14,8 @@
  "transcript": {
   "file": "transcripts/2022-01-16-pro-abundant-life.json",
   "model": "large-v3-turbo",
-  "duration": 1060.46
+  "duration": 1060.46,
+  "made": "sha256:b80337a848267419209323828902faae8e9c97246f5ea6c9379a7c00bec8f146"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
@@ -50,6 +51,6 @@
   "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:12:26+00:00"}
  }
 }

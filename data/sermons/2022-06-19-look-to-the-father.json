@@ -19,7 +19,8 @@
  "transcript": {
   "file": "transcripts/2022-06-19-look-to-the-father.json",
   "model": "large-v3-turbo",
-  "duration": 3095.34
+  "duration": 3095.34,
+  "made": "sha256:5224e90d6981df36f04d415e6b9a2b8ba915331b70f58589b441e3d2aa28fe47"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
@@ -57,6 +58,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:09:56+00:00"}
  }
 }

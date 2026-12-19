@@ -19,7 +19,8 @@
  "transcript": {
   "file": "transcripts/2023-07-09-stress-the-tyranny-of-the-urgent.json",
   "model": "large-v3-turbo",
-  "duration": 2995.86
+  "duration": 2995.86,
+  "made": "sha256:eaa5d1d49ca198de5d7c7ae2396ee07847219277a556725a20df976e1b920cc2"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1689033477889-ff01842f4ca85.jpg"
@@ -57,6 +58,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:03:05+00:00"}
  }
 }

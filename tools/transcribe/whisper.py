@@ -197,7 +197,10 @@ class Whisper:
         left: list = []
         if heard is not None:
             words, filled, left = fill(words, heard, lambda start, end: self._again(audio[int(start * 16000): int(end * 16000)], language, start))
-        return {"duration": round(duration, 2), "segments": sentences(words), "filled": filled, "unheard": left}
+        out = {"duration": round(duration, 2), "segments": sentences(words), "filled": filled, "unheard": left}
+        if heard is not None:
+            out["refill"] = unheard.REFILL  # how short a stretch without words it looked for
+        return out
 
 
 def fill(words: list, heard: list[bool], again) -> tuple[list, list, list]:

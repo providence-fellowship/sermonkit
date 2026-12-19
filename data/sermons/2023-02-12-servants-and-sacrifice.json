@@ -20,7 +20,8 @@
  "transcript": {
   "file": "transcripts/2023-02-12-servants-and-sacrifice.json",
   "model": "large-v3-turbo",
-  "duration": 2733.13
+  "duration": 2733.13,
+  "made": "sha256:06735dfe5b51dc3c7161f3e4aaad335bc40c2338d79f15da1e8f246de0137fa1"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo/1123340/1123340-1539656886447-0ebd1be48ac1d.jpg"
@@ -58,6 +59,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:05:37+00:00"}
  }
 }

@@ -282,3 +282,18 @@ replace it. Its one measured gap (5 seconds at 0:25) is two sentences joined int
 not words left out; do not run `kit transcripts --fix` on it.
 Changed: `data/transcripts/2026-12-13-the-blessing-of-peace.json`,
 `data/sermons/2026-12-13-the-blessing-of-peace.json`.
+
+## 2026-12-19: ChurchKit 0.6.4 taken in; 80 older transcripts made whole
+
+Decided by: the owner (done by the owner's worker on the owner's computer).
+What changes: the kit is updated with `uv run kit update` and sent with
+`uv run kit save`. `uv run kit transcripts` measured the 92 transcripts made before 0.6
+again, now for stretches of two seconds: 80 had sound with no words, and were
+transcribed again with `--fix` (from the feed's copies, which were removed afterwards;
+no sermon's recording entry changed). They gained 1,775 words in all; the stretches read
+back as what was said (the opening of the Lord's Prayer in 2019-09-03, a closing prayer
+in 2019-11-17). The 279 made by 0.6.3 were left. "The Blessing of Peace" is a person's
+transcript and was neither measured nor touched. `hint` is not set, so there was no hint
+to try. Afterwards: "No transcript is missing words (0 measured now, 371 already known)".
+Changed: `data/transcripts/` (92: 80 transcribed again, 12 noted as measured),
+`data/sermons/` (80, the transcript's model, time and fingerprint).

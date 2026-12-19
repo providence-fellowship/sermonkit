@@ -216,8 +216,18 @@ def check_transcript(path: Path, report: Report) -> None:
     from .transcripts import missing
 
     if lacking := missing(transcript):
-        report.warn(path, f"is missing what was said where the recording has sound: {unheard.describe(lacking)}. "
-                          f"Transcribe it again: uv run kit transcripts --fix {path.stem}")
+        from .transcripts import persons
+
+        try:
+            theirs = persons(records.read(path.stem))
+        except (OSError, ValueError, KeyError, SystemExit):
+            theirs = False
+        if theirs:  # a person's transcript is never replaced unless they ask
+            report.warn(path, f"is missing what was said where the recording has sound: {unheard.describe(lacking)}. "
+                              "It is a person's transcript, so the kit leaves it: listen there and add what is missing by hand.")
+        else:
+            report.warn(path, f"is missing what was said where the recording has sound: {unheard.describe(lacking)}. "
+                              f"Transcribe it again: uv run kit transcripts --fix {path.stem}")
 
 
 def check_topics(path: Path, report: Report) -> set[str]:
@@ -440,15 +450,9 @@ def check(report: Report | None = None) -> Report:
     for name in PUBLIC_FOLDERS:
         check_private(ROOT / name, report)
     check_branding(report)
-    unmeasured = 0
-    if TRANSCRIPT_DIR.is_dir():
-        from .transcripts import measured
+    from .transcripts import unsure
 
-        for path in TRANSCRIPT_DIR.glob("*.json"):
-            try:
-                unmeasured += not measured(json.loads(path.read_text(encoding="utf-8")))
-            except (OSError, ValueError):
-                pass  # check_transcript reports it
+    unmeasured, older = unsure()
     try:
         none_ready = not any(records.is_public(r) for r in records.every(include_hidden=False))
     except (OSError, ValueError):
@@ -457,8 +461,12 @@ def check(report: Report | None = None) -> Report:
         report.notes.append(records.NONE_READY + " The website is still built, with a home page that says sermons will appear there.")
     if unmeasured:
         report.notes.append(f"{unmeasured} transcript{' was' if unmeasured == 1 else 's were'} made before 0.6 and "
-                            f"{'has' if unmeasured == 1 else 'have'} never been measured for words left out. "
+                            f"{'has' if unmeasured == 1 else 'have'} not been measured for short stretches of words left out. "
                             "To measure them: uv run kit transcripts")
+    if older:
+        report.notes.append(f"{older} transcript{' was' if older == 1 else 's were'} made by 0.6.0 to 0.6.2, whose transcriber "
+                            "could leave out a sentence of two or three seconds. To transcribe them again: "
+                            "uv run kit transcripts --fix")
     if version.notice():
         report.warnings.append(version.notice())
     return report

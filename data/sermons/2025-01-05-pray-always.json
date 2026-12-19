@@ -16,7 +16,8 @@
  "transcript": {
   "file": "transcripts/2025-01-05-pray-always.json",
   "model": "large-v3-turbo",
-  "duration": 1901.55
+  "duration": 1901.55,
+  "made": "sha256:8cd5c2145d6d9b25170b8305279738e823c1ebfc15c6b309c82a2ac1ce5b2d8f"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/1123340/1123340-1736126542804-2c8c74e690cb1.jpg"
@@ -53,6 +54,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:01:35+00:00"}
  }
 }

@@ -18,7 +18,8 @@
  "transcript": {
   "file": "transcripts/2025-07-06-steadfast-boldness.json",
   "model": "large-v3-turbo",
-  "duration": 2215.7
+  "duration": 2215.7,
+  "made": "sha256:cfc811e493138a7d715814ab56161d7c0c8a4fb04a53ca8a952fe7c018d41f77"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
@@ -55,6 +56,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T04:57:23+00:00"}
  }
 }

@@ -18,7 +18,8 @@
  "transcript": {
   "file": "transcripts/2018-11-11-true-repentance.json",
   "model": "large-v3-turbo",
-  "duration": 2210.8
+  "duration": 2210.8,
+  "made": "sha256:cdcc121a81017ec3912132c4bf5d200976f5a99e3c073bc0d69dc3e2dcf0354a"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
@@ -56,6 +57,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:28:27+00:00"}
  }
 }

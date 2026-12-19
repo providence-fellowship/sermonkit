@@ -17,7 +17,8 @@
  "transcript": {
   "file": "transcripts/2019-08-11-the-honest-life.json",
   "model": "large-v3-turbo",
-  "duration": 1939.99
+  "duration": 1939.99,
+  "made": "sha256:b8ccc2d3257befd1c4d02777f134077a2a7f1ef59daeb7b994acc5ecc1ddba55"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
@@ -55,6 +56,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:25:08+00:00"}
  }
 }

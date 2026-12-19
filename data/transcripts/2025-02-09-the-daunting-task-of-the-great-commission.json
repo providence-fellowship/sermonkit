@@ -2,6 +2,7 @@
  "model": "large-v3-turbo",
  "duration": 1506.91,
  "unheard": [],
+ "measured": 2.0,
  "segments": [
   [11.25, 15.09, "Well, good morning. It's good to be with you."],
   [15.25, 23.51, "Thank you to those of you who came and served at the House of Harvest yesterday."],

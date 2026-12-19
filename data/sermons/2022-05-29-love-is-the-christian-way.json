@@ -19,7 +19,8 @@
  "transcript": {
   "file": "transcripts/2022-05-29-love-is-the-christian-way.json",
   "model": "large-v3-turbo",
-  "duration": 2451.53
+  "duration": 2451.53,
+  "made": "sha256:9b284ceee6e1ded07a4bdf4e124eec8abbfebf0e8e3c456d51aeaa5a8b641a14"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
@@ -57,6 +58,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:10:41+00:00"}
  }
 }

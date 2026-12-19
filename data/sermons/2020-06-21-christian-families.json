@@ -14,7 +14,8 @@
  "transcript": {
   "file": "transcripts/2020-06-21-christian-families.json",
   "model": "large-v3-turbo",
-  "duration": 2352.17
+  "duration": 2352.17,
+  "made": "sha256:2f7063f70e2e0a7f131fd4ce4ef10e64fde068275407e993922b22f45939d55b"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
@@ -51,6 +52,6 @@
   "places.podcast": {"by": "tool", "tool": "import-podcast", "at": "2026-12-15T15:02:47+00:00"},
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:22:38+00:00"}
  }
 }

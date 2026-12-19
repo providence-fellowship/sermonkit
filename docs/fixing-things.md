@@ -142,15 +142,37 @@ Open `data/transcripts/<id>.json` and correct the text. Each line is one sentenc
 Change only the words between the quotation marks. Leave the two numbers, which are
 where the sentence starts and ends in the recording, and leave the commas and brackets.
 
-When the same names or words keep being misheard, give the transcriber a list of them in
-`config/transcribe.toml`, and transcribe again:
+The corrected transcript is then a person's. For one made since 0.6.4 the kit sees that
+the words were changed. For an older one, say so, or `uv run kit transcripts --fix` and
+a transcribing step done again could put a new one in its place:
 
-```toml
-hint = "John Smith, Habakkuk, propitiation"
+```sh
+uv run kit transcripts --corrected SERMON
 ```
 
-The church's name, and the sermon's title, speaker and passage when they are known, are
-always given to it without being listed.
+That takes the transcript's entry out of `filled` on the record, which is how the kit
+knows a piece is a person's ([the data format](data-format.md#what-filled-each-piece)).
+
+When the same name is misheard in every sermon, the transcriber can be told it, in
+`config/transcribe.toml`. A hint makes Whisper more likely to leave a sentence out, so
+try it on two or three sermons before keeping it:
+
+```sh
+uv run kit transcripts --hint --words "Pastor Cronin, Habakkuk" SERMON SERMON
+```
+
+Each sermon is transcribed with the words and without, and nothing is saved. It says how
+often each name in the hint came out as written each way, how many stretches the first
+pass left without words each way, where the two differ, and whether to keep it. Keep it
+only when it says so; then set it, and later sermons are transcribed with it:
+
+```toml
+hint = "Pastor Cronin, Habakkuk"
+```
+
+With `hint` set, `uv run kit transcripts --hint SERMON` tries the church's own. Nothing
+else is sent to the transcriber: not the church's name, nor the sermon's title, speaker or
+passage.
 
 ## The transcriber's model will not download
 
@@ -183,31 +205,43 @@ is left for you to do. Listen at those times if it matters.
 **Whisper is given no hint.** Told what to expect (the church's name, how Scripture is
 cited), Whisper leaves sentences out more often, so the kit sends nothing of its own. The
 `hint` setting in `config/transcribe.toml` is for a church whose recordings have a name
-Whisper spells wrong every time; leave it empty otherwise.
+Whisper spells wrong every time; leave it empty otherwise, and try it before keeping it
+([A wrong word in the transcript](#a-wrong-word-in-the-transcript)).
 
-**A transcript made before the kit did this** may have such stretches. A short one, a
-sentence of two or three seconds, cannot be found afterwards from the transcript's
-sentences; to be sure of it, transcribe that sermon again
-(`uv run kit do SERMON STEP --again` for its transcribing step). One command finds
-them and transcribes them again:
+**An older transcript** may have such stretches:
+
+- one made before 0.6 was never filled. It is measured against its recording for
+  stretches of two seconds or more;
+- one made by 0.6.0 to 0.6.2 was filled only for stretches of five seconds or more, and
+  those versions sent Whisper a hint that made it leave out single sentences. Measuring
+  does not find those (the sentence either side covers the gap), so each is transcribed
+  again. The kit tells them by the version of the kit in the commit that last saved each
+  transcript; a transcript saved with 0.6.3 or later is whole.
+
+One command finds them and transcribes them again:
 
 ```sh
 uv run kit transcripts --fix
 ```
 
-It measures each older transcript against its recording, and writes what it found into
-the transcript (`unheard`). A recording that is not on this computer is fetched from
-where the sermon is posted, and removed again when it is done. Then it transcribes again
-each one that is missing words, with the church's settings in `config/transcribe.toml`.
-On a processor that takes a while for each; `--limit 20` measures 20 at a time, and
+It measures each transcript made before 0.6 against its recording, and writes what it
+found into the transcript (`unheard`, and `measured`). A recording that is not on this
+computer is fetched from where the sermon is posted and removed again when it is done;
+the sermon's record goes on naming its own recording, even if the run is stopped
+part-way. Then it transcribes again each one that is missing words or was made by 0.6.0
+to 0.6.2, with the church's settings in `config/transcribe.toml`. Each takes a while: on
+a graphics card about 45 seconds for a sermon, with the download, and many times that on
+a processor. A run that is stopped carries on from where it stopped the next time, since
+each one done is whole. `--limit 20` measures 20 at a time, and
 `uv run kit transcripts SERMON` does one sermon. Without `--fix` it measures and lists,
 and transcribes nothing.
 
-While older transcripts have never been measured, `uv run kit check` says how many, in
-one line that is not a warning:
+While transcripts are still to be measured or transcribed again, `uv run kit check` says
+how many, in a line that is not a warning:
 
 ```
-note: 372 transcripts were made before 0.6 and have never been measured for words left out. To measure them: uv run kit transcripts
+note: 372 transcripts were made before 0.6 and have not been measured for short stretches of words left out. To measure them: uv run kit transcripts
+note: 5 transcripts were made by 0.6.0 to 0.6.2, whose transcriber could leave out a sentence of two or three seconds. To transcribe them again: uv run kit transcripts --fix
 ```
 
 Once a transcript is measured and found missing words, `uv run kit check` warns about
@@ -222,8 +256,16 @@ subtitles, a posted description. The words that come back are usually a reading,
 summary rarely needs it, but to have one made afresh, do that step again
 ([Do a step again](#do-a-step-again)).
 
-A transcript a person corrected by hand is their word, and transcribing again does not
-replace it. Take it off first (`uv run kit unset SERMON transcript`) if it should be.
+**A transcript a person corrected is never replaced without asking.** The kit keeps a
+fingerprint of the sentences it wrote (`made` on the record), so it knows when they have
+been changed by hand: such a transcript, and one a person gave, is not measured and not
+transcribed again, and a transcribing step done again leaves it as it is. For a
+transcript made before 0.6.4 the kit has no fingerprint. It is taken to be the kit's own
+when the model it names is a plain model name (`large-v3-turbo`); one that says it was
+corrected, or was made some other way, is listed and left. To replace one anyway, ask
+the church first, since their corrections would have to be made again, then name it:
+`uv run kit transcripts --fix --replace SERMON`.
+
 A sermon whose recording was cut out of a whole service cannot be transcribed again this
 way from where it is posted, since that holds the whole service: do the flow's steps that
 fetch and cut the recording again, then the transcribing step

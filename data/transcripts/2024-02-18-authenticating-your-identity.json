@@ -2,6 +2,7 @@
  "model": "large-v3-turbo",
  "duration": 1800.25,
  "unheard": [],
+ "measured": 2.0,
  "segments": [
   [5.04, 10.94, "Good evening. It's good to see you, and it's not funny, but at this point I just laugh."],
   [11.04, 24.7, "I know so many families got affected by a stomach bug, and I ended up getting it, and so I was writing my sermon in the last hour, but we've got one."],

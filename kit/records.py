@@ -192,13 +192,32 @@ def transcript_text(transcript: dict) -> str:
         "{",
         f' "model": {dump(transcript["model"])},',
         f' "duration": {dump(transcript["duration"])},',
-        *(f' "{key}": {dump(transcript[key])},' for key in ("filled", "unheard") if key in transcript),
+        *(f' "{key}": {dump(transcript[key])},' for key in ("filled", "refill", "unheard", "measured") if key in transcript),
         ' "segments": [',
         ",\n".join(f"  [{dump(s[0])}, {dump(s[1])}, {dump(s[2])}]" for s in transcript["segments"]),
         " ]",
         "}",
     ]
     return "\n".join(lines) + "\n"
+
+
+def words_fingerprint(transcript: dict) -> str:
+    """A fingerprint of a transcript's sentences: their times and words, nothing measured."""
+    import hashlib
+
+    said = json.dumps([[s[0], s[1], s[2]] for s in transcript["segments"]], ensure_ascii=False)
+    return "sha256:" + hashlib.sha256(said.encode("utf-8")).hexdigest()
+
+
+def corrected(record: dict) -> bool | None:
+    """Has the transcript's file been changed since the kit wrote it (a person corrected
+    it)? None when the kit cannot tell: it was written before 0.6.4, which kept no
+    fingerprint of it."""
+    pointer = record.get("transcript")
+    if not isinstance(pointer, dict) or not pointer.get("made"):
+        return None
+    transcript = read_transcript(record)
+    return transcript is not None and words_fingerprint(transcript) != pointer["made"]
 
 
 def write_transcript(sermon_id: str, transcript: dict) -> Path:
@@ -474,12 +493,18 @@ def put(record: dict, piece: str, value, *, by: str, tool: str = "", model: str 
 
     present = has(record, piece) if piece != "recording" else "recording" in record
     persons = _stands(record, piece, present, by)
+    if piece == "transcript" and present and by != "person" and corrected(record):
+        # Its words were corrected by hand since the kit wrote them: the transcript is a
+        # person's now, and the record says so from here on.
+        (record.get("filled") or {}).pop("transcript", None)
+        persons = True
     if persons and not change:
         return "kept"
 
     if piece == "transcript":
         write_transcript(sermon_id, value)
-        stored = {"file": f"transcripts/{sermon_id}.json", "model": value["model"], "duration": value["duration"]}
+        stored = {"file": f"transcripts/{sermon_id}.json", "model": value["model"], "duration": value["duration"],
+                  "made": words_fingerprint(value)}
     elif piece == "picture":
         stored = store_picture(sermon_id, Path(value["file"])) if value.get("file") else {"url": value["url"]}
     elif piece == "recording":

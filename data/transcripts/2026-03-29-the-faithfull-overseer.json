@@ -2,6 +2,7 @@
  "model": "large-v3-turbo",
  "duration": 2042.94,
  "unheard": [],
+ "measured": 2.0,
  "segments": [
   [3.22, 8.43, "Well, good morning, church. It's good to be with you."],
   [8.65, 15.08, "It's good to see you and be in God's Word with you."],

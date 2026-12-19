@@ -11,7 +11,7 @@ about = "The Whisper model."
 default = "large-v3-turbo"
 
 [settings.hint]
-about = "Words the model should expect, such as a name it spells wrong in every sermon. Leave it empty unless one does: Whisper takes a hint as words it has already heard, and with one it is more likely to leave a sentence out. Left empty, nothing is sent."
+about = "Words the model should expect, such as a name it spells wrong in every sermon. Leave it empty unless one does: Whisper takes a hint as words it has already heard, and with one it is more likely to leave a sentence out. Try it before keeping it: `uv run kit transcripts --hint --words \"...\" SERMON` transcribes a sermon with it and without and says which is better. Left empty, nothing is sent."
 default = ""
 
 [settings.language]

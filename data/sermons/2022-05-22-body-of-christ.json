@@ -18,7 +18,8 @@
  "transcript": {
   "file": "transcripts/2022-05-22-body-of-christ.json",
   "model": "large-v3-turbo",
-  "duration": 2148.65
+  "duration": 2148.65,
+  "made": "sha256:e096c9e5e018f04ddd594bfe2fa6d17448a5a724a67fae740a5c3f617ce2dd95"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
@@ -56,6 +57,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:11:13+00:00"}
  }
 }

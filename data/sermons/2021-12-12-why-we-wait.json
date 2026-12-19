@@ -21,7 +21,8 @@
  "transcript": {
   "file": "transcripts/2021-12-12-why-we-wait.json",
   "model": "large-v3-turbo",
-  "duration": 2494.87
+  "duration": 2494.87,
+  "made": "sha256:a81769c41916c15c976cc321ed40900d0e0cb19ad695d06f89facd2d489324c6"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_nologo400/1123340/1123340-1539656884914-dfd7c078b3696.jpg"
@@ -59,6 +60,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:13:01+00:00"}
  }
 }

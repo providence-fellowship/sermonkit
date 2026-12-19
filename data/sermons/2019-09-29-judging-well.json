@@ -18,7 +18,8 @@
  "transcript": {
   "file": "transcripts/2019-09-29-judging-well.json",
   "model": "large-v3-turbo",
-  "duration": 2069.55
+  "duration": 2069.55,
+  "made": "sha256:de75b26769087c9b14a3a67b2e0b1ef0424e1e3cdba227d11d542bd300a4c3f1"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
@@ -56,6 +57,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:24:06+00:00"}
  }
 }

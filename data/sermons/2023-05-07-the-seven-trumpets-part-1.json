@@ -20,7 +20,8 @@
  "transcript": {
   "file": "transcripts/2023-05-07-the-seven-trumpets-part-1.json",
   "model": "large-v3-turbo",
-  "duration": 2732.39
+  "duration": 2732.39,
+  "made": "sha256:a061d6676ad4234d36fea3890a0956f7ac2b1789118a5b9a461f2b1c5329e444"
  },
  "picture": {
   "url": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/1123340/1123340-1727055688287-28964d0312238.jpg"
@@ -58,6 +59,6 @@
   "summary": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "topics": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
   "sections": {"by": "agent", "tool": "read-transcript", "at": "2026-12-15T15:02:47+00:00", "model": "claude-sonnet"},
-  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-15T15:02:47+00:00"}
+  "transcript": {"by": "tool", "tool": "transcribe", "at": "2026-12-19T05:04:20+00:00"}
  }
 }
