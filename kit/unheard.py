@@ -21,6 +21,11 @@ from . import media
 HOP = 0.1  # seconds in each measurement of loudness
 BELOW_LOUDEST = 30  # decibels below the loud part of the recording that still count as sound
 LONGEST = 5.0  # seconds of sound with no words that make a stretch worth naming
+# Seconds of sound with no words that the transcriber transcribes again on its own. Shorter
+# than LONGEST: Whisper drops a single sentence of two or three seconds, and transcribing
+# such a stretch again (behind the voice-activity filter, so a pause gives nothing) costs
+# little.
+REFILL = 2.0
 PER_WORD = 0.6  # seconds of speech allowed for each word; a sentence of n words lasts at most n * PER_WORD + 0.5
 
 

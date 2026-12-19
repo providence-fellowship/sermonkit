@@ -25,13 +25,19 @@ What you will see, in order. Names of buttons change; the order has not.
 1. **New episode** (on the show's home, or under Episodes). A page asks for a file.
    Choose it. The upload starts at once.
 2. **Details.** Title and description: paste them exactly as given. **Episode art** or
-   cover: upload the sermon's picture when it has one. Leave the season and episode
+   cover: upload the sermon's picture when it has one. Spotify crops art to a square,
+   so the kit gives you a square copy of the picture (named in the material); upload
+   that one, never the wide slide, whose title would be cut off at both sides. Leave the season and episode
    numbers empty unless the church's notes say otherwise. Content: not explicit.
-3. **Publish date.** Choose "now". The date listeners see is then today's; where the
-   page lets you set the date, set it to the sermon's date.
+3. **Publish date.** Choose "now". The wizard offers only now or a time to come, not
+   a day that has passed.
 4. **Review**, then **Publish**. Spotify must finish processing the file before it
    will publish, so wait for that here. With one browser, do the next place after
    this one, not at the same time.
+5. **The sermon's date.** For a sermon preached before today, open the episode
+   again from **Episodes**, then its **Details**, then **Schedule**. There a day that
+   has passed is accepted: set the sermon's date and save. That date then shows on
+   the episode's page and in the feed.
 
 A video is refused when its key frames are 15 seconds or more apart. The kit's
 `make-video` puts one every 10 seconds; a video made another way may need making again.

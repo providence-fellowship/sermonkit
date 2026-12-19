@@ -46,6 +46,44 @@ def probe(path: Path) -> dict:
     return out
 
 
+def square(source: Path, target: Path, size: int = 1400) -> Path:
+    """A square copy of a sermon's picture, for a place that crops art to a square
+    (Spotify's episode art). Nothing is cut off: the picture is set in the middle of a
+    square of its own ground colour (the commonest colour along its edge), then made
+    `size` pixels a side."""
+    from PIL import Image
+
+    with Image.open(source) as opened:
+        picture = opened.convert("RGB")
+    width, height = picture.size
+    edge = [picture.getpixel((x, y)) for x in range(0, width, max(1, width // 64)) for y in (0, height - 1)]
+    edge += [picture.getpixel((x, y)) for y in range(0, height, max(1, height // 64)) for x in (0, width - 1)]
+    alike: dict[tuple, list] = {}  # edge colours, grouped where they differ only slightly
+    for colour in edge:
+        alike.setdefault(tuple(v // 8 for v in colour), []).append(colour)
+    commonest = max(alike.values(), key=len)
+    ground = tuple(round(sum(c[i] for c in commonest) / len(commonest)) for i in range(3))
+    side = max(width, height)
+    canvas = Image.new("RGB", (side, side), ground)
+    canvas.paste(picture, ((side - width) // 2, (side - height) // 2))
+    target.parent.mkdir(parents=True, exist_ok=True)
+    canvas.resize((size, size), Image.LANCZOS).save(target, "JPEG", quality=90)
+    return target
+
+
+def fingerprint(path: Path) -> str:
+    """What tells one recording from another whatever it is called: the SHA-256 of its
+    bytes. Two recordings with the same name (every week's "Sunday service.mp3") are
+    told apart by this, never by the name."""
+    import hashlib
+
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as source:
+        while chunk := source.read(1 << 20):
+            digest.update(chunk)
+    return "sha256:" + digest.hexdigest()
+
+
 def ffmpeg(*args: str) -> str:
     """Run ffmpeg, replacing any file it is told to write. Returns what it printed, which
     some filters report their measurements in."""

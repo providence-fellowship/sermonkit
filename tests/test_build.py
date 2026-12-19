@@ -146,7 +146,8 @@ def test_a_sermon_with_a_transcript_and_nowhere_to_play_is_shown_to_read(site, c
     assert "The Door" in page(site, "index.html") and "The Door" in page(site, "all/index.html")
     assert "The Door" in page(site, "topics/grace/index.html")
     assert any(e["id"] == READ for e in json.loads(page(site, "refs/john.json"))["10"]["preached"])
-    assert json.loads(page(site, "latest.json"))["id"] == READ  # the newest
+    latest = json.loads(page(site, "latest.json"))
+    assert latest["id"] == READ and latest["plays"] == "" and latest["action"] == "Read"  # the newest, and nothing to play (K12)
     assert "Not Yet" not in page(site, "index.html")  # no transcript and nowhere to play: not shown
     code, said = site.kit("show", READ, capsys=capsys)
     assert "on the website: yes, to read (nowhere to play yet)" in said
@@ -209,4 +210,4 @@ def test_a_sermon_with_no_speaker_names_no_one(church, capsys):
     assert "The Good Shepherd, John 10:1-18." in html  # the description, with no dash for a missing name
     assert "speakers/" not in html and not re.search(r"\b[Bb]y\s*<", html)
     latest = json.loads((church.home / "dist" / "latest.json").read_text(encoding="utf-8"))
-    assert latest.get("speaker", "") == ""
+    assert latest.get("speaker", "") == "" and latest["plays"] == "video" and latest["action"] == "Watch"

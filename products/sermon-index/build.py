@@ -613,6 +613,11 @@ def build(base: str = "/", run_pagefind: bool = True) -> None:
         "summary": newest.get("summary", "") if newest else None,
         "topics": newest["topics"] if newest else [],
         "url": f"{site_url}/sermon/{newest['id']}/" if newest else None,
+        # What its page plays: "video", "audio", or "" for a sermon only to read (posted
+        # nowhere yet), so a card can say "Watch", "Listen" or "Read" and never promise sound.
+        "plays": ({"youtube": "video", "audio": "audio"}.get(newest["players"][0]["kind"], "") if newest and newest["players"] else ""),
+        "action": ({"youtube": "Watch", "audio": "Listen"}.get(newest["players"][0]["kind"], "Read")
+                   if newest and newest["players"] else "Read" if newest else None),
         "count": len(sermons),
     }
     (DIST / "latest.json").write_text(json.dumps(latest, ensure_ascii=False), encoding="utf-8")

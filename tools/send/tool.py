@@ -19,6 +19,10 @@ def run_all(job) -> dict:
     sermons = job.batch
     one = sermons[0] if len(sermons) == 1 else {}
     title = one.get("title") or one.get("id") or f"{len(sermons)} sermons"
+    from kit import runner
+
+    for line in runner.only_here():  # what another machine would not have
+        job.log(f"note: {line}")
     job.mark_done()  # so that what is sent already says this step is done
     try:
         job.through(message=job.settings["message"].format(title=title, id=one.get("id", "")))

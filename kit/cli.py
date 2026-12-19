@@ -27,6 +27,7 @@
     uv run kit plan ...               draft a flow from what the church wants
     uv run kit migrate                bring a church from the earlier layout to this one
     uv run kit version                the kit's version, and what changed since the church last took one in
+    uv run kit update                 merge the kit's newest version in, here; `kit save` then sends it
 """
 
 from __future__ import annotations
@@ -182,11 +183,30 @@ def cmd_save(args) -> int:
         raise SystemExit("Nothing was sent, because something private is written where the public can read it:\n  " + "\n  ".join(report.errors))
     way = providers.chosen(provider, "repository")
     message = " ".join(args.message)
+    for line in runner.only_here():
+        print(f"note: {line}")
     if way.kind == "program":
         providers.call(provider, way, "repository", "send", message=message, log=print)
         return 0
     print(f"# Save the church's work\n\nSend what has changed, as one saved change, with this note:\n\n    {message}\n\n"
           + providers.instructions(provider, way, "repository", "send"))
+    return 0
+
+
+def cmd_update(args) -> int:
+    """Merge the kit's newest version into the church's folder, here. Sends nothing."""
+    from . import update
+
+    result = update.update(branch=args.branch)
+    if not result["merged"]:
+        return 0
+    print("\nThe kit's new version is merged here, and nothing has been sent yet. Now, in this order:\n"
+          "  uv sync                      (with the extras the church uses, such as --extra transcribe)\n"
+          "  uv run kit version           read every entry, and do what each says under \"What a church has to do\"\n"
+          "  uv run kit flows write\n"
+          "  uv run kit check             0 errors before anything is sent\n"
+          "  uv run kit version --read\n"
+          "  uv run kit save \"Take in ChurchKit ...\"   the update and the church's changes go as one saved change")
     return 0
 
 
@@ -491,7 +511,8 @@ def cmd_start(args) -> int:
         return 1
     print(f"{step.tool}: {result['added']} new, {result['updated']} updated")
     for record in result["records"][:20]:
-        print(f"  {record['id']}")
+        what = result.get("changed", {}).get(record["id"])
+        print(f"  {record['id']}" + (f" (changed: {', '.join(what)})" if what else ""))
     return 0
 
 
@@ -504,6 +525,9 @@ def _next_lines(flow: flows.Flow, record: dict) -> list[str]:
             lines.append(f"  ready   {step_id}: a pause for a person. {step.pause.strip()}\n"
                          f"            when it has happened: uv run kit pass {record['id']} {step_id} --by WHO"
                          + "".join(f"\n            and with what they say, {line}" for line in flows.at_approval(flow, step_id)))
+        elif where["state"] == "ready" and (trial := runner.awaiting_trial(step)):
+            lines.append(f"  ready   {step_id}: {label} ({who}), held for the trial: {trial}\n"
+                         f"            uv run kit do {record['id']} {step_id}")
         elif where["state"] == "ready":
             lines.append(f"  ready   {step_id}: {label} ({who})\n            uv run kit do {record['id']} {step_id}")
         elif where["state"] == "blocked":
@@ -534,6 +558,9 @@ def cmd_next(args) -> int:
             continue
         flow = flows.get(name)
         lines = _next_lines(flow, record)
+        if runner.missing_from_feed(record):
+            lines.append("  later   podcast: posted to Spotify, and not yet found in the show's feed, so its page has no sound "
+                         "to play. `uv run kit go` adds the feed's entry once the feed shows the episode.")
         if lines or args.sermon:
             print(f"{record['id']}  (flow: {flow.name})")
             print("\n".join(lines) if lines else "  every step is done")
@@ -583,6 +610,10 @@ def cmd_go(args) -> int:
             raise SystemExit(f"flows/{flow.name}.toml has problems:\n  " + "\n  ".join(problems))
         result = runner.go(flow, sermons)
         ran, failed, waiting = ran + result["ran"], failed + result["failed"], waiting + result["waiting"]
+    # A sermon on Spotify with no entry from the show's feed, finished or not (K21).
+    looked = [_sermon(s) for s in args.sermons] if args.sermons else records.every(include_hidden=False)
+    if runner.fill_from_feed(looked):
+        print("  the sermons' records changed: `uv run kit save \"Feed entries\"` sends them, and the website then plays their sound")
     print(f"\nran {ran} steps" + (f", {failed} did not finish" if failed else ""))
     if waiting:
         print("waiting:")
@@ -631,8 +662,8 @@ def cmd_set(args) -> int:
     if args.piece == "recording":
         from . import media
 
-        value = {**media.probe(Path(value["file"])), **value}
-        value = {k: value[k] for k in ("file", "kind", "duration", "original") if k in value}
+        value = {**media.probe(Path(value["file"])), "fingerprint": media.fingerprint(Path(value["file"])), **value}
+        value = {k: value[k] for k in ("file", "kind", "duration", "original", "fingerprint") if k in value}
     problems = contracts.validate(args.piece, value)
     if problems:
         print("\n".join(problems))
@@ -680,8 +711,12 @@ def cmd_unset(args) -> int:
                 kept.unlink()
     if not filled:
         record.pop("filled", None)
+    name = (record.get("flow") or {}).get("name")
+    opened = flows.reopen(flows.get(name), record, piece) if name in flows.every() else []
     records.save(record)
     print(f"{record['id']}: {args.piece} taken off")
+    if opened:
+        print(f"  opened again, to be done afresh: {', '.join(opened)}. `uv run kit next` says what comes next.")
     return 0
 
 
@@ -803,6 +838,9 @@ def commands() -> argparse.ArgumentParser:
     p = sub.add_parser("save", help="save the church's work to its repository now, outside any flow")
     p.add_argument("message", nargs="+", help="the note saved with the change")
     p.set_defaults(run=cmd_save)
+    p = sub.add_parser("update", help="merge the kit's newest version into the church's folder, here; sends nothing")
+    p.add_argument("--branch", default="main", help="the kit's branch to take (main)")
+    p.set_defaults(run=cmd_update)
     p = sub.add_parser("tell", help="tell the church something, in the way it chose to be told")
     p.add_argument("message", nargs="+")
     p.add_argument("--urgent", action="store_true", help="use the way the church chose for what cannot wait")

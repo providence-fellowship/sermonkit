@@ -12,6 +12,10 @@ about = "What the sermon's date is when the file's name holds none: \"ask\" leav
 default = "ask"
 choices = ["ask", "last-sunday", "today"]
 
+[settings.speaker]
+about = "Who preached, for every recording taken in. For a church with one regular preacher; a person can still give another with `uv run kit set`. Leave empty for none: the sermon then names no one, on the slide, in the posts or on the website."
+default = ""
+
 [[setup]]
 what = "ffmpeg is installed (it tells the kit what kind of file arrived)"
 check = "program:ffprobe"

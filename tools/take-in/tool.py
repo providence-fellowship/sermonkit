@@ -16,6 +16,7 @@ def start(job) -> list[dict]:
     if not file.is_file():
         raise SystemExit(f"There is no file at {file}.")
     info = media.probe(file)
+    fingerprint = media.fingerprint(file)
     day = str(args.get("date") or "") or date_in(file.name)
     if not day and job.settings["date_when_missing"] != "ask":
         today = datetime.now(ZoneInfo(job.church["church"]["timezone"])).date()
@@ -23,10 +24,13 @@ def start(job) -> list[dict]:
             today -= timedelta(days=(today.weekday() + 1) % 7)
         day = today.isoformat()
     pieces = {
-        "recording": {"file": str(file), "original": file.name, "kind": info["kind"], "duration": info["duration"]},
+        "recording": {"file": str(file), "original": file.name, "kind": info["kind"], "duration": info["duration"],
+                      "fingerprint": fingerprint},
         "date": day,
         "title": str(args.get("title") or "").strip(),
         "speaker": str(args.get("speaker") or "").strip() or job.settings["speaker"].strip(),
         "passage": str(args.get("passage") or "").strip(),
     }
-    return [{"pieces": pieces, "match": {"original": file.name}}]
+    # The same recording handed over again (by any name) updates its sermon; another
+    # recording with the same name begins a sermon of its own.
+    return [{"pieces": pieces, "match": {"original": file.name, "fingerprint": fingerprint, "duration": info["duration"]}}]

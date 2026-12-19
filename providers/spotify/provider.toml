@@ -7,6 +7,7 @@ title = "Publishing"
 about = "Putting a sermon up where people watch or listen, or finding one put up already, and bringing back its link."
 
 [services.posting.actions.post]
+picture = "square"
 about = "Put the sermon up as an episode of the church's show, with its title, words and art."
 hands_back = "Under the place's name: `id` (the episode's id), `url` (the episode's page) and `at` (when it went up). With `also_feed`, an entry under `podcast` as well, once the feed shows the episode."
 

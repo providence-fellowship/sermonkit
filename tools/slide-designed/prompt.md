@@ -19,6 +19,23 @@ Look at the pictures in `$resources` first. They are slides the church likes, an
 you made before that it chose. Match them. Where the design language and what the church
 has said since disagree, what it said since wins.
 
+## Artwork
+
+Where the design language and what the church has said do not settle it:
+
+- Artwork is welcome, never required. A title well set on the church's colours is better
+  than decoration.
+- Where there is artwork, it pictures the passage's own main image, the one the sermon
+  turns on (a door, a vine, a cornerstone, a debt cancelled), not ornament.
+- One subject, not a pattern. Many equal shapes read as tiles or a keyboard.
+- The title is always the loudest thing on the slide. Lines and shapes are quieter than
+  the words: thinner, and closer in colour to the ground.
+- The church's mark small, or left off when the artwork already uses its shape.
+- Across a series, vary the ground (light and dark) and where the title sits, so the
+  weeks do not look alike.
+- It must still read at 320 pixels wide, the size it is shown in a list of videos or
+  episodes.
+
 ## Rules
 
 - Make $options different slides, each in the design language: vary the artwork or the

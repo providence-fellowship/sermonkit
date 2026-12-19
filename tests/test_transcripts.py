@@ -70,6 +70,22 @@ def test_the_transcriber_fills_what_its_first_pass_left_out():
     assert [w[2] for w in words].count(" again") == 3 and words == sorted(words)
 
 
+def test_a_single_sentence_dropped_is_transcribed_again_and_a_pause_is_not_reported():
+    """K6: Whisper drops one sentence of two or three seconds; that stretch is transcribed
+    again. One that gives nothing back is not reported: three seconds may be a pause."""
+    whisper = tool_file("transcribe", "whisper")
+    heard = tenths((0, 60))
+    asked = []
+
+    def again(start, end):
+        asked.append((start, end))
+        return [(20.6, 21.0, " There"), (21.0, 22.4, " reach.")] if start < 30 else []
+
+    words, filled, left = whisper.fill(spoken(0, 20) + spoken(23, 40) + spoken(43, 60), heard, again)
+    assert [round(a) for a, _ in asked] == [20, 40] and filled == [[20.0, 23.0]] and left == []
+    assert " reach." in [w[2] for w in words]
+
+
 def test_what_cannot_be_filled_is_kept_as_unheard():
     whisper = tool_file("transcribe", "whisper")
     heard = tenths((0, 60))
@@ -155,6 +171,10 @@ def test_kit_transcripts_measures_and_transcribes_again(church, capsys, monkeypa
     assert any("is missing what was said" in w for w in church.check.check().warnings)
 
     module = church.tools.module(church.tools.get("transcribe"))
+    from kit import tools as kit_tools
+
+    monkeypatch.setattr(kit_tools.importlib.util, "find_spec", lambda name: object())  # as if Whisper were installed
+    kit_tools._lacking.cache_clear()
     monkeypatch.setattr(module, "run", lambda job: {"transcript": {
         "model": "test", "duration": 204.0, "filled": [[9.0, 70.0]], "unheard": [],
         "segments": [[float(t), float(t) + 2.0, "Words said here."] for t in range(0, 204, 3)]}})

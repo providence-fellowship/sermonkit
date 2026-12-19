@@ -15,7 +15,6 @@ import json
 import re
 import ssl
 import subprocess
-import sys
 import time
 import urllib.error
 import urllib.request
@@ -23,8 +22,6 @@ import urllib.request
 from kit import ROOT
 
 API = "https://api.github.com"
-# Where one agent's secure store keeps the code that puts a stored token on a request.
-MUSE_HELPER = "/opt/muse/skills/custom-connector-setup/bin"
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -65,24 +62,13 @@ def repository(settings: dict) -> str:
 
 
 def authorise(request: urllib.request.Request, settings: dict) -> None:
-    """Put the church's token on a request, from wherever this machine keeps it."""
-    credential = settings.get("credential") or ""
-    if credential:
-        sys.path.insert(0, MUSE_HELPER)
-        try:
-            from dynamic_credentials import add_surrogate_to_request
-        except ImportError:
-            raise SystemExit(f"'credential' is set to {credential!r}, which is for an agent with a secure store of its own, and this "
-                             "machine has none this tool knows. Remove it from config/github.toml and set GITHUB_TOKEN instead.") from None
-        add_surrogate_to_request(request, credential, allowed_hosts=["api.github.com"])
-        return
-    from kit.settings import secret
+    """Put the church's token on a request: GITHUB_TOKEN on this machine, or the one named
+    in `credential` in an agent's own secure store."""
+    from kit import credentials
 
-    token = secret("GITHUB_TOKEN")
-    if not token:
-        raise SystemExit("There is no token. Set GITHUB_TOKEN in this machine's environment (docs/saving.md says how to make one), "
-                         "or, on an agent with a secure store of its own, name the stored token as 'credential' in config/github.toml.")
-    request.add_header("Authorization", f"Bearer {token}")
+    credentials.authorise(request, settings, provider="github", key_name="GITHUB_TOKEN", hosts=["api.github.com"], missing=(
+        "There is no token. Set GITHUB_TOKEN in this machine's .env or environment (docs/saving.md says how to make one), "
+        "or, on an agent with a secure store of its own, name the stored token as 'credential' in config/github.toml."))
 
 
 def call(settings: dict, method: str, path: str, payload: dict | None = None) -> dict:
@@ -140,19 +126,46 @@ def changed(paths: list[str]) -> tuple[list[str], list[str]]:
     return sorted(set(send)), sorted(set(remove) - set(send))
 
 
+def ahead(there: str) -> tuple[list[str], list[str], list[str]]:
+    """When this folder has saved changes GitHub has not (a merge of the kit's newer
+    version, made by `uv run kit update`): every file that differs from GitHub's, the kit's
+    own included, the files removed, and the kit's commits the merge brought in, so the
+    change sent carries the kit's history."""
+    diff = git("diff", "--name-status", "--no-renames", "-z", there).split("\0")
+    send, remove = [], []
+    while len(diff) > 1:
+        status, path = diff.pop(0), diff.pop(0)
+        (remove if status == "D" else send).append(path)
+    untracked, _ = changed(["."])
+    send += [p for p in untracked if p not in send]
+    brought = [git("rev-parse", f"{merge}^2").strip() for merge in git("rev-list", "--merges", f"{there}..HEAD").split()]
+    return sorted(set(send)), sorted(set(remove) - set(send)), brought
+
+
 def send(settings: dict, message: str, log=print) -> str:
     """Send what changed as one commit. Returns the commit's name, or "" when nothing had
-    changed."""
+    changed. After `uv run kit update`, the merge and the church's changes go as one
+    commit, whose parents are GitHub's last and the kit's version that was merged."""
+    branch = settings.get("branch") or "main"
+    here = git("rev-parse", "HEAD").strip()
     files, removed = changed(list(settings["paths"]))
+    brought: list[str] = []
+    last_known = subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"origin/{branch}"], cwd=ROOT,
+                                capture_output=True, text=True).stdout.strip()
+    if not files and not removed and last_known in ("", here):
+        log("nothing has changed since the last time")  # and nothing is asked of GitHub
+        return ""
+    there = call(settings, "GET", f"/git/ref/heads/{branch}")["object"]["sha"]
+    if here != there:
+        if subprocess.run(["git", "merge-base", "--is-ancestor", there, "HEAD"], cwd=ROOT, capture_output=True).returncode != 0:
+            raise SystemExit(f"GitHub has changes this folder does not ({there[:7]} there, {here[:7]} here), so nothing was sent. "
+                             "Run `git pull` first, then send again.")
+        files, removed, brought = ahead(there)
+        log(f"this folder has saved changes GitHub does not have yet ({git('rev-list', '--count', f'{there}..HEAD').strip()} "
+            "commit(s)); they go with this one" + (", with the kit's history" if brought else ""))
     if not files and not removed:
         log("nothing has changed since the last time")
         return ""
-    branch = settings.get("branch") or "main"
-    there = call(settings, "GET", f"/git/ref/heads/{branch}")["object"]["sha"]
-    here = git("rev-parse", "HEAD").strip()
-    if here != there:
-        raise SystemExit(f"GitHub has changes this folder does not ({there[:7]} there, {here[:7]} here), so nothing was sent. "
-                         "Run `git pull` first, then send again.")
     tree = call(settings, "GET", f"/git/commits/{there}")["tree"]["sha"]
     entries = []
     for path in files:
@@ -160,7 +173,14 @@ def send(settings: dict, message: str, log=print) -> str:
         entries.append({"path": path, "mode": "100644", "type": "blob", "sha": blob["sha"]})
     entries += [{"path": path, "mode": "100644", "type": "blob", "sha": None} for path in removed]
     new_tree = call(settings, "POST", "/git/trees", {"base_tree": tree, "tree": entries})
-    commit = call(settings, "POST", "/git/commits", {"message": message, "tree": new_tree["sha"], "parents": [there]})["sha"]
+    try:
+        commit = call(settings, "POST", "/git/commits", {"message": message, "tree": new_tree["sha"], "parents": [there, *brought]})["sha"]
+    except SystemExit as refused:
+        if not brought:
+            raise
+        raise SystemExit(f"GitHub would not take the kit's history with this change ({refused}). Nothing was sent. On the "
+                         "church's repository on GitHub, press Sync fork, then run `git pull` here and send again: the kit's "
+                         "history is then on GitHub already.") from None
     call(settings, "PATCH", f"/git/refs/heads/{branch}", {"sha": commit})
     log(f"sent {len(files)} file(s)" + (f", removed {len(removed)}" if removed else "") + f": {commit[:7]}")
     level(commit, branch, log)
@@ -209,7 +229,7 @@ def git_push_repository_send(settings: dict, message: str = "", log=print, **_) 
         log("nothing has changed since the last push")
     else:
         git("commit", "-m", message or "Saved from the church's folder")
-    git("pull", "--rebase", "--autostash")
+    git("pull", "--rebase=merges", "--autostash")  # a merge of the kit's newer version stays a merge
     git("push")
     log("pushed")
     return git("rev-parse", "HEAD").strip()

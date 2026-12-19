@@ -47,7 +47,10 @@ For the agent:
      them the date, because saving stops then until another is made.
    - **Repository access:** **Only select repositories**, the church's repository alone.
    - **Repository permissions:** **Contents**, **Read and write**. GitHub adds
-     **Metadata**, read-only, by itself. Nothing else.
+     **Metadata**, read-only, by itself. Add **Workflows**, **Read and write**, only if
+     this token will send the kit's updates (`uv run kit update`, then
+     `uv run kit save`): an update that changes `.github/workflows/site.yml` is refused
+     without it. Nothing else.
    - **Generate token**, and confirm. The token is shown once.
 2. **Keep it.** On a machine of its own: `GITHUB_TOKEN` in `.env` or the environment. On
    an agent with a secure store that puts the token on each request itself: in that store
@@ -58,6 +61,11 @@ For the agent:
    way = "token"
    credential = "custom.github-sermons"
    ```
+
+   The church's settings are the same on every machine; a key is the machine's. A
+   machine with `GITHUB_TOKEN` of its own uses it, whatever `credential` says, so a
+   person's computer can save for the church beside the agent without changing
+   `config/github.toml`. A machine with neither is told to keep the token in its `.env`.
 
    A store that takes a value only through a page the person pastes into needs the token
    made in **the same browser as that page**. If your browser's copy does not reach the

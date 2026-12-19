@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import base64
 import json
-import sys
 import time
 import urllib.error
 import urllib.request
@@ -19,30 +18,17 @@ import urllib.request
 API = "https://generativelanguage.googleapis.com/v1beta/models"
 HOSTS = ["generativelanguage.googleapis.com"]
 KEY_NAME = "GEMINI_API_KEY"
-# Where one agent's secure store keeps the code that puts a stored key on a request.
-MUSE_HELPER = "/opt/muse/skills/custom-connector-setup/bin"
 TRIES = 4
 
 
 def authorise(request: urllib.request.Request, settings: dict) -> None:
-    """Put the key on a request, from wherever this machine keeps it."""
-    credential = settings.get("credential") or ""
-    if credential:
-        sys.path.insert(0, MUSE_HELPER)
-        try:
-            from dynamic_credentials import add_surrogate_to_request
-        except ImportError:
-            raise SystemExit(f"'credential' is set to {credential!r}, which is for an agent with a secure store of its own, and this "
-                             f"machine has none this code knows. Remove it from config/gemini.toml and set {KEY_NAME} instead.") from None
-        add_surrogate_to_request(request, credential, allowed_hosts=HOSTS)
-        return
-    from kit.settings import secret
+    """Put the key on a request: GEMINI_API_KEY on this machine, or the one named in
+    `credential` in an agent's own secure store."""
+    from kit import credentials
 
-    key = secret(KEY_NAME)
-    if not key:
-        raise SystemExit(f"{KEY_NAME} is not set, so Gemini cannot be asked. Make a free key at aistudio.google.com and put it "
-                         "in .env or the machine's environment.")
-    request.add_header("x-goog-api-key", key)
+    credentials.authorise(request, settings, provider="gemini", key_name=KEY_NAME, hosts=HOSTS, header="x-goog-api-key", missing=(
+        f"{KEY_NAME} is not set, so Gemini cannot be asked. Make a free key at aistudio.google.com and put it "
+        "in .env or the machine's environment."))
 
 
 def ask(settings: dict, path: str, body: dict | None = None, timeout: int = 180) -> dict:

@@ -7,6 +7,38 @@ agent's own connection, this file is not used: the agent is given `prompt.md`.
 
 from __future__ import annotations
 
+from pathlib import Path
+
+
+def picture_for(job) -> str:
+    """The sermon's picture as the place wants it. A place whose posting action says
+    `picture = "square"` (Spotify crops episode art to a square) is given a square copy,
+    made beside the step, so the title is not cut off at both sides."""
+    file = (job.needs.get("picture") or {}).get("file") or ""
+    provider = getattr(job, "provider", None)
+    wants = ((((provider.services.get("posting") or {}).get("actions") or {}).get("post") or {}).get("picture")
+             if provider is not None else "")
+    if not file or wants != "square" or not Path(file).is_file():
+        return file
+    from kit import media
+
+    return str(media.square(Path(file), job.folder / "picture-square.jpg"))
+
+
+def prepare(job) -> dict:
+    """What the agent is given: the usual material, with the picture the place wants."""
+    from kit import runner
+
+    material = runner._material(job)
+    original = (job.needs.get("picture") or {}).get("file") or ""
+    wanted = picture_for(job)
+    if wanted and wanted != original:
+        material = material.replace(f"The file `{original}`. Open it.",
+                                    f"The file `{wanted}`. Open it. It is a square copy of the sermon's picture, on the "
+                                    f"picture's own ground colour, because {job.provider.title} crops art to a square: "
+                                    "upload this one, not the wide one.")
+    return {"instructions": runner._instructions(job), "material": material}
+
 
 def run(job) -> dict:
     place = job.settings["place"]
@@ -28,7 +60,7 @@ def run(job) -> dict:
         title=title,
         words=wording["words"],
         file=file,
-        picture=(job.needs.get("picture") or {}).get("file") or "",
+        picture=picture_for(job),
         subtitles=(job.needs.get("subtitles") or {}).get("file") or "",
         date=str(job.needs.get("date") or ""),
     )

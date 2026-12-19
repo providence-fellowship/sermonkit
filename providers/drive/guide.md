@@ -50,10 +50,22 @@ ids.
 
 - Sign in to the church's Google account.
 - Approve the script the first time it runs: Google asks the account's owner to let it
-  see and move files in Drive.
+  see and move files in Drive. The person's yes in the chat is enough for an agent signed
+  in as the church to click through itself.
+- Sign in again when Google asks the church's account to ("Verify it's you"), in the
+  agent's browser. The agent waits, and does nothing else in that window, until they
+  are done.
 
 ## Traps
 
+- **"Google hasn't verified this app".** Shown on the first run of the church's own
+  script, which Google has never reviewed. Expected: **Advanced**, then **Go to ChurchKit
+  Drive (unsafe)**, then **Allow**.
+- **A script that is not the kit's.** Paste `providers/drive/apps-script.gs` whole. A
+  script written afresh may move the test file and still not answer the kit.
+- **Getting the address to the machine.** Never through the chat. An agent whose browser
+  cannot hand text to its machine can keep it in a private file in the church's Drive,
+  read it with its own Drive connection, and write it into `.env`.
 - **A folder's address or id in the repository.** Both are the way into the folder. Name
   folders in words; the ids stay in the script, in the church's account.
 - **The script's address in the repository or the chat.** Anyone who has it can do what

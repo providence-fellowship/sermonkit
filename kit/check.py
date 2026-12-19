@@ -409,7 +409,9 @@ def check(report: Report | None = None) -> Report:
             found[path.stem] = record
     seen: dict[tuple, str] = {}
     for sermon_id, record in found.items():
-        keys = [("recording", (record.get("recording") or {}).get("original"))]
+        recording = record.get("recording") or {}
+        # Two sermons may arrive as files of the same name; only the same bytes are the same recording.
+        keys = [("recording", recording.get("fingerprint") or recording.get("original"))]
         keys += [(f"place {place}", entry.get("id")) for place, entry in (record.get("places") or {}).items()
                  if isinstance(entry, dict)]
         for key in keys:

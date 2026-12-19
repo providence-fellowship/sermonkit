@@ -12,4 +12,5 @@ def run(job) -> dict:
     if not file.is_file():
         raise SystemExit(f"There is no file at {file}.")
     info = media.probe(file)
-    return {"recording": {"file": str(file), "original": file.name, "kind": info["kind"], "duration": info["duration"]}}
+    return {"recording": {"file": str(file), "original": file.name, "kind": info["kind"], "duration": info["duration"],
+                          "fingerprint": media.fingerprint(file)}}

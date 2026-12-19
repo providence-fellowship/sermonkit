@@ -3,6 +3,141 @@
 What changed in each version of ChurchKit (called Sermon Kit until 0.5), newest first, and what a church has to do
 when updating. See `docs/updating.md` for how to update.
 
+## 0.6.3: recordings told apart by what is in them, a key per machine, and fewer words lost (December 2026)
+
+### What a church has to do
+
+1. **Update as before, one last time:** `git fetch upstream`, `git merge upstream/main`,
+   then `uv sync` with the extras the church uses. A church that saves by the `token`
+   way and has no `git push` merges on its own machine the same way, then sends it with
+   `uv run kit save "Take in ChurchKit 0.6.3"`: the merge arrives as it is, so the next
+   update still merges cleanly. From now on, `uv run kit update` does the merge
+   ([Updating](docs/updating.md#update)).
+2. **Run `uv run kit flows write`.** The example flows' pages in `flows/examples/` go back
+   to the kit's own; commit them with the update.
+3. **YouTube: is the church's channel verified?** A channel that has not verified a
+   phone number cannot put up a video over 15 minutes or a custom thumbnail. If it is
+   verified, write `verified = true` under `[setup]` in `config/youtube.toml`. If not, ask
+   a person at the church to verify it (a code to their phone), then write it
+   ([YouTube](docs/providers/youtube.md)). Until then `uv run kit check` says so, and
+   each YouTube job says it first.
+4. **Facebook by the `token` way:** if `trial_post = true` is not yet under `[setup]` in
+   `config/facebook.toml`, `uv run kit go` now posts nothing there. Post the one trial
+   sermon with `uv run kit do SERMON STEP`, and write it once the church has seen it.
+5. **`config/transcribe.toml`:** take out `device = "cpu"` if it is there; the default
+   `"auto"` uses a graphics card where a machine has one and the processor elsewhere. If
+   `hint` is set, keep it only if Whisper spells a name wrong without it: any hint makes
+   it leave sentences out ([Fixing things](docs/fixing-things.md#words-missing-from-a-transcript)).
+6. **A church on `from-drive` with one regular preacher:** write `speaker = "..."` in
+   `config/take-from-storage.toml`, as `take-in` already allowed.
+7. **The church's own website,** if it shows the newest sermon from `latest.json`: use
+   its new `action` ("Watch", "Listen" or "Read") for the button, so a sermon with
+   nothing to play yet is not offered as "Listen now".
+8. **A sermon on Spotify whose page plays no sound** (posted before the feed was read):
+   `uv run kit go` now adds its entry from the feed; then `uv run kit save`.
+
+Nothing to migrate: no stored name changed.
+
+### What changed
+
+- **Two recordings with the same name are two sermons.** `take-in`, `hand-over`,
+  `fetch-recording` and `take-from-storage` note each recording's fingerprint (the
+  SHA-256 of the file as it arrived) on the record, and a recording is matched to a
+  sermon by it, never by its name. Before, a recorder that names every file "Sunday
+  service.mp3" overwrote last week's sermon, its date and its recording, and said only
+  "1 updated". Now another file of that name begins a sermon of its own; the same file
+  handed over again updates its own sermon and says which pieces changed. A record from
+  before keeps being matched by its name when the length is the same too. `kit check`
+  calls two sermons "recorded twice" only when the bytes are the same.
+  `uv run kit set SERMON recording FILE` notes the new file's fingerprint.
+  ([Take in a recording](docs/from-a-file.md))
+- **Drive: next week's file may have the same name.** `take-from-storage` leaves out only
+  the recordings taken in and not yet filed away, refuses the same bytes twice, has a
+  `speaker` setting, and takes files uploaded together in a set order (the date in their
+  names, then the name). ([The week from a Drive folder](docs/from-drive.md))
+- **A key belongs to the machine, the church's settings to the church.** `github`,
+  `facebook` and `gemini` use the key on the machine (`GITHUB_TOKEN`,
+  `FACEBOOK_PAGE_TOKEN`, `GEMINI_API_KEY`, in `.env` or the environment) whenever it is
+  there, whatever `credential` names, so an agent with a secure store and a person's
+  computer can both do the work with the same `config/`. A machine with neither is told
+  to keep the key in its own `.env` and to leave the settings alone; before, it was told
+  to remove `credential`, which would have broken the agent that needs it.
+  ([Saving the work](docs/saving.md), [Facebook](docs/providers/facebook.md))
+- **`uv run kit update`** merges the kit's newest version into the church's folder with
+  git, keeping the kit's history, and settles a file changed on both sides by whose it is
+  ([Updating](docs/updating.md#whose-files-are-whose)). It sends nothing. `uv run kit save`
+  by the `token` way then sends the merge and the church's changes as **one** commit
+  whose parents include the kit's version, so GitHub has the history a push would give
+  and the website is rebuilt once, from the whole update. Before, an agent with no
+  `git push` sent the files alone, the fork lost the kit's history, and the next update
+  would have conflicted; and a save in parts built the website from settings the kit
+  did not know yet. The `git-push` way keeps a merge as a merge when it pulls. New
+  setting: `upstream` in `config/github.toml`, where the kit comes from. The token needs
+  "Workflows: read and write" for an update that changes the site's workflow.
+  ([GitHub](docs/providers/github.md))
+- **`uv run kit flows write` writes the example flows' pages as the kit ships them,**
+  whatever ways in the church chose, so they no longer differ from the kit's after every
+  update.
+- **`kit go` posts nothing by a program until the place's trial is confirmed.** Approving
+  several sermons could post every one of them to Facebook before anyone had seen the
+  first. Now a posting step whose way in is a program waits while `trial_post` is not
+  confirmed; `uv run kit next` shows it "held for the trial", and `uv run kit do` posts
+  the one sermon chosen for the trial. ([Posting to places](docs/publishing.md#the-trial-post))
+- **Facebook: a look at a new video that fails in passing is tried again.** Facebook
+  answers 400 (code 100, subcode 33) while a video it has just taken is not yet
+  readable, and a connection can drop. The video was up, but the step ended and its
+  captions were never added. Now the wait keeps looking for half an hour, and a later
+  run that finds the video on the Page adds its captions if it has none.
+- **YouTube says, before anything is uploaded, what an unverified channel cannot take.**
+  New set-up item `verified`. While it is not confirmed, a posting job for a sermon over
+  15 minutes opens by saying not to upload it (YouTube would take it and then abandon it
+  as "Video is too long") and to ask the church to verify; any job with a picture says
+  the custom thumbnail will be refused. ([YouTube](docs/providers/youtube.md))
+- **Spotify gets square art.** Spotify crops episode art to a square, which cut the title
+  off a wide slide. The posting job now hands over a square copy of the sermon's picture,
+  set on the picture's own ground colour, 1400 pixels a side. A provider asks for this
+  with `picture = "square"` on its `posting.post` action, and may say what a place will
+  refuse with a `cautions` function ([Make your own](docs/custom.md#a-provider)). Spotify's
+  page now says how to give an episode a date that has passed (after publishing:
+  **Details**, **Schedule**).
+- **A sermon on Spotify gets its entry from the feed when the feed shows it.** One
+  posted before the church turned on the feed had no `podcast` entry, so its page had no
+  sound. `uv run kit next` now says so, and `uv run kit go` reads the feed once and adds
+  the entry by the episode's title.
+- **`uv run kit unset SERMON PIECE` opens the step that gave it again,** and each step
+  after it that made a file from it (taking off the picture opens the slide and the video
+  made from it), and says which. What was written from the piece stays, and a posting
+  step is never opened. Before, the step still counted as done until `--again`.
+  ([Fixing things](docs/fixing-things.md#hand-a-piece-back-to-the-tools))
+- **The transcriber no longer drops single sentences.** It had two causes. The kit gave
+  Whisper a hint of its own (the church's name, how Scripture is cited), which Whisper
+  takes as words already heard; with it, Whisper left out whole sentences now and then,
+  most often a reading. The kit now sends no hint but the church's own `hint`, when set. And a single sentence of two or three
+  seconds that Whisper skips is now transcribed again on its own, as longer stretches
+  already were (it looks for two seconds of sound with no words, not five).
+  ([Fixing things](docs/fixing-things.md#words-missing-from-a-transcript))
+- **`device = "auto"` works on every machine.** Where the graphics card cannot be used
+  (its libraries are missing), the model loads on the processor instead of failing, so
+  one setting serves a church whose work is done on more than one machine.
+- **A sermon's files on another machine are named.** The recording, the video and the
+  subtitles stay in `work/` on the machine that made them. A step that needs one that
+  is not here now says it was made on another machine, and never does the step with
+  less (posting the recording where the video was meant). `uv run kit save`, and the
+  step that saves, name each sermon part-way through its flow whose files are on this
+  machine only, and the steps that still need them.
+  ([Fixing things](docs/fixing-things.md#a-sermons-files-on-another-machine))
+- **`latest.json` says what the newest sermon plays:** `plays` (`"video"`, `"audio"` or
+  `""`) and `action` ("Watch", "Listen" or "Read"), for a church's own website.
+  ([The Sermon Indexer's data](products/sermon-index/docs/data.md#latestjson))
+- **`slide-designed` asks about artwork plainly:** whether to have any, that it pictures
+  the passage's own main image, one subject and not a pattern, the title always the
+  loudest, lines quieter than the words, variety across a series, and that it must read
+  at 320 pixels.
+- **Drive's set-up says what to expect:** the kit's script pasted whole, Google's
+  "hasn't verified this app" warning on the church's own script and how to go past it
+  with the person's yes, and how the script's address reaches an agent's machine without
+  passing through the chat. ([The week from a Drive folder](docs/from-drive.md#setting-up-the-script))
+
 ## 0.6.2: the transcriber gets its own model, one file at a time; the per-agent notes are gone (December 2026)
 
 ### What a church has to do

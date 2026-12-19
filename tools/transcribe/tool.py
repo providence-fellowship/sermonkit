@@ -12,17 +12,11 @@ _loaded: dict[tuple, whisper.Whisper] = {}
 
 
 def hint(job) -> str:
-    """What the recogniser is told to expect: the church, the town, how Scripture is
-    cited, and what is already known about this sermon."""
-    church = job.church["church"]
-    place = f" in {church['location']}" if church.get("location") else ""
-    text = f"A sermon from {church['name']}{place}. Turn in your Bibles to Romans 8:28, 1 Corinthians 13:4-7, and Psalm 23."
-    known = [str(job.needs[k]) for k in ("title", "speaker", "passage") if job.needs.get(k)]
-    if known:
-        text += " " + ". ".join(known) + "."
-    if job.settings["hint"]:
-        text += " " + job.settings["hint"]
-    return text
+    """What the recogniser is told to expect: the church's own `hint`, and nothing when it
+    has none. Whisper takes a hint as text it has already heard, and with one it leaves out
+    a sentence now and then, most often a reading of Scripture, so the kit no longer sends
+    one of its own."""
+    return str(job.settings.get("hint") or "").strip()
 
 
 def run(job) -> dict:

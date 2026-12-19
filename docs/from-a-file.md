@@ -40,7 +40,7 @@ shown there, and anything wrong is put right before it goes out.
 
 | Detail | Where it comes from |
 | --- | --- |
-| The recording | The file. The kit copies it into `work/`, its own working folder, so the original can be moved, changed or deleted afterwards ([Saving the church's work](saving.md)). |
+| The recording | The file. The kit copies it into `work/`, its own working folder, so the original can be moved, changed or deleted afterwards ([Saving the church's work](saving.md)). Recordings are told apart by what is in them, not by their names: a recorder that names every week's file "Sunday service.mp3" begins a new sermon each week, and the same file handed over again updates its own sermon and says what changed. |
 | The date | `--date`, or a date written in the file's name (`2026-03-08 sermon.mp3`, `20260308.wav`). With neither, give it afterwards with `uv run kit set latest date 2026-03-08`: the website shows no sermon without a date. |
 | The title | Written by the reader from the sermon: the preacher's own name for it when they say one, otherwise the sermon's main point. |
 | The passage | Found by the reader in the transcript. A sermon that draws on many passages is marked topical. |

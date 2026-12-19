@@ -28,6 +28,12 @@ needs no choosing: a church that publishes by the website still imports by `yt-d
   needs making.
 - **A browser the agent can use** that stays signed in to that account and can choose a
   file to upload.
+- **A verified channel,** for most churches. A channel that has not verified a phone
+  number cannot put up a video longer than 15 minutes, and cannot set a custom
+  thumbnail. Most sermons are longer. Verifying is a code YouTube sends to a phone, so a
+  person at the church does it, once: YouTube Studio, **Settings**, **Channel**,
+  **Feature eligibility**, **Intermediate features**, **Verify phone number**. Then write
+  `verified = true` under `[setup]` in `config/youtube.toml`.
 - **For importing:** the address of the playlist of sermons, or of the channel. A
   channel's address brings in its videos and its past live streams. And a home or office
   connection: YouTube refuses requests for a video's details, and downloads, from GitHub
@@ -65,20 +71,32 @@ For the agent:
    made-up voice, such as test sermons, sets `altered = true`, and the agent answers yes
    and adds `altered_note` as the last line of the description. One sermon alone is
    marked with `uv run kit set SERMON altered true`.
-5. **The trial post.** Set `visibility = "unlisted"`, post one sermon with the person
+5. **Verification.** Ask the person to verify the channel's phone number, as above, and
+   write `verified = true` under `[setup]`. Until it is written, `uv run kit check` says
+   what the channel cannot take, and each posting job opens by saying so: a sermon over 15
+   minutes is not uploaded (YouTube would take it and then abandon it as "Video is too
+   long", leaving a draft), and one that is shorter goes up with its own first frame in
+   place of the picture.
+6. **The trial post.** Set `visibility = "unlisted"`, post one sermon with the person
    watching, show them, and put `visibility` back. Write `trial_post = true` under
    `[setup]`. ([Posting to places](../publishing.md#the-trial-post))
-6. **For importing,** run `uv sync --extra youtube`, write `import_from`, and bring one
+7. **For importing,** run `uv sync --extra youtube`, write `import_from`, and bring one
    sermon in first ([A website from what you already post](../website-from-posts.md)).
 
 ## What only a person can do
 
 - Type the Google password, and approve the sign-in on their phone if Google asks.
+- Verify the channel's phone number with the code YouTube sends.
 - Say yes to any change to the channel itself: its name, handle, picture or banner.
 - Look at the trial post.
 
 ## Traps
 
+- **"Processing abandoned: Video is too long".** The channel is not verified and the
+  video is over 15 minutes. The upload stays in Studio as a draft; it is not posted.
+  Verify the channel, delete nothing without the person's word, and post again.
+- **"To add custom thumbnails, verify your phone number".** The same: an unverified
+  channel. The video can go up without it.
 - **"Is this video made for kids?"** YouTube will not save a video's visibility until
   this is answered. A sermon is not (`made_for_kids = false`).
 - **Subtitles greyed out** while a video is still uploading. Finish, then add them on the
@@ -120,8 +138,10 @@ In the order they are preferred. The church chooses one, as `way` in `config/you
 
 - **`built-in`** (instructions for the agent, in `providers/youtube/built-in.md`; for publishing only). The agent uploads through a connection to YouTube that its own product gives it. *Needs:* An agent whose product has a connection to YouTube that can upload a video and set its title, description, thumbnail, captions and who can see it. Few do.
   - Set-up: The agent has posted to YouTube once as a trial by its built-in connection, and the church has seen it. Post one sermon as a trial, set so that only people with the link can see it, show the church, and write what you learned in resources/youtube/notes.md.
+  - Set-up: The channel is verified, so it can put up a video longer than 15 minutes and a custom thumbnail. A channel that has not verified a phone number cannot put up a video longer than 15 minutes (YouTube takes it and then abandons it as "Video is too long") or set a custom thumbnail. In YouTube Studio: Settings, Channel, Feature eligibility, Intermediate features, Verify phone number. YouTube sends a code to the phone, so a person at the church does it. Then write verified = true under [setup] in config/youtube.toml.
 - **`website`** (instructions for the agent, in `providers/youtube/website.md`; for publishing only). The agent uploads in a browser, in YouTube Studio, signed in to the church's channel. *Needs:* A browser the agent can use that stays signed in to the church's Google account, and that can choose a file to upload. Nothing else to set up.
   - Set-up: The agent has posted to YouTube once as a trial in the browser, and the church has seen it. Post one sermon as a trial, set so that only people with the link can see it, show the church, and write what you learned in resources/youtube/notes.md.
+  - Set-up: The channel is verified, so it can put up a video longer than 15 minutes and a custom thumbnail. A channel that has not verified a phone number cannot put up a video longer than 15 minutes (YouTube takes it and then abandons it as "Video is too long") or set a custom thumbnail. In YouTube Studio: Settings, Channel, Feature eligibility, Intermediate features, Verify phone number. YouTube sends a code to the phone, so a person at the church does it. Then write verified = true under [setup] in config/youtube.toml.
 - **`yt-dlp`** (a program; for importing only). The kit reads YouTube with yt-dlp, a free program. There is no account and nothing to sign in to: it sees only what anyone could see. It is the way in for bringing sermons in, and needs no choosing. *Needs:* yt-dlp, installed with `uv sync --extra youtube`, and a home or office connection: YouTube refuses requests for a video's details, and downloads, from GitHub and other hosted servers. Listing a playlist works anywhere.
   - Set-up: The program that reads YouTube (yt-dlp) is installed. Run `uv sync --extra youtube` in the church's folder.
 

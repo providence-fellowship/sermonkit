@@ -82,7 +82,11 @@ result. Reading from a site does not prove you can write to it.
 
 5. Put `visibility` back to what the church wants.
 
-Until then, `uv run kit check` warns that the trial is still to be confirmed.
+Until then, `uv run kit check` warns that the trial is still to be confirmed. Where the
+way in is a program (Facebook's `token`), `uv run kit go` also posts nothing there until
+it is: once several sermons are approved, one run would otherwise post every one of
+them before anyone had looked at the first. `uv run kit next` shows the step held for
+the trial; post the one sermon chosen for it with `uv run kit do SERMON STEP`.
 
 ### Accounts
 

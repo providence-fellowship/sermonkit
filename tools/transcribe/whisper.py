@@ -95,12 +95,25 @@ def load_model(model_name: str, device: str):
     import ctranslate2
     from faster_whisper import BatchedInferencePipeline, WhisperModel
 
+    chosen = device
     if device == "auto":
-        device = "cuda" if ctranslate2.get_cuda_device_count() > 0 else "cpu"
+        try:
+            device = "cuda" if ctranslate2.get_cuda_device_count() > 0 else "cpu"
+        except Exception:  # no graphics card's libraries on this machine
+            device = "cpu"
     compute_type = "float16" if device == "cuda" else "int8"
     path = model_path(model_name) or get_model(model_name)
     print(f"loading {model_name} on {device} ({compute_type})", flush=True)
-    model = WhisperModel(path, device=device, compute_type=compute_type)  # from disk: no requests
+    try:
+        model = WhisperModel(path, device=device, compute_type=compute_type)  # from disk: no requests
+    except Exception as failed:
+        if chosen != "auto" or device == "cpu":
+            raise
+        # "auto" is the church's setting on every machine: one whose graphics card cannot
+        # be used (its libraries are missing) works on the processor instead.
+        print(f"the graphics card could not be used ({str(failed)[:160]}); loading on the processor instead", flush=True)
+        device, compute_type = "cpu", "int8"
+        model = WhisperModel(path, device=device, compute_type=compute_type)
     return BatchedInferencePipeline(model), device
 
 
@@ -194,7 +207,7 @@ def fill(words: list, heard: list[bool], again) -> tuple[list, list, list]:
     filled: list[list[float]] = []
     tried: list[tuple[float, float]] = []
     for _ in range(2):  # a second round for what the first one shows up
-        todo = [g for g in unheard.find(words, heard)
+        todo = [g for g in unheard.find(words, heard, longest=unheard.REFILL)
                 if not any(a <= g[0] + 0.5 and g[1] - 0.5 <= b for a, b in tried)]
         if not todo:
             break

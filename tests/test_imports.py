@@ -403,3 +403,26 @@ def test_an_unknown_word_in_the_name_pattern_is_refused():
 ])
 def test_a_date_in_a_handed_over_files_name(name, day):
     assert tool("take-in").date_in(name) == day
+
+
+def test_a_sermon_on_spotify_before_the_feed_was_read_gets_its_feed_entry_on_the_next_run(church, capsys, monkeypatch):
+    """K21: posted to Spotify before the church turned the feed on, so its record has no
+    `podcast` entry and its page no sound. `kit next` says so; `kit go` adds it."""
+    church.write("config/spotify.toml", 'way = "website"\nshow = "Grace Chapel"\n')
+    church.flow("done", 'title = "Done"\nexpects = ["transcript"]\n[steps.read]\ntool = "read-transcript"\n')
+    record = church.sermon("2026-11-15-the-good-shepherd", flow="done", title="The Good Shepherd", date="2026-11-15",
+                           places={"spotify": {"id": "7DV7", "url": "https://open.spotify.com/episode/7DV7"}})
+    code, said = church.kit("next", capsys=capsys)
+    assert "not yet found in the show's feed" not in said  # no feed set: nothing to look in
+
+    church.write("config/podcast.toml", 'feed = "https://example.org/feed.xml"\n')
+    church.providers.config.cache_clear()
+    feed(church, monkeypatch, FEED)
+    code, said = church.kit("next", capsys=capsys)
+    assert "not yet found in the show's feed" in said, said
+    code, said = church.kit("go", capsys=capsys)
+    assert "its entry in the show's feed was added" in said, said
+    entry = church.records.read(record["id"])["places"]["podcast"]
+    assert entry["id"] == "abc-123" and entry["audio"] == "https://example.org/a.mp3"
+    code, said = church.kit("next", capsys=capsys)
+    assert "not yet found in the show's feed" not in said

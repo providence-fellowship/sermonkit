@@ -12,7 +12,9 @@ from the .toml files. Nobody edits those by hand.
 from __future__ import annotations
 
 import re
+import tempfile
 import tomllib
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -340,7 +342,11 @@ def state(flow: Flow, record: dict) -> dict[str, dict]:
             continue
         missing = [p for p in task.needs if not records.has(record, p, values)]
         unset = tools.lacking(tool, step.settings)
-        if missing:
+        away = records.elsewhere(record)
+        if missing and all(p in away for p in missing):
+            names = ", ".join(away[p] for p in missing)
+            out[step.id] = {"state": "blocked", "why": f"needs {names}, {records.AWAY}"}
+        elif missing:
             names = ", ".join(contracts.pieces()[p].title.lower() for p in missing)
             out[step.id] = {"state": "blocked", "why": f"needs the {names}, which this sermon does not have"}
         elif unset:
@@ -367,6 +373,35 @@ def state(flow: Flow, record: dict) -> dict[str, dict]:
 
 def finished(flow: Flow, record: dict) -> bool:
     return all(s["state"] in ("done", "skipped") for s in state(flow, record).values())
+
+
+def reopen(flow: Flow, record: dict, piece: str) -> list[str]:
+    """After a piece is taken off a sermon, open again the step that gave it, and each
+    step after it that made a file from it (the video made from a picture taken off), so
+    the next run makes them afresh. What was written from it (a summary from a
+    transcript) is left as it is, and a step that posts is never opened again: what is up
+    stays up, and is never posted twice. A pause passed before is asked again by itself,
+    since a step before it is done again. Returns the steps opened; the caller saves."""
+    held, kept = ledger(record), contracts.pieces()
+    opened: list[str] = []
+    for step in order(flow):
+        entry = held.get(step.id) or {}
+        tool = tool_of(step)
+        if step.is_pause or "at" not in entry or tool is None or tool.contract is None or tool.contract.scope != "sermon":
+            continue
+        made = gives(step)
+        if "places" in made:
+            continue
+        made_it = piece in made or piece in tool.contract.changes
+        files_from_it = (bool(made) and all(kept[p].kept in ("work", "file") for p in made if p in kept)
+                         and piece in (*tool.contract.needs, *tool.contract.uses)
+                         and any(a in opened for a in ancestors(flow, step.id)))
+        if made_it or files_from_it:
+            held[step.id] = {"again": records.now()}
+            opened.append(step.id)
+    if opened:
+        (record.get("flow") or {}).pop("finished", None)
+    return opened
 
 
 def closed(record: dict) -> bool:
@@ -499,16 +534,45 @@ def examples_readme(folder: Path) -> str:
     return "\n".join(lines) + "\n"
 
 
+@contextmanager
+def _as_shipped():
+    """Read the flows as the kit ships them: with none of this church's settings, so that
+    who does each step is the kit's default and not the way in this church chose."""
+    from . import providers
+
+    nowhere = Path(tempfile.gettempdir()) / "churchkit-no-settings"
+    saved = providers.CONFIG, tools.CONFIG
+
+    def forget():
+        providers.config.cache_clear()
+        tools.config.cache_clear()
+        tools._lacking.cache_clear()
+
+    providers.CONFIG = tools.CONFIG = nowhere
+    forget()
+    try:
+        yield
+    finally:
+        providers.CONFIG, tools.CONFIG = saved
+        forget()
+
+
 def pages(folder: Path | None = None) -> dict[Path, str]:
-    """Every page the kit writes for the flows folder, with what each should hold."""
+    """Every page the kit writes for the flows folder, with what each should hold. The
+    examples' pages are the kit's own files, so they are written as the kit ships them,
+    the same in every church's copy: an update then never collides with them."""
     folder = folder or FLOWS
     if not folder.is_dir():
         return {}
     out = {folder / "README.md": readme(folder)}
-    if every(folder / "examples"):
-        out[folder / "examples" / "README.md"] = examples_readme(folder / "examples")
-    for flow in [*every(folder).values(), *every(folder / "examples").values()]:
+    for flow in every(folder).values():
         out[flow.path.with_suffix(".md")] = page(flow)
+    examples = every(folder / "examples")
+    if examples:
+        out[folder / "examples" / "README.md"] = examples_readme(folder / "examples")
+        with _as_shipped():
+            for flow in examples.values():
+                out[flow.path.with_suffix(".md")] = page(flow)
     return out
 
 

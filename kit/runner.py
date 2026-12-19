@@ -14,7 +14,7 @@ import json
 import re
 import traceback
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from string import Template
 from zoneinfo import ZoneInfo
@@ -312,6 +312,13 @@ def prepare(job: Job) -> dict:
         way = (providers.repair(job.provider, job.way, service, action, failure, values) if failure
                else providers.instructions(job.provider, job.way, service, action, values))
         asked["instructions"] = f"{asked['instructions'].rstrip()}\n\n{way}"
+        # What the place will refuse, said before anything is done (a provider's `cautions`).
+        code = providers.module(job.provider)
+        if code is not None and hasattr(code, "cautions"):
+            said = code.cautions(job.tool.through, providers.settings_for(job.provider),
+                                 providers.config(job.provider.name).get("setup", {}), job.needs)
+            if said:
+                asked["instructions"] = "### Before you begin\n\n" + "\n\n".join(said) + "\n\n" + asked["instructions"]
     return asked
 
 
@@ -392,6 +399,11 @@ def do(flow: flows.Flow | None, step: flows.Step, record: dict, again: bool = Fa
     if tool.problems or task is None:
         return {"state": "failed", "notes": tool.problems or [f"{tool.name} has no task"]}
     missing = [p for p in task.needs if p not in job.needs]
+    # A file the record names that is on another machine: the step is not done here with
+    # less (the recording posted in place of the video), but said plainly.
+    away = {p: f for p, f in records.elsewhere(record).items() if p in (*task.needs, *task.uses)} if record else {}
+    if away:
+        return {"state": "not ready", "notes": [f"needs {', '.join(away.values())}, {records.AWAY}"]}
     if missing:
         return {"state": "not ready", "notes": [f"needs {', '.join(missing)}, which this sermon does not have"]}
     unset = tools.lacking(tool, step.settings)
@@ -511,15 +523,29 @@ def start_step(flow: flows.Flow) -> flows.Step | None:
     return None
 
 
+def same_recording(recording: dict, match: dict) -> bool:
+    """Whether a recording on a record is the one a tool found. By its fingerprint where
+    both have one, so a recording that keeps the same name every week is never taken for
+    last week's. A record from before fingerprints is matched by its name only when its
+    length is the same too."""
+    if match.get("fingerprint") and recording.get("fingerprint"):
+        return recording["fingerprint"] == match["fingerprint"]
+    if not match.get("original") or recording.get("original") != match["original"]:
+        return False
+    if match.get("fingerprint") and recording.get("duration") is not None and match.get("duration") is not None:
+        return abs(float(recording["duration"]) - float(match["duration"])) < 1.0
+    return True
+
+
 def _find(known: list[dict], match: dict | None) -> dict | None:
-    """The record a found sermon already has, by the place it came from or the name of
-    the file it arrived as."""
+    """The record a found sermon already has: by the place it came from, by the recording
+    it arrived as (its fingerprint, not its name), or by the plan it was made from."""
     if not match:
         return None
     for record in known:
         if match.get("place") and (record.get("places") or {}).get(match["place"], {}).get("id") == match.get("id"):
             return record
-        if match.get("original") and (record.get("recording") or {}).get("original") == match["original"]:
+        if (match.get("original") or match.get("fingerprint")) and same_recording(record.get("recording") or {}, match):
             return record
         if match.get("planned") and record.get("date") == match["planned"] and (record.get("filled") or {}).get("date", {}).get("tool") == "plan":
             return record
@@ -575,6 +601,7 @@ def start(flow: flows.Flow, step: flows.Step, args: dict | None = None) -> dict:
     used = {r["id"] for r in job.records}
     added = updated = 0
     touched: list[dict] = []
+    changed: dict[str, list[str]] = {}
     at = records.now()
     for item in found:
         pieces = {k: v for k, v in item["pieces"].items() if v not in (None, "", [], {})}
@@ -598,12 +625,15 @@ def start(flow: flows.Flow, step: flows.Step, args: dict | None = None) -> dict:
             mine = (record.get("filled") or {}).get(piece, {}).get("tool") == tool.name
             if not fresh and piece not in ("places",) and records.has(record, piece) and not mine:
                 continue  # someone else's: a person's word, or another tool's work
-            records.put(record, piece, value, by=by, tool=tool.name, at=at)
+            was = json.dumps(record.get(piece), sort_keys=True)
+            if records.put(record, piece, value, by=by, tool=tool.name, at=at) == "set" and not fresh \
+                    and json.dumps(record.get(piece), sort_keys=True) != was:
+                changed.setdefault(record["id"], []).append(piece)
         if fresh or json.dumps(record, sort_keys=True) != before:
             records.save(record)
             touched.append(record)
             added, updated = added + fresh, updated + (not fresh)
-    return {"added": added, "updated": updated, "records": touched}
+    return {"added": added, "updated": updated, "records": touched, "changed": changed}
 
 
 # Running what code can ---------------------------------------------------------------
@@ -618,6 +648,97 @@ def on_flow(flow: flows.Flow) -> list[dict]:
     return [r for r in records.every(include_hidden=False) if (r.get("flow") or {}).get("name") == flow.name]
 
 
+def awaiting_trial(step: flows.Step) -> str:
+    """Why `kit go` leaves a posting step alone: the place's way in is a program, and the
+    church has not yet seen a trial post there. Without this, once several sermons are
+    approved, one `kit go` would post every one of them before anyone had looked at the
+    first. The trial is posted on purpose, one sermon, with `kit do`. Empty when the
+    step may run."""
+    tool = flows.tool_of(step)
+    if tool is None or tool.kind != "provider" or flows.doer(step) != "code":
+        return ""
+    for item in tools.setup_state(tool, step.settings):
+        if item["check"] == "confirm:trial_post" and item["done"] is None and item.get("provider"):
+            return (f"{item['provider']}'s trial post is not confirmed yet, so `kit go` posts nothing there. Post the one "
+                    f"sermon chosen for the trial with `uv run kit do SERMON {step.id}`, look at it signed out, and when the "
+                    f"church has seen it write trial_post = true under [setup] in config/{item['provider']}.toml.")
+    return ""
+
+
+def only_here() -> list[str]:
+    """For a save: each sermon part-way through its flow whose working files are on this
+    machine alone and are needed by a step still to do. The repository never holds them, so
+    another machine that picks the sermon up cannot do those steps without them."""
+    lines = []
+    for record in records.every(include_hidden=False):
+        name = (record.get("flow") or {}).get("name")
+        files = records.here(record)
+        if not files or name not in flows.every():
+            continue
+        flow = flows.get(name)
+        later = []
+        for step_id, where in flows.state(flow, record).items():
+            tool = flows.tool_of(flow.steps[step_id])
+            if where["state"] in ("done", "skipped") or tool is None or tool.contract is None:
+                continue
+            if any(p in (*tool.contract.needs, *tool.contract.uses) for p in files):
+                later.append(step_id)
+        if later:
+            lines.append(f"{record['id']}: {', '.join(files.values())} are on this machine only, and {', '.join(later)} "
+                         "still need them. Do those steps here, or copy the folder to the machine that will "
+                         "(docs/fixing-things.md, \"A sermon's files on another machine\").")
+    return lines
+
+
+def missing_from_feed(record: dict) -> bool:
+    """A sermon put up on Spotify with no entry for it in the show's feed, while the church
+    has the feed read (`also_feed`): one posted before the feed was turned on, or before
+    the feed had caught up. Its page then has nothing to play its sound from."""
+    places = record.get("places") or {}
+    if not (places.get("spotify") or {}).get("url") or (places.get("podcast") or {}).get("audio"):
+        return False
+    from . import providers
+
+    try:
+        spotify, podcast = providers.get("spotify"), providers.get("podcast")
+    except Exception:
+        return False
+    return bool(providers.settings_for(spotify).get("also_feed")) and bool(providers.settings_for(podcast).get("feed"))
+
+
+def fill_from_feed(sermons: list[dict], show=print) -> int:
+    """Read the show's feed once, and add the feed's entry to each sermon on Spotify that
+    has none, found by the title it was posted with. Returns how many were added."""
+    waiting = [r for r in sermons if missing_from_feed(r)]
+    if not waiting:
+        return 0
+    from . import providers
+
+    podcast = providers.get("podcast")
+    way = providers.chosen(podcast, "importing")
+    try:
+        xml = providers.call(podcast, way, "importing", "list", log=show)
+        episodes = tools.module(tools.get("import-podcast")).parse_feed(xml, church_settings()["church"]["timezone"])
+    except (SystemExit, Exception) as failed:
+        show(f"the show's feed could not be read, so sermons posted to Spotify still have no entry from it: {failed}")
+        return 0
+    by_title: dict[str, list[dict]] = {}
+    for episode in episodes:
+        by_title.setdefault(episode["pieces"]["title"].strip().casefold(), []).append(episode)
+    added = 0
+    for record in waiting:
+        names = {str(record.get("title") or ""), str(((record.get("places") or {}).get("spotify") or {}).get("title") or "")}
+        found = [e for n in names if n.strip() for e in by_title.get(n.strip().casefold(), [])]
+        if not found:
+            continue
+        nearest = min(found, key=lambda e: abs(date.fromisoformat(e["pieces"]["date"]) - date.fromisoformat(record.get("date") or e["pieces"]["date"])))
+        records.put(record, "places", {"podcast": nearest["pieces"]["places"]["podcast"]}, by="tool", tool="import-podcast")
+        records.save(record)
+        show(f"{record['id']}: its entry in the show's feed was added, so its page plays the sound")
+        added += 1
+    return added
+
+
 def go(flow: flows.Flow, sermons: list[dict], show=print) -> dict:
     """Do every step that is ready and that code can do, for each sermon, until nothing
     more can run without an agent or a person. A step that works on many sermons at once
@@ -626,12 +747,15 @@ def go(flow: flows.Flow, sermons: list[dict], show=print) -> dict:
     ran = failed = 0
     stuck: set[tuple[str, str]] = set()  # (sermon, step) that did not finish in this run
     current = list(sermons)
+    held = {step_id: why for step_id, step in flow.steps.items() if (why := awaiting_trial(step))}
 
     def ready(record: dict, together: bool) -> list[flows.Step]:
         out = []
         for step_id, where in flows.state(flow, record).items():
             step = flow.steps[step_id]
             if where["state"] != "ready" or (record["id"], step_id) in stuck or flows.doer(step) != "code":
+                continue
+            if step_id in held:
                 continue
             if (flows.tool_of(step).contract.scope == "collection") == together:
                 out.append(step)
@@ -678,6 +802,8 @@ def go(flow: flows.Flow, sermons: list[dict], show=print) -> dict:
             if where["state"] in ("ready", "blocked"):
                 step = flow.steps[step_id]
                 who = "code (it did not finish)" if flows.doer(step) == "code" and where["state"] == "ready" else flows._DOERS[flows.doer(step)]
+                if where["state"] == "ready" and step_id in held:
+                    who = held[step_id]
                 waiting.append((record["id"], step_id, where["why"] if where["state"] == "blocked" else who))
     return {"ran": ran, "failed": failed, "waiting": waiting}
 
@@ -686,8 +812,8 @@ def _reread(record: dict) -> dict:
     """The record as it is on disk now. Its id may have changed when it got its title."""
     if records.path_for(record["id"]).exists():
         return records.read(record["id"])
-    original = (record.get("recording") or {}).get("original")
+    recording = record.get("recording") or {}
     for other in records.every():
-        if original and (other.get("recording") or {}).get("original") == original:
+        if recording.get("original") and same_recording(other.get("recording") or {}, recording):
             return other
     return record

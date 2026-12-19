@@ -212,7 +212,9 @@ answers with into the store.
    in that store for `graph.facebook.com`, with its name as `credential` in
    `config/facebook.toml`. Never in the repository, and never in the chat. Keep the
    system user's token the same way if you can: it makes another Page token without
-   going through the steps again.
+   going through the steps again. The church's settings are the same on every machine,
+   and a key is the machine's: a machine with `FACEBOOK_PAGE_TOKEN` of its own uses it
+   whatever `credential` says, so a second machine needs only the token in its `.env`.
 2. **Write the settings:**
 
    ```toml
@@ -233,7 +235,9 @@ answers with into the store.
    for everyone to see, so choose a sermon the church is glad to have there, or remove
    the post afterwards. Then **look at it signed out of Facebook**, or in a private
    window: a post the public cannot see means the app is still unpublished (step 3.7).
-   When the church has seen it, write `trial_post = true` under `[setup]`.
+   When the church has seen it, write `trial_post = true` under `[setup]`. Until then
+   `uv run kit go` posts nothing to Facebook, however many sermons are approved: the
+   trial is posted on purpose, one sermon, with `uv run kit do SERMON STEP`.
 
 ## What only a person can do
 
@@ -278,6 +282,10 @@ Tell the person what each is before they agree.
 - **An unpublished app.** Its posts are seen only by the people who made it. Publish it,
   and look at the trial signed out.
 - **The token closed before it was kept.** It is shown once. Generate another.
+- **"Facebook answered 400 ... subcode 33", or a dropped connection, just after an
+  upload.** The video is on the Page and not yet readable. The kit keeps looking for half
+  an hour before it gives up; when a try did stop there, the next finds the video on the
+  Page, posts nothing again, and adds the captions if it has none.
 - **A privacy page that names issues** on a repository whose issues are off. Turn them
   on, or name the church's website instead.
 

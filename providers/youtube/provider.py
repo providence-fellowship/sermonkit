@@ -28,6 +28,32 @@ _GONE_TITLES = {"[Private video]", "[Deleted video]", "[Unavailable video]"}
 _CHANNEL = re.compile(r"^(?:https?://)?(?:www\.|m\.)?youtube\.com/(@[^/?#]+|channel/[^/?#]+|c/[^/?#]+|user/[^/?#]+)(/[^?#]*)?", re.I)
 
 
+LONGEST_UNVERIFIED = 15 * 60  # seconds: the longest video a channel that is not verified can put up
+
+
+def cautions(need: str, settings: dict, confirmed: dict, needs: dict) -> list[str]:
+    """What YouTube will refuse this sermon, said in the posting job before anything is
+    uploaded. A channel that has not verified a phone number cannot put up a video longer
+    than 15 minutes (YouTube takes the upload, then abandons it as "Video is too long")
+    and cannot set a custom thumbnail."""
+    if need != "posting.post" or confirmed.get("verified"):
+        return []
+    out = []
+    length = float((needs.get("recording") or {}).get("duration") or 0)  # the video is the whole recording
+    if length > LONGEST_UNVERIFIED:
+        out.append(f"**Do not upload this sermon yet.** It is {length / 60:.0f} minutes long, and the church's channel is not "
+                   "verified (config/youtube.toml does not say `verified = true` under [setup]). YouTube would take the upload "
+                   "and then abandon it as \"Video is too long\", leaving a draft behind. Verifying is a code sent to the "
+                   "church's phone, so it is a person's to do: in YouTube Studio, Settings, Channel, Feature eligibility. Tell the "
+                   "church that (`uv run kit tell`), leave this step waiting, and post it once they have. When the channel is "
+                   "verified, write verified = true under [setup] in config/youtube.toml.")
+    if needs.get("picture"):
+        out.append("The channel is not verified, so YouTube refuses a custom thumbnail (\"To add custom thumbnails, verify "
+                   "your phone number\"). Post without one: the video shows its own first frame, which is the sermon's "
+                   "picture. Say so when you tell the church the sermon is up.")
+    return out
+
+
 def playlist_id(value: str) -> str:
     """The id from a playlist id or a playlist address, or "" if it is neither."""
     value = (value or "").strip()

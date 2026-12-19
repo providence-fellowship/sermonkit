@@ -122,3 +122,25 @@ def test_the_setup_check_says_the_first_run_downloads_it_and_does_not_stop_a_run
     monkeypatch.setattr(code, "model_here", lambda settings: True)
     item = next(i for i in tools.setup_state(tool) if i["check"] == "tool:model_here")
     assert item["done"] is True and not item["itself"]
+
+
+def test_auto_falls_back_to_the_processor_where_the_graphics_card_cannot_be_used(monkeypatch, capsys):
+    """K8: the church's `device = "auto"` is the same on every machine. On one that reports
+    a graphics card whose libraries are missing, the model is loaded on the processor."""
+    whisper = tool_file("transcribe", "whisper")
+    hub = Hub(here="/cache/turbo")
+    hub.install(monkeypatch)
+    monkeypatch.setattr(sys.modules["ctranslate2"], "get_cuda_device_count", lambda: 1)
+    tried = []
+
+    class Picky:
+        def __init__(self, path, device, compute_type):
+            tried.append(device)
+            if device == "cuda":
+                raise RuntimeError("Library cublas64_12.dll is not found")
+
+    monkeypatch.setattr(sys.modules["faster_whisper"], "WhisperModel", Picky)
+    _, device = whisper.load_model("large-v3-turbo", "auto")
+    assert tried == ["cuda", "cpu"] and device == "cpu" and "on the processor instead" in capsys.readouterr().out
+    with pytest.raises(RuntimeError):
+        whisper.load_model("large-v3-turbo", "cuda")  # asked for by name: said, not hidden

@@ -283,6 +283,35 @@ def recording_path(record: dict) -> Path | None:
     return path if path.exists() else None
 
 
+WORK_FILES = ("recording", "video", "subtitles")  # pieces kept as files in work/, which git never holds
+
+
+def elsewhere(record: dict) -> dict[str, str]:
+    """The sermon's working files that its record names and this machine does not have:
+    {piece: "work/<id>/<file>"}. Made on another machine, they stay there: work/ is never
+    saved to the repository."""
+    out = {}
+    for piece in WORK_FILES:
+        pointer = record.get(piece)
+        if isinstance(pointer, dict) and pointer.get("file") and not (WORK / record["id"] / pointer["file"]).exists():
+            out[piece] = f"work/{record['id']}/{pointer['file']}"
+    return out
+
+
+def here(record: dict) -> dict[str, str]:
+    """The sermon's working files that are on this machine: {piece: "work/<id>/<file>"}."""
+    out = {}
+    for piece in WORK_FILES:
+        pointer = record.get(piece)
+        if isinstance(pointer, dict) and pointer.get("file") and (WORK / record["id"] / pointer["file"]).exists():
+            out[piece] = f"work/{record['id']}/{pointer['file']}"
+    return out
+
+
+AWAY = ("made on another machine and not on this one. Do this step on that machine, or copy the sermon's "
+        "folder in work/ from there to here (docs/fixing-things.md, \"A sermon's files on another machine\")")
+
+
 def has(record: dict, piece: str, settings: dict | None = None) -> bool:
     """Whether the sermon has a piece. For `places` and `wording` the tool's own settings
     say which place is meant (`place`, or a list in `places`)."""
@@ -464,6 +493,9 @@ def put(record: dict, piece: str, value, *, by: str, tool: str = "", model: str 
                   "kind": value["kind"]}
         if value.get("duration") is not None:
             stored["duration"] = value["duration"]
+        # The fingerprint is the recording as it arrived: a levelled or cut copy keeps it.
+        if fingerprint := value.get("fingerprint") or old.get("fingerprint"):
+            stored["fingerprint"] = fingerprint
     elif piece in ("subtitles", "video"):
         source, folder = Path(value["file"]), WORK / sermon_id
         if source.is_absolute() and source.parent.resolve() != folder.resolve():

@@ -160,3 +160,41 @@ def test_the_check_asks_the_script_and_changes_nothing(church, capsys, monkeypat
     monkeypatch.delenv("DRIVE_SCRIPT_URL")
     church.providers.config.cache_clear()
     assert "DRIVE_SCRIPT_URL" in "\n".join(church.providers.lacking(church.providers.get("drive")))
+
+
+@needs_ffmpeg
+def test_next_weeks_recording_with_the_same_name_is_a_new_sermon_once_last_weeks_is_filed(church, capsys, monkeypatch):
+    church.write("config/take-from-storage.toml", 'speaker = "The pastor"\ndate_when_missing = "today"\n')
+    _, script = set_up(church, monkeypatch, {"Sunday service.mp3": b"week one"})
+    code, said = church.kit("start", "drive", capsys=capsys)
+    assert "1 new" in said, said
+    first = church.records.every()[0]
+    assert first["speaker"] == "The pastor"  # the church's usual preacher
+    code, said = church.kit("start", "drive", capsys=capsys)
+    assert "0 new" in said  # not filed yet, so it is still in the folder and left out
+    church.kit("do", first["id"], "file", capsys=capsys)
+
+    script.inbox["id-9"] = ("Sunday service.mp3", b"week two", "2026-03-15T12:00:00Z")
+    code, said = church.kit("start", "drive", capsys=capsys)
+    assert "1 new" in said, said
+    assert len(church.records.every()) == 2
+
+
+@needs_ffmpeg
+def test_the_same_bytes_under_a_name_already_filed_are_not_begun_twice(church, capsys, monkeypatch):
+    church.write("config/take-from-storage.toml", 'date_when_missing = "today"\n')
+    _, script = set_up(church, monkeypatch, {"Sunday service.mp3": b"week one"})
+    church.kit("start", "drive", capsys=capsys)
+    first = church.records.every()[0]
+    church.kit("do", first["id"], "file", capsys=capsys)
+    script.inbox["id-9"] = ("Sunday service.mp3", b"week one", "2026-03-15T12:00:00Z")  # uploaded again by mistake
+    code, said = church.kit("start", "drive", capsys=capsys)
+    assert "taken in already" in said and len(church.records.every()) == 1
+
+
+def test_files_uploaded_together_are_taken_in_a_set_order(church):
+    drive = church.providers.module(church.providers.get("drive"))
+    at = "2026-12-18T10:00:00Z"
+    files = [{"name": f"2026-11-{d} Sunday.mp3", "modified": at} for d in ("15", "29", "22")]
+    assert drive.newest_of(files)["name"] == "2026-11-29 Sunday.mp3"
+    assert drive.newest_of(list(reversed(files)))["name"] == "2026-11-29 Sunday.mp3"

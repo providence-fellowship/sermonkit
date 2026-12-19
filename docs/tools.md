@@ -200,9 +200,9 @@ Settings (the church's go in `config/transcribe.toml`):
 | Setting | What it is | Default |
 | --- | --- | --- |
 | `model` | The Whisper model. | `"large-v3-turbo"` |
-| `hint` | Extra words the model should expect, such as preachers' names and words the church uses. The church's name and place, and the sermon's title, speaker and passage when they are known, are always included. | `""` |
+| `hint` | Words the model should expect, such as a name it spells wrong in every sermon. Leave it empty unless one does: Whisper takes a hint as words it has already heard, and with one it is more likely to leave a sentence out. Left empty, nothing is sent. | `""` |
 | `language` | The language spoken, as a two-letter code. | `"en"` |
-| `device` | Where the model runs: "auto" uses a graphics card when there is one. | `"auto"` |
+| `device` | Where the model runs: "auto" uses a graphics card when this machine has one it can use, and the processor otherwise. The church's settings are the same on every machine its work is done on, so leave it "auto" unless every one of them is the same; "cuda" or "cpu" only forces it. | `"auto"` |
 | `batch_size` | How many stretches of sound are worked on at once. 0 lets the tool choose: 8 on a graphics card, 4 on a processor. | `0` |
 
 Set-up:
@@ -521,6 +521,7 @@ Settings (the church's go in `config/take-from-storage.toml`):
 | --- | --- | --- |
 | `provider` | The provider this is done through. Left empty, it is the provider named like the place, or the only one that offers what the tool needs. | `""` |
 | `date_when_missing` | What the sermon's date is when the file's name holds none: "ask" leaves it empty for someone to give, "last-sunday" takes the Sunday on or before the day it is taken in, "today" takes that day. | `"ask"` |
+| `speaker` | Who preached, for every recording taken in. For a church with one regular preacher; a person can still give another with `uv run kit set`. Leave empty for none: the sermon then names no one, on the slide, in the posts or on the website. | `""` |
 | `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
 
 Set-up:

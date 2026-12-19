@@ -30,7 +30,7 @@ def hand_back(job) -> str:
     listed = "\n".join(f"- {name}" for name in taken) or "- (none yet)"
     where = FOLDER.relative_to(ROOT).as_posix()
     return (
-        f"## Already taken in\n\n{listed}\n\n"
+        f"## Already taken in, and not filed away yet\n\n{listed}\n\n"
         f"## What to hand back\n\n"
         f"Download the recording into the folder `{where}/`. Then write `{where}/fetched.json`:\n\n"
         f"    {{\"file\": \"{where}/<its name>\", \"original\": \"<its name in the folder>\"}}\n\n"
@@ -40,7 +40,10 @@ def hand_back(job) -> str:
 
 
 def _taken(job) -> list[str]:
-    return sorted({str((r.get("recording") or {}).get("original") or "") for r in job.records} - {""})
+    """The names to leave out in the arrivals folder: recordings taken in and not yet
+    filed away. One that was filed is no longer in that folder, so a new recording that
+    arrives under the same name (every week's "Sunday service.mp3") is a new sermon."""
+    return sorted({str((r.get("recording") or {}).get("original") or "") for r in job.records if not r.get("filed")} - {""})
 
 
 def start(job) -> list[dict]:
@@ -62,14 +65,18 @@ def start(job) -> list[dict]:
     if not file.is_file():
         raise SystemExit(f"The recording was to be at {file}, and there is nothing there. Fetch it again.")
     original = str(handed.get("original") or file.name)
-    if original in taken:
-        raise SystemExit(f"{original} has been taken in already. Nothing was begun twice.")
     info = media.probe(file)
+    fingerprint = media.fingerprint(file)
+    match = {"original": original, "fingerprint": fingerprint, "duration": info["duration"]}
+    for record in job.records:
+        if runner.same_recording(record.get("recording") or {}, match):
+            raise SystemExit(f"{original} is the recording of {record['id']}, taken in already. Nothing was begun twice.")
     day = date_in(original)
     if not day and job.settings["date_when_missing"] != "ask":
         today = datetime.now(ZoneInfo(job.church["church"]["timezone"])).date()
         if job.settings["date_when_missing"] == "last-sunday":
             today -= timedelta(days=(today.weekday() + 1) % 7)
         day = today.isoformat()
-    pieces = {"recording": {"file": str(file), "original": original, "kind": info["kind"], "duration": info["duration"]}, "date": day}
-    return [{"pieces": pieces, "match": {"original": original}}]
+    pieces = {"recording": {"file": str(file), "original": original, "kind": info["kind"], "duration": info["duration"],
+                            "fingerprint": fingerprint}, "date": day, "speaker": job.settings["speaker"].strip()}
+    return [{"pieces": pieces, "match": match}]

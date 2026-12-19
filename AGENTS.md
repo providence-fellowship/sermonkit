@@ -53,7 +53,7 @@ the overview. (The kit was called Sermon Kit until version 0.5.)
 | Start the work without being asked | `docs/on-a-schedule.md` |
 | Make something the kit does not have: a tool, a provider for a system the church uses, a task, a piece of sermon data, a rule every sermon must pass, another product | `docs/custom.md` |
 | See what changed in the kit since the church last took a version in | `uv run kit version` |
-| Update to a newer version of the kit | `docs/updating.md` and `CHANGELOG.md` |
+| Update to a newer version of the kit | `uv run kit update`, `docs/updating.md` and `CHANGELOG.md` |
 | Read or write sermon files from a program of your own | `docs/data-format.md` |
 
 ## How the work is done
@@ -86,6 +86,7 @@ uv run kit ask "..."             # ask the church something, in the way it chose
 uv run kit check                 # check everything; changes nothing
 uv run kit transcripts --fix     # find transcripts missing words where the recording has sound, and transcribe them again
 uv run kit version               # the kit's version, and what changed since the church last took one in
+uv run kit update                # merge the kit's newest version in, here; `kit save` then sends it as one change
 ```
 
 `SERMON` is a sermon's id, any part of its id that no other sermon shares, or `latest`.
@@ -199,7 +200,11 @@ sermon from recording to website without asking you anything.
   what starts the work each week. Change it the day any of those changes.
 - **Leave nothing the work needs only on your machine.** Settings go in `config/`, files
   a tool needs go in `resources/`, and whatever you build goes in `custom/`. What is private
-  or too large goes in the church's own storage, listed in `agent/setup.md`.
+  or too large goes in the church's own storage, listed in `agent/setup.md`. A sermon's
+  recording, video and subtitles stay in `work/` on the machine that made them: when the
+  work is split across machines, see `docs/fixing-things.md`, "A sermon's files on
+  another machine". A key is the machine's: each machine keeps its own in `.env`, and the
+  church's settings stay the same on all of them.
 - **Write tools and providers that work from a fresh copy of the repository.** Where one
   leans on something only your product has, it says so (a tool under `best`, a provider
   in the way's `needs`), and says what another agent would use.
@@ -440,11 +445,15 @@ were done.
 
 ## Updating the kit
 
-After an update, do the steps in "Know which version you are on".
-See `docs/updating.md` and `CHANGELOG.md`. When a merge has conflicts: `church.toml`,
-`config/`, the church's own flows in `flows/`, `data/`, `resources/`, `branding/`,
-everything in `custom/`, any workflow the church added, and everything in `agent/`
-except `agent/README.md`, are the church's. Everything else is the project's.
+Update with `uv run kit update`, whichever way the church saves: it merges the kit's
+newest version in here with git, keeping the kit's history, and settles a file changed
+on both sides by whose it is. It sends nothing. Then do the steps in "Know which version
+you are on", and send the update and what it asked of the church together, as one
+change, with `uv run kit save`. Never send the kit's files by hand, or in parts. See
+`docs/updating.md` and `CHANGELOG.md`. When a merge by hand has conflicts:
+`church.toml`, `config/`, the church's own flows in `flows/`, `data/`, `resources/`,
+`branding/`, everything in `custom/`, any workflow the church added, and everything in
+`agent/` except `agent/README.md`, are the church's. Everything else is the project's.
 
 ## Working on the kit itself
 

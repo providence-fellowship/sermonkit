@@ -36,18 +36,17 @@ def test_subtitle_files():
 # --- Transcribing ------------------------------------------------------------------------
 
 
-def test_the_recogniser_is_told_what_is_known():
+def test_the_recogniser_is_given_no_hint_but_the_churchs_own():
+    """K6: a hint (Whisper's initial prompt) made it leave out sentences; the kit sends
+    none of its own."""
     job = SimpleNamespace(
         church={"church": {"name": "Grace Chapel", "location": "Springfield, Ohio"}},
         needs={"title": "The Good Shepherd", "passage": "John 10:1-18"},
         settings={"hint": "Pastor Chad preaches."},
     )
-    assert tool("transcribe").hint(job) == (
-        "A sermon from Grace Chapel in Springfield, Ohio. Turn in your Bibles to Romans 8:28, 1 Corinthians 13:4-7, "
-        "and Psalm 23. The Good Shepherd. John 10:1-18. Pastor Chad preaches."
-    )
-    job.church["church"]["location"], job.needs, job.settings = "", {}, {"hint": ""}
-    assert tool("transcribe").hint(job).startswith("A sermon from Grace Chapel. Turn in your Bibles")
+    assert tool("transcribe").hint(job) == "Pastor Chad preaches."
+    job.settings = {"hint": ""}
+    assert tool("transcribe").hint(job) == ""
 
 
 def test_words_are_gathered_into_sentences():
@@ -505,8 +504,15 @@ def test_the_token_comes_from_the_environment_and_goes_nowhere_but_github(pushed
     monkeypatch.setenv("GITHUB_TOKEN", "a-token")
     tool.authorise(request, settings)
     assert request.get_header("Authorization") == "Bearer a-token"
-    with pytest.raises(SystemExit, match="secure store of its own"):
-        tool.authorise(request, {"credential": "custom.github-sermons"})  # an agent's store, on a machine without one
+    # The church's settings name a key in one agent's store; this machine keeps its own
+    # key, and that is the one used (K20).
+    shared = {"credential": "custom.github-sermons"}
+    request = urllib.request.Request("https://api.github.com/repos/grace-chapel/sermons")
+    tool.authorise(request, shared)
+    assert request.get_header("Authorization") == "Bearer a-token"
+    monkeypatch.delenv("GITHUB_TOKEN")
+    with pytest.raises(SystemExit, match="put the key in .env as GITHUB_TOKEN.*Leave config/github.toml as it is"):
+        tool.authorise(request, shared)  # an agent's store, on a machine without one or a key of its own
 
 
 @needs_git
@@ -710,6 +716,75 @@ def test_a_sermon_already_on_the_page_is_handed_back_and_not_posted_again(church
     assert place["id"] == "555" and place["at"] == "2026-03-08T19:00:00+00:00"
 
 
+def test_a_look_at_the_new_video_that_fails_in_passing_is_tried_again_and_the_captions_go_on(church, capsys, monkeypatch):
+    """K16: Facebook answers 400 (code 100, subcode 33) while the video is not readable
+    yet, or drops the connection. The video is up; the wait carries on, then captions."""
+    record, code_of = facebook_sermon(church)
+    monkeypatch.setattr(code_of, "WAIT", 0)
+    there = Facebook()
+    hiccups = [code_of.Failed("Facebook answered 400.", 400, '{"error":{"code":100,"error_subcode":33}}'),
+               code_of.Failed("Facebook could not be reached ([WinError 10054] An existing connection was forcibly closed).")]
+
+    def flaky(settings, request):
+        if "/777?fields=status" in request.full_url and hiccups:
+            raise hiccups.pop(0)
+        return there(settings, request)
+
+    monkeypatch.setattr(code_of, "send", flaky)
+    code, said = church.kit("do", record["id"], "facebook", capsys=capsys)
+    assert code == 0 and "trying again" in said, said
+    assert any(path == "777/captions" for _, path, _ in there.asked)
+    assert church.records.read(record["id"])["places"]["facebook"]["id"] == "777"
+
+
+def test_a_refusal_that_is_not_in_passing_still_stops_the_wait(church, monkeypatch):
+    _, code_of = facebook_sermon(church)
+    monkeypatch.setattr(code_of, "WAIT", 0)
+
+    def refused(settings, request):
+        raise code_of.Failed("Facebook answered 403.", 403, "{}")
+
+    monkeypatch.setattr(code_of, "send", refused)
+    with pytest.raises(SystemExit, match="403"):
+        code_of.wait_until_ready({}, "777", log=lambda *_: None)
+
+
+def test_a_video_found_on_the_page_without_its_captions_gets_them(church, capsys, monkeypatch):
+    """A try that stopped after the upload: the next finds the video and adds the captions."""
+    record, code_of = facebook_sermon(church)
+    there = Facebook(newest=[{"id": "777", "title": "The Good Shepherd", "permalink_url": "/1234567890/videos/777/",
+                              "created_time": "2026-03-08T19:00:00+0000"}])
+
+    def answer(settings, request):
+        if request.full_url.endswith("/777/captions") and request.get_method() == "GET":
+            there.asked.append(("GET", "777/captions", b""))
+            return {"data": []}
+        return there(settings, request)
+
+    monkeypatch.setattr(code_of, "send", answer)
+    settings = church.providers.settings_for(church.providers.get("facebook"))
+    srt = church.home / "work" / record["id"] / "a.srt"
+    found = code_of.token_posting_post(settings, log=lambda *_: None, title="The Good Shepherd", words="", file="", subtitles=str(srt))
+    assert found["id"] == "777"
+    assert [m for m, path, _ in there.asked if path == "777/captions"] == ["GET", "POST"]
+    assert not any(b"upload_phase" in body for _, _, body in there.asked)
+
+
+def test_kit_go_posts_nothing_by_a_program_until_the_trial_post_is_confirmed(church, capsys, monkeypatch):
+    """K13: approving several sermons must not post them all before the first was seen."""
+    record, code_of = facebook_sermon(church)
+    church.write("config/facebook.toml", 'way = "token"\npage = "Grace Chapel"\npage_id = "1234567890"\n\n[setup]\ntoken_reads = true\n')
+    church.providers.config.cache_clear()
+    there = Facebook()
+    monkeypatch.setattr(code_of, "send", there)
+    code, said = church.kit("go", capsys=capsys)
+    assert "trial post is not confirmed yet" in said and not any(method == "POST" for method, _, _ in there.asked), said
+    code, said = church.kit("next", capsys=capsys)
+    assert "held for the trial" in said
+    code, said = church.kit("do", record["id"], "facebook", capsys=capsys)  # the trial, on purpose
+    assert code == 0 and "url" in church.records.read(record["id"])["places"]["facebook"], said
+
+
 FIND = '''title = "Posted by hand"
 expects = ["title"]
 [steps.facebook]
@@ -793,6 +868,9 @@ def test_the_page_token_is_checked_by_reading_the_page(church, capsys, monkeypat
         code_of.authorise(request, settings)
     monkeypatch.setenv("FACEBOOK_PAGE_TOKEN", "a-token")
     code_of.authorise(request, settings)
+    assert request.get_header("Authorization") == "Bearer a-token"
+    request = urllib.request.Request("https://graph.facebook.com/v21.0/1234567890")
+    code_of.authorise(request, {**settings, "credential": "custom.facebook-page"})  # Muse's store named, this machine's key used (K15)
     assert request.get_header("Authorization") == "Bearer a-token"
     with pytest.raises(SystemExit, match="page_id"):
         code_of.page_id({"page_id": ""})
@@ -1063,7 +1141,7 @@ def test_a_sermon_handed_over_with_no_speaker_takes_the_churchs_default_or_none(
     church.kit("start", "bare", "--file", sound, "--date", "2026-03-08", "--title", "None", capsys=capsys)
     assert "speaker" not in church.records.read("2026-03-08-none")
     other = tmp_path / "other.mp3"
-    ffmpeg("-f", "lavfi", "-i", "sine=frequency=330:duration=2", "-c:a", "libmp3lame", other)
+    ffmpeg("-f", "lavfi", "-i", "sine=frequency=440:duration=2", "-c:a", "libmp3lame", other)
     church.kit("start", "default", "--file", other, "--date", "2026-03-15", "--title", "Some", capsys=capsys)
     assert church.records.read("2026-03-15-some")["speaker"] == "Sam Lee"
 
@@ -1167,6 +1245,9 @@ def test_a_designed_slide_starts_from_the_branding_and_learns(tmp_path):
     assert "#e8e4da" in told and "#7d6019" in told and "Cormorant Garamond" in told and "Inter" in told
     assert "Make 2 different slides" in told and told.count("Nothing yet.") == 2
     assert "Scripture Alone" in asked["material"]
+    # The artwork guidance the Faith Alone run lacked: what to picture, and how loud.
+    assert "the passage's own main image" in told and "One subject, not a pattern" in told
+    assert "The title is always the loudest" in told and "320 pixels" in told
     (tmp_path / "brief.md").write_text("We like plain stone textures. Never stock photos of people.", encoding="utf-8")
     (tmp_path / "learned.md").write_text("2026-12-20: the title was too small.", encoding="utf-8")
     told = designed.prepare(_designed_job(tmp_path, _chosen_branding()))["instructions"]
@@ -1187,3 +1268,180 @@ def test_what_the_church_says_at_approval_is_written_back(church, capsys):
     assert "learned.md" in said
     code, said = church.kit("pass", "2026-03-08-t", "approve", "--by", "the pastor", capsys=capsys)
     assert code == 0 and "now, with what they said: slide: write what the person said" in said
+
+
+def test_a_youtube_job_says_before_anything_is_uploaded_what_an_unverified_channel_cannot_take(church, capsys):
+    """K17: a long sermon on a channel that is not verified is not uploaded, and the
+    custom thumbnail is said to be refused, in the job itself and at set-up."""
+    church.write("config/youtube.toml", 'way = "website"\nchannel = "Grace Chapel"\n')
+    church.flow("post", FACEBOOK.replace("facebook", "youtube"))
+    record = church.sermon(flow="post")
+    work = church.home / "work" / record["id"]
+    work.mkdir(parents=True)
+    (work / "a.mp4").write_bytes(b"video")
+    record["recording"] = {"file": "a.mp4", "original": "a.mp4", "kind": "video", "duration": 1530.0}
+    record["picture"] = {"file": "pictures/x.jpg"}
+    church.records.put(record, "wording", {"youtube": {"title": "T", "words": "W"}}, by="agent", tool="write-posts")
+    church.records.save(record)
+    church.kit("do", record["id"], "youtube", capsys=capsys)
+    job = (work / "youtube" / "job.md").read_text(encoding="utf-8")
+    assert "Do not upload this sermon yet.** It is 26 minutes long" in job and "custom thumbnail" in job
+    assert job.index("Before you begin") < job.index("YouTube Studio")
+    lacking = "\n".join(church.providers.unconfirmed(church.providers.get("youtube")))
+    assert "The channel is verified, so it can put up a video longer than 15 minutes" in lacking
+
+    church.write("config/youtube.toml", 'way = "website"\nchannel = "Grace Chapel"\n\n[setup]\nverified = true\n')
+    church.providers.config.cache_clear()
+    church.kit("do", record["id"], "youtube", capsys=capsys)
+    job = (work / "youtube" / "job.md").read_text(encoding="utf-8")
+    assert "Before you begin" not in job
+
+
+def test_spotify_is_given_a_square_copy_of_the_wide_slide(church, capsys, tmp_path):
+    """K18: Spotify crops episode art to a square; the job hands over a square copy,
+    padded on the slide's own ground colour, so nothing is cut off."""
+    from PIL import Image
+
+    church.write("config/spotify.toml", 'way = "website"\nshow = "Grace Chapel Sermons"\n')
+    church.flow("post", FACEBOOK.replace("facebook", "spotify"))
+    record = church.sermon(flow="post")
+    work = church.home / "work" / record["id"]
+    work.mkdir(parents=True)
+    (work / "a.mp3").write_bytes(b"sound")
+    slide = Image.new("RGB", (1920, 1080), (240, 236, 226))
+    slide.paste((20, 20, 20), (200, 500, 1720, 580))  # the title, wide across the middle
+    slide.save(tmp_path / "slide.jpg")
+    church.records.put(record, "picture", {"file": str(tmp_path / "slide.jpg")}, by="agent", tool="slide-designed")
+    record["recording"] = {"file": "a.mp3", "original": "a.mp3", "kind": "audio"}
+    church.records.put(record, "wording", {"spotify": {"title": "T", "words": "W"}}, by="agent", tool="write-posts")
+    church.records.save(record)
+    church.kit("do", record["id"], "spotify", capsys=capsys)
+    job = (work / "spotify" / "job.md").read_text(encoding="utf-8")
+    assert "picture-square.jpg" in job and "crops art to a square" in job
+    with Image.open(work / "spotify" / "picture-square.jpg") as square:
+        assert square.size == (1400, 1400)
+        corner = square.getpixel((5, 5))
+        assert all(abs(a - b) <= 8 for a, b in zip(corner, (240, 236, 226)))  # its own ground, not black bars
+        assert square.getpixel((700, 700))[0] < 60  # the title is all there, in the middle
+
+
+def test_a_place_that_takes_wide_pictures_gets_the_slide_as_it_is(church, capsys, tmp_path):
+    church.write("config/youtube.toml", 'way = "website"\nchannel = "Grace Chapel"\n\n[setup]\nverified = true\n')
+    church.flow("post", FACEBOOK.replace("facebook", "youtube"))
+    record = church.sermon(flow="post")
+    work = church.home / "work" / record["id"]
+    work.mkdir(parents=True)
+    (work / "a.mp4").write_bytes(b"video")
+    from PIL import Image
+
+    Image.new("RGB", (1920, 1080), (0, 0, 0)).save(tmp_path / "slide.jpg")
+    church.records.put(record, "picture", {"file": str(tmp_path / "slide.jpg")}, by="agent", tool="slide-designed")
+    record["recording"] = {"file": "a.mp4", "original": "a.mp4", "kind": "video"}
+    church.records.put(record, "wording", {"youtube": {"title": "T", "words": "W"}}, by="agent", tool="write-posts")
+    church.records.save(record)
+    church.kit("do", record["id"], "youtube", capsys=capsys)
+    assert "picture-square" not in (work / "youtube" / "job.md").read_text(encoding="utf-8")
+
+
+# --- Updating the kit (K1, K2) ------------------------------------------------------------
+
+
+class ForkOnGitHub(GitHub):
+    """GitHub, for a fork: a commit may have the kit's commits as parents, as a fork shares
+    them with the repository it was forked from."""
+
+    def __init__(self, remote, scratch, upstream):
+        super().__init__(remote, scratch)
+        self.upstream, self.parents = upstream, []
+
+    def call(self, settings, method, path, payload=None):
+        if path != "/git/commits" or method != "POST":
+            return super().call(settings, method, path, payload)
+        self.asked.append(f"{method} {path}")
+        self.parents.append(payload["parents"])
+        git(self.clone, "fetch", "-q", str(self.upstream), "main")
+        git(self.clone, "pull", "-q")
+        for entry in self.trees[payload["tree"]]:
+            file = self.clone / entry["path"]
+            if entry["sha"] is None:
+                file.unlink()
+            else:
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_bytes(self.blobs[entry["sha"]])
+        git(self.clone, "add", "-A")
+        tree = git(self.clone, "write-tree")
+        sha = git(self.clone, "commit-tree", tree, *[a for p in payload["parents"] for a in ("-p", p)], "-m", payload["message"])
+        git(self.clone, "reset", "-q", "--hard", sha)
+        return {"sha": sha}
+
+
+@pytest.fixture
+def forked(sending, tmp_path, monkeypatch):
+    """The kit's own repository, which the church's was forked from, with a newer version."""
+    church = sending
+    upstream = tmp_path / "upstream"
+    subprocess.run(["git", "clone", "-q", str(church.remote), str(upstream)], check=True, capture_output=True)
+    for key, value in (("user.name", "The Kit"), ("user.email", "kit@example.org"), ("commit.gpgsign", "false")):
+        git(upstream, "config", key, value)
+    church.write("config/github.toml", f'way = "token"\nupstream = "{upstream.as_posix()}"\n\n[setup]\ncan_send = true\n')
+    git(church.home, "add", "-A")
+    git(church.home, "commit", "-q", "-m", "The church's settings")
+    git(church.home, "push", "-q", "origin", "main")
+    church.github = ForkOnGitHub(church.remote, tmp_path / "gh", upstream)
+    monkeypatch.setattr(github(church), "call", church.github.call)
+    church.upstream = upstream
+    return church
+
+
+@needs_git
+def test_an_update_is_merged_here_and_sent_as_one_change_that_keeps_the_kits_history(forked, capsys):
+    church, upstream = forked, forked.upstream
+    (upstream / "kit-new.txt").write_text("a new file of the kit's\n", encoding="utf-8")
+    (upstream / "church.toml").write_text("# the kit's sample, changed\n", encoding="utf-8")  # the church's: kept
+    (upstream / "flows" / "examples").mkdir(parents=True, exist_ok=True)
+    (upstream / "flows" / "examples" / "x.md").write_text("the kit's\n", encoding="utf-8")
+    git(upstream, "add", "-A")
+    git(upstream, "commit", "-q", "-m", "ChurchKit 9.9.9")
+    kit_head = git(upstream, "rev-parse", "HEAD")
+    (church.home / "church.toml").write_text((church.home / "church.toml").read_text(encoding="utf-8") + "\n# ours\n", encoding="utf-8")
+    church.write("flows/examples/x.md", "changed here by flows write\n")
+    git(church.home, "add", "-A")
+    git(church.home, "commit", "-q", "-m", "Church changes")
+    git(church.home, "push", "-q", "origin", "main")
+
+    code, said = church.kit("update", capsys=capsys)
+    assert code == 0 and "church.toml (church's)" in said and "flows/examples/x.md (kit's)" in said, said
+    assert (church.home / "kit-new.txt").exists() and "# ours" in (church.home / "church.toml").read_text(encoding="utf-8")
+    assert (church.home / "flows" / "examples" / "x.md").read_text(encoding="utf-8") == "the kit's\n"
+    assert git(church.remote, "rev-parse", "main") != git(church.home, "rev-parse", "HEAD")  # nothing sent yet
+
+    church.write("agent/kit-version", "9.9.9\n")  # what the update asked of the church
+    code, said = church.kit("save", "Take in ChurchKit 9.9.9", capsys=capsys)
+    assert code == 0 and "with the kit's history" in said, said
+    assert len(church.github.parents) == 1 and church.github.parents[0][1] == kit_head  # one change, the kit's commit a parent
+    assert git(church.remote, "merge-base", "--is-ancestor", kit_head, "main") == ""  # the history is on GitHub
+    sent = git(church.remote, "ls-tree", "-r", "--name-only", "main").split()
+    assert "kit-new.txt" in sent and "agent/kit-version" in sent
+    assert git(church.home, "status", "--porcelain") == "" and git(church.home, "rev-parse", "HEAD") == git(church.remote, "rev-parse", "main")
+
+    code, said = church.kit("update", capsys=capsys)
+    assert "already has the kit's newest version" in said
+
+
+@needs_git
+def test_an_update_waits_for_the_churchs_unsaved_changes(forked, capsys):
+    church = forked
+    church.write("church.toml", (church.home / "church.toml").read_text(encoding="utf-8") + "\n# not saved\n")
+    code, said = church.kit("update", capsys=capsys)
+    assert code != 0 and "not saved yet" in said
+
+
+def test_whose_each_file_is():
+    from kit.update import whose
+
+    church = ["church.toml", "config/youtube.toml", "data/sermons/a.json", "flows/weekly.toml", "flows/weekly.md",
+              "flows/README.md", "agent/decisions.md", "custom/tools/x/tool.py", ".github/workflows/weekly.yml"]
+    kit = ["kit/cli.py", "docs/updating.md", "flows/examples/from-a-file.md", "config/README.md", "agent/README.md",
+           ".github/workflows/site.yml", "pyproject.toml", "tools/post/tool.py"]
+    assert {p: whose(p) for p in church} == {p: "church" for p in church}
+    assert {p: whose(p) for p in kit} == {p: "kit" for p in kit}

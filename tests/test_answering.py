@@ -119,7 +119,16 @@ def test_answered_by_must_name_a_provider_that_answers(church):
 def test_the_key_can_be_named_in_an_agents_own_store(church, capsys, monkeypatch):
     church.write("config/gemini.toml", 'credential = "custom.gemini"\n')
     provider = church.providers.get("gemini")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    from kit import credentials
+
+    monkeypatch.setattr(credentials, "store_here", lambda: True)
     assert church.providers.lacking(provider) == []  # the store holds the key, so nothing is missing here
+    monkeypatch.setattr(credentials, "store_here", lambda: False)
+    church.providers.config.cache_clear()
+    assert "A Gemini key is available to this machine" in church.providers.lacking(provider)[0]  # named, but not on this machine
+    monkeypatch.undo()
+    monkeypatch.setattr(credentials, "store_here", lambda: True)
     church.write("config/gemini.toml", "")
     church.providers.config.cache_clear()
     assert "A Gemini key is available to this machine" in church.providers.lacking(provider)[0]

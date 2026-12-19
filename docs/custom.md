@@ -521,7 +521,7 @@ What goes where:
 | --- | --- |
 | `title`, `about` | What the system is, in a sentence. |
 | `[services.<name>]` | Something it offers, with a short `title` and an `about`. Use a name the kit already has where one fits (`repository`, `posting`, `importing`, `notify`, `storage`, `answering`), with the same title as the kit's providers give it (`uv run kit check` says when two differ), so the kit's tools can use your provider. |
-| `[services.<name>.actions.<action>]` | One thing that can be asked of it: `about`, and `hands_back` in words. |
+| `[services.<name>.actions.<action>]` | One thing that can be asked of it: `about`, and `hands_back` in words. On `posting.post`, `picture = "square"` says the place crops art to a square: the kit then hands over a square copy of the sermon's picture. |
 | `[[ways]]` | A way in: `name`, `kind` (`"agent"` for instructions, `"program"` for code), `about`, and `needs`, which says what a church must have for it. List them in the order you would prefer them. A way for only some of the services lists them: `services = ["importing"]`. |
 | `[[ways.setup]]` | What must be true before that way is used: `what`, `check` and `how`, as for a tool. |
 | `[settings.<key>]` | A setting of the provider: `about` and `default`, and `needed_for = ["service.action"]` for one that only those actions cannot do without. `way`, `fallback` and `setup` are the kit's own words. |
@@ -529,7 +529,10 @@ What goes where:
 A way whose kind is `agent` needs a file named for it beside `provider.toml`:
 `website.md`, `built-in.md`. What stands before its first heading applies to every
 action. A heading `## <service>.<action>` holds what is said for that action, and
-`## Check` says how to tell the way works without changing anything. `$name` in the
+`## Check` says how to tell the way works without changing anything. A provider's code
+may also have `cautions(need, settings, confirmed, needs)`, which returns what the place
+will refuse this sermon (a video too long, a picture it will not take); the kit puts it
+at the top of the agent's job, before anything is done. `$name` in the
 file is filled from the provider's settings.
 
 The provider is then `custom-churchtrac`: its settings are

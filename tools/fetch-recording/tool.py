@@ -45,4 +45,5 @@ def run(job) -> dict:
         media.download(way["url"], file)
     info = media.probe(file)
     job.log(f"fetched {file.name} from {way['place']}: {info['kind']}, {info['duration'] / 60:.0f} minutes")
-    return {"recording": {"file": str(file), "original": file.name, "kind": info["kind"], "duration": info["duration"]}}
+    return {"recording": {"file": str(file), "original": file.name, "kind": info["kind"], "duration": info["duration"],
+                          "fingerprint": media.fingerprint(file)}}

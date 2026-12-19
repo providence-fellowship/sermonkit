@@ -72,20 +72,33 @@ there for the one approval Google asks for.
 
 1. Signed in to the church's Google account, open script.google.com and make a new
    project. Name it "ChurchKit Drive".
-2. Paste in `providers/drive/apps-script.gs` from the kit, in place of what is there.
+2. Paste in `providers/drive/apps-script.gs` from the kit, the whole file, in place of
+   what is there. Nothing else will do: a script written afresh can move a test file
+   but cannot answer the kit's requests.
 3. Put the two folders' ids at the top, where it says `ARRIVALS_FOLDER_ID` and
    `DONE_FOLDER_ID`. Each is the last part of the folder's address in Drive, after
    `/folders/`. They stay in the script, in the church's account.
 4. **Prove the move.** Put a small file named `kit-test.txt` in the arrivals folder.
    In the editor, choose the function `testMove` and **Run**. Google asks to approve the
    script the first time: to see and move files in Drive, and to reach Drive's own web
-   address. This is the person's approval. Then look in the done folder: the test file
-   is there. Put it in the bin.
+   address. This is the person's approval: an agent asks for it in a word in the chat,
+   and with the person's yes it can click through itself in its browser signed in as the
+   church. Google then shows **Google hasn't verified this app**, because the script is
+   the church's own and has never been sent to Google for review. That is expected:
+   **Advanced**, then **Go to ChurchKit Drive (unsafe)**, then **Allow**. Google may also
+   ask the church's account to sign in again ("Verify it's you"); that needs the person,
+   in the agent's browser, and the agent waits until they are done. Then look in the done
+   folder: the test file is there. Put it in the bin.
 5. **Deploy**, **New deployment**, type **Web app**. Execute as: the church's account.
    Who has access: anyone. Deploy.
 6. Copy the web app's address and keep it on the machine that runs the kit as
    `DRIVE_SCRIPT_URL`, in `.env` or the machine's environment ([Settings](settings.md),
    "Keys"). Write how it was made in `agent/setup.md`, and never the address itself.
+   Never put the address in the chat: it is a key. An agent whose browser cannot hand
+   text to its own machine can carry it in a private file in the church's Drive (named,
+   say, "ChurchKit Drive address", shared with no one), read it there with its own Drive
+   connection, and write it into `.env`. Every other machine that runs the work gets it
+   the same way.
 7. Run `uv run kit provider drive --check`. It asks the script which folders it knows
    and how many recordings are waiting, and changes nothing. Then confirm it:
 
@@ -127,7 +140,15 @@ uv run kit flows write
 Make the posting steps fit the church as
 [Automate the whole week](automate-the-week.md#set-it-up) says. The first step takes a
 sermon's date from the file's name when it holds one (`2026-03-08 Sunday.mp3`), and
-otherwise from `date_when_missing`, which the example sets to the Sunday just gone.
+otherwise from `date_when_missing`, which the example sets to the Sunday just gone. For
+a church with one regular preacher, `speaker` in `config/take-from-storage.toml` names
+them on every recording taken in; a person can still give another with `uv run kit set`.
+
+A recording taken in and not yet filed away is left out of the next look in the folder.
+Once it is filed it is no longer there, so next week's file may have the same name
+("Sunday service.mp3"): the kit tells recordings apart by what is in them, and the same
+file uploaded twice is never begun twice. When several are waiting, the newest is taken
+first; files uploaded together are taken by the date in their names, then by name.
 
 Then `uv run kit check`, and the week:
 

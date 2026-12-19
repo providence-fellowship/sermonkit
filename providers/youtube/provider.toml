@@ -38,6 +38,11 @@ what = "The agent has posted to YouTube once as a trial by its built-in connecti
 check = "confirm:trial_post"
 how = "Post one sermon as a trial, set so that only people with the link can see it, show the church, and write what you learned in resources/youtube/notes.md."
 
+[[ways.setup]]
+what = "The channel is verified, so it can put up a video longer than 15 minutes and a custom thumbnail"
+check = "confirm:verified"
+how = "A channel that has not verified a phone number cannot put up a video longer than 15 minutes (YouTube takes it and then abandons it as \"Video is too long\") or set a custom thumbnail. In YouTube Studio: Settings, Channel, Feature eligibility, Intermediate features, Verify phone number. YouTube sends a code to the phone, so a person at the church does it. Then write verified = true under [setup] in config/youtube.toml."
+
 [[ways]]
 name = "website"
 kind = "agent"
@@ -49,6 +54,11 @@ needs = "A browser the agent can use that stays signed in to the church's Google
 what = "The agent has posted to YouTube once as a trial in the browser, and the church has seen it"
 check = "confirm:trial_post"
 how = "Post one sermon as a trial, set so that only people with the link can see it, show the church, and write what you learned in resources/youtube/notes.md."
+
+[[ways.setup]]
+what = "The channel is verified, so it can put up a video longer than 15 minutes and a custom thumbnail"
+check = "confirm:verified"
+how = "A channel that has not verified a phone number cannot put up a video longer than 15 minutes (YouTube takes it and then abandons it as \"Video is too long\") or set a custom thumbnail. In YouTube Studio: Settings, Channel, Feature eligibility, Intermediate features, Verify phone number. YouTube sends a code to the phone, so a person at the church does it. Then write verified = true under [setup] in config/youtube.toml."
 
 [[ways]]
 name = "yt-dlp"

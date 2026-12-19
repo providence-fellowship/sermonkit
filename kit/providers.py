@@ -450,7 +450,9 @@ def setup_state(provider: Provider, way: Way, need: str = "") -> list[dict]:
         elif kind == "secret":
             done = bool(secret(arg))
         elif kind == "credential":  # a key in the environment, or named in the agent's own secure store
-            done = bool(values.get("credential")) or bool(secret(arg))
+            from . import credentials
+
+            done = credentials.available(values, arg)
         elif kind == "confirm":
             done = True if confirmed.get(arg) else None
         else:

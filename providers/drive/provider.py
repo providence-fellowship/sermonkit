@@ -62,6 +62,14 @@ def _recordings(settings: dict, skip=()) -> list[dict]:
     return [f for f in files if Path(f["name"]).suffix.lower().lstrip(".") in kinds and f["name"] not in set(skip)]
 
 
+def newest_of(files: list[dict]) -> dict:
+    """The newest recording waiting. Files uploaded together carry the same time, so the
+    date in the name breaks a tie, then the name: the order is always the same."""
+    from kit.media import date_in
+
+    return max(files, key=lambda f: (f.get("modified") or "", date_in(f["name"]) or "", f["name"]))
+
+
 # The way "apps-script" ---------------------------------------------------------------
 
 
@@ -70,7 +78,7 @@ def apps_script_storage_fetch(settings: dict, skip=(), into: str = "", log=print
     if not waiting:
         log(f"no recording is waiting in \"{settings.get('inbox')}\" that has not been taken in")
         return {}
-    newest = max(waiting, key=lambda f: f.get("modified") or "")
+    newest = newest_of(waiting)
     folder = Path(into)
     folder.mkdir(parents=True, exist_ok=True)
     path, size, start = folder / Path(newest["name"]).name, int(newest.get("size") or 0), 0

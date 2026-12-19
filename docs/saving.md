@@ -92,6 +92,12 @@ Where the token is kept decides one setting:
   credential = "custom.github-sermons"
   ```
 
+The church's settings are the same on every machine, and a key is the machine's. A
+machine that has `GITHUB_TOKEN` (in `.env` or its environment) uses it, whatever
+`credential` says, so the church's agent and a person's computer can both save without
+either changing `config/github.toml`. A machine with neither stops and says to put the
+token in its `.env`, leaving the church's settings as they are.
+
 The check needs the token: run it before the token is in place and it stops with
 "There is no token", having read nothing. When it works it prints:
 
@@ -104,7 +110,9 @@ token (the way chosen):
 ```
 
 When it sends, `send` refuses if GitHub has a change this folder does not, and says to
-run `git pull` first. Afterwards it brings the folder level with what it sent, so
+run `git pull` first. When this folder has saved changes GitHub does not (the merge
+`uv run kit update` makes), they go with it, in the same commit, with the kit's history
+([Updating](updating.md)). Afterwards it brings the folder level with what it sent, so
 `git status` shows nothing waiting.
 
 ## With the agent's own connection

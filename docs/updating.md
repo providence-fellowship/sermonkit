@@ -37,39 +37,65 @@ better asked for in [an issue](https://github.com/solafide-dev/church-kit/issues
 ## Update
 
 ```sh
+uv run kit update
+```
+
+It takes the kit's newest version from its repository on GitHub and merges it into your
+folder, here, with git: your copy keeps the kit's history, so the next update merges from
+this one. Where a file was changed on both sides, it settles it by the two lists above
+and says which: one of yours keeps yours, one of the project's takes the project's. It
+sends nothing. Save anything waiting first (`uv run kit save "..."`); it will not merge
+into changes that are not saved.
+
+Then, in this order:
+
+```sh
+uv sync                     # with the extras your church uses: --extra transcribe, --extra youtube
+uv run kit version          # what changed; do what each entry says under "What a church has to do"
+uv run kit flows write
+uv run kit check            # 0 errors before anything is sent
+uv run kit build            # open dist/index.html and look at it
+uv run kit version --read
+uv run kit save "Take in ChurchKit 0.6.3"
+```
+
+`uv run kit save` sends the update and what it asked of the church as **one** saved
+change, whichever way your church saves ([Saving the work](saving.md)). With `git-push`
+it is a push. With the `token` way, the files that changed go to GitHub in one commit
+whose parents are your repository's last commit and the kit's version that was merged,
+so GitHub keeps the kit's history as a push would. The website is then rebuilt once,
+from the whole of it. Never send the kit's files in parts, or the church's settings
+ahead of the kit that knows them: a website run between the two fails.
+
+If GitHub will not take the kit's history with the token's commit, nothing is sent and
+the kit says what to do: press **Sync fork** on your repository's page on GitHub, run
+`git pull` here, and save again. If the update changes `.github/workflows/site.yml`,
+GitHub accepts it only from a token that may also change workflows ("Workflows: read and
+write"); the token way's page says how to make one
+([GitHub](providers/github.md)).
+
+`uv run kit check` reads everything and changes nothing. `uv run kit flows write` writes
+your flows' pages again, in case a tool they use has changed; it writes the pages of the
+example flows in `flows/examples/` as the kit ships them, whatever ways in your church
+chose, so they never collide at the next update. If the check says to run
+`uv run kit migrate`, see "Moving from 0.2 to 0.3" or "Moving from the earlier layout"
+below.
+
+If the run's `publish` job fails, choose **Re-run failed jobs**
+([Putting it online](../products/sermon-index/docs/online.md#how-it-gets-published)).
+
+**By hand, with git.** `uv run kit update` is these commands, with conflicts settled for
+you:
+
+```sh
 git remote add upstream https://github.com/solafide-dev/church-kit.git   # once
 git fetch upstream
 git merge upstream/main
-```
-
-If git reports a conflict, settle each file by the two lists above:
-
-```sh
-git checkout --ours church.toml                      # one of yours: keep yours
+git checkout --ours church.toml                      # a conflict in one of yours: keep yours
 git checkout --theirs .github/workflows/site.yml     # one of the project's: take the project's
 git add church.toml .github/workflows/site.yml
 git commit
 ```
-
-Then make sure it still works, before pushing:
-
-```sh
-uv sync
-uv run kit check
-uv run kit flows write
-uv run kit build
-```
-
-`uv run kit check` reads everything and changes nothing. `uv run kit flows write` writes
-your flows' pages again, in case a tool they use has changed. `uv run kit build` builds
-the website into `dist/`; open `dist/index.html` and look at it. If the check says to
-run `uv run kit migrate`, see "Moving from 0.2 to 0.3" or "Moving from the earlier
-layout" below.
-
-Then see what changed ("After an update: what changed", below), and `git push`. The
-push rebuilds the website. If the run's `publish` job fails,
-choose **Re-run failed jobs**
-([Putting it online](../products/sermon-index/docs/online.md#how-it-gets-published)).
 
 **If the church has a prompt of its own** (a file named `config/<tool>.prompt.md`),
 compare it with the tool's after every update: `tools/<tool>/prompt.md` may have been
@@ -80,12 +106,13 @@ improved, and the church's copy does not follow it
 that does the same job, yours is still the one your flow names. Try the kit's with
 `uv run kit use` and choose.
 
-GitHub also offers **Sync fork** on your repository's page, which does the fetch and the
-merge when nothing collides. It cannot run the checks or write your flows' pages again,
-so the commands above are the way to update.
+GitHub's **Sync fork** button does the merge on GitHub when nothing collides. It cannot
+run the checks or write your flows' pages again, and the website is rebuilt from the
+kit's new version before your church's changes arrive, so `uv run kit update` is the
+way to update.
 
 A copy made with "Use this template" instead of Fork shares no history with the project,
-and needs `git merge upstream/main --allow-unrelated-histories` the first time.
+and needs `git merge upstream/main --allow-unrelated-histories` the first time, by hand.
 
 ## After an update: what changed
 
