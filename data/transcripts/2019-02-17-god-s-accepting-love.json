@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2094.11,
+ "unheard": [],
  "segments": [
   [0.0, 3.76, "We'll be reading from the book of Romans, chapter 5."],
   [6.07, 7.77, "But, you know, I hope you had a good week."],

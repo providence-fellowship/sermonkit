@@ -1,0 +1,5 @@
+# How this church gets in to the provider `podcast`, and its settings for it.
+# `uv run kit provider podcast` shows every way in, every setting and what is in force.
+# Moved here by `uv run kit migrate`: sermons come in through providers now.
+
+feed = "https://anchor.fm/s/74aab30/podcast/rss"

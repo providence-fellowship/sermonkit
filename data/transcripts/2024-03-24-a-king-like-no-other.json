@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2224.03,
+ "unheard": [],
  "segments": [
   [0.3, 2.82, "It's good to see everyone here today on this Lord's Day."],
   [3.46, 5.72, "It's also what we typically know as Palm Sunday."],

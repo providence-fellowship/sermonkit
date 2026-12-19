@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 1929.15,
+ "unheard": [],
  "segments": [
   [4.08, 7.18, "Well, good morning, church. It's good to be with you."],
   [8.47, 11.25, "And I'm going to be back in the book of Acts this morning."],

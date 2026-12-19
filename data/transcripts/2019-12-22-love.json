@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 1237.61,
+ "unheard": [],
  "segments": [
   [0.05, 3.45, "Well, good morning and Merry Christmas on this Christmas Sunday."],
   [3.49, 10.07, "And if you're a guest with us, we're so glad that you've joined us to celebrate Christmas."],

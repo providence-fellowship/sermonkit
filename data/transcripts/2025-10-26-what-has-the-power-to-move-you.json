@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2182.85,
+ "unheard": [],
  "segments": [
   [18.83, 22.33, "Well, good morning. It finally feels like fall outside, doesn't it?"],
   [22.45, 28.09, "It's a good cool day, yeah. I like it. You never know, though, in Alabama."],

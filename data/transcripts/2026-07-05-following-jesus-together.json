@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2122.71,
+ "unheard": [],
  "segments": [
   [13.58, 16.84, "Well, good morning. I hope you had a happy 4th of July."],
   [16.84, 22.56, "It's good to be back with you this week."],

@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 948.54,
+ "unheard": [],
  "segments": [
   [0.0, 2.48, "Well, good morning, and again, Merry Christmas."],
   [2.78, 10.09, "It's good to be with you at the end of 2020."],

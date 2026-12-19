@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 1901.55,
+ "unheard": [],
  "segments": [
   [4.21, 7.61, "Here we go. I got it. Well, good morning."],
   [8.03, 20.32, "It is good to be back with you. We were traveling up in Kentucky for the last week, so it's good to be home."],

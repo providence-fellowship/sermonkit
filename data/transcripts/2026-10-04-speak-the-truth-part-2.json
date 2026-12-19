@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2082.82,
+ "unheard": [],
  "segments": [
   [11.44, 15.84, "I love that last song. It's a beautiful song."],
   [15.84, 19.7, "It's a hard song to sing, but it always draws me back to Jesus."],

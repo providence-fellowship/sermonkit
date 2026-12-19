@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2166.1,
+ "unheard": [],
  "segments": [
   [9.84, 27.04, "Well, good morning to you. Feels like fall outside, but as we know as Alabamians, there's such a thing as fake fall, so don't get too comfortable in that weather."],
   [28.34, 34.2, "It does feel nice this morning, a nice cool breeze."],

@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2096.48,
+ "unheard": [],
  "segments": [
   [0.0, 4.81, "Good morning. It's good to be with you as always."],
   [4.81, 17.3, "Good to be in the Word. We've been in Matthew's Gospel for almost three years now."],

@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2492.62,
+ "unheard": [],
  "segments": [
   [0.66, 4.58, "It's good to be with you. I know we have a lot of folks out doing last-minute vacations."],
   [4.58, 10.52, "It's how it is in the summer, but I'm looking forward to getting back into rhythm with you."],

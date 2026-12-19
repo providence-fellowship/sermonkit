@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2077.05,
+ "unheard": [],
  "segments": [
   [0.0, 2.2, "Well, good morning and happy Fourth of July."],
   [2.54, 9.65, "It's good to be with you this morning. We're going to be in Psalm 131."],

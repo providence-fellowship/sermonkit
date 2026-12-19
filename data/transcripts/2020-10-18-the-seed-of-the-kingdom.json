@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2487.09,
+ "unheard": [],
  "segments": [
   [0.0, 2.82, "Good morning. It's good to be with you."],
   [5.62, 8.94, "The problem with having a lunch right after church is we have to smell it all sermon."],

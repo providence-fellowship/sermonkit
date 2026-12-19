@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2076.24,
+ "unheard": [],
  "segments": [
   [0.92, 3.4, "Well, good morning and happy Labor Day."],
   [3.58, 6.12, "I really, I have no idea. I was thinking I should say happy Labor Day."],

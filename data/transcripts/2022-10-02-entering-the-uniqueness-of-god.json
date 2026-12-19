@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2999.79,
+ "unheard": [],
  "segments": [
   [0.72, 3.12, "Well, I appreciate that kind introduction."],
   [3.14, 10.06, "I was going to joke with Chad that it felt like I was just here a few hours ago, but I was."],

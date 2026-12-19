@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 1839.1,
+ "unheard": [],
  "segments": [
   [1.68, 10.24, "Good morning. I love this church. I really do."],
   [12.43, 21.71, "Charles Spurgeon and one of his books, Words of Counsel, he's just writing encouraging words to what he calls village preachers."],

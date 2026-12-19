@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 1566.64,
+ "unheard": [],
  "segments": [
   [22.16, 29.93, "Well, good morning. Good to see your face."],
   [30.52, 36.39, "I hope it's good for you to see my face, to see everyone's face."],

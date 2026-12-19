@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2237.44,
+ "unheard": [],
  "segments": [
   [7.2, 16.07, "Good morning. If you didn't notice, the air conditioner is a little bit on the fritz, but I know you're all so spiritual, you didn't even notice."],
   [16.27, 18.61, "You know, it could have been 100 degrees in here and you wouldn't have noticed."],

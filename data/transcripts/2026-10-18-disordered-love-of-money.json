@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2608.85,
+ "unheard": [],
  "segments": [
   [12.85, 16.47, "Well, good morning. Good to be with you."],
   [16.61, 21.6, "It actually feels like fall outside. Hopefully it stays that way."],

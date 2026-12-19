@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2269.85,
+ "unheard": [],
  "segments": [
   [2.0, 5.04, "Well, good morning. It's good to be here with you."],
   [5.54, 8.02, "Thank you if you brought canned goods and non-perishable stuff."],

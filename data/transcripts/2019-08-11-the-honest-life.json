@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 1939.99,
+ "unheard": [],
  "segments": [
   [0.98, 3.42, "Well, good morning. It's good to be with you."],
   [3.6, 15.32, "If my voice cracks and goes in and out, I've got some kind of head cold I got the last couple of days, and so I was afraid I was going to sound like a dying bird this morning singing, so I made it through, but a little rough."],

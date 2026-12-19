@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 1773.01,
+ "unheard": [],
  "segments": [
   [2.35, 8.95, "Well, that's a good Sunday. You know, we haven't had a dry month yet since we've been in our new building."],
   [9.21, 12.97, "Someone's been baptized three times in a row now."],

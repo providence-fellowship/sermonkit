@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2184.47,
+ "unheard": [],
  "segments": [
   [6.48, 8.58, "Well, good morning. It's good to see you."],
   [8.74, 15.55, "Good to be with you. I guess I would say happy spring, but there's apparently a possibility of snow tomorrow."],

@@ -238,3 +238,34 @@ tool stays for this Sunday; moving Facebook to the kit's new token way
 is decided after Sunday. No fallbacks, no elders' request rule yet, the
 weekly flow stays the one-day flow, Sunday's posts go out public.
 Changed: `config/notify.toml`, `config/email.toml`.
+
+## 2026-12-18: ChurchKit 0.6.3 taken in; transcripts repaired
+
+Decided by: the owner (move to 0.6 and run the transcript repair on the owner's
+computer with the graphics card, "as soon as 0.6 is out"; done by the owner's worker,
+not by the church's agent).
+What changes:
+- The kit is merged from 0.5.2 to 0.6.3. `uv run kit migrate` moved the feed's address
+  into `config/podcast.toml` (from `config/import-podcast.toml` and
+  `config/spotify.toml`, which held the same address). `uv run kit flows write`: the
+  flows' pages now say what each tool does in 0.6.3; the example pages are the kit's.
+- `config/transcribe.toml`: `device = "cpu"` and `hint` taken out, as 0.6.3 asks. Tested
+  first on three sermons (11-15, 09-20, 11-29) with and without the hint: the preachers'
+  names are never spoken in them, "Providence" comes out right without it, and with it
+  Whisper left more stretches out (five against one in 11-15).
+- `config/youtube.toml`: `verified = true` under `[setup]`. The channel already carries
+  public videos over 15 minutes ("The Blessing of Peace", 31 minutes), which only a
+  verified channel can.
+- `uv run kit transcripts --fix`: all 372 transcripts measured against their recordings
+  (fetched from the feed and removed again); 280 had stretches of sound with no words
+  and were transcribed again with large-v3-turbo; the other 92 are marked measured.
+  The 280 gained 29,524 words in all; the stretches read back as what was said, often a
+  reading of Scripture that had been left out. "The Blessing of Peace" was one of them:
+  its hand-corrected transcript is replaced by the new one (its record's recording is
+  left as it was). Summaries, sections and posts made from the older transcripts stay
+  as they are.
+- Not changed: the church's own Facebook tool, its flows, `trial_post` for YouTube,
+  Spotify and Facebook (the church's to confirm), and anything posted.
+Changed: `config/transcribe.toml`, `config/youtube.toml`, `config/podcast.toml` (new),
+`config/import-podcast.toml`, `config/spotify.toml`, `flows/*.md`, `data/transcripts/`
+(372), `data/sermons/` (280, the transcript's model and time).

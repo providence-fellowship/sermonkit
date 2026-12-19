@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2001.69,
+ "unheard": [],
  "segments": [
   [11.31, 13.21, "Well, good morning. It's good to be with you."],
   [13.33, 20.2, "Good to see a lot of you back. I know the flu keeps doing the old one-two punch on everybody."],

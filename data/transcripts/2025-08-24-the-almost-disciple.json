@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 1850.39,
+ "unheard": [],
  "segments": [
   [4.14, 7.24, "Well, good morning. It's good to be with you."],
   [9.44, 15.4, "Apparently, we all missed our ticket to Florida, or to be sick."],

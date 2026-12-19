@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2197.12,
+ "unheard": [],
  "segments": [
   [8.12, 10.18, "Well, good morning. It's good to be with you."],
   [10.38, 16.67, "And I can almost say happy fall. I think we still have to say happy fake fall in Alabama."],

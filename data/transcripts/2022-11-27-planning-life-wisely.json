@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2287.12,
+ "unheard": [],
  "segments": [
   [0.14, 4.22, "Good evening everyone. We're going to be in James chapter 4 tonight."],
   [5.78, 7.34, "Hope everyone had a great Thanksgiving."],

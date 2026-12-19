@@ -4,3 +4,7 @@
 
 way = "website"
 visibility = "public"
+
+[setup]
+# The channel already carries public videos over 15 minutes (2026-12-13, 31 minutes).
+verified = true

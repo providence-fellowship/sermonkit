@@ -20,7 +20,7 @@ flowchart TD
   youtube["Post the sermon to a place"]:::agent
   spotify["Post the sermon to a place"]:::agent
   facebook["Post the sermon to a place"]:::agent
-  publish["Save the church's work to its repository"]:::code
+  publish["Save the church's work to its repository"]:::agent
   take_in --> level
   take_in --> transcribe
   transcribe --> read
@@ -159,6 +159,6 @@ Someone from the church looks at the title, the summary, the slide and the posts
 ### 13. Save the church's work to its repository
 
 - **Tool:** `send`. Sends what has changed in the church's folder (the sermon data, flows, settings, resources, branding, the agent's notes and everything in custom/) to the church's repository, as one saved change. The website is then rebuilt from it. How it gets there is the repository provider's: by `git push`, by a token, or by the agent's own connection.
-- **Who:** code runs it.
+- **Who:** the agent does it, following the tool's description.
 - **Needs:** nothing (and uses, when there: title).
 - **Comes after:** Post the sermon to a place, Post the sermon to a place, Post the sermon to a place.

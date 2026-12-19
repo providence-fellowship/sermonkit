@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 1845.4,
+ "unheard": [],
  "segments": [
   [19.09, 23.47, "If you have your Bibles, we're going to be in 1 Chronicles."],
   [25.83, 35.7, "So you have the five books of Moses, you have Joshua, Judges, Ruth, 1 Samuel, 1 Kings, Chronicles."],

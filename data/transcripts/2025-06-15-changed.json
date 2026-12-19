@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2145.75,
+ "unheard": [],
  "segments": [
   [3.98, 7.5, "And Happy Father's Day. Happy Father's Day."],
   [9.36, 11.28, "It's a joy and a privilege to be a father."],

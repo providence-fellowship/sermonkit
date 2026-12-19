@@ -1,6 +1,7 @@
 {
  "model": "large-v3-turbo",
  "duration": 2186.74,
+ "unheard": [],
  "segments": [
   [6.9, 11.26, "Well, good evening, and I guess early Happy Thanksgiving."],
   [12.14, 22.42, "It's in the air, right? We're all excited about Thanksgiving and hopefully having a few days off of work."],

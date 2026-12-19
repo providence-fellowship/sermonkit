@@ -1,4 +1,4 @@
 # This church's settings for the tool `transcribe`.
 model = "large-v3-turbo"
-device = "cpu"
-hint = "Preachers: Chad Cronin, Chase Comeaux, Chris Price. Providence Fellowship."
+# device is left to the default "auto", and there is no hint (ChurchKit 0.6.3): a hint
+# makes Whisper leave sentences out, and without it the names came out right.
