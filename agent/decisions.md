@@ -269,3 +269,16 @@ What changes:
 Changed: `config/transcribe.toml`, `config/youtube.toml`, `config/podcast.toml` (new),
 `config/import-podcast.toml`, `config/spotify.toml`, `flows/*.md`, `data/transcripts/`
 (372), `data/sermons/` (280, the transcript's model and time).
+
+## 2026-12-18: "The Blessing of Peace" keeps its hand-corrected transcript
+
+Decided by: the owner.
+What changes: the transcript of 2026-12-13 "The Blessing of Peace" is put back as it was
+before the 0.6.3 repair transcribed it again (the hand-corrected one, with "LORD" in the
+Aaronic blessing), and it is now marked as a person's word: the record has no `filled`
+entry for `transcript`, so `uv run kit show` says `[person]` and transcribing again
+keeps it. Before, it was noted as the tool's (`by: tool`), which is why the repair could
+replace it. Its one measured gap (5 seconds at 0:25) is two sentences joined into one,
+not words left out; do not run `kit transcripts --fix` on it.
+Changed: `data/transcripts/2026-12-13-the-blessing-of-peace.json`,
+`data/sermons/2026-12-13-the-blessing-of-peace.json`.
