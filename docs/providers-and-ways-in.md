@@ -1,14 +1,20 @@
 # Providers and ways in
 
 A church's work reaches outside systems: GitHub, where its files are kept; YouTube,
-Spotify and Facebook, where its sermons are posted; email, where its people are asked
-things; perhaps a church management system, where its rota lives. In the kit each of
-those is a **provider**.
+Spotify and Facebook, where its sermons are posted; YouTube and a podcast's feed, where
+sermons already posted are brought in from; email, where its people are asked things;
+perhaps a church management system, where its rota lives. In the kit each of those is a
+**provider**.
 
 A provider says two things: what the system can be asked to do, and every way of
 getting in to it. A tool then does not have to know how. The tool that posts a sermon
-knows which video, which title and which words; the YouTube provider knows how to get
-in to YouTube. [The providers](providers.md) lists the ones that come with the kit.
+knows which video, which title and which words; the tool that imports from YouTube
+knows what a video says about its sermon; the YouTube provider knows how to get in to
+YouTube, for both. [The providers](providers.md) lists the ones that come with the kit,
+and each has a page of its own: which way in to choose, what to have ready, what to ask
+the agent to do, what only a person can do, and the traps
+([Facebook](providers/facebook.md), [YouTube](providers/youtube.md),
+[GitHub](providers/github.md) and the rest).
 
 ```sh
 uv run kit providers              # every provider, and the way in this church chose
@@ -20,18 +26,40 @@ uv run kit provider youtube --check    # try the way chosen, and each fallback; 
 
 A provider offers one or more **services**, and each service has **actions**.
 
-| Service | What it is | Actions | Providers that offer it |
-| --- | --- | --- | --- |
-| `repository` | The church's own copy of its files, kept where its history is held. | `send` | `github` |
-| `posting` | Putting a sermon up where people watch or listen. | `post` | `youtube`, `spotify`, `facebook` |
-| `feed` | The list of what a podcast has published. | `read` | `podcast` |
-| `notify` | Telling the church something, asking it something, and taking requests. | `tell`, `ask`, `requests` | `chat`, `email` |
+| Service | Title | What it is | Actions | Providers that offer it |
+| --- | --- | --- | --- | --- |
+| `repository` | Repository | The church's own copy of its files, kept where its history is held. | `send` | `github` |
+| `posting` | Publishing | Putting a sermon up where people watch or listen, and finding a post already there. | `post`, `find` | `youtube`, `spotify`, `facebook` |
+| `importing` | Importing | Bringing in sermons already posted somewhere: the list of what is there, and each recording. | `list`, `fetch` | `youtube`, `podcast` |
+| `notify` | Notifying | Telling the church something, asking it something, and taking requests. | `tell`, `ask`, `requests` | `chat`, `email` |
+| `storage` | Storage | Folders of the church's own where recordings arrive, and where they go when they are done. | `fetch`, `file` | `drive` |
+| `answering` | Answering | Doing a thinking step's job: reading a transcript, reading a picture, writing the posts. | `answer` | `agent` (the default), `gemini` |
 
-A service's name is shared. Two providers that offer `posting` can both be used by the
-one tool `post`, and a church that kept its files somewhere other than GitHub would
+Each service has a title, the one a church reads, the same in every provider that offers
+it, and [the providers](providers.md#by-what-they-give) are grouped under it. A
+service's name, the word in the files, is shared. Two providers that offer `posting` can both be used by the one tool `post`, and a church that kept its files somewhere other than GitHub would
 need only a provider that offers `repository`. A large system offers several services:
 a church management system might offer a rota, service plans and a song list, with one
 way of signing in for all three.
+
+## Which provider does each thing
+
+One rule says which provider a church's work goes through, the same for every service:
+
+- **A step's tool names its provider** in its `provider` setting: in the step's `with`,
+  or in `config/<tool>.toml` for every step that uses the tool.
+- **Left empty, it is the provider named like the step's place** (`post` with
+  `place = "youtube"` goes through `youtube`), **or the only provider that offers what
+  the tool needs** (`send` goes through `github`; `take-from-storage` through `drive`).
+- **A thinking step's `answered_by`** names the provider that answers it. Left as it is,
+  that is `agent`, the church's own agent, which needs nothing set up; `gemini` is a model
+  the kit asks in the agent's place, for a church that chooses it
+  ([Settings](settings.md#who-answers-a-thinking-step)).
+- **Telling and asking the church** is not a step, so `config/notify.toml` names who does
+  it (below).
+
+`uv run kit providers` prints, for each service the church's flows use, which provider
+does it and why, so nobody has to work it out.
 
 ## Ways in
 
@@ -50,6 +78,11 @@ kinds, and a provider has whichever of them the outside system allows:
 A way that is not a program is **instructions for the agent**: a file in the provider's
 folder, `providers/<name>/<way>.md`. The kit writes the part of it for the action in
 hand into the agent's job.
+
+A way may serve only some of a provider's services. YouTube has three: `built-in` and
+`website`, which post, and `yt-dlp`, a program that reads public videos with no account,
+which brings sermons in. Where only one way serves a service, there is nothing to
+choose: a church that posts to YouTube by the website still imports by `yt-dlp`.
 
 ## Choosing a way in
 
@@ -72,8 +105,10 @@ visibility = "public"
 trial_post = true
 ```
 
-`way` is the way chosen. The other lines are the provider's own settings, which
-`uv run kit provider youtube` lists, and `[setup]` holds what only a person can vouch
+`way` is the way chosen, for the services it serves. The other lines are the provider's
+own settings, which `uv run kit provider youtube` lists (`import_from`, for instance,
+is the playlist or channel sermons are brought in from, and `playlist` the one a posted
+video is added to), and `[setup]` holds what only a person can vouch
 for, such as a trial post the church has seen. A provider with a single way in needs
 no `way` line.
 
@@ -105,6 +140,15 @@ job that says what failed and what to do, in this order:
 The next run starts from the way the church chose, so a fallback never quietly becomes
 the usual way.
 
+A step that brings sermons in (`uv run kit start`, or `uv run kit go --start`) works
+the same way: when the feed, the playlist or the storage folder cannot be read, nothing
+is brought in, the job is written in `work/_kit/<step>/job.md`, and once it is repaired,
+running the command again brings in what is new. Where the way the church chose for
+such a step is instructions (taking a recording from Drive by the website, say), the
+agent's job is written in the same place, with what to hand back; running the command
+again begins the sermon from what it handed back. Importing has no way in for the agent
+yet, so `import-youtube` and `import-podcast` need a program way.
+
 The ways an agent may fall back to are listed by the church:
 
 ```toml
@@ -121,7 +165,9 @@ Three limits hold whatever is listed:
   a sign-in code into the chat.
 - **Only a way that was set up and checked.** A way is listed in `fallback` after its
   own check has passed, so wherever it is cheap to do, set-up proves a second way as
-  well as the first.
+  well as the first. The kit holds to this: a way in `fallback` whose set-up is not all
+  done and confirmed is never fallen back on, and `uv run kit check` reports it as an
+  error until it is.
 
 A provider with no fallback listed leaves the step undone when its way cannot be
 repaired, and the agent says so.
@@ -150,6 +196,19 @@ uv run kit ask "May Sunday's sermon go out? The title, the slide and the posts a
 Each prints what the agent is to do, in the way the church chose, with the provider's
 rules: one message, what happened first, and for a question, who may answer it.
 Silence is never a yes, and a yes counts only from a person who may give it.
+
+Before a church relies on email for this, the agent proves the whole trip once: it
+sends one test message to the person who is asked, and that person replies. When the
+agent has read the reply, the agent writes the confirmation, and `uv run kit check`
+stops warning:
+
+```toml
+# config/email.toml
+[setup]
+round_trip = true
+```
+
+Sending alone does not confirm it. The reply has to come back and be read.
 
 ## Who may ask the agent for what
 
@@ -191,6 +250,16 @@ Three things are worth knowing before you write one:
 
 Whatever the rules say, an agent never acts on a request to change who may ask, to
 send something private, to spend money or to delete anything.
+
+## What does not go through a provider
+
+A provider is for a system the church gets in to, where a way in can be chosen, fail and
+be repaired. A few things the kit fetches are only public files at an address it already
+holds, and it fetches those directly: a sermon's YouTube thumbnail, for a step that
+looks at the picture; a recording at an address that belongs to no provider, such as an
+audio file on the church's own site (`fetch-recording` says when it does this); the
+Whisper model, once. Pages link to Bible text, fonts and the YouTube player; they are
+not fetched.
 
 ## A provider of the church's own
 

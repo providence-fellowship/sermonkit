@@ -1,6 +1,15 @@
 {% extends "base.html" %}
 {% from "_macros.html" import sermon_row, sermon_list with context %}
+{% block description %}{% if total %}{{ super() }}{% else %}Sermons from {{ church_name }} will appear here, each with its full transcript.{% endif %}{% endblock %}
 {% block hero %}
+{% if not total %}
+{# No sermon is ready yet: the site is there, in the church's look, and says so. #}
+<div class="wrap hero">
+  <h1>Sermons</h1>
+  <p class="lede">Sermons from {{ church_name }} will appear here, each with its full transcript, to search by word, topic or passage of Scripture.</p>
+  {% if cfg.church.url %}<p class="lede"><a href="{{ cfg.church.url }}">Visit {{ church_name }}'s website</a></p>{% endif %}
+</div>
+{% else %}
 <div class="wrap hero">
   <h1>Search every sermon</h1>
   <p class="lede">{{ total }} sermons since {{ first_year }}, word for word.</p>
@@ -23,8 +32,10 @@
     </div>
   </form>
 </div>
+{% endif %}
 {% endblock %}
 {% block main %}
+{% if total %}
 {% if transcribed < total %}
 <p class="notice">Transcription in progress: {{ transcribed }} of {{ total }} sermons are searchable so far.</p>
 {% endif %}
@@ -56,6 +67,7 @@
     <span aria-hidden="true">→</span>
   </a>
 </section>
+{% endif %}
 {% endblock %}
-{% block scripts %}<script>window.TOPICS = {{ topic_index|tojson }}; window.BOOKS = {{ book_aliases|tojson }};</script>
-<script type="module" src="{{ base }}assets/search.js"></script>{% endblock %}
+{% block scripts %}{% if total %}<script>window.TOPICS = {{ topic_index|tojson }}; window.BOOKS = {{ book_aliases|tojson }};</script>
+<script type="module" src="{{ base }}assets/search.js"></script>{% endif %}{% endblock %}

@@ -210,6 +210,11 @@ uv run kit pass latest approve --by "the pastor" --note "by email"
 `--by` is who said yes, by role. If a step before the pause is done again afterwards
 (the summary was rewritten), the pause has to be passed again.
 
+A tool before the pause may ask for what the person said to be kept: `slide-designed`
+has their words about the slide written in `resources/slide-designed/learned.md`, so the
+next slide is closer to what they like. `uv run kit next` shows that with the pause, and
+`uv run kit pass` says it again once the pause is passed.
+
 ### Doing a step again
 
 ```sh
@@ -289,11 +294,12 @@ is preached, so that its slide is ready on the day
 
 ## The examples
 
-Six flows come with the kit, in `flows/examples/`. Each has a page with its picture.
+Seven flows come with the kit, in `flows/examples/`. Each has a page with its picture.
 
 | Example | Guide |
 | --- | --- |
 | `weekly` | [Automate the whole week](automate-the-week.md) |
+| `from-a-file` | [One recording, with nothing else known](from-a-file.md) |
 | `website` | [A website from what you already post](website-from-posts.md) |
 | `live-stream` | [A sermon video out of the live stream](from-a-live-stream.md) |
 | `podcast-to-video` | [A podcast that posts video too](podcast-to-video.md) |

@@ -1,0 +1,305 @@
+The church's Facebook Page, where each sermon's video goes up as a post with its title,
+its words, its picture as the cover and its subtitles as captions. The kit looks on the
+Page first, so a sermon is never posted twice.
+
+This page is for the church and for its agent. The church can hand the agent the
+section "What to ask your agent to do" as it stands.
+
+## Which way in to choose
+
+There are three ways in.
+
+- **`token`, set up with a Meta system user.** A program posts with a token for the
+  Page. The token belongs to the church's Business portfolio, not to anyone's own
+  Facebook account: it never expires, it does not stop when someone changes their
+  password or leaves the church, and nobody is asked to approve each post. It takes
+  about an hour to set up once, and a person is needed for three small things on the
+  way. **This is the way to choose for a church whose agent works with nobody
+  watching.**
+- **`website`.** The agent posts in a browser, signed in as someone who manages the
+  Page. Nothing to set up but a sign-in, but it depends on that sign-in lasting, and
+  Facebook often asks the account's owner to approve a sign-in from a machine it has
+  not seen.
+- **`built-in`.** The agent's own product's connection to Facebook. Some post a sermon
+  as a short Reel with the words cut short, and some ask a person to approve every
+  post. Try it before choosing it.
+
+The rest of this page sets up `token` with a system user. A shorter, older route to a
+Page token, from one person's own profile, is at the end; use it only where a Business
+portfolio cannot be made.
+
+## What to have ready
+
+- **A person with full control of the church's Page,** signed in to their own Facebook
+  in the browser the work is done in. They will type their Facebook password once.
+- **The church's own mailbox,** one the church owns and the agent or the person can
+  read. Meta sends a confirmation code there.
+- **The church's repository on GitHub,** where a short privacy page will go
+  (`PRIVACY.md`).
+- **Where the token will be kept:** the agent's own secure store, or `.env` on the
+  machine that runs the work ([Settings](../settings.md), "Keys").
+- About an hour, with the person close by for the three moments below.
+
+## What to ask your agent to do
+
+Give the agent this:
+
+> Set up Facebook posting for our church by the kit's `token` way, with a Meta system
+> user, as the page for the `facebook` provider says
+> (https://solafide.dev/church-kit/providers/facebook/). Do every step you can. When
+> you need me, leave that screen in front, tell me the one thing to do, and do nothing
+> else in that window until I say it is done.
+
+What follows is for the agent. The words in bold are Meta's own labels. Meta changes
+its pages; where a label differs, look for the nearest one and write what you found in
+`resources/facebook/notes.md`.
+
+**Before you begin.** Find a way to do each step yourself before you ask the person.
+Ask only for what is theirs alone: their password, a check that only they can pass,
+terms in their name. When you need them, leave that screen as the tab in front and do
+nothing else in that window until they have done it. Never open another tab in front of
+a screen that is waiting for them: they will not find it.
+
+### 1. The Business portfolio
+
+A Business portfolio is the church's own place in Meta's business settings. It will own
+the Page's place there, the app and the system user.
+
+1. Open **`https://business.facebook.com/select/`**. It is headed **Select business** and
+   lists every portfolio the person already has, with a **Create business** button.
+   Start here, not at business.facebook.com's settings: those open whichever portfolio
+   the person used last, which may belong to someone else.
+2. If the church already has a portfolio, open it and go to step 2. Otherwise press
+   **Create business** and fill in:
+   - **Your business and account name:** the church's name, as people know it. It cannot
+     contain special characters.
+   - **Your name:** filled in from the person's profile. Leave it.
+   - **Your business email:** the church's own mailbox, not the person's.
+3. **Submit**, then **Done** on "Confirm your email address". No card is asked for.
+4. Note the portfolio's id: it is the number after `business_id=` in every address from
+   here on.
+5. **Confirm the email.** Open **Business info** (left menu,
+   `https://business.facebook.com/latest/settings/business_info?business_id=...`). The
+   email has a **Pending confirmation** label. Use the menu beside it, **Get
+   confirmation code**. Meta sends a code to the church's mailbox (subject "Confirm your
+   email address"); type it into **Confirmation code** and **Submit**. The code expires
+   in 60 minutes. Meta also sends a "Confirm your business email" link when the portfolio
+   is made; either one confirms it. If you can read the church's mailbox, read the code
+   yourself. Search the mailbox for it: a list that is already open may not show new
+   mail for some minutes.
+
+### 2. The Page
+
+1. **Settings**, then under **Accounts**, **Pages**
+   (`https://business.facebook.com/latest/settings/pages?business_id=...`). Press
+   **+ Add**, then **Add an existing Facebook Page**.
+2. In **Facebook Page name or URL**, type the Page's name. The Page's address does not
+   find it. Other Pages often share the church's name: choose by the picture, then check
+   the address and the **ID** the dialog shows under the Page before you go on.
+3. **Next** past **Review people with Page access**. On **Review and send request**,
+   tick the box that agrees to Meta's terms for the portfolio (below, "The terms"), then
+   **Add Page**. A person with full control of the Page is approved at once.
+4. The Page's row now shows **ID: ...**. **That number is the Page's id for the kit.**
+   Write it as `page_id` in `config/facebook.toml`. It is public. It is not the number in
+   the Page's own address (`profile.php?id=...`): Facebook's web address for programs
+   does not answer to that one.
+
+### 3. The app
+
+The token is made for an app, and the app must belong to the church's portfolio.
+
+1. Open **`https://developers.facebook.com/apps/`**. Someone who has never made an app is
+   asked to sign up as a Meta developer first; that is free.
+2. **Create App**. A notice, "There's a new way to create apps with Meta": press
+   **Create app** to close it. Then the five steps:
+   - **App details:** **App name**, such as "<church> Sermons" (30 letters at most);
+     **App contact email**, the church's mailbox in place of the person's.
+   - **Use cases:** under **Content management**, **Manage everything on your Page**.
+     Nothing else.
+   - **Business:** the church's portfolio. An unverified one is fine.
+   - **Requirements:** "No requirements identified".
+   - **Overview:** **Create app**. This agrees to Meta's Platform Terms and Developer
+     Policies.
+3. **The person types their Facebook password.** A dialog, **Please re-enter your
+   password**, comes up over the page. Leave it in front and ask the person to type
+   their password and press **Submit**. The app is not made until they do. Then Meta
+   opens the app's dashboard; close **Welcome to the app dashboard**. The app's id is in
+   the address.
+4. **The privacy page.** Meta will not let the app go live without a public link to a
+   privacy policy. Write `PRIVACY.md` at the top of the church's repository and save it.
+   It needs only a few lines, in the church's name:
+   - the app is the church's own, used by the church's agent to post the church's
+     sermons to the church's own Page, and for nothing else;
+   - it collects nothing about anyone and keeps nothing from Facebook;
+   - how to ask a question: the church's website, or the repository's issues (a copy of
+     the kit has issues turned off; turn them on in the repository's **Settings** if the
+     page names them).
+
+   Its address on GitHub (`https://github.com/<organisation>/<repository>/blob/main/PRIVACY.md`)
+   is the link. It does not need to be on the church's own website.
+5. **App settings**, **Basic**: put that address in **Privacy policy URL** and **Save
+   changes**. Change nothing else.
+6. **The permissions.** On the dashboard, open the use case (**Customize the Manage
+   everything on your Page use case**, or **Use cases**, then the use case). In
+   **Permissions and features**, `business_management`, `pages_show_list` and
+   `public_profile` are there already. Press **Add** beside **`pages_manage_posts`** and
+   beside **`pages_read_engagement`**. No review is asked for.
+7. **Go live.** **Publish** in the left menu. It says "All required app settings are
+   complete"; press **Publish**. Meta answers "Your app was successfully published". This
+   is not App Review, which this app never needs. **An app left unpublished posts
+   videos that only the people who made it can see,** and the trial post looks fine to
+   them all the same.
+
+### 4. The system user
+
+A system user is a member of the portfolio that is not a person. The token is its.
+
+1. **Settings**, then under **Users**, **System users**. The **+ Add** buttons are greyed
+   out until the portfolio has an app, which is why the app comes first.
+2. **+ Add**. Meta first asks the person to accept its Non-discrimination policy for
+   advertising on behalf of the portfolio's system users: **I accept** (below, "The
+   terms"). Then **Create system user**: a name such as `sermon-poster`, and leave the
+   role at **Employee**, the lesser one.
+3. **Assign assets**:
+   - **Facebook Pages**, the church's Page, and under **Partial access** turn on
+     **Content** alone ("Create, manage or delete posts..."). **Assign assets**, **Done**.
+   - **Assign assets** again, **Apps**, the church's app, and turn on **Test app** alone.
+     **Assign assets**, **Done**.
+   - The panel behind does not update by itself; reload the page. It should say the
+     system user can reach two assets: the Page with Content, and the app with Test app.
+
+### 5. The token
+
+1. On the system user's panel, **Generate token**.
+2. **Select app:** the church's app. **Next**.
+3. **Token expiration:** **Never**. **Next**.
+4. **Select permissions:** tick `pages_manage_posts`, `pages_read_engagement` and
+   `pages_show_list`. Nothing else. **Generate token** (this installs the app for the
+   system user).
+5. The token is shown once, under **Token**, with **Copy**. Do not press **Done** until
+   it is kept.
+
+The lists under **Select app** and **Select permissions** do not always answer an agent
+that drives the browser through its accessibility controls rather than the mouse. If
+yours do not, type the name into the list's search box so it is the only row, and ask
+the person to click it, or ask leave to use the mouse.
+
+That token is the system user's. The kit posts with the **Page's** token, which you get
+with it, once:
+
+```sh
+curl -s -H "Authorization: Bearer $SYSTEM_USER_TOKEN" "https://graph.facebook.com/v21.0/PAGE_ID?fields=id,name,access_token"
+```
+
+`access_token` in the answer is the Page's token. It never expires either. Do not print
+either token where anyone can see it: write the answer straight to where it will be
+kept.
+
+Where the token has to be pasted by hand into a secure store, do this part in the same
+browser as the store's page: for an agent that cannot copy text out of its own browser,
+the person's own browser ([Working with an AI agent](../ai-agents.md#an-agent-that-keeps-keys-in-a-secure-store)). There, Meta's **Graph API
+Explorer** (`https://developers.facebook.com/tools/explorer/`) asks the same question:
+choose the church's app, paste the system user's token into **Access Token**, ask for
+`PAGE_ID?fields=id,name,access_token`, and **Submit**. Copy the `access_token` it
+answers with into the store.
+
+### 6. Keep it, and try it
+
+1. **Keep the Page token** as `FACEBOOK_PAGE_TOKEN` in `.env` or the machine's
+   environment; or, on an agent with a secure store that puts it on each request itself,
+   in that store for `graph.facebook.com`, with its name as `credential` in
+   `config/facebook.toml`. Never in the repository, and never in the chat. Keep the
+   system user's token the same way if you can: it makes another Page token without
+   going through the steps again. The church's settings are the same on every machine,
+   and a key is the machine's: a machine with `FACEBOOK_PAGE_TOKEN` of its own uses it
+   whatever `credential` says, so a second machine needs only the token in its `.env`.
+2. **Write the settings:**
+
+   ```toml
+   # config/facebook.toml
+   way = "token"
+   page = "Grace Chapel"
+   page_id = "1234567890123456"             # from Business settings, Pages
+   credential = ""                          # only on an agent with a secure store of its own
+   ```
+
+3. **Write the steps you took** in `agent/setup.md`: the portfolio, the Page, the app,
+   the system user and its two assets, the token's permissions, and where the token is
+   kept. Write names and ids, never the token.
+4. **Check:** `uv run kit provider facebook --check`. It reads the Page back by its id and
+   its newest videos, and changes nothing. When it passes, write `token_reads = true`
+   under `[setup]` in `config/facebook.toml`.
+5. **The trial post.** Post one sermon with the person watching. The token way posts it
+   for everyone to see, so choose a sermon the church is glad to have there, or remove
+   the post afterwards. Then **look at it signed out of Facebook**, or in a private
+   window: a post the public cannot see means the app is still unpublished (step 3.7).
+   When the church has seen it, write `trial_post = true` under `[setup]`. Until then
+   `uv run kit go` posts nothing to Facebook, however many sermons are approved: the
+   trial is posted on purpose, one sermon, with `uv run kit do SERMON STEP`.
+
+## What only a person can do
+
+The agent does everything else, and stops at each of these with the screen left in
+front:
+
+| When | What the person does |
+| --- | --- |
+| Making the app (step 3.3) | Types their Facebook password into **Please re-enter your password** and presses **Submit**. |
+| Confirming the portfolio's email (step 1.5) | Reads the code from the church's mailbox, if the agent cannot read that mailbox itself. |
+| Generating the token (step 5) | Clicks the app, and each permission, in the two lists, if the agent's browser cannot. |
+| The terms (below) | Agrees to them: they are agreed in the church's name, on the person's account. |
+| The trial post | Looks at it, and says it is right. |
+
+Nobody types a password or a code into the chat.
+
+## The terms
+
+Four things are agreed on the way, each by the person with full control of the Page:
+
+- Adding the Page: **Meta Commercial Terms** and **Pages, groups and events policies**,
+  on behalf of the portfolio, for every Page in it.
+- Making the app: the **Meta Platform Terms** and **Developer Policies**.
+- The first system user: Meta's **Non-discrimination policy** for advertising, on behalf
+  of the portfolio's system users. The kit runs no adverts.
+- Generating the token: installing the app for the system user.
+
+Tell the person what each is before they agree.
+
+## Traps
+
+- **The wrong portfolio.** business.facebook.com's settings open the portfolio used
+  last, which may be someone else's. Start at `business.facebook.com/select/`.
+- **The wrong Page.** Many Pages share a church's name. Choose by the picture, then check
+  the address and id.
+- **The wrong Page id.** The number in the Page's address is not the one the kit needs.
+  Use the **ID** in Business settings, **Pages**; the check says plainly if it is wrong.
+- **"+ Add" greyed out under System users.** The portfolio has no app yet. Make the app
+  first.
+- **The password dialog lost behind another tab.** It stays open and waits. Leave it in
+  front.
+- **An unpublished app.** Its posts are seen only by the people who made it. Publish it,
+  and look at the trial signed out.
+- **The token closed before it was kept.** It is shown once. Generate another.
+- **"Facebook answered 400 ... subcode 33", or a dropped connection, just after an
+  upload.** The video is on the Page and not yet readable. The kit keeps looking for half
+  an hour before it gives up; when a try did stop there, the next finds the video on the
+  Page, posts nothing again, and adds the captions if it has none.
+- **A privacy page that names issues** on a repository whose issues are off. Turn them
+  on, or name the church's website instead.
+
+## The older route: a token from a person's own profile
+
+Where a Business portfolio cannot be made, a Page token can come from one person's own
+profile instead. It lasts only as long as that person keeps full control of the Page,
+keeps their password and keeps the app.
+
+1. Make an app as in step 3, publish it, and add the same two permissions.
+2. In the app's **Graph API Explorer**, get a token for the person with
+   `pages_manage_posts`, `pages_read_engagement` and `pages_show_list`, for this Page
+   alone.
+3. Make it long-lived in the **Access Token Tool** (**Extend Access Token**).
+4. With the long-lived token, ask for the Page with `fields=access_token,name`. The
+   `access_token` that comes back is the Page token. Keep it as in step 6.
+
+Run `uv run kit provider facebook --check` again the next day: a token made without step
+3 stops after an hour or two.

@@ -83,7 +83,7 @@ def job(action: str, message: str, urgent: bool = False) -> str:
     """What the agent is to do to tell or ask the church, in the way it chose."""
     kind = "ask" if action == "ask" else "urgent" if urgent else "routine"
     provider = providers.get(chosen(kind))
-    way = providers.chosen(provider)
+    way = providers.chosen(provider, "notify")
     if way is None:
         raise ConfigError(f"no way in to {provider.title} is chosen. Write `way = \"...\"` in config/{provider.name}.toml.", "config/notify.toml")
     head = {"tell": "Tell the church this", "ask": "Ask the church this, and wait for the answer"}[action]

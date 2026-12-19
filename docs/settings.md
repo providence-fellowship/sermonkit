@@ -164,19 +164,28 @@ Each has two settings for who does the thinking:
 
 | Setting | What it is |
 | --- | --- |
-| `answered_by` | `"agent"` (the default): the agent running the kit does the job itself. `"gemini"`: the kit sends the same job to Google's Gemini. |
-| `model` | With Gemini, the model to ask (empty for the kit's usual one). With an agent, a label saved with the answer, such as the agent's own model name. |
+| `answered_by` | The provider that answers. `"agent"`, the default, is [the church's agent](providers/agent.md): the agent running the kit does the job itself, with nothing to set up. `"gemini"` is [Google Gemini](providers/gemini.md), optional: the kit sends the same job to Gemini in the agent's place. |
+| `model` | With a provider, the model to ask; left empty, the provider's own `model` setting (`config/gemini.toml`). With an agent, a label saved with the answer, such as the agent's own model name. |
 
-With `"agent"`, no key is needed and nothing is sent anywhere by the kit. With
+Answering is a service that providers offer, like posting
+([Providers and ways in](providers-and-ways-in.md)), and the church's agent is the
+provider the kit uses unless the church chooses another. Nothing has to be set up for it:
+no key is needed, nothing is sent anywhere by the kit, and a church that has never
+touched `answered_by` is already using it.
+
+Gemini is for a church that wants some steps answered without its agent. With
 `"gemini"`, the step becomes one a program can do, so `uv run kit go` runs it with nobody
-there. It needs a free key; see "Keys". A sermon is well inside the free tier's limits.
+there. It needs a free key (see "Keys"), and a sermon is well inside the free tier's
+limits. Choose it tool by tool:
 
 ```toml
 # config/read-transcript.toml
 answered_by = "gemini"
 ```
 
-The same job and the same checks apply either way.
+The same job and the same checks apply either way. If Gemini fails (the key has run
+out, the service is down), the step falls back to the church's agent: it becomes the
+agent's job, with what failed written at the top, and the next run asks Gemini again.
 
 ## Shaping what an agent is asked
 
@@ -281,7 +290,8 @@ provider ([Providers and ways in](providers-and-ways-in.md)):
 way = "website"                # the way in this church chose
 fallback = ["built-in"]        # others it has set up, in the order to try them
 visibility = "public"          # the provider's own settings
-playlist = "https://www.youtube.com/playlist?list=..."
+playlist = "https://www.youtube.com/playlist?list=..."      # the one a posted video is added to
+import_from = "https://www.youtube.com/@yourchurch"         # where sermons are brought in from
 
 [setup]
 trial_post = true
@@ -313,21 +323,30 @@ here.
 
 ## Keys
 
-The kit itself uses one key, and only when a tool is set to `answered_by = "gemini"`:
-`GEMINI_API_KEY`, free from [Google AI Studio](https://aistudio.google.com/apikey).
+A key belongs to a provider's way in, and only a way that is a program needs one. Where
+the church's way in is the website or the agent's own connection, the kit holds no key
+at all. Each key the kit can read, and the way it is for:
+
+| Key | Provider and way in | What it is |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | `gemini`, `key` | A free key from [Google AI Studio](https://aistudio.google.com/apikey), for answering the thinking steps. |
+| `GITHUB_TOKEN` | `github`, `token` | A token for the church's repository alone ([Saving the church's work](saving.md)). |
+| `FACEBOOK_PAGE_TOKEN` | `facebook`, `token` | A token for the church's Page ([Posting to places](publishing.md)). |
+| `DRIVE_SCRIPT_URL` | `drive`, `apps-script` | The address of the church's own Drive script ([The week from a Drive folder](from-drive.md)). |
 
 - **On your own machine,** put it in a file named `.env` at the top of the church's
   folder: `GEMINI_API_KEY=...`. That file is ignored by git and is never pushed.
   `.env.example` shows the form.
 - **On GitHub,** make it a repository secret: Settings, Secrets and variables, Actions,
   New repository secret.
+- **On an agent that keeps keys in a secure store of its own,** keep it there, and write
+  the name it has there as `credential` in the provider's settings file
+  (`config/gemini.toml`, `config/github.toml`, `config/facebook.toml`). The agent puts it
+  on each request itself, and the kit never sees it.
 - **Anywhere else,** set it in the machine's environment.
 
-Never write a key in `church.toml`, `config/`, a flow, or `agent/`.
-
-Posting to YouTube, a podcast host or Facebook is done by the agent with its own
-connections, so the kit holds no key for those. [Posting to places](publishing.md) has
-how.
+Never write a key in `church.toml`, `config/`, a flow, or `agent/`. How each key was made,
+so it can be made again, is written in `agent/setup.md` ([agent/README.md](../agent/README.md)).
 
 ## Trying another church's folder
 

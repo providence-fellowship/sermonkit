@@ -16,10 +16,12 @@ This page is written from the files in `contracts/`. `uv run kit pieces` and `uv
 
 | Piece | Its name | What it is | Where it is kept |
 | --- | --- | --- | --- |
+| <a id="altered"></a>Altered or AI-made | `altered` | True when the recording is AI-generated or altered: a voice, a face or a scene made or changed so that it seems real. A real sermon, recorded as it was preached, does not have it. Posting answers YouTube's question about altered or synthetic content from it. | In the sermon's record. |
 | <a id="bounds"></a>Where the sermon is | `bounds` | Where the sermon starts and stops inside a longer recording, in seconds of the transcript. | In the sermon's record. |
 | <a id="date"></a>Date | `date` | The day the sermon was preached, in the church's time zone. | In the sermon's record. |
 | <a id="description"></a>Description | `description` | The church's own words about the sermon, as it was posted. | In the sermon's record. |
 | <a id="duration"></a>Length | `duration` | How long the sermon runs, in seconds. | In the sermon's record. |
+| <a id="filed"></a>Filed | `filed` | When the original recording was moved into the folder for recordings that are done, in the church's storage. | In the sermon's record. |
 | <a id="loudness"></a>Loudness | `loudness` | The measured loudness of the recording, in LUFS. | In the sermon's record. |
 | <a id="passage"></a>Passage | `passage` | The Scripture passage the sermon is preached from. | In the sermon's record. |
 | <a id="picture"></a>Picture | `picture` | The sermon's picture: a slide or a thumbnail. | In a file of its own in `data/`, which the record points to. |
@@ -60,6 +62,26 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 - **Needs:** [somewhere to play it](#plays_at).
 - **Gives:** [recording](#recording).
 - **Tools that do it:** [fetch-recording](tools.md#fetch-recording).
+
+### File the recording
+
+`file-the-recording`. Move the original recording out of the folder in the church's storage it arrived in, into the folder for recordings that are done. It is moved, never copied or deleted.
+
+- **Works on:** one sermon at a time.
+- **Needs:** [recording](#recording).
+- **Uses when the sermon has them:** [title](#title), [places](#places).
+- **Gives:** [filed](#filed).
+- **Tools that do it:** [file-in-storage](tools.md#file-in-storage).
+
+### Find a posting
+
+`find-a-posting`. Look in one place for this sermon's post, whether a person put it up by hand or an earlier try did, and bring back its link. Nothing is put up.
+
+- **Works on:** one sermon at a time.
+- **Needs:** [title](#title).
+- **Uses when the sermon has them:** [wording](#wording), [date](#date), [places](#places).
+- **Gives:** [places](#places).
+- **Tools that do it:** [find-post](tools.md#find-post).
 
 ### Grab a frame
 
@@ -141,7 +163,7 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 
 - **Works on:** one sermon at a time.
 - **Needs:** [recording](#recording), [wording](#wording).
-- **Uses when the sermon has them:** [video](#video), [picture](#picture), [subtitles](#subtitles), [title](#title), [date](#date).
+- **Uses when the sermon has them:** [video](#video), [picture](#picture), [subtitles](#subtitles), [title](#title), [date](#date), [altered or ai-made](#altered).
 - **Gives:** [places](#places).
 - **Tools that do it:** [post](tools.md#post).
 
@@ -193,12 +215,12 @@ The exact shape of each piece is in `contracts/pieces/<name>.json`, and [the dat
 
 ### Take in a recording
 
-`take-in-a-recording`. A person hands over a recording, with whatever details they have. This starts the sermon's record.
+`take-in-a-recording`. A recording arrives, from a person who hands it over or from the church's own storage, with whatever details come with it. This starts the sermon's record.
 
 - **Works on:** it begins sermons: each thing it finds gets a record.
 - **Gives:** [recording](#recording).
 - **Gives when it is there to be found:** [date](#date), [title](#title), [speaker](#speaker), [passage](#passage).
-- **Tools that do it:** [take-in](tools.md#take-in).
+- **Tools that do it:** [take-from-storage](tools.md#take-from-storage), [take-in](tools.md#take-in).
 
 ### Transcribe
 

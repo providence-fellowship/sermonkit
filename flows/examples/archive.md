@@ -55,7 +55,7 @@ Blue steps are done by code. Yellow steps are done by the agent. Green steps wai
 
 ### 3. Transcribe with Whisper
 
-- **Tool:** `transcribe`. Turns the recording into a transcript of timed sentences, with the Whisper speech-to-text model running on this machine. Uses a graphics card when there is one, and the processor otherwise.
+- **Tool:** `transcribe`. Turns the recording into a transcript of timed sentences, with the Whisper speech-to-text model running on this machine. Uses a graphics card when there is one, and the processor otherwise. Where Whisper leaves a stretch of sound without words, often a reading of Scripture, it transcribes that stretch again on its own (docs/fixing-things.md, "Words missing from a transcript").
 - **Who:** code runs it.
 - **Needs:** recording (and uses, when there: title, speaker, passage).
 - **Gives:** transcript.
@@ -72,7 +72,7 @@ Blue steps are done by code. Yellow steps are done by the agent. Green steps wai
 
 ### 5. Make a plain slide
 
-- **Tool:** `slide-plain`. Draws the sermon's picture from its details: the title large, with the passage, the speaker and the date, on the church's colour or on a background picture of the church's. The same layout every week, with no one's judgement in it.
+- **Tool:** `slide-plain`. Draws the sermon's picture from its details: the title large, with the passage, the speaker and the date, on the church's colour or on a background picture of the church's. The words are always in a colour that can be read on the background, whether the church's colours are light or dark. The same layout every week, with no one's judgement in it.
 - **Who:** code runs it.
 - **Needs:** title (and uses, when there: passage, speaker, date).
 - **Gives:** picture.
@@ -88,7 +88,7 @@ Blue steps are done by code. Yellow steps are done by the agent. Green steps wai
 
 ### 7. Write the posts
 
-- **Tool:** `write-posts`. Writes the title and the words to post with the sermon in each place the church posts to, from the sermon's summary and details. The words are kept with the sermon, under each place.
+- **Tool:** `write-posts`. Writes the title and the words to post with the sermon in each place the church posts to, from the sermon's summary and details. The words are kept with the sermon, under each place. A sermon with no speaker is posted naming no one.
 - **Who:** the agent does it, following the tool's description.
 - **Needs:** title (and uses, when there: summary, transcript, speaker, passage, sections).
 - **Gives:** wording.
@@ -99,12 +99,12 @@ Blue steps are done by code. Yellow steps are done by the agent. Green steps wai
 
 - **Tool:** `post`. Puts the sermon up in one place with the title and words written for that place, and brings back the link. A flow uses it once for each place: YouTube, Spotify, Facebook, or any other the church has a provider for. How the place is reached is the provider's, by the way in the church chose.
 - **Who:** the agent does it, following the tool's description.
-- **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date).
+- **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date, altered or ai-made).
 - **Gives:** places.
 - **Set for this step:** `place` = `youtube`.
 - **Comes after:** Make a video from the audio and the picture, Write the posts.
 
-A sermon needs somewhere to play before the website can show it. To post old recordings to Spotify instead, give this step `place = "spotify"` and write for the place "spotify" in the step before.
+Posting gives the sermon's page a player; without it the website shows the sermon to be read. To post old recordings to Spotify instead, give this step `place = "spotify"` and write for the place "spotify" in the step before.
 
 ### 9. Save the church's work to its repository
 

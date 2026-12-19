@@ -25,13 +25,19 @@ What you will see, in order. Names of buttons change; the order has not.
 1. **New episode** (on the show's home, or under Episodes). A page asks for a file.
    Choose it. The upload starts at once.
 2. **Details.** Title and description: paste them exactly as given. **Episode art** or
-   cover: upload the sermon's picture when it has one. Leave the season and episode
+   cover: upload the sermon's picture when it has one. Spotify crops art to a square,
+   so the kit gives you a square copy of the picture (named in the material); upload
+   that one, never the wide slide, whose title would be cut off at both sides. Leave the season and episode
    numbers empty unless the church's notes say otherwise. Content: not explicit.
-3. **Publish date.** Choose "now". The date listeners see is then today's; where the
-   page lets you set the date, set it to the sermon's date.
+3. **Publish date.** Choose "now". The wizard offers only now or a time to come, not
+   a day that has passed.
 4. **Review**, then **Publish**. Spotify must finish processing the file before it
    will publish, so wait for that here. With one browser, do the next place after
    this one, not at the same time.
+5. **The sermon's date.** For a sermon preached before today, open the episode
+   again from **Episodes**, then its **Details**, then **Schedule**. There a day that
+   has passed is accepted: set the sermon's date and save. That date then shows on
+   the episode's page and in the feed.
 
 A video is refused when its key frames are 15 seconds or more apart. The kit's
 `make-video` puts one every 10 seconds; a video made another way may need making again.
@@ -40,15 +46,19 @@ The episode's page opens, or it is at the top of Episodes. Its address is the `u
 The episode's id is the last part of that address. Processing a video takes some
 minutes; the page already exists.
 
-Before step 1, open **Episodes** and look for this title. If it is there, do not upload
-again: hand back that one.
-
 **The feed.** The setting `also_feed` is `$also_feed`. When it is true: the show's feed
-is `$feed`. After publishing, fetch the feed and find the item with this title. Hand back a second entry,
+is `$podcast_feed` (the `podcast` provider's `feed`, in config/podcast.toml). After publishing, fetch the feed and find the item with this title. Hand back a second entry,
 under the place `podcast`: `id` (the item's guid), `url` (the item's link), `audio` (the
 address in its enclosure, beginning https://) and `at`. The feed can take up to an hour
 to show a new episode. If it is not there after a few minutes, hand back the `spotify`
 entry alone and say the feed had not caught up: the next sync from the feed adds it.
+
+## posting.find
+
+Open **Episodes** and look for this sermon: the title given, from about the sermon's
+date. A draft or a scheduled episode counts. If it is there, that is the episode: hand
+back its page's address as the `url`, the last part of that address as the `id`, and
+when it went up as `at`, and put nothing up. If it is not there, say so.
 
 ## Check
 

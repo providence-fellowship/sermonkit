@@ -14,8 +14,12 @@ in a browser is not the same thing. Giving that control is the Page owner's step
 Post the video to the Page with the title and the words exactly as given, the sermon's
 picture as its cover, and its subtitle file as captions.
 
-Before you post, list the Page's recent posts and look for this title. If it is there,
-do not post again: hand back that one.
+## posting.find
+
+List the Page's recent posts through the connection and look for this sermon: the
+title given, or the words, from about the sermon's date. If it is there, that is the
+post: hand back its `id`, `url` and `at`, and put nothing up. If it is not there, say
+so.
 
 ## Check
 

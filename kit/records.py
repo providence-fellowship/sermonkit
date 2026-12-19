@@ -27,7 +27,7 @@ MARKER = DATA / "kit.json"
 KEYS = (
     "id", "title", "date", "speaker", "passage", "topical", "description", "summary",
     "topics", "sections", "duration", "published", "bounds", "recording", "video", "loudness",
-    "transcript", "picture", "subtitles", "places", "hidden", "note", "flow", "filled",
+    "transcript", "picture", "subtitles", "places", "altered", "hidden", "note", "flow", "filled",
 )
 PLACE_KEYS = ("id", "url", "audio", "bytes", "offset", "at", "hidden", "title", "words")
 
@@ -192,6 +192,7 @@ def transcript_text(transcript: dict) -> str:
         "{",
         f' "model": {dump(transcript["model"])},',
         f' "duration": {dump(transcript["duration"])},',
+        *(f' "{key}": {dump(transcript[key])},' for key in ("filled", "unheard") if key in transcript),
         ' "segments": [',
         ",\n".join(f"  [{dump(s[0])}, {dump(s[1])}, {dump(s[2])}]" for s in transcript["segments"]),
         " ]",
@@ -240,9 +241,37 @@ def playable(record: dict) -> list[dict]:
     return out
 
 
-def is_public(record: dict) -> bool:
-    """A sermon is on the website once it has a title, a date and somewhere to play."""
-    return bool(record.get("title") and record.get("date") and playable(record)) and not record.get("hidden")
+NONE_READY = ("No sermon is ready for the website yet. A sermon is shown once it has a title, a date, and "
+              "somewhere to play or a transcript to read. `uv run kit next` says what each one is waiting for.")
+
+
+def is_public(record: dict, readable: bool | None = None) -> bool:
+    """A sermon is on the website once it has a title, a date, and somewhere to play or a
+    transcript to read. A sermon with nowhere to play is shown to read unless the website's
+    setting `readable` is off; `readable` given here stands in for that setting."""
+    if record.get("hidden") or not (record.get("title") and record.get("date")):
+        return False
+    if playable(record):
+        return True
+    if readable is None:
+        readable = shown_to_read()
+    return readable and has(record, "transcript")
+
+
+def to_read_only(record: dict) -> bool:
+    """On the website to be read, with nowhere to play yet."""
+    return is_public(record) and not playable(record)
+
+
+def shown_to_read() -> bool:
+    """The website's setting `readable`: whether a sermon with a transcript and nowhere to
+    play is shown, to be read. On unless the church turned it off."""
+    from . import products
+
+    try:
+        return bool(products.settings_for("sermon-index").get("readable", True))
+    except Exception:  # no website, or its settings cannot be read: the default
+        return True
 
 
 def recording_path(record: dict) -> Path | None:
@@ -252,6 +281,35 @@ def recording_path(record: dict) -> Path | None:
         return None
     path = WORK / record["id"] / held["file"]
     return path if path.exists() else None
+
+
+WORK_FILES = ("recording", "video", "subtitles")  # pieces kept as files in work/, which git never holds
+
+
+def elsewhere(record: dict) -> dict[str, str]:
+    """The sermon's working files that its record names and this machine does not have:
+    {piece: "work/<id>/<file>"}. Made on another machine, they stay there: work/ is never
+    saved to the repository."""
+    out = {}
+    for piece in WORK_FILES:
+        pointer = record.get(piece)
+        if isinstance(pointer, dict) and pointer.get("file") and not (WORK / record["id"] / pointer["file"]).exists():
+            out[piece] = f"work/{record['id']}/{pointer['file']}"
+    return out
+
+
+def here(record: dict) -> dict[str, str]:
+    """The sermon's working files that are on this machine: {piece: "work/<id>/<file>"}."""
+    out = {}
+    for piece in WORK_FILES:
+        pointer = record.get(piece)
+        if isinstance(pointer, dict) and pointer.get("file") and (WORK / record["id"] / pointer["file"]).exists():
+            out[piece] = f"work/{record['id']}/{pointer['file']}"
+    return out
+
+
+AWAY = ("made on another machine and not on this one. Do this step on that machine, or copy the sermon's "
+        "folder in work/ from there to here (docs/fixing-things.md, \"A sermon's files on another machine\")")
 
 
 def has(record: dict, piece: str, settings: dict | None = None) -> bool:
@@ -355,16 +413,22 @@ def store_picture(sermon_id: str, source: Path) -> dict:
 
 
 def _bring(source: Path, target: Path) -> None:
-    """Put a recording in a sermon's working folder without a second copy where the disk
-    allows it (a hard link), and with a copy where it does not."""
+    """Put a file in a sermon's working folder. A file from outside `work/` (a recording
+    someone handed over, or one from a folder of old recordings) is copied, so the
+    church's copy cannot change when the original is changed or remade. A file the kit
+    made itself in `work/` is linked where the disk allows it, to save space, as nothing
+    else writes to it."""
     if target.exists():
         if target.samefile(source):
             return
         target.unlink()
-    try:
-        os.link(source, target)
-    except OSError:
-        shutil.copy2(source, target)
+    if WORK.resolve() in source.resolve().parents:
+        try:
+            os.link(source, target)
+            return
+        except OSError:
+            pass
+    shutil.copy2(source, target)
 
 
 def put(record: dict, piece: str, value, *, by: str, tool: str = "", model: str = "",
@@ -429,6 +493,9 @@ def put(record: dict, piece: str, value, *, by: str, tool: str = "", model: str 
                   "kind": value["kind"]}
         if value.get("duration") is not None:
             stored["duration"] = value["duration"]
+        # The fingerprint is the recording as it arrived: a levelled or cut copy keeps it.
+        if fingerprint := value.get("fingerprint") or old.get("fingerprint"):
+            stored["fingerprint"] = fingerprint
     elif piece in ("subtitles", "video"):
         source, folder = Path(value["file"]), WORK / sermon_id
         if source.is_absolute() and source.parent.resolve() != folder.resolve():

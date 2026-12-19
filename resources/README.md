@@ -4,7 +4,8 @@ Files a tool's settings point at, one folder a tool: `resources/<tool>/`. For a 
 church made for itself, the folder is `resources/custom-<name>/`.
 
 A tool that needs more than words keeps it here: example slides that show the church's
-design language (`resources/slide-designed/`), a background picture or a font for plain
+design language, with the brief the church gave at set-up (`brief.md`) and what it
+has said about slides since (`learned.md`) (`resources/slide-designed/`), a background picture or a font for plain
 slides (`resources/slide-plain/`). The tool's settings in `config/<tool>.toml` name the
 files.
 

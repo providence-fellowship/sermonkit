@@ -13,13 +13,15 @@ A church can make tools of its own in `custom/tools/`, called with `custom-` in 
 | Tool | Does | Who does it |
 | --- | --- | --- |
 | [cut-recording](#cut-recording) | Cut the recording to the sermon | code |
-| [fetch-recording](#fetch-recording) | Fetch the recording | code |
+| [fetch-recording](#fetch-recording) | Fetch the recording | code or the agent, by the provider's way in |
+| [file-in-storage](#file-in-storage) | File the recording in the church's storage | code or the agent, by the provider's way in |
+| [find-post](#find-post) | Find the sermon's post in a place | code or the agent, by the provider's way in |
 | [grab-frame](#grab-frame) | Grab a frame from the video | code |
 | [hand-over](#hand-over) | Hand over the recording | a person |
 | [hide-stream](#hide-stream) | Hide the live stream | the agent |
 | [import-archive](#import-archive) | Import a folder of old recordings | code |
-| [import-podcast](#import-podcast) | Import from a podcast feed | code |
-| [import-youtube](#import-youtube) | Import from a YouTube playlist | code |
+| [import-podcast](#import-podcast) | Import from a podcast feed | code or the agent, by the provider's way in |
+| [import-youtube](#import-youtube) | Import from YouTube | code or the agent, by the provider's way in |
 | [level-audio](#level-audio) | Level the audio | code |
 | [make-subtitles](#make-subtitles) | Make subtitles from the transcript | code |
 | [make-video](#make-video) | Make a video from the audio and the picture | code |
@@ -30,6 +32,7 @@ A church can make tools of its own in `custom/tools/`, called with `custom-` in 
 | [send](#send) | Save the church's work to its repository | code or the agent, by the provider's way in |
 | [slide-designed](#slide-designed) | Make a designed slide | the agent |
 | [slide-plain](#slide-plain) | Make a plain slide | code |
+| [take-from-storage](#take-from-storage) | Take in the newest recording from the church's storage | code or the agent, by the provider's way in |
 | [take-in](#take-in) | Take in a recording | a person |
 | [transcribe](#transcribe) | Transcribe with Whisper | code |
 | [write-posts](#write-posts) | Write the posts | the agent |
@@ -58,22 +61,6 @@ Set-up:
 
 - ffmpeg is installed. Install ffmpeg from ffmpeg.org, or with the machine's package manager (`winget install ffmpeg`, `brew install ffmpeg`, `apt install ffmpeg`).
 
-### <a id="fetch-recording"></a>Fetch the recording
-
-`fetch-recording`. Downloads a sermon's recording from a place it is already posted (a podcast's audio file, or a YouTube video) into the working folder, so other steps can work on it.
-
-- **Task:** [Fetch the recording](tasks.md#fetch-the-recording).
-- **Works best for:** A church whose sermons are already posted somewhere. Podcast audio downloads anywhere. YouTube needs a home or office connection: it refuses downloads from GitHub and other hosted servers.
-- **Cost:** Free. Downloads one file: tens of megabytes for audio, up to a few gigabytes for a long video.
-
-Settings (the church's go in `config/fetch-recording.toml`):
-
-| Setting | What it is | Default |
-| --- | --- | --- |
-| `want` | What to fetch from a place that has both: "audio" (smaller, enough for a transcript) or "video" (needed to cut a sermon's video out of a stream). | `"audio"` |
-| `place` | The place to fetch from, by the name it has in the record. Leave empty for the first place that plays. | `""` |
-| `height` | For video, the tallest picture to fetch, in lines. | `1080` |
-
 ### <a id="grab-frame"></a>Grab a frame from the video
 
 `grab-frame`. Saves one frame of the sermon's video as its picture. Useful when the video opens on a slide that shows the title, speaker and passage, for a step that reads them.
@@ -98,7 +85,7 @@ Set-up:
 
 - **Task:** [Import an archive](tasks.md#import-an-archive).
 - **Works best for:** Years of recordings on a disk, named in a regular way. Run it on the machine that holds them.
-- **Cost:** Free. The recordings are linked into the working folder, not copied, where the disk allows it.
+- **Cost:** Free. Each recording is copied into the working folder, so take in a batch at a time (`--limit`) on a disk that is nearly full.
 
 Given when a sermon is begun (`uv run kit start FLOW --name value`):
 
@@ -117,54 +104,6 @@ Settings (the church's go in `config/import-archive.toml`):
 Set-up:
 
 - ffmpeg is installed (it tells the kit what kind of file each recording is). Install ffmpeg from ffmpeg.org, or with the machine's package manager (`winget install ffmpeg`, `brew install ffmpeg`, `apt install ffmpeg`).
-
-### <a id="import-podcast"></a>Import from a podcast feed
-
-`import-podcast`. Reads the church's podcast feed and begins a record for each episode: its title, date, speaker and passage (read from the episode's description), its picture, and where it plays. It works with any podcast host, because every host publishes a feed. Run again, it adds what is new and fills in what the feed has since gained, such as the audio file of an episode the agent posted to Spotify.
-
-- **Task:** [Import what is already posted](tasks.md#import-what-is-already-posted).
-- **Works best for:** A church that already posts each sermon to a podcast. Runs anywhere, GitHub included.
-- **Cost:** Free. One request to the feed each run.
-
-Given when a sermon is begun (`uv run kit start FLOW --name value`):
-
-- `--limit`: Add at most this many new sermons, the newest first. A way to start with part of a large back catalogue.
-- `--feed_file`: Read the feed from a file on this machine instead of the address.
-
-Settings (the church's go in `config/import-podcast.toml`):
-
-| Setting | What it is | Default |
-| --- | --- | --- |
-| `feed` | The podcast feed's address. | none: the church gives it |
-| `place` | The name this place has in a sermon's record. | `"podcast"` |
-| `speaker` | Who preached, for an episode whose description names no one. For a church with one regular preacher. Leave empty for none. | `""` |
-| `since` | Leave out anything posted before this day, written like "2026-12-01". For a church that wants this done only for what it posts from now on. Leave empty to bring in everything that is there. | `""` |
-
-### <a id="import-youtube"></a>Import from a YouTube playlist
-
-`import-youtube`. Reads a YouTube playlist and begins a record for each video: its title, date, the passage named in its title or description, its thumbnail, and where it plays. Private, deleted, upcoming and live videos are left for a later run.
-
-- **Task:** [Import what is already posted](tasks.md#import-what-is-already-posted).
-- **Works best for:** A church that already posts each sermon, or streams each service, to YouTube. Needs a home or office connection: YouTube refuses requests for a video's details from GitHub and other hosted servers.
-- **Cost:** Free. One request for the playlist, then one for each new video, two seconds apart.
-
-Given when a sermon is begun (`uv run kit start FLOW --name value`):
-
-- `--limit`: Look up at most this many new videos, in playlist order.
-
-Settings (the church's go in `config/import-youtube.toml`):
-
-| Setting | What it is | Default |
-| --- | --- | --- |
-| `playlist` | The playlist's address, or its id. | none: the church gives it |
-| `place` | The name this place has in a sermon's record. | `"youtube"` |
-| `speaker` | Who preached, for a video whose description names no one. For a church with one regular preacher. Leave empty for none. | `""` |
-| `pause` | Seconds to wait between requests for videos, so YouTube does not refuse them. | `2.0` |
-| `since` | Leave out anything posted before this day, written like "2026-12-01". For a church that wants this done only for what it posts from now on. Leave empty to bring in everything that is there. | `""` |
-
-Set-up:
-
-- The program that reads YouTube (yt-dlp) is installed. Run `uv sync --extra youtube` in the church's folder.
 
 ### <a id="level-audio"></a>Level the audio
 
@@ -226,7 +165,7 @@ Set-up:
 
 ### <a id="slide-plain"></a>Make a plain slide
 
-`slide-plain`. Draws the sermon's picture from its details: the title large, with the passage, the speaker and the date, on the church's colour or on a background picture of the church's. The same layout every week, with no one's judgement in it.
+`slide-plain`. Draws the sermon's picture from its details: the title large, with the passage, the speaker and the date, on the church's colour or on a background picture of the church's. The words are always in a colour that can be read on the background, whether the church's colours are light or dark. The same layout every week, with no one's judgement in it.
 
 - **Task:** [Make a slide](tasks.md#make-a-slide).
 - **Works best for:** A church that wants a clean, consistent picture for every sermon with nothing to set up. For slides with their own artwork each week, use slide-designed.
@@ -239,8 +178,8 @@ Settings (the church's go in `config/slide-plain.toml`):
 | `background` | The background colour, such as "#0a0a0b". Leave empty to use the band colour from [branding.colors] in church.toml. | `""` |
 | `background_picture` | A picture to draw behind the words, as a file name in resources/slide-plain/. It is darkened so the words stay readable. Leave empty for a plain colour. | `""` |
 | `darken` | How much a background picture is darkened, from 0 (not at all) to 1 (black). | `0.55` |
-| `text` | The colour of the words. | `"#ffffff"` |
-| `accent` | The colour of the line under the title and of the passage. Leave empty to use the accent colour from [branding.colors] in church.toml. | `""` |
+| `text` | The colour of the words. Leave empty to use the band-text colour from [branding.colors] in church.toml. Whatever is chosen, a colour that could not be read on the background is passed over for the church's other band-text colour, then for black or white. | `""` |
+| `accent` | The colour of the line under the title and of the passage. Leave empty to use the accent colour from [branding.colors] in church.toml. If it could not be read on the background, the dark-mode accent is tried, then the colour of the words. | `""` |
 | `show` | What is written under the title, in this order. Any of "passage", "speaker", "date". | `["passage", "speaker", "date"]` |
 | `font` | A font file (.ttf or .otf) for the words, as a file name in resources/slide-plain/. Leave empty for the built-in font. | `""` |
 | `font_bold` | A font file for the title, as a file name in resources/slide-plain/. Leave empty to use 'font'. | `""` |
@@ -250,25 +189,26 @@ Settings (the church's go in `config/slide-plain.toml`):
 
 ### <a id="transcribe"></a>Transcribe with Whisper
 
-`transcribe`. Turns the recording into a transcript of timed sentences, with the Whisper speech-to-text model running on this machine. Uses a graphics card when there is one, and the processor otherwise.
+`transcribe`. Turns the recording into a transcript of timed sentences, with the Whisper speech-to-text model running on this machine. Uses a graphics card when there is one, and the processor otherwise. Where Whisper leaves a stretch of sound without words, often a reading of Scripture, it transcribes that stretch again on its own (docs/fixing-things.md, "Words missing from a transcript").
 
 - **Task:** [Transcribe](tasks.md#transcribe).
 - **Works best for:** Any machine with a few gigabytes of memory. With a graphics card an hour of preaching takes about a minute; on a processor alone, from a quarter of the recording's length on a recent laptop to all of it on a small hosted machine.
-- **Cost:** Free. The first run downloads the model (about 1.6 GB for the default).
+- **Cost:** Free. The first run downloads the model by itself (about 1.6 GB for the default), one file at a time, from huggingface.co and one Hugging Face download server.
 
 Settings (the church's go in `config/transcribe.toml`):
 
 | Setting | What it is | Default |
 | --- | --- | --- |
 | `model` | The Whisper model. | `"large-v3-turbo"` |
-| `hint` | Extra words the model should expect, such as preachers' names and words the church uses. The church's name and place, and the sermon's title, speaker and passage when they are known, are always included. | `""` |
+| `hint` | Words the model should expect, such as a name it spells wrong in every sermon. Leave it empty unless one does: Whisper takes a hint as words it has already heard, and with one it is more likely to leave a sentence out. Left empty, nothing is sent. | `""` |
 | `language` | The language spoken, as a two-letter code. | `"en"` |
-| `device` | Where the model runs: "auto" uses a graphics card when there is one. | `"auto"` |
+| `device` | Where the model runs: "auto" uses a graphics card when this machine has one it can use, and the processor otherwise. The church's settings are the same on every machine its work is done on, so leave it "auto" unless every one of them is the same; "cuda" or "cpu" only forces it. | `"auto"` |
 | `batch_size` | How many stretches of sound are worked on at once. 0 lets the tool choose: 8 on a graphics card, 4 on a processor. | `0` |
 
 Set-up:
 
-- The Whisper program (faster-whisper) is installed. Run `uv sync --extra transcribe` in the church's folder. Add `--extra gpu` on a machine with an NVIDIA graphics card.
+- The Whisper program (faster-whisper) is installed. Run `uv sync --extra transcribe` in the church's folder. On a machine with an NVIDIA graphics card, run `uv sync --extra transcribe --extra gpu` instead. Other extras the church uses go in the same command (`--extra youtube`), since `uv sync` takes away what it is not told to keep.
+- The Whisper model is on this machine. faster-whisper downloads the model (a CTranslate2 model, about 1.6 GB for the default) by itself the first time this tool runs: let it, and run the step. It comes one file at a time from huggingface.co and one Hugging Face download server (a name ending in hf.co), then loads from disk with no more requests. Do not download the model's files yourself. An agent whose machine asks its person to approve each network request asks them once, before the first run, to always allow huggingface.co and hf.co; a download that stopped carries on from where it stopped when the step is run again.
 
 ## Tools the agent does
 
@@ -307,8 +247,8 @@ Settings (the church's go in `config/read-picture.toml`):
 
 | Setting | What it is | Default |
 | --- | --- | --- |
-| `answered_by` | Who answers: "agent" (the agent running the kit, which is also the language model) or a language-model service the kit calls itself ("gemini"). | `"agent"` |
-| `model` | With a service, the model to ask. With an agent, a label saved with the answer. | `""` |
+| `answered_by` | Who answers: a provider that offers the service `answering` (`uv run kit providers`). "agent", the default, is the church's own agent, which does the job itself; "gemini" is a model the kit asks in the agent's place. | `"agent"` |
+| `model` | With a provider that answers, the model to ask; left empty, the provider's own `model` setting. With the agent, a label saved with the answer. | `""` |
 | `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
 
 ### <a id="read-transcript"></a>Read the transcript
@@ -323,9 +263,9 @@ Settings (the church's go in `config/read-transcript.toml`):
 
 | Setting | What it is | Default |
 | --- | --- | --- |
-| `answered_by` | Who answers: "agent" (the agent running the kit, which is also the language model) or a language-model service the kit calls itself ("gemini"). | `"agent"` |
-| `model` | With a service, the model to ask. With an agent, a label saved with the answer. | `""` |
-| `preacher` | How summaries refer to the preacher. It completes the sentence "Refer to the preacher ...". | see `uv run kit tool read-transcript` |
+| `answered_by` | Who answers: a provider that offers the service `answering` (`uv run kit providers`). "agent", the default, is the church's own agent, which does the job itself; "gemini" is a model the kit asks in the agent's place. | `"agent"` |
+| `model` | With a provider that answers, the model to ask; left empty, the provider's own `model` setting. With the agent, a label saved with the answer. | `""` |
+| `preacher` | How summaries refer to the preacher. It completes the sentence "Refer to the preacher ...". For a sermon with no speaker, the reader names no one, whatever this says. | see `uv run kit tool read-transcript` |
 | `title_from` | Where the sermon's title comes from: "details" keeps the title it has, tidied. "picture" reads the title shown in the sermon's picture, for a church whose recordings are all named alike ("Sunday Service - June 14"); when the picture shows none, the title it has is kept. | `"details"` |
 | `title_when_missing` | What to do when a sermon arrives with no title: "leave" gives none, and the sermon waits for a person to give one. "write" has the reader write one from the sermon (the preacher's own name for it when they say one). Use "write" only in a flow where someone from the church sees the title before it goes out. | `"leave"` |
 | `whole_service` | The recording is a whole service, so find where the sermon itself starts and stops. | `false` |
@@ -334,29 +274,29 @@ Settings (the church's go in `config/read-transcript.toml`):
 
 ### <a id="slide-designed"></a>Make a designed slide
 
-`slide-designed`. The agent makes the sermon's picture itself, following the design language the church has agreed with it: the style, the colours, where the words go, what kind of artwork suits a passage. Examples of slides the church likes are kept in resources/slide-designed/ for it to look at.
+`slide-designed`. The agent makes the sermon's picture itself, in the church's design language: the style, the colours, where the words go, what kind of artwork suits a passage. It starts on the first Sunday from a brief the kit writes from the church's branding (colours, fonts, logo, share picture), adds what the church said it likes at set-up, and gets better each week: whatever the church says about the slide at approval is written down, and the slides it chose are kept as examples.
 
 - **Task:** [Make a slide](tasks.md#make-a-slide).
 - **Works best for:** A church that wants each sermon's picture to have its own artwork in a consistent style, and whose agent can make pictures.
-- **Cost:** Whatever the agent's picture-making costs for one picture a sermon.
+- **Cost:** Whatever the agent's picture-making costs for a few pictures a sermon.
 
 Settings (the church's go in `config/slide-designed.toml`):
 
 | Setting | What it is | Default |
 | --- | --- | --- |
-| `design` | The church's design language for slides, written out in full with the church: style, colours, fonts, where the title, passage, speaker and date go, what artwork is wanted and what is never wanted. | none: the church gives it |
+| `design` | The church's design language for slides, once it is agreed: style, colours, fonts, where the title, passage, speaker and date go, what artwork is wanted and what is never wanted. Leave empty to work from a brief the kit writes from [branding] in church.toml, with resources/slide-designed/brief.md and learned.md. | `""` |
+| `options` | How many different slides to make for each sermon. The first is the sermon's picture; the others are shown beside it at approval, so the church can choose and the agent can learn what it likes. 1 once the look is settled. | `2` |
 | `width` | The slide's width in pixels. | `1920` |
 | `height` | The slide's height in pixels. | `1080` |
 | `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
 
 Set-up:
 
-- The church and the agent have talked through how slides should look, and the result is written in 'design'. Ask the church for slides it likes, put them in resources/slide-designed/, agree the design language together, make one or two slides to show, and write what was agreed in config/slide-designed.toml.
-- The agent can make pictures, and a slide it made has been shown to the church. Make a slide for a recent sermon and show it. If the agent cannot make pictures, use slide-plain.
+- The agent can make pictures, and a slide it made has been shown to the church. Ask the church once for slides it likes and anything it never wants, and write that in resources/slide-designed/brief.md, with any example slides beside it. Make a slide for a recent sermon and show it. If the agent cannot make pictures, use slide-plain.
 
 ### <a id="write-posts"></a>Write the posts
 
-`write-posts`. Writes the title and the words to post with the sermon in each place the church posts to, from the sermon's summary and details. The words are kept with the sermon, under each place.
+`write-posts`. Writes the title and the words to post with the sermon in each place the church posts to, from the sermon's summary and details. The words are kept with the sermon, under each place. A sermon with no speaker is posted naming no one.
 
 - **Task:** [Write the posts](tasks.md#write-the-posts).
 - **Works best for:** A church that posts sermons to places that each want a title and a description.
@@ -366,11 +306,11 @@ Settings (the church's go in `config/write-posts.toml`):
 
 | Setting | What it is | Default |
 | --- | --- | --- |
-| `answered_by` | Who answers: "agent" (the agent running the kit, which is also the language model) or a language-model service the kit calls itself ("gemini"). | `"agent"` |
-| `model` | With a service, the model to ask. With an agent, a label saved with the answer. | `""` |
+| `answered_by` | Who answers: a provider that offers the service `answering` (`uv run kit providers`). "agent", the default, is the church's own agent, which does the job itself; "gemini" is a model the kit asks in the agent's place. | `"agent"` |
+| `model` | With a provider that answers, the model to ask; left empty, the provider's own `model` setting. With the agent, a label saved with the answer. | `""` |
 | `places` | The places to write for, by the names they have in a sermon's record, such as ["youtube", "facebook"]. | none: the church gives it |
 | `voice` | How the church's posts should sound, in a sentence or two. Written with the church. | see `uv run kit tool write-posts` |
-| `title` | How a post's title is made up, using {title}, {speaker}, {passage} and {date}. | `"{title} \| {passage}"` |
+| `title` | How a post's title is made up, using {title}, {speaker}, {passage} and {date}. A part the sermon does not have is left out with its punctuation, so a sermon with no speaker names no one. | `"{title} \| {passage}"` |
 | `per_place` | For a place whose posts differ from the rest: a table for that place with its own 'voice', its own 'title' pattern, or both. They stand in for the ones above for that place only. For example: per_place = { facebook = { voice = "Two short lines. No speaker, no link.", title = "{title}" } }. | `{}` |
 | `from_transcript` | Give the writer the whole transcript as well as the summary. Better words, for about fifty times the reading. | `false` |
 | `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
@@ -389,7 +329,7 @@ Something only a person can hand over.
 
 Given when it is run:
 
-- `--file` (required): The recording: an audio or a video file on this machine.
+- `--file` (required): The recording: an audio or a video file on this machine. The kit keeps a copy of its own in work/, so the original can be moved or changed afterwards.
 
 Set-up:
 
@@ -420,10 +360,10 @@ Given when a sermon is begun (`uv run kit start FLOW --name value`):
 
 Given when a sermon is begun (`uv run kit start FLOW --name value`):
 
-- `--file` (required): The recording: an audio or video file on this machine.
+- `--file` (required): The recording: an audio or video file on this machine. The kit keeps a copy of its own in work/, so the original can be moved or changed afterwards.
 - `--date`: The day it was preached, such as 2026-03-08.
 - `--title`: The sermon's title.
-- `--speaker`: Who preached.
+- `--speaker`: Who preached. Leave it out when nobody is to be named; the speaker setting stands in when it is set.
 - `--passage`: The passage it was preached from, such as "Ephesians 6:10-20".
 
 Settings (the church's go in `config/take-in.toml`):
@@ -431,6 +371,7 @@ Settings (the church's go in `config/take-in.toml`):
 | Setting | What it is | Default |
 | --- | --- | --- |
 | `date_when_missing` | What the sermon's date is when none is given and the file's name holds none: "ask" leaves it empty for someone to give, "last-sunday" takes the Sunday on or before the day the file is handed over, "today" takes that day. | `"ask"` |
+| `speaker` | Who preached, for a recording handed over with no speaker given. For a church with one regular preacher. Leave empty for none: the sermon then names no one, on the slide, in the posts or on the website. | `""` |
 
 Set-up:
 
@@ -439,6 +380,100 @@ Set-up:
 ## Tools that work through a provider
 
 What they do is the same for every church; how they get in to the outside system is the provider's, by the way in the church chose. Where that way is a program, code runs the step. Where it is instructions, the agent does it. [Providers](providers.md) lists them.
+
+### <a id="fetch-recording"></a>Fetch the recording
+
+`fetch-recording`. Downloads a sermon's recording from a place it is already posted into the working folder, so other steps can work on it. A YouTube video is fetched through the provider `youtube` (by the program yt-dlp, with no account), a podcast episode's audio through `podcast`, and any other place through the provider named like it. An address that belongs to no provider, such as an audio file on the church's own site, is downloaded directly. It says which it did.
+
+- **Task:** [Fetch the recording](tasks.md#fetch-the-recording).
+- **Works best for:** A church whose sermons are already posted somewhere. Podcast audio downloads anywhere. YouTube needs a home or office connection: it refuses downloads from GitHub and other hosted servers.
+- **Cost:** Free. Downloads one file: tens of megabytes for audio, up to a few gigabytes for a long video.
+
+Settings (the church's go in `config/fetch-recording.toml`):
+
+| Setting | What it is | Default |
+| --- | --- | --- |
+| `provider` | The provider to fetch through. Left empty, it is chosen for each sermon from where it plays: the provider named like the place, `youtube` for a YouTube video, or none for an address that belongs to no provider. | `""` |
+| `want` | What to fetch from a place that has both: "audio" (smaller, enough for a transcript) or "video" (needed to cut a sermon's video out of a stream). | `"audio"` |
+| `place` | The place to fetch from, by the name it has in the record. Leave empty for the first place that plays. | `""` |
+| `height` | For video, the tallest picture to fetch, in lines. | `1080` |
+| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
+
+### <a id="file-in-storage"></a>File the recording in the church's storage
+
+`file-in-storage`. Moves the sermon's original recording out of the folder it arrived in, into the folder for recordings that are done, so the arrivals folder holds only what is still to do. It is moved, never copied or deleted. How the folder is reached is the storage provider's, by the way in the church chose.
+
+- **Task:** [File the recording](tasks.md#file-the-recording).
+- **Works best for:** A church whose recordings arrive in a shared folder (take-from-storage), as the last step of the week, once the sermon is posted everywhere.
+- **Cost:** Free. The agent's own effort where the way in is the website or the agent's own connection.
+
+Settings (the church's go in `config/file-in-storage.toml`):
+
+| Setting | What it is | Default |
+| --- | --- | --- |
+| `provider` | The provider this is done through. Left empty, it is the provider named like the place, or the only one that offers what the tool needs. | `""` |
+| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
+
+### <a id="find-post"></a>Find the sermon's post in a place
+
+`find-post`. Looks in one place for this sermon's post and brings back its link, putting nothing up. For a place the church posts to by hand, so the website and the record still get the link; and for a post an earlier try made before it stopped. Until the post is there, the step waits. How the place is reached is the provider's, by the way in the church chose.
+
+- **Task:** [Find a posting](tasks.md#find-a-posting).
+- **Works best for:** A church that posts to a place itself, by hand, and wants the kit to pick the link up. The `post` tool already looks first before it puts anything up.
+- **Cost:** Free. The agent's own effort where the way in is the website or the agent's own connection.
+
+Settings (the church's go in `config/find-post.toml`):
+
+| Setting | What it is | Default |
+| --- | --- | --- |
+| `provider` | The provider the place is reached through. Left empty, it is the provider named like the place. | `""` |
+| `place` | The place to look in, as it is named in a sermon's record: "youtube", "spotify", "facebook", or the name of another the church has a provider for. Each step says its own: with = { place = "facebook" }. | none: the church gives it |
+| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
+
+### <a id="import-podcast"></a>Import from a podcast feed
+
+`import-podcast`. Reads the church's podcast feed and begins a record for each episode: its title, date, speaker and passage (read from the episode's description), its picture, and where it plays. It works with any podcast host, because every host publishes a feed. Run again, it adds what is new and fills in what the feed has since gained, such as the audio file of an episode the agent posted to Spotify. The feed's address is the `podcast` provider's setting `feed`, in config/podcast.toml.
+
+- **Task:** [Import what is already posted](tasks.md#import-what-is-already-posted).
+- **Works best for:** A church that already posts each sermon to a podcast. Runs anywhere, GitHub included.
+- **Cost:** Free. One request to the feed each run.
+
+Given when a sermon is begun (`uv run kit start FLOW --name value`):
+
+- `--limit`: Add at most this many new sermons, the newest first. A way to start with part of a large back catalogue.
+- `--feed_file`: Read the feed from a file on this machine instead of the address.
+
+Settings (the church's go in `config/import-podcast.toml`):
+
+| Setting | What it is | Default |
+| --- | --- | --- |
+| `provider` | The provider the feed is read through. | `"podcast"` |
+| `place` | The name this place has in a sermon's record. | `"podcast"` |
+| `speaker` | Who preached, for an episode whose description names no one. For a church with one regular preacher. Leave empty for none. | `""` |
+| `since` | Leave out anything posted before this day, written like "2026-12-01". For a church that wants this done only for what it posts from now on. Leave empty to bring in everything that is there. | `""` |
+| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
+
+### <a id="import-youtube"></a>Import from YouTube
+
+`import-youtube`. Reads the church's YouTube playlist or channel and begins a record for each video: its title, date, the passage named in its title or description, its thumbnail, and where it plays. Private, deleted, upcoming and live videos are left for a later run. What it reads from is the `youtube` provider's setting `import_from`; reading YouTube is the provider's, by the program yt-dlp, with no account.
+
+- **Task:** [Import what is already posted](tasks.md#import-what-is-already-posted).
+- **Works best for:** A church that already posts each sermon, or streams each service, to YouTube. Needs a home or office connection: YouTube refuses requests for a video's details from GitHub and other hosted servers.
+- **Cost:** Free. One request for the list, then one for each new video, two seconds apart.
+
+Given when a sermon is begun (`uv run kit start FLOW --name value`):
+
+- `--limit`: Look up at most this many new videos, in the order they are listed.
+
+Settings (the church's go in `config/import-youtube.toml`):
+
+| Setting | What it is | Default |
+| --- | --- | --- |
+| `provider` | The provider YouTube is read through. | `"youtube"` |
+| `place` | The name this place has in a sermon's record. | `"youtube"` |
+| `speaker` | Who preached, for a video whose description names no one. For a church with one regular preacher. Leave empty for none. | `""` |
+| `since` | Leave out anything posted before this day, written like "2026-12-01". For a church that wants this done only for what it posts from now on. Leave empty to bring in everything that is there. | `""` |
+| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
 
 ### <a id="post"></a>Post the sermon to a place
 
@@ -471,3 +506,24 @@ Settings (the church's go in `config/send.toml`):
 | `provider` | The provider that holds the church's repository. | `"github"` |
 | `message` | The note saved with the change. {title} stands for the sermon's title, or "12 sermons" when several go at once. | `"Sermon data: {title}"` |
 | `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
+
+### <a id="take-from-storage"></a>Take in the newest recording from the church's storage
+
+`take-from-storage`. Begins a sermon from the newest recording in the folder the church's recordings arrive in, such as a Google Drive folder the person who records drops each week's file into. A recording already taken in is left out, so running it twice begins nothing twice. How the folder is reached is the storage provider's, by the way in the church chose.
+
+- **Task:** [Take in a recording](tasks.md#take-in-a-recording).
+- **Works best for:** A church whose recording is dropped into a shared folder each week, so the week can start with nobody handing anything over.
+- **Cost:** Free. The agent's own effort where the way in is the website or the agent's own connection.
+
+Settings (the church's go in `config/take-from-storage.toml`):
+
+| Setting | What it is | Default |
+| --- | --- | --- |
+| `provider` | The provider this is done through. Left empty, it is the provider named like the place, or the only one that offers what the tool needs. | `""` |
+| `date_when_missing` | What the sermon's date is when the file's name holds none: "ask" leaves it empty for someone to give, "last-sunday" takes the Sunday on or before the day it is taken in, "today" takes that day. | `"ask"` |
+| `speaker` | Who preached, for every recording taken in. For a church with one regular preacher; a person can still give another with `uv run kit set`. Leave empty for none: the sermon then names no one, on the slide, in the posts or on the website. | `""` |
+| `instructions` | More for the agent to follow, in the church's own words, given after the tool's own prompt. For what the tool's other settings cannot say. | `""` |
+
+Set-up:
+
+- ffmpeg is installed (it tells the kit what kind of file arrived). Install ffmpeg from ffmpeg.org, or with the machine's package manager (`winget install ffmpeg`, `brew install ffmpeg`, `apt install ffmpeg`).

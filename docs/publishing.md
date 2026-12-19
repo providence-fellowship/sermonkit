@@ -32,7 +32,10 @@ after = ["approve", "video", "subtitles"]
 `post` is the same for every place. It says what goes up: the title and words written
 for that place, exactly; the video, or the recording; the picture as the cover; the
 subtitle file as captions. And it says what must never happen: the same sermon posted
-twice.
+twice. So every post **looks first**: each provider says how to find a sermon's post in
+its place (its action `posting.find`), and that comes ahead of the posting in the
+agent's job, or runs first where the way in is a program. A post an earlier try made,
+or one a person made by hand, is handed back and nothing goes up.
 
 How the place is reached is its **provider's**
 ([Providers and ways in](providers-and-ways-in.md)). Each place is a provider with the
@@ -65,9 +68,10 @@ result. Reading from a site does not prove you can write to it.
 1. Use a real sermon-length file, not a short test clip. Sites treat large files
    differently.
 2. Post it where the public will not see it: `visibility = "unlisted"` or `"private"`
-   in `config/youtube.toml`; a draft or an unpublished episode on Spotify; a post
-   visible only to the Page's admins on Facebook.
-3. Show the person. Then remove it.
+   in `config/youtube.toml`; a draft or an unpublished episode on Spotify. On Facebook
+   the `token` way posts for everyone to see: choose a sermon the church is glad to have
+   there, and look at it signed out of Facebook too ([Facebook](providers/facebook.md)).
+3. Show the person. Then remove it, unless the church wants it kept.
 4. Confirm the trial in the provider's settings:
 
    ```toml
@@ -78,7 +82,11 @@ result. Reading from a site does not prove you can write to it.
 
 5. Put `visibility` back to what the church wants.
 
-Until then, `uv run kit check` warns that the trial is still to be confirmed.
+Until then, `uv run kit check` warns that the trial is still to be confirmed. Where the
+way in is a program (Facebook's `token`), `uv run kit go` also posts nothing there until
+it is: once several sermons are approved, one run would otherwise post every one of
+them before anyone had looked at the first. `uv run kit next` shows the step held for
+the trial; post the one sermon chosen for it with `uv run kit do SERMON STEP`.
 
 ### Accounts
 
@@ -103,85 +111,47 @@ Show the person a draft for each place the first time, and put what they say int
 `voice`. The church's voice on Facebook is often not its YouTube description; say so
 under `[per_place.facebook]` if it matters ([Settings](settings.md)).
 
-## Spotify, and the podcast's feed
+## AI-generated or altered recordings
 
-Spotify is its own place, `spotify`, and it is unlike the others in two ways.
+YouTube asks of every upload whether it is altered or synthetic content: a voice, a
+face or a scene made or changed so that it seems real. A sermon recorded as it was
+preached is not, and nothing needs setting for it: the answer is no.
 
-- **The website is the only way in.** Spotify gives a program nothing to upload an
-  episode through. The provider describes what the agent will see at Spotify for
-  Creators.
-- **What is posted there also appears in the show's feed,** a little later. The feed is
-  where the sermon's audio file gets an address of its own, and the website plays a
-  sermon's sound from that address.
-
-So one sermon can have two entries: `spotify`, the episode's page, written when it is
-posted; and `podcast`, the feed's entry with the audio file. The Spotify provider
-brings back both when it can:
+A recording that is (a test sermon read by a made-up voice, say) is marked so, and the
+agent then answers yes and adds a line at the end of the video's description:
 
 ```toml
-# config/spotify.toml
-send = "audio"          # or "video"
-also_feed = true
-feed = "https://example.org/the-shows-feed.xml"
+# config/youtube.toml
+altered = true            # every sermon this church posts
+altered_note = "This video contains AI-generated or altered content."
 ```
 
-With `also_feed`, the agent reads the feed after publishing and hands back the
-`podcast` entry as well. If the feed has not caught up, it hands back `spotify` alone,
-and the next run of `import-podcast` adds the rest. The step is done either way: the
-feed never holds back the steps after it.
+For one sermon alone, leave `altered` false and mark that sermon:
 
-`podcast` is also a provider by itself: it reads any podcast's feed, whoever hosts it.
-A church on another host brings its sermons in through the feed
-([A website from what you already post](website-from-posts.md)) and has no `spotify`
-entry at all.
+```sh
+uv run kit set SERMON altered true
+```
+
+## Spotify, and the podcast's feed
+
+Spotify is its own place, `spotify`, reached only through its website, and what is
+posted there also appears in the show's feed, where the sermon's audio file gets the
+address the website plays it from. How to set it up, the feed that turns on only after
+the first episode, and the two entries one sermon can have, are on its page:
+[Spotify](providers/spotify.md). The feed itself is [A podcast's feed](providers/podcast.md).
 
 ## Facebook with a Page token
 
-Facebook has three ways in. The agent's own connection and the website need nothing
-made, and are where to begin. The third, `token`, is a program: it sends the video to
-Facebook's own web address with a token for the Page, waits while Facebook processes
-it, adds the title, the words, the cover and the captions, and brings back the link.
-Choose it when the agent's connection asks a person to approve every post, or turns a
-sermon into a short Reel, or when the website will not stay signed in.
+How to make a Page token that belongs to the church, never expires and depends on
+nobody's login, with a Meta system user, click by click, is on Facebook's page:
+[Facebook](providers/facebook.md).
 
-```toml
-# config/facebook.toml
-way = "token"
-page = "Grace Chapel"
-page_id = "1234567890"                   # the long number in the Page's address; it is public
-credential = "custom.facebook-page"      # only on an agent with a secure store of its own
-```
+## Each place's own page
 
-It costs more to set up than the other two, once. The agent walks the person through
-it and does every part it can:
-
-1. **A Meta app that belongs to the church.** At developers.facebook.com, signed in as
-   someone with full control of the Page, make an app (or use one the church already
-   has). Set it to **Live**. While an app is still in development, what it posts is
-   seen only by the people who made it.
-2. **A token for the person,** from the app's Graph API Explorer, with these three
-   permissions for this Page alone: `pages_manage_posts`, `pages_read_engagement`,
-   `pages_show_list`.
-3. **Make that token a long-lived one,** in the Access Token Tool ("Extend Access
-   Token"). This step is what makes the next token last.
-4. **The Page's own token.** With the long-lived token, ask for the Page with
-   `fields=access_token,name`. The `access_token` that comes back is the Page token.
-   Made this way it does not run out. It stops if the person loses control of the Page,
-   changes their password, or removes the app.
-5. **Keep it** in the agent's secure store, for `graph.facebook.com`, and name it as
-   `credential`; or, on a machine without one, as `FACEBOOK_PAGE_TOKEN` in its
-   environment. Never in the repository, and never in the chat.
-6. **Write the steps you took** in `agent/setup.md`, so the token can be made again.
-
-Then `uv run kit provider facebook --check` reads the Page back with the token and
-changes nothing. Run it again the next day: a token made without step 3 works for an
-hour or two and then stops. After that, the trial post, as for any place. Look at the
-trial signed out of Facebook as well as signed in.
-
-Before it posts, the program looks through the Page's newest videos for the sermon's
-title and words. If the sermon is there, it hands that post back and posts nothing.
-When the token stops working, the step becomes the agent's, with what failed and how to
-repair it ([Providers and ways in](providers-and-ways-in.md)).
+Each place has a page of its own, with which way in to choose, what to have ready, what
+to ask the agent to do and what only a person can do: [YouTube](providers/youtube.md),
+[Spotify](providers/spotify.md), [Facebook](providers/facebook.md).
+[The providers](providers.md) lists every outside system the kit reaches.
 
 ## Who says yes
 
@@ -261,6 +231,24 @@ A raw recording is large (about 280 MB for 33 minutes of WAV). An agent's connec
 and file tools often refuse files that size. Fetching it with `curl` from a shared
 link works. The agent does the work on its own machine, and never asks to use the
 person's computer.
+
+## A place the church posts to by hand
+
+Some churches post to a place themselves and want the link kept all the same, so the
+website and the record have it. The tool `find-post` looks in the place for the
+sermon's post and brings back its link, putting nothing up. Until the post is there,
+the step waits, and the next run looks again.
+
+```toml
+[steps.facebook]
+tool = "find-post"
+with = { place = "facebook" }
+after = ["approve"]
+```
+
+It goes through the place's provider like `post` does, by the way in the church chose,
+so the place needs its provider set up, and nothing more: no trial post, since nothing
+is posted.
 
 ## Another place
 

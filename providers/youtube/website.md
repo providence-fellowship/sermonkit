@@ -19,7 +19,15 @@ What you will see, in order. Names of buttons change; the order has not.
    exactly as given. Under them, **Thumbnail**: upload the sermon's picture when it
    has one. Under that, **Playlists**: choose `$playlist` when one is named. Then
    the question about children: answer "made for kids" as `$made_for_kids`. Under
-   "Show more" is **Recording date**: set it to the sermon's date.
+   "Show more" is **Recording date**: set it to the sermon's date, and **Altered
+   content**, which asks whether the video is altered or synthetic. Answer **Yes** if
+   either says so: the church's answer for every video, which is `$altered`, or
+   **Altered or AI-made** in the material, for this sermon. Then also add this as the
+   last line of the description, after the words given:
+
+   > $altered_note
+
+   Otherwise answer **No** and add nothing.
 3. **Video elements.** Add subtitles here when the sermon has a subtitle file:
    **Add subtitles**, then **Upload file**, "with timing". Skip the rest. While the
    video is still uploading this button is often greyed out. If it is, carry on, and
@@ -34,10 +42,15 @@ A window then shows the video's link. The video's id is the part after `youtu.be
 `v=`. A long video goes on processing for some minutes after this, and YouTube's own
 checks can take ten; that is expected, and the link already works.
 
-Before step 1, open **Content** and look for a video with this title. If it is there,
-do not upload again: hand back that one.
-
 ## Check
 
 Open https://studio.youtube.com. You are in if you see the channel's dashboard, with
 the church's channel named at the top right, and a **Create** button. Change nothing.
+
+## posting.find
+
+In YouTube Studio, open **Content** and look under **Videos** and **Live** for this
+sermon: the title given, from about the sermon's date. Unlisted and private videos
+count. If it is there, that is the video: hand back its `id` (the part after `v=` in
+its address), its watch address as the `url`, and when it went up as `at`, and put
+nothing up. If it is not there, say so.

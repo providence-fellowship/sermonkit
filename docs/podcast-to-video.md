@@ -46,8 +46,12 @@ uv sync --extra transcribe        # add --extra gpu on a machine with an NVIDIA 
 ```
 
 ```toml
+# config/podcast.toml
+feed = "https://example.org/your-feed.xml"     # read by the provider podcast
+```
+
+```toml
 # config/import-podcast.toml
-feed = "https://example.org/your-feed.xml"
 since = "2026-12-01"          # make videos for episodes posted from this day on
 ```
 
@@ -65,7 +69,8 @@ way = "website"            # or "built-in", where the agent's own connection can
 ```
 
 **Make the slide yours.** It works with nothing set, in the church's colours from
-`church.toml`. A background picture, a font and a logo go in `resources/slide-plain/`
+`church.toml`, light or dark; the words are always in a colour that can be read on the
+background. A background picture, a font and a logo go in `resources/slide-plain/`
 and are named in `config/slide-plain.toml`:
 
 ```toml

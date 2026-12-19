@@ -35,21 +35,30 @@ from .settings import ConfigError, merge, secret
 
 KINDS = ("program", "agent", "person", "provider")
 NAME = r"[a-z0-9]+(?:-[a-z0-9]+)*"
-SERVICES = ("gemini",)
 
-# Settings every agent tool has when a language-model service may answer in its place.
+# Settings every thinking tool has: who answers its jobs. The choices are the providers
+# that offer `answering.answer`: the church's own agent (`agent`, the default) and any
+# model the kit can ask in its place (`gemini`).
 _SERVICE_SETTINGS = {
     "answered_by": {
-        "about": "Who answers: \"agent\" (the agent running the kit, which is also the language model) "
-        "or a language-model service the kit calls itself (\"gemini\").",
+        "about": "Who answers: a provider that offers the service `answering` (`uv run kit providers`). \"agent\", the default, "
+        "is the church's own agent, which does the job itself; \"gemini\" is a model the kit asks in the agent's place.",
         "default": "agent",
-        "choices": ["agent", *SERVICES],
     },
     "model": {
-        "about": "With a service, the model to ask. With an agent, a label saved with the answer.",
+        "about": "With a provider that answers, the model to ask; left empty, the provider's own `model` setting. "
+        "With the agent, a label saved with the answer.",
         "default": "",
     },
 }
+
+
+def answerers() -> list[str]:
+    """The providers that can answer a thinking tool's jobs, the kit's default first."""
+    from . import providers
+
+    first = providers.default("answering")
+    return sorted((p.name for p in providers.offering("answering", "answer")), key=lambda name: name != first)
 
 # The setting every tool that works through a provider has.
 _PROVIDER_SETTINGS = {
@@ -84,6 +93,8 @@ class Tool:
     service: bool = False
     place: str = ""
     through: str = ""  # "service.action", for a tool that works through a provider
+    provider_by: str = ""  # "sermon": the tool's program chooses the provider for each sermon
+    at_approval: str = ""  # what to do with what the church says at the next pause
     settings: dict = field(default_factory=dict)
     takes: dict = field(default_factory=dict)
     setup: list = field(default_factory=list)
@@ -128,7 +139,9 @@ def _read(folder: Path, prefix: str = "") -> Tool:
         problems.append("'answer' should be \"json\" or \"text\".")
     settings = dict(raw.get("settings", {}))
     if kind == "agent" and raw.get("service"):
-        settings = {**_SERVICE_SETTINGS, **settings}
+        service = copy.deepcopy(_SERVICE_SETTINGS)
+        service["answered_by"]["choices"] = answerers()
+        settings = {**service, **settings}
     if kind in ("agent", "provider"):
         settings = {**settings, **{k: v for k, v in _AGENT_SETTINGS.items() if k not in settings}}
     through = raw.get("through", "")
@@ -138,6 +151,11 @@ def _read(folder: Path, prefix: str = "") -> Tool:
         settings = {**_PROVIDER_SETTINGS, **settings}
     elif through:
         problems.append("'through' is for a tool whose kind is \"provider\".")
+    provider_by = raw.get("provider_by", "")
+    if provider_by not in ("", "sermon"):
+        problems.append(f"'provider_by' is {provider_by!r}. Leave it out, or write \"sermon\" for a tool whose program chooses the provider for each sermon.")
+    elif provider_by and (kind != "provider" or not (folder / "tool.py").exists()):
+        problems.append("'provider_by' is for a tool whose kind is \"provider\" and that has a tool.py to choose the provider.")
     for key, spec in settings.items():
         if not isinstance(spec, dict) or not spec.get("about"):
             problems.append(f"setting '{key}' needs an 'about' that says what it is.")
@@ -160,7 +178,8 @@ def _read(folder: Path, prefix: str = "") -> Tool:
         name=called, folder=folder, task=raw.get("task", ""), kind=kind,
         title=raw.get("title", folder.name), about=raw.get("about", ""), best=raw.get("best", ""),
         cost=raw.get("cost", ""), answer=raw.get("answer", "json"),
-        service=bool(raw.get("service")), place=raw.get("place", ""), through=through, settings=settings,
+        service=bool(raw.get("service")), place=raw.get("place", ""), through=through, provider_by=provider_by, settings=settings,
+        at_approval=str(raw.get("at_approval", "")).strip(),
         takes=takes, setup=setup, problems=problems,
     )
 
@@ -295,7 +314,9 @@ def does(tool: Tool, values: dict | None = None) -> str:
     if tool.kind != "provider":
         return tool.kind
     provider = provider_of(tool, values)
-    way = providers.chosen(provider) if provider else None
+    if provider is None and tool.provider_by == "sermon":
+        return "program"  # its program chooses the provider, sermon by sermon
+    way = providers.chosen(provider, tool.through.split(".")[0]) if provider else None
     return "program" if way is not None and way.kind == "program" else "agent"
 
 
@@ -319,22 +340,23 @@ def setup_state(tool: Tool, step_with: dict | None = None) -> list[dict]:
             items.append({"what": f"The setting '{key}' is filled in", "check": f"setting:{key}", "done": False,
                           "how": f"Write it in config/{tool.name}.toml. It is: {spec['about']}"})
     declared = list(tool.setup)
-    if tool.service and values.get("answered_by") == "gemini":
-        declared.append({"what": "A Gemini key is available as GEMINI_API_KEY", "check": "secret:GEMINI_API_KEY",
-                         "how": "Make a free key at aistudio.google.com and put it in .env, or in the machine's environment."})
-    provider = provider_of(tool, values)
-    if provider is not None:
-        from . import providers
+    from . import providers
 
-        way = providers.chosen(provider)
+    provider, need = provider_of(tool, values), getattr(tool, "through", "")
+    if provider is None and (provider := providers.answerer_of(tool, values)) is not None:
+        need = "answering.answer"
+    if provider is not None:
+        service = need.split(".")[0]
+        way = providers.chosen(provider, service)
         if provider.problems or way is None:
-            for line in providers.lacking(provider):
+            for line in providers.lacking(provider, service=service):
+                how = line.removeprefix("Needed first: ")
                 items.append({"what": f"{provider.title} is set up", "check": f"provider:{provider.name}", "done": False,
-                              "how": line.removeprefix("Needed first: ")})
+                              "how": how[:1].upper() + how[1:]})
         else:
-            for item in providers.setup_state(provider, way):
+            for item in providers.setup_state(provider, way, need):
                 items.append({**item, "provider": provider.name})
-    elif tool.kind == "provider" and not tool.problems:
+    elif tool.kind == "provider" and not tool.problems and tool.provider_by != "sermon":
         items.append({"what": "A provider is named", "check": "setting:provider", "done": False,
                       "how": "; ".join(provider_problems(tool, values, f"config/{tool.name}.toml"))})
     for item in declared:
@@ -351,6 +373,12 @@ def setup_state(tool: Tool, step_with: dict | None = None) -> list[dict]:
             done = (resources(tool) / arg).exists()
         elif kind == "confirm":
             done = True if confirmed.get(arg) else None
+        elif kind == "tool":
+            # Something the tool does by itself on its first run (a model it downloads):
+            # it does not stop a run, and `check` says so until it is done.
+            code = module(tool)
+            done = True if code is not None and hasattr(code, arg) and getattr(code, arg)(values) else None
+            item = {**item, "itself": done is None}
         else:
             done = None
         items.append({**item, "done": done})
@@ -358,7 +386,7 @@ def setup_state(tool: Tool, step_with: dict | None = None) -> list[dict]:
 
 
 def ready(tool: Tool, step_with: dict | None = None) -> bool:
-    return not tool.problems and all(item["done"] for item in setup_state(tool, step_with))
+    return not tool.problems and all(item["done"] or item.get("itself") for item in setup_state(tool, step_with))
 
 
 @lru_cache(maxsize=None)

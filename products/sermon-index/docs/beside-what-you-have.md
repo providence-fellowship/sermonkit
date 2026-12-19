@@ -81,26 +81,35 @@ cp flows/examples/website.toml flows/website.toml
 uv sync --extra transcribe        # add --extra gpu on a machine with an NVIDIA card
 ```
 
-**For a podcast,** give the feed's address:
+Where the sermons are read from is the setting of a provider, the kit's word for an
+outside system it reads or writes ([Providers and ways in](../../../docs/providers-and-ways-in.md)).
+Reading needs no account at either: both are public.
+
+**For a podcast,** give the feed's address to the provider `podcast`:
+
+```toml
+# config/podcast.toml
+feed = "https://example.org/your-feed.xml"
+```
 
 ```toml
 # config/import-podcast.toml
-feed = "https://example.org/your-feed.xml"
 # For a church with one regular preacher, when the episodes do not name one:
 speaker = "John Smith"
 ```
 
-**For a YouTube playlist,** change the first step of `flows/website.toml` to
-`tool = "import-youtube"`, run `uv sync --extra youtube` as well, and give the playlist:
+**For YouTube,** change the first step of `flows/website.toml` to
+`tool = "import-youtube"`, run `uv sync --extra youtube` as well, and give the
+playlist, or the channel, to the provider `youtube`:
 
 ```toml
-# config/import-youtube.toml
-playlist = "https://www.youtube.com/playlist?list=..."
+# config/youtube.toml
+import_from = "https://www.youtube.com/playlist?list=..."
 ```
 
 A podcast feed is the easier of the two. YouTube refuses requests for a video's audio
-from GitHub's and other hosted machines, so a playlist has to be worked on from a home
-or office connection.
+from GitHub's and other hosted machines, so YouTube has to be worked on from a home or
+office connection.
 
 **Name the website:**
 

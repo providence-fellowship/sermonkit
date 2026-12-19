@@ -41,7 +41,7 @@ Blue steps are done by code. Yellow steps are done by the agent. Green steps wai
 
 ### 1. Import from a podcast feed
 
-- **Tool:** `import-podcast`. Reads the church's podcast feed and begins a record for each episode: its title, date, speaker and passage (read from the episode's description), its picture, and where it plays. It works with any podcast host, because every host publishes a feed. Run again, it adds what is new and fills in what the feed has since gained, such as the audio file of an episode the agent posted to Spotify.
+- **Tool:** `import-podcast`. Reads the church's podcast feed and begins a record for each episode: its title, date, speaker and passage (read from the episode's description), its picture, and where it plays. It works with any podcast host, because every host publishes a feed. Run again, it adds what is new and fills in what the feed has since gained, such as the audio file of an episode the agent posted to Spotify. The feed's address is the `podcast` provider's setting `feed`, in config/podcast.toml.
 - **Who:** code runs it.
 - **Needs:** nothing.
 - **Gives:** title, date, places.
@@ -51,7 +51,7 @@ This brings in every episode in the feed. To make videos only for episodes poste
 
 ### 2. Fetch the recording
 
-- **Tool:** `fetch-recording`. Downloads a sermon's recording from a place it is already posted (a podcast's audio file, or a YouTube video) into the working folder, so other steps can work on it.
+- **Tool:** `fetch-recording`. Downloads a sermon's recording from a place it is already posted into the working folder, so other steps can work on it. A YouTube video is fetched through the provider `youtube` (by the program yt-dlp, with no account), a podcast episode's audio through `podcast`, and any other place through the provider named like it. An address that belongs to no provider, such as an audio file on the church's own site, is downloaded directly. It says which it did.
 - **Who:** code runs it.
 - **Needs:** somewhere to play it.
 - **Gives:** recording.
@@ -59,7 +59,7 @@ This brings in every episode in the feed. To make videos only for episodes poste
 
 ### 3. Transcribe with Whisper
 
-- **Tool:** `transcribe`. Turns the recording into a transcript of timed sentences, with the Whisper speech-to-text model running on this machine. Uses a graphics card when there is one, and the processor otherwise.
+- **Tool:** `transcribe`. Turns the recording into a transcript of timed sentences, with the Whisper speech-to-text model running on this machine. Uses a graphics card when there is one, and the processor otherwise. Where Whisper leaves a stretch of sound without words, often a reading of Scripture, it transcribes that stretch again on its own (docs/fixing-things.md, "Words missing from a transcript").
 - **Who:** code runs it.
 - **Needs:** recording (and uses, when there: title, speaker, passage).
 - **Gives:** transcript.
@@ -76,7 +76,7 @@ This brings in every episode in the feed. To make videos only for episodes poste
 
 ### 5. Make a plain slide
 
-- **Tool:** `slide-plain`. Draws the sermon's picture from its details: the title large, with the passage, the speaker and the date, on the church's colour or on a background picture of the church's. The same layout every week, with no one's judgement in it.
+- **Tool:** `slide-plain`. Draws the sermon's picture from its details: the title large, with the passage, the speaker and the date, on the church's colour or on a background picture of the church's. The words are always in a colour that can be read on the background, whether the church's colours are light or dark. The same layout every week, with no one's judgement in it.
 - **Who:** code runs it.
 - **Needs:** title (and uses, when there: passage, speaker, date).
 - **Gives:** picture.
@@ -102,7 +102,7 @@ The slide comes after the reading so that it shows the tidied title and the exac
 
 ### 8. Write the posts
 
-- **Tool:** `write-posts`. Writes the title and the words to post with the sermon in each place the church posts to, from the sermon's summary and details. The words are kept with the sermon, under each place.
+- **Tool:** `write-posts`. Writes the title and the words to post with the sermon in each place the church posts to, from the sermon's summary and details. The words are kept with the sermon, under each place. A sermon with no speaker is posted naming no one.
 - **Who:** the agent does it, following the tool's description.
 - **Needs:** title (and uses, when there: summary, transcript, speaker, passage, sections).
 - **Gives:** wording.
@@ -113,7 +113,7 @@ The slide comes after the reading so that it shows the tidied title and the exac
 
 - **Tool:** `post`. Puts the sermon up in one place with the title and words written for that place, and brings back the link. A flow uses it once for each place: YouTube, Spotify, Facebook, or any other the church has a provider for. How the place is reached is the provider's, by the way in the church chose.
 - **Who:** the agent does it, following the tool's description.
-- **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date).
+- **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date, altered or ai-made).
 - **Gives:** places.
 - **Set for this step:** `place` = `youtube`.
 - **Comes after:** Make a video from the audio and the picture, Make subtitles from the transcript, Write the posts.

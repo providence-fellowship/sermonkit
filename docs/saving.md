@@ -18,6 +18,22 @@ everything in `custom/`, as one saved change. Before it sends anything it reads 
 folders for private details, and sends nothing if it finds one: the repository is
 public. Recordings are never sent.
 
+### Recordings stay on the machine
+
+A recording the kit takes in (`take-in --file`, `hand-over --file`, a folder of old
+recordings with `import-archive`) is copied into `work/<sermon>/`, the sermon's working
+folder. From then on that copy is the church's:
+moving, changing or remaking the original does not change a recording the kit has
+already transcribed or made a video from. Everything the kit makes from it (the levelled
+sound, the video, the subtitles) is kept in the same folder.
+
+`work/` is left out of git (the starter's `.gitignore` names it), so recordings are
+never in the repository and never make it large. That also means they are kept only on
+this machine. A recording that matters after it is posted should be kept somewhere of
+the church's own as well, such as its shared drive. A sermon whose working folder is
+gone still has its record, transcript and picture in `data/`, and is still on the
+website; only the steps that need the recording would have to be given it again.
+
 Outside a flow, after changing a flow, a setting or the agent's notes, the same
 saving is one command:
 
@@ -68,14 +84,19 @@ Where the token is kept decides one setting:
 
 - **In the machine's environment,** as `GITHUB_TOKEN`, or in `.env` at the top of the
   folder, which git ignores. Nothing to set. Never write the token in the repository.
-- **In an agent's secure store** that puts the token on a request itself (Muse's
-  does): write the name the token has in the store.
+- **In an agent's secure store** that puts the token on a request itself: write the name the token has in the store.
 
   ```toml
   # config/github.toml
   way = "token"
   credential = "custom.github-sermons"
   ```
+
+The church's settings are the same on every machine, and a key is the machine's. A
+machine that has `GITHUB_TOKEN` (in `.env` or its environment) uses it, whatever
+`credential` says, so the church's agent and a person's computer can both save without
+either changing `config/github.toml`. A machine with neither stops and says to put the
+token in its `.env`, leaving the church's settings as they are.
 
 The check needs the token: run it before the token is in place and it stops with
 "There is no token", having read nothing. When it works it prints:
@@ -89,7 +110,9 @@ token (the way chosen):
 ```
 
 When it sends, `send` refuses if GitHub has a change this folder does not, and says to
-run `git pull` first. Afterwards it brings the folder level with what it sent, so
+run `git pull` first. When this folder has saved changes GitHub does not (the merge
+`uv run kit update` makes), they go with it, in the same commit, with the kit's history
+([Updating](updating.md)). Afterwards it brings the folder level with what it sent, so
 `git status` shows nothing waiting.
 
 ## With the agent's own connection

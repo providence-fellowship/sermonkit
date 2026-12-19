@@ -9,7 +9,7 @@ kit's jobs.
 | Work | Needs |
 | --- | --- |
 | Levelling, cutting, transcribing, slides, videos, subtitles, checking the data, building the website | Nothing but a computer. These are programs. |
-| Reading a transcript (summary, topics, passage, title), writing posts, reading a title off a slide | A language model: the agent itself, or a free Gemini key with no agent at all. |
+| Reading a transcript (summary, topics, passage, title), writing posts, reading a title off a slide | A language model: the agent itself, which is what the kit uses unless the church chooses otherwise, or a free Gemini key with no agent at all. |
 | Posting to YouTube, a podcast host or Facebook | An agent with a signed-in connection or browser, or a person doing it by hand. |
 | A slide with its own artwork | An agent that can make pictures. |
 | Setting the whole thing up for someone who is not technical | An agent with its own computer and browser. |
@@ -25,11 +25,62 @@ want to do the set-up.
 to do the work. It uses your machine, your files and your connection, so it can
 transcribe on your graphics card and download from YouTube. It works when you ask.
 
-**An agent with its own computer,** such as Meta's Muse or xAI's GrokBot. It has a
-machine, a browser and often an email address of its own, and it can work when nobody is
-there. It is the kind that can take over a church's whole week, and the kind
-[Start here](start.md) is written for. Each has its quirks, which we write down:
-[Notes for Meta's Muse](with-muse.md), [Notes for xAI's GrokBot](with-grokbot.md).
+**An agent with its own computer.** It has a machine, a browser and often an email
+address of its own, and it can work when nobody is there. It is the kind that can take
+over a church's whole week, and the kind [Start here](start.md) is written for.
+
+Agents differ in what their machines let them do. The kit meets that where it happens:
+each tool's set-up says what it needs and what it will reach (`uv run kit tool NAME`),
+each provider's page says which way in suits which kind of agent, and a step that fails
+says what to do next. Two kinds of agent are common enough to describe here.
+
+### An agent whose machine asks its person to approve what it does
+
+Some machines ask the person to approve each new site the agent reaches, and some of the
+agent's own programs. Tell the person beforehand that saying yes is right, and where
+there is a choice, ask for "always allow this site", so it is asked once:
+
+- **Getting the church's copy** (`git clone`) reaches github.com. "Always allow" there
+  covers github.com and its subdomains.
+- **Running the kit's programs** the first time. The machine's safety check may flag the
+  downloaded copy, since setting ChurchKit up means running the programs in it. Ask once,
+  plainly. Bringing in new commits (`git pull`, and each update of the kit) may be
+  flagged the same way each time.
+- **Installing** (`uv sync`) reaches pypi.org and files.pythonhosted.org, many files
+  at once, and github.com for Python itself on a machine without a recent one.
+- **The transcriber's first run** downloads its model, about 1.6 GB, from huggingface.co
+  and one Hugging Face download server (a name ending in hf.co). Ask for both to be
+  always allowed before the first run; the tool's set-up says so
+  (`uv run kit tool transcribe`). After that it makes no requests.
+- **Reading or fetching from YouTube** (`yt-dlp`) reaches youtube.com, and fetches each
+  video from a different name ending in googlevideo.com: always allow googlevideo.com.
+- **Each other site the work reaches** asks the first time: the church's Google account
+  for Drive, facebook.com for the Facebook check, and so on. Meet them at set-up, in
+  stage 9 of [Start here](start.md), not on a Sunday.
+
+A connection of the agent's own that asks the person to approve every post or save is
+different: it cannot be told to stop, and a card like that stops the week until someone
+presses it. Choose another way in for unattended work
+([Posting to places](publishing.md#when-a-way-in-asks-every-time)). And nothing outside
+can call an agent of this kind; [Running it on a schedule](on-a-schedule.md) says what
+starts its week.
+
+### An agent that keeps keys in a secure store
+
+Some agents keep each key in a secure store of their own, and the store puts the key on
+a request when it leaves the machine. The kit's providers that use a key (GitHub,
+Facebook, Gemini) take the name the key has there as their `credential` setting, and
+never read the key. Three things follow:
+
+- **The key is made where the store's page opens.** Where the agent cannot copy text out
+  of its own browser, and the store's page opens only in the person's own browser, the
+  person makes the key in their own browser, signed in as the church, and pastes it
+  into the store there: one copy and paste, inside one browser. Walk them through it a
+  screen at a time. Each provider's page says where its key is made.
+- **A key that sits in an address** (the Drive script's address) cannot go through such
+  a store. Keep it in `.env` on the machine ([Google Drive](providers/drive.md)).
+- **`git push` cannot use a stored key,** so saving uses the `github` provider's way
+  `token` ([Saving the church's work](saving.md#with-a-token)).
 
 ## What to tell it
 
@@ -45,7 +96,8 @@ Useful things to ask of it:
 
 - "Do this week's sermon. The recording is at ..."
 - "The speaker on last Sunday's sermon is wrong. It was Daniel Okafor."
-- "We want to start posting to Facebook as well. Change the flow and show me its page."
+- "We want to start posting to Facebook as well. Set it up as the kit's page for
+  Facebook says, change the flow and show me its page."
 - "You did that by hand. Make it a tool and use the tool from now on."
 - "Tell me what you checked and what you did not."
 
@@ -160,17 +212,26 @@ model = "the agent's model name"
 
 ## With no agent: Gemini
 
-`read-transcript`, `write-posts` and `read-picture` can be answered by Google's Gemini,
-which the kit calls itself. The same job goes to it and the same checks are made on the
-answer.
+The thinking steps are the agent's unless the church chooses otherwise. The agent is a
+provider like any other, [the church's agent](providers/agent.md), which offers the
+service `answering` with nothing to set up, and `answered_by = "agent"` is the default.
+Gemini is optional.
+
+`read-transcript`, `write-posts` and `read-picture` can be answered instead by Google's
+Gemini, which the kit calls itself. The same job goes to it and the same checks are made
+on the answer.
 
 ```toml
 # config/read-transcript.toml
 answered_by = "gemini"
 ```
 
-It needs a free key ([Settings](settings.md), "Keys"). With it, those steps become ones
-a program can do, and `uv run kit go` runs them with nobody there.
+Gemini is a provider that offers the service `answering`
+([Providers and ways in](providers-and-ways-in.md)); `answered_by` names it. It needs a
+free key ([Settings](settings.md), "Keys"), and `config/gemini.toml` holds the model to
+ask. With it, those steps become ones a program can do, and `uv run kit go` runs them
+with nobody there. When it fails, the step falls back to the agent, with what failed
+written at the top of the job.
 
 An agent can use this too, to save its own effort on long transcripts. That is the
 church's choice; write it in `agent/decisions.md`.
@@ -207,6 +268,16 @@ week. The website needs nothing set up but a sign-in. An agent weighs them for y
 church, and a program is only the better choice when the agent can make the key itself,
 or walk you through it with little for you to do. What the agent learns there it writes
 in the church's own notes on that provider, so it does not learn it twice.
+
+Each provider has a page ([The providers](providers.md)) that says which way in to
+choose, what to have ready, what to ask your agent to do, and exactly where it will stop
+and hand over to you. Hand your agent the page for the system you are setting up.
+
+**An agent finds a way itself before it asks you.** When something blocks it, it tries
+another way, reads the error, reads the provider's page and the notes kept on it, and
+asks you only when nothing else is available: for a password typed into a sign-in page,
+a code from your phone, terms in your name, or a yes. When it does need you in its
+browser, it leaves that screen in front and waits.
 
 **When the way in fails, the work still gets done.** The agent repairs it if it can.
 If it cannot, it uses another way you have set up, and tells you that it did and what

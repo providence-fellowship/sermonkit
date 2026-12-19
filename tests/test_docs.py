@@ -16,10 +16,10 @@ PAGES = sorted([
     *(KIT / name for name in ("README.md", "AGENTS.md", "CHANGELOG.md")),
     *(KIT / folder / "README.md" for folder in ("agent", "branding", "config", "custom", "flows", "resources")),
     *(KIT / "flows" / "examples").glob("*.md"),
-    *(page for home in SETS for page in (home / "docs").glob("*.md")),
+    *(page for home in SETS for page in (home / "docs").rglob("*.md")),
     *(home / "README.md" for home in SETS[1:]),
 ])
-GUIDES = sorted(page for home in SETS for page in (home / "docs").glob("*.md"))
+GUIDES = sorted(page for home in SETS for page in (home / "docs").rglob("*.md"))
 LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)\)")
 FENCE = re.compile(r"^```.*?^```", re.S | re.M)
 
@@ -56,9 +56,9 @@ def test_every_link_in_the_guides_leads_somewhere():
 
 def test_each_readme_lists_every_guide_beside_it_once():
     for home in SETS:
-        rows = re.findall(r"^\| \[([^\]]+)\]\(docs/([a-z0-9-]+)\.md\) \| (.+) \|$", (home / "README.md").read_text(encoding="utf-8"), re.M)
+        rows = re.findall(r"^\| \[([^\]]+)\]\(docs/([a-z0-9/-]+)\.md\) \| (.+) \|$", (home / "README.md").read_text(encoding="utf-8"), re.M)
         listed = [name for _, name, _ in rows]
-        beside = sorted(p.stem for p in (home / "docs").glob("*.md"))
+        beside = sorted(p.relative_to(home / "docs").with_suffix("").as_posix() for p in (home / "docs").rglob("*.md"))
         assert sorted(listed) == beside, f"{name_of(home / 'README.md')}'s tables and its docs/ do not hold the same guides"
         assert len(set(listed)) == len(listed)
         assert all(about.strip() for _, _, about in rows)

@@ -2,12 +2,13 @@
 
 # Every setting
 
-The settings of `sermon-index`. Each has a default. A church changes one by writing it in `config/sermon-index.toml` at the top of its copy of Sermon Kit. `uv run kit tool sermon-index` shows the settings in force, and `uv run kit check` refuses a setting that is misspelt or has the wrong kind of value.
+The settings of `sermon-index`. Each has a default. A church changes one by writing it in `config/sermon-index.toml` at the top of its copy of ChurchKit. `uv run kit tool sermon-index` shows the settings in force, and `uv run kit check` refuses a setting that is misspelt or has the wrong kind of value.
 
 | Setting | What it is | Default |
 | --- | --- | --- |
 | `title` | The website's name, shown in the browser tab and in link previews. | none: the church gives it |
 | `url` | The website's full address, such as https://sermons.example.org. | none: the church gives it |
+| `readable` | Show a sermon that has a title, a date and a transcript but nowhere to play yet, as something to read: its page has the transcript, the Scripture, the summary and the topics, and no player, and it is in the lists, search, topics and Scripture pages like any other. When a place to play is added later, its page gains the player and keeps its address. Set it to false to show only sermons that can be played. | `true` |
 | `player` | For a sermon that can be both listened to and watched, which the page shows first: "audio" or "video". | `"audio"` |
 | `switch` | For a sermon that can be both listened to and watched, offer a button that changes to the other. | `true` |
 | `listen_label` | The name of where people follow the church's sermons, such as "Spotify" or "YouTube". Shown as "Listen on ..." in the footer and "Open on ..." beside a sermon's audio player. | `""` |

@@ -27,7 +27,7 @@ def test_the_example_flows_have_no_problems():
     from kit import FLOWS, flows
 
     examples = flows.every(FLOWS / "examples")
-    assert set(examples) == {"weekly", "website", "live-stream", "podcast-to-video", "archive", "fill-gaps"}
+    assert set(examples) == {"weekly", "from-drive", "website", "live-stream", "podcast-to-video", "archive", "fill-gaps", "from-a-file"}
     for flow in examples.values():
         assert flows.problems(flow) == [], flow.name
     assert flows.stale() == []  # every written page matches its flow
@@ -107,7 +107,7 @@ with = { place = "youtube" }
     record["recording"] = {"file": "a.mp3", "original": "a.mp3", "kind": "audio"}
     where = church.flows.state(flow, record)["youtube"]
     # The church has not chosen how it gets in to YouTube.
-    assert where["state"] == "blocked" and "choose how this church gets in to YouTube" in where["why"] and "config/youtube.toml" in where["why"]
+    assert where["state"] == "blocked" and "Choose how this church gets in to YouTube" in where["why"] and "config/youtube.toml" in where["why"]
     church.write("config/youtube.toml", 'way = "website"\n')
     church.providers.config.cache_clear()
     church.tools._lacking.cache_clear()
@@ -159,3 +159,84 @@ def test_the_page_draws_the_flow_and_says_each_step_in_words(church):
     assert church.flows.stale() == []
     church.write("flows/website.toml", WEBSITE.replace('title = "Website"', 'title = "The website"'))
     assert {p.name for p in church.flows.stale()} == {"website.md", "README.md"}
+
+
+SLIDE_FLOW = '''title = "Slide"
+[steps.slide]
+tool = "slide-designed"
+[steps.video]
+tool = "make-video"
+after = ["slide"]
+[steps.approve]
+pause = "The pastor looks at it."
+after = ["video"]
+[steps.youtube]
+tool = "post"
+with = { place = "youtube" }
+after = ["approve"]
+'''
+
+
+def test_taking_a_piece_off_opens_its_step_again_and_the_files_made_from_it(church, capsys):
+    """K14: `kit unset SERMON picture` opens the slide step again, and the video made from
+    the old picture; the approval is asked again; a posting step is never opened."""
+    church.write("config/youtube.toml", 'way = "website"\nchannel = "Grace Chapel"\n')
+    church.flow("slide", SLIDE_FLOW)
+    record = church.sermon(flow="slide", recording={"file": "a.mp4", "kind": "video"})
+    church.records.put(record, "picture", {"url": "https://example.org/a.jpg"}, by="agent", tool="slide-designed")
+    record["video"] = {"file": "video.mp4"}
+    at = "2026-03-09T10:00:00+00:00"
+    record["flow"]["steps"] = {s: {"at": at, "tool": "x", "by": "tool"} for s in ("slide", "video", "approve", "youtube")}
+    record["flow"]["finished"] = at
+    church.records.save(record)
+
+    code, said = church.kit("unset", record["id"], "picture", capsys=capsys)
+    assert code == 0 and "opened again, to be done afresh: slide, video" in said, said
+    record = church.records.read(record["id"])
+    assert "again" in record["flow"]["steps"]["slide"] and "again" in record["flow"]["steps"]["video"]
+    assert "again" not in record["flow"]["steps"]["youtube"] and "finished" not in record["flow"]
+    state = church.flows.state(church.flows.get("slide"), record)
+    assert state["slide"]["state"] == "ready" and state["youtube"]["state"] == "done"
+
+
+def test_the_examples_pages_are_written_as_the_kit_ships_them_whatever_the_church_chose(church):
+    """K4: a church's ways in (`send` by the token) must not change the kit's own example
+    pages, or every update would collide with them."""
+    import shutil
+
+    from kit import KIT
+
+    shutil.copytree(KIT / "flows" / "examples", church.home / "flows" / "examples", dirs_exist_ok=True)
+    church.write("config/github.toml", 'way = "token"\n')
+    church.write("config/youtube.toml", 'way = "website"\n')
+    church.flows.write_pages()
+    for page in (church.home / "flows" / "examples").glob("*.md"):
+        assert page.read_text(encoding="utf-8") == (KIT / "flows" / "examples" / page.name).read_text(encoding="utf-8"), page.name
+    assert church.providers.config("github") == {"way": "token"}  # the church's settings are read again afterwards
+
+
+def test_a_sermons_files_on_another_machine_are_named_and_never_stood_in_for(church, capsys):
+    """K10: work/ is never saved, so a sermon made on one machine and posted from another
+    finds no video there. The kit says so, and never posts the recording in its place; the
+    machine that has the files is told, when it saves, which steps still need them."""
+    church.write("config/youtube.toml", 'way = "website"\nchannel = "Grace Chapel"\n\n[setup]\nverified = true\n')
+    church.flow("slide", SLIDE_FLOW)
+    record = church.sermon(flow="slide")
+    work = church.home / "work" / record["id"]
+    work.mkdir(parents=True)
+    for name in ("a.mp4", "video.mp4"):
+        (work / name).write_bytes(b"x")
+    record["recording"] = {"file": "a.mp4", "kind": "video"}
+    record["video"] = {"file": "video.mp4"}
+    church.records.put(record, "wording", {"youtube": {"title": "T", "words": "W"}}, by="agent", tool="write-posts")
+    at = "2026-03-09T10:00:00+00:00"
+    record["flow"]["steps"] = {s: {"at": at, "tool": "x", "by": "tool"} for s in ("slide", "video", "approve")}
+    church.records.save(record)
+    lines = church.runner.only_here()
+    assert len(lines) == 1 and "work/2026-03-08-the-good-shepherd/video.mp4" in lines[0] and "youtube" in lines[0]
+
+    (work / "video.mp4").unlink()  # the other machine: the record names it, and it is not here
+    assert church.records.elsewhere(church.records.read(record["id"])) == {"video": f"work/{record['id']}/video.mp4"}
+    code, said = church.kit("do", record["id"], "youtube", capsys=capsys)
+    assert code != 0 and "made on another machine" in said and "video.mp4" in said, said
+    assert not (work / "youtube" / "job.md").exists()

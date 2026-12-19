@@ -71,7 +71,7 @@ Blue steps are done by code. Yellow steps are done by the agent. Green steps wai
 
 ### 3. Transcribe with Whisper
 
-- **Tool:** `transcribe`. Turns the recording into a transcript of timed sentences, with the Whisper speech-to-text model running on this machine. Uses a graphics card when there is one, and the processor otherwise.
+- **Tool:** `transcribe`. Turns the recording into a transcript of timed sentences, with the Whisper speech-to-text model running on this machine. Uses a graphics card when there is one, and the processor otherwise. Where Whisper leaves a stretch of sound without words, often a reading of Scripture, it transcribes that stretch again on its own (docs/fixing-things.md, "Words missing from a transcript").
 - **Who:** code runs it.
 - **Needs:** recording (and uses, when there: title, speaker, passage).
 - **Gives:** transcript.
@@ -91,7 +91,7 @@ When nobody gave a title with the recording, the reader writes one here, and the
 
 ### 5. Make a plain slide
 
-- **Tool:** `slide-plain`. Draws the sermon's picture from its details: the title large, with the passage, the speaker and the date, on the church's colour or on a background picture of the church's. The same layout every week, with no one's judgement in it.
+- **Tool:** `slide-plain`. Draws the sermon's picture from its details: the title large, with the passage, the speaker and the date, on the church's colour or on a background picture of the church's. The words are always in a colour that can be read on the background, whether the church's colours are light or dark. The same layout every week, with no one's judgement in it.
 - **Who:** code runs it.
 - **Needs:** title (and uses, when there: passage, speaker, date).
 - **Gives:** picture.
@@ -115,7 +115,7 @@ When nobody gave a title with the recording, the reader writes one here, and the
 
 ### 8. Write the posts
 
-- **Tool:** `write-posts`. Writes the title and the words to post with the sermon in each place the church posts to, from the sermon's summary and details. The words are kept with the sermon, under each place.
+- **Tool:** `write-posts`. Writes the title and the words to post with the sermon in each place the church posts to, from the sermon's summary and details. The words are kept with the sermon, under each place. A sermon with no speaker is posted naming no one.
 - **Who:** the agent does it, following the tool's description.
 - **Needs:** title (and uses, when there: summary, transcript, speaker, passage, sections).
 - **Gives:** wording.
@@ -133,7 +133,7 @@ Someone from the church looks at the title, the summary, the slide and the posts
 
 - **Tool:** `post`. Puts the sermon up in one place with the title and words written for that place, and brings back the link. A flow uses it once for each place: YouTube, Spotify, Facebook, or any other the church has a provider for. How the place is reached is the provider's, by the way in the church chose.
 - **Who:** the agent does it, following the tool's description.
-- **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date).
+- **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date, altered or ai-made).
 - **Gives:** places.
 - **Set for this step:** `place` = `youtube`.
 - **Comes after:** Pause: Someone from the church looks at the title, the summary,..., Make a video from the audio and the picture, Make subtitles from the transcript.
@@ -142,7 +142,7 @@ Someone from the church looks at the title, the summary, the slide and the posts
 
 - **Tool:** `post`. Puts the sermon up in one place with the title and words written for that place, and brings back the link. A flow uses it once for each place: YouTube, Spotify, Facebook, or any other the church has a provider for. How the place is reached is the provider's, by the way in the church chose.
 - **Who:** the agent does it, following the tool's description.
-- **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date).
+- **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date, altered or ai-made).
 - **Gives:** places.
 - **Set for this step:** `place` = `spotify`.
 - **Comes after:** Pause: Someone from the church looks at the title, the summary,..., Level the audio.
@@ -151,7 +151,7 @@ Someone from the church looks at the title, the summary, the slide and the posts
 
 - **Tool:** `post`. Puts the sermon up in one place with the title and words written for that place, and brings back the link. A flow uses it once for each place: YouTube, Spotify, Facebook, or any other the church has a provider for. How the place is reached is the provider's, by the way in the church chose.
 - **Who:** the agent does it, following the tool's description.
-- **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date).
+- **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date, altered or ai-made).
 - **Gives:** places.
 - **Set for this step:** `place` = `facebook`.
 - **Comes after:** Pause: Someone from the church looks at the title, the summary,..., Make a video from the audio and the picture, Make subtitles from the transcript.

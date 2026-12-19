@@ -3,6 +3,438 @@
 What changed in each version of ChurchKit (called Sermon Kit until 0.5), newest first, and what a church has to do
 when updating. See `docs/updating.md` for how to update.
 
+## 0.6.3: recordings told apart by what is in them, a key per machine, and fewer words lost (December 2026)
+
+### What a church has to do
+
+1. **Update as before, one last time:** `git fetch upstream`, `git merge upstream/main`,
+   then `uv sync` with the extras the church uses. A church that saves by the `token`
+   way and has no `git push` merges on its own machine the same way, then sends it with
+   `uv run kit save "Take in ChurchKit 0.6.3"`: the merge arrives as it is, so the next
+   update still merges cleanly. From now on, `uv run kit update` does the merge
+   ([Updating](docs/updating.md#update)).
+2. **Run `uv run kit flows write`.** The example flows' pages in `flows/examples/` go back
+   to the kit's own; commit them with the update.
+3. **YouTube: is the church's channel verified?** A channel that has not verified a
+   phone number cannot put up a video over 15 minutes or a custom thumbnail. If it is
+   verified, write `verified = true` under `[setup]` in `config/youtube.toml`. If not, ask
+   a person at the church to verify it (a code to their phone), then write it
+   ([YouTube](docs/providers/youtube.md)). Until then `uv run kit check` says so, and
+   each YouTube job says it first.
+4. **Facebook by the `token` way:** if `trial_post = true` is not yet under `[setup]` in
+   `config/facebook.toml`, `uv run kit go` now posts nothing there. Post the one trial
+   sermon with `uv run kit do SERMON STEP`, and write it once the church has seen it.
+5. **`config/transcribe.toml`:** take out `device = "cpu"` if it is there; the default
+   `"auto"` uses a graphics card where a machine has one and the processor elsewhere. If
+   `hint` is set, keep it only if Whisper spells a name wrong without it: any hint makes
+   it leave sentences out ([Fixing things](docs/fixing-things.md#words-missing-from-a-transcript)).
+6. **A church on `from-drive` with one regular preacher:** write `speaker = "..."` in
+   `config/take-from-storage.toml`, as `take-in` already allowed.
+7. **The church's own website,** if it shows the newest sermon from `latest.json`: use
+   its new `action` ("Watch", "Listen" or "Read") for the button, so a sermon with
+   nothing to play yet is not offered as "Listen now".
+8. **A sermon on Spotify whose page plays no sound** (posted before the feed was read):
+   `uv run kit go` now adds its entry from the feed; then `uv run kit save`.
+
+Nothing to migrate: no stored name changed.
+
+### What changed
+
+- **Two recordings with the same name are two sermons.** `take-in`, `hand-over`,
+  `fetch-recording` and `take-from-storage` note each recording's fingerprint (the
+  SHA-256 of the file as it arrived) on the record, and a recording is matched to a
+  sermon by it, never by its name. Before, a recorder that names every file "Sunday
+  service.mp3" overwrote last week's sermon, its date and its recording, and said only
+  "1 updated". Now another file of that name begins a sermon of its own; the same file
+  handed over again updates its own sermon and says which pieces changed. A record from
+  before keeps being matched by its name when the length is the same too. `kit check`
+  calls two sermons "recorded twice" only when the bytes are the same.
+  `uv run kit set SERMON recording FILE` notes the new file's fingerprint.
+  ([Take in a recording](docs/from-a-file.md))
+- **Drive: next week's file may have the same name.** `take-from-storage` leaves out only
+  the recordings taken in and not yet filed away, refuses the same bytes twice, has a
+  `speaker` setting, and takes files uploaded together in a set order (the date in their
+  names, then the name). ([The week from a Drive folder](docs/from-drive.md))
+- **A key belongs to the machine, the church's settings to the church.** `github`,
+  `facebook` and `gemini` use the key on the machine (`GITHUB_TOKEN`,
+  `FACEBOOK_PAGE_TOKEN`, `GEMINI_API_KEY`, in `.env` or the environment) whenever it is
+  there, whatever `credential` names, so an agent with a secure store and a person's
+  computer can both do the work with the same `config/`. A machine with neither is told
+  to keep the key in its own `.env` and to leave the settings alone; before, it was told
+  to remove `credential`, which would have broken the agent that needs it.
+  ([Saving the work](docs/saving.md), [Facebook](docs/providers/facebook.md))
+- **`uv run kit update`** merges the kit's newest version into the church's folder with
+  git, keeping the kit's history, and settles a file changed on both sides by whose it is
+  ([Updating](docs/updating.md#whose-files-are-whose)). It sends nothing. `uv run kit save`
+  by the `token` way then sends the merge and the church's changes as **one** commit
+  whose parents include the kit's version, so GitHub has the history a push would give
+  and the website is rebuilt once, from the whole update. Before, an agent with no
+  `git push` sent the files alone, the fork lost the kit's history, and the next update
+  would have conflicted; and a save in parts built the website from settings the kit
+  did not know yet. The `git-push` way keeps a merge as a merge when it pulls. New
+  setting: `upstream` in `config/github.toml`, where the kit comes from. The token needs
+  "Workflows: read and write" for an update that changes the site's workflow.
+  ([GitHub](docs/providers/github.md))
+- **`uv run kit flows write` writes the example flows' pages as the kit ships them,**
+  whatever ways in the church chose, so they no longer differ from the kit's after every
+  update.
+- **`kit go` posts nothing by a program until the place's trial is confirmed.** Approving
+  several sermons could post every one of them to Facebook before anyone had seen the
+  first. Now a posting step whose way in is a program waits while `trial_post` is not
+  confirmed; `uv run kit next` shows it "held for the trial", and `uv run kit do` posts
+  the one sermon chosen for the trial. ([Posting to places](docs/publishing.md#the-trial-post))
+- **Facebook: a look at a new video that fails in passing is tried again.** Facebook
+  answers 400 (code 100, subcode 33) while a video it has just taken is not yet
+  readable, and a connection can drop. The video was up, but the step ended and its
+  captions were never added. Now the wait keeps looking for half an hour, and a later
+  run that finds the video on the Page adds its captions if it has none.
+- **YouTube says, before anything is uploaded, what an unverified channel cannot take.**
+  New set-up item `verified`. While it is not confirmed, a posting job for a sermon over
+  15 minutes opens by saying not to upload it (YouTube would take it and then abandon it
+  as "Video is too long") and to ask the church to verify; any job with a picture says
+  the custom thumbnail will be refused. ([YouTube](docs/providers/youtube.md))
+- **Spotify gets square art.** Spotify crops episode art to a square, which cut the title
+  off a wide slide. The posting job now hands over a square copy of the sermon's picture,
+  set on the picture's own ground colour, 1400 pixels a side. A provider asks for this
+  with `picture = "square"` on its `posting.post` action, and may say what a place will
+  refuse with a `cautions` function ([Make your own](docs/custom.md#a-provider)). Spotify's
+  page now says how to give an episode a date that has passed (after publishing:
+  **Details**, **Schedule**).
+- **A sermon on Spotify gets its entry from the feed when the feed shows it.** One
+  posted before the church turned on the feed had no `podcast` entry, so its page had no
+  sound. `uv run kit next` now says so, and `uv run kit go` reads the feed once and adds
+  the entry by the episode's title.
+- **`uv run kit unset SERMON PIECE` opens the step that gave it again,** and each step
+  after it that made a file from it (taking off the picture opens the slide and the video
+  made from it), and says which. What was written from the piece stays, and a posting
+  step is never opened. Before, the step still counted as done until `--again`.
+  ([Fixing things](docs/fixing-things.md#hand-a-piece-back-to-the-tools))
+- **The transcriber no longer drops single sentences.** It had two causes. The kit gave
+  Whisper a hint of its own (the church's name, how Scripture is cited), which Whisper
+  takes as words already heard; with it, Whisper left out whole sentences now and then,
+  most often a reading. The kit now sends no hint but the church's own `hint`, when set. And a single sentence of two or three
+  seconds that Whisper skips is now transcribed again on its own, as longer stretches
+  already were (it looks for two seconds of sound with no words, not five).
+  ([Fixing things](docs/fixing-things.md#words-missing-from-a-transcript))
+- **`device = "auto"` works on every machine.** Where the graphics card cannot be used
+  (its libraries are missing), the model loads on the processor instead of failing, so
+  one setting serves a church whose work is done on more than one machine.
+- **A sermon's files on another machine are named.** The recording, the video and the
+  subtitles stay in `work/` on the machine that made them. A step that needs one that
+  is not here now says it was made on another machine, and never does the step with
+  less (posting the recording where the video was meant). `uv run kit save`, and the
+  step that saves, name each sermon part-way through its flow whose files are on this
+  machine only, and the steps that still need them.
+  ([Fixing things](docs/fixing-things.md#a-sermons-files-on-another-machine))
+- **`latest.json` says what the newest sermon plays:** `plays` (`"video"`, `"audio"` or
+  `""`) and `action` ("Watch", "Listen" or "Read"), for a church's own website.
+  ([The Sermon Indexer's data](products/sermon-index/docs/data.md#latestjson))
+- **`slide-designed` asks about artwork plainly:** whether to have any, that it pictures
+  the passage's own main image, one subject and not a pattern, the title always the
+  loudest, lines quieter than the words, variety across a series, and that it must read
+  at 320 pixels.
+- **Drive's set-up says what to expect:** the kit's script pasted whole, Google's
+  "hasn't verified this app" warning on the church's own script and how to go past it
+  with the person's yes, and how the script's address reaches an agent's machine without
+  passing through the chat. ([The week from a Drive folder](docs/from-drive.md#setting-up-the-script))
+
+## 0.6.2: the transcriber gets its own model, one file at a time; the per-agent notes are gone (December 2026)
+
+### What a church has to do
+
+Nothing. Update as [Updating](docs/updating.md) says (merge, then `uv sync` with the
+extras the church uses, such as `uv sync --extra transcribe --extra youtube`). A model
+already on the machine is used as it is, whether faster-whisper fetched it or an agent
+did by hand, and so is a folder named in `model`. Do not fetch the model by hand again:
+the tool now does it in a way an approving machine can allow once.
+
+### What changed
+
+- **`transcribe` gets the Whisper model itself, in a way a machine that asks for approval
+  can allow once.** Before, the first run fetched the model through Hugging Face's newer
+  downloader, which opened about fifty connections at once to three sites (on this
+  kit's test machine: 45 to the download server alone), so an agent whose machine asks
+  its person to approve each request met an approval card for every piece, without end.
+  Now that downloader is off, the model's files come one at a time, from huggingface.co
+  and one Hugging Face download server (a name ending in hf.co): three connections in
+  the same test. The tool says first what it is fetching and how large. Once the model
+  is on the machine, it is loaded from disk and the tool makes no request at all;
+  before, every run asked huggingface.co once, even with the model there. A refused or
+  failed download ends in one plain message saying what to allow and to run the step
+  again, not a library traceback; a download that stopped carries on where it stopped.
+  The transcripts are the same as before.
+- **The tool's set-up says all of this where it is met.** `uv run kit tool transcribe`
+  lists two set-up steps: installing faster-whisper (`uv sync --extra transcribe`, with
+  `--extra gpu` on a machine with an NVIDIA card), and the model being on the machine,
+  with what the first run downloads, from where, and what an approving machine should
+  allow. `uv run kit check` warns until the model is there, and `uv run kit flows` names
+  it. Guides: [The tools](docs/tools.md#transcribe),
+  [Fixing things](docs/fixing-things.md#the-transcribers-model-will-not-download).
+- **A new kind of set-up check, `tool:`,** for what a tool does by itself on its first
+  run. It asks a function in the tool's own `tool.py`, does not stop a run, and is
+  reported until done. Guide: [Make your own](docs/custom.md).
+- **The pages "Notes for Meta's Muse" (`docs/with-muse.md`) and "Notes for xAI's
+  GrokBot" (`docs/with-grokbot.md`) are removed.** What an agent needs from them is
+  where the kit shows it at the moment of need, written for any agent by what its
+  machine does rather than by product: a tool's set-up, a provider's page, the message a
+  failed step gives. What is true of a whole kind of agent is in
+  [Working with an AI agent](docs/ai-agents.md#two-kinds-of-agent), in two new sections:
+  an agent whose machine asks its person to approve what it does (each site it will be
+  asked about, and that "always allow" is the answer), and an agent that keeps keys in a
+  secure store. The YouTube page now says how to fix yt-dlp's certificate error behind a
+  proxy ([YouTube](docs/providers/youtube.md)). Their advice to download the model by
+  hand is dropped: it is what kept going wrong. Start here sends every agent to Working
+  with an AI agent ([Start here](docs/start.md), stage 1), and says `pip install uv`
+  installs `uv` where it is missing (stage 4).
+- The `credential` setting of `github`, `facebook` and `gemini`, and the messages that
+  name it, describe a secure store without naming a product.
+
+## 0.6.1: the church's agent is the answering provider, and Gemini is optional (December 2026)
+
+### What a church has to do
+
+Nothing. Update as [Updating](docs/updating.md) says (merge, `uv sync`); no setting
+changes and `uv run kit migrate` has nothing to move. A church that leaves `answered_by`
+as it is goes on having its agent do the thinking steps, and one that set
+`answered_by = "gemini"` goes on asking Gemini. If the church set up Gemini only because
+the guides made it look required, its agent can do those steps instead: take
+`answered_by = "gemini"` out of the tool's settings, with the church's word, and write
+that in `agent/decisions.md`.
+
+### What changed
+
+- **The church's agent is a provider, `agent`, and the one the kit uses for answering
+  unless the church chooses another.** It offers the service `answering` with one way in,
+  `itself`, which needs nothing set up. A thinking tool's `answered_by` left as it is, or
+  empty, means `agent`; `gemini` is a model the kit asks in the agent's place, for a
+  church that wants some steps done without its agent. When Gemini fails, the step falls
+  back to the agent, as before. `uv run kit providers` now shows the agent filling the
+  answering service, and why. Guides: [The church's agent](docs/providers/agent.md),
+  [Google Gemini](docs/providers/gemini.md), [Settings](docs/settings.md#who-answers-a-thinking-step),
+  [Working with an AI agent](docs/ai-agents.md#with-no-agent-gemini).
+- **The providers page marks the default for each service.** Under Answering, the
+  church's agent comes first, marked as the default; under Notifying, the agent's own
+  chat is, as it already was in practice. A kit provider says which services it is the
+  default for in its `provider.toml` (`default_for`); a church's own provider cannot.
+  Guides: [The providers](docs/providers.md),
+  [Providers and ways in](docs/providers-and-ways-in.md#what-a-provider-offers).
+- The README's "What the kit connects to" lists the church's agent before Gemini.
+  [Start here](docs/start.md), Notes for Meta's Muse (`docs/with-muse.md`, removed in 0.6.2),
+  Notes for xAI's GrokBot (`docs/with-grokbot.md`, removed in 0.6.2), [How it fits together](docs/how-it-works.md),
+  [Make your own](docs/custom.md) and `config/README.md` say the same.
+
+## 0.6.0: a page for every provider, sermons in through providers, Google Drive, Gemini, one recording with nothing known (December 2026)
+
+### What a church has to do
+
+1. **Update** as [Updating](docs/updating.md) says: merge, `uv sync` with the extras the
+   church uses (`uv sync --extra transcribe --extra youtube`, say), then:
+
+   ```sh
+   uv run kit migrate
+   uv run kit check
+   uv run kit flows write
+   ```
+
+   `uv run kit migrate` moves where sermons come from into the providers' settings: the
+   playlist in `config/import-youtube.toml` becomes `import_from` in
+   `config/youtube.toml` (beside `playlist`, which stays the playlist a posted video is
+   added to), with its `pause`; the feed's address in `config/import-podcast.toml` and
+   `config/spotify.toml` becomes `feed` in `config/podcast.toml`. Where Spotify's
+   address and the import's differed, it keeps the import's and says so: check it. It
+   also writes again any flow page that no longer matches its tools.
+   ([Updating](docs/updating.md#moving-from-05-to-06))
+2. **Once, on a machine that can transcribe:** `uv run kit transcripts --fix`. Whisper
+   sometimes left a stretch of a recording out of a transcript, often a reading of
+   Scripture, without saying so. This measures every transcript made before this
+   version against its recording (fetching the recording when it is not on this
+   computer, and removing it afterwards), lists the ones missing words, and transcribes
+   those again. Without `--fix` it only measures and lists; `--limit 20` measures 20 at a
+   time. Then `uv run kit check`, and save. `uv run kit check` says in one note how many
+   older transcripts have never been measured. New transcripts fill these stretches
+   themselves. ([Fixing things](docs/fixing-things.md#words-missing-from-a-transcript))
+3. **If `uv run kit check` warns that the church's name or colours are still the
+   starter's example,** choose the church's look with the person:
+   [Start here](docs/start.md), stage 6, "The church's look". The website, the plain
+   slide and the designed slide all use it. A church with a stylesheet of its own in
+   `branding/` is not warned about the colours.
+4. **If `uv run kit check` says a `fallback` "has not passed its own check",** set that
+   way up and check it (`uv run kit provider NAME`), confirming each item under
+   `[setup]`, or take it off the `fallback` list. A way that has not passed its check is
+   never fallen back on.
+   ([Providers and ways in](docs/providers-and-ways-in.md#when-a-way-in-fails))
+5. **If any of the church's recordings are AI-generated or altered** (a made-up voice,
+   say): `altered = true` in `config/youtube.toml`, or one sermon with
+   `uv run kit set SERMON altered true`. Real sermons need nothing.
+   ([YouTube](docs/providers/youtube.md))
+6. **A church that posts to Facebook with a Page token** made from a person's own
+   profile: read [Facebook](docs/providers/facebook.md) and offer the church the token
+   made with a Meta system user, which belongs to the church's Business portfolio and
+   never expires. Its `page_id` must be the id Meta's Business settings show for the
+   Page; the number in a `profile.php?id=` address is refused. Change nothing without
+   the church's yes, and not in the middle of a week's work.
+7. **Read the page for each provider the church uses** (`docs/providers/`), and put
+   right anything in the church's set-up it shows is missing: a Spotify show whose feed
+   was never turned on, a fork whose workflows are off, a GitHub token kept somewhere
+   it should not be.
+
+Nothing else. `answered_by = "gemini"`, a thinking tool's `model`, every flow and every
+other setting mean what they meant. A church that wants only sermons that can be played
+on its website sets `readable = false` in `config/sermon-index.toml`.
+
+### A page for every provider
+
+- Each provider the kit comes with has a page of its own in `docs/providers/`: what it is
+  for, which way in to choose and why, what to have ready, what to ask the agent to do
+  (written so a church can hand it over as it stands), what only a person can do and
+  where the agent stops and hands back, the traps, and then its ways in and settings.
+  `uv run kit reference` writes each from the provider's hand-written `guide.md` and its
+  `provider.toml`. `uv run kit provider NAME` names the page.
+  ([The providers](docs/providers.md), and the README's new group "What the kit
+  connects to")
+- **Facebook** is set up click by click with a Meta system user: the Business portfolio,
+  the Page, the app (its privacy page and going live), the system user and its two
+  assets, the token that never expires, the Page token, the check and the trial post
+  seen signed out. ([Facebook](docs/providers/facebook.md))
+- **Spotify:** confirming the account's email, and the show's feed, which Spotify turns
+  on only after the first episode. ([Spotify](docs/providers/spotify.md))
+- **GitHub:** the fine-grained token for one repository, where to make it when the
+  agent's secure store takes a key only through the person's own browser, and why
+  deploy keys and SSH do not work for an agent. ([GitHub](docs/providers/github.md))
+- **YouTube:** importing and publishing, the channel a Google account already has, and
+  the altered-content question. ([YouTube](docs/providers/youtube.md))
+- "Facebook with a Page token" and "Spotify, and the podcast's feed" moved out of
+  [Posting to places](docs/publishing.md) to those pages; the headings there point to
+  them.
+- A church's own provider with a `guide.md` gets a page the same way, written as
+  `README.md` in its folder, and `uv run kit check` warns when it is missing or stale.
+  ([Make your own](docs/custom.md#its-page))
+- `AGENTS.md`, [Start here](docs/start.md) and
+  [Working with an AI agent](docs/ai-agents.md): find a way yourself before asking a
+  person, and ask only when nothing else will do; when a person must act in the agent's
+  browser, leave that screen in front and wait. Start here names the copy `church-kit`,
+  not `sermonkit`, and tells an agent arriving at an existing copy to switch on what
+  GitHub runs. Notes for Meta's Muse (`docs/with-muse.md`, removed in 0.6.2): the three times Muse asks for
+  a yes, how a token reaches its secure store, and not to use deploy keys or SSH.
+
+### Sermons come in through providers
+
+- `import-youtube`, `import-podcast` and `fetch-recording` work through the providers
+  `youtube` and `podcast`, by the new service **Importing** (`importing`: `list`,
+  `fetch`). YouTube's new way in, `yt-dlp`, reads public videos with no account.
+  `import_from` may be a channel's address: its videos and past live streams are read.
+- When a feed or playlist cannot be read, `uv run kit start` (and `go --start`) writes
+  the agent a job to repair it in `work/_kit/<step>/job.md`, as a failed post does. A
+  failed download in `fetch-recording` does the same. `fetch-recording` says which way
+  it fetched.
+- Every service has a title a church reads: Publishing (`posting`), Importing,
+  Storage, Repository, Notifying (`notify`) and Answering. A provider of the church's
+  own needs `title` on each service, and `uv run kit check` says when two providers give
+  one service different titles. `uv run kit providers` shows the way each service uses,
+  and who does each thing; `uv run kit provider NAME --check` tries each.
+- Guides: [Providers and ways in](docs/providers-and-ways-in.md),
+  [A website from what you already post](docs/website-from-posts.md),
+  [Settings](docs/settings.md), [Updating](docs/updating.md),
+  [Make your own](docs/custom.md#a-provider).
+
+### Google Drive, Gemini as a provider, and looking before posting
+
+- **Storage, and Google Drive.** The provider `drive` takes in the newest recording from
+  the church's Drive folder (`take-from-storage`) and moves it to the done folder once
+  it is posted (`file-in-storage`, piece `filed`). Its ways in: the agent's own
+  connection, the website, and `apps-script`, a small script in the church's own Google
+  account that needs no key made in Google Cloud. New example flow `from-drive`. Taken
+  by the website, the agent's job is in `work/_kit/<step>/job.md`, and what it hands
+  back in `work/from-storage/fetched.json`.
+  ([The week from a Drive folder](docs/from-drive.md), [Google Drive](docs/providers/drive.md))
+- **Answering is a service.** Gemini is the provider `gemini`; `answered_by` names it.
+  Its key can be `GEMINI_API_KEY` or a name in the agent's secure store (`credential` in
+  `config/gemini.toml`), and the model is that file's `model`. When it fails, the step
+  becomes the agent's job instead of failing.
+  ([Google Gemini](docs/providers/gemini.md), [Settings](docs/settings.md),
+  [Working with an AI agent](docs/ai-agents.md))
+- **Posting looks first.** Each posting provider says how to find a sermon's post in its
+  place (`posting.find`); every posting job carries it, and `post` asks it first where
+  the way in is a program. The new tool `find-post` keeps the link of a post the church
+  made by hand. ([Posting to places](docs/publishing.md))
+- **A fallback has to have passed its own check** before it is fallen back on.
+- A church's own start tool can let the agent do a provider's part, with `hand_back`.
+  ([Make your own](docs/custom.md#a-tool-that-begins-sermons))
+- `agent/README.md`, "Connections and keys", describes each provider's keys and
+  connections. `.env.example` lists every key the kit can read.
+
+### One recording, with nothing else known
+
+- New guide and example flow: [One recording, with nothing else known](docs/from-a-file.md),
+  `flows/examples/from-a-file.toml`. The kit works out the title, passage and date from
+  the sermon itself.
+- **Sermons with no speaker name no one:** the summary, the posts, the slides and the
+  website. `take-in` has a `speaker` setting for a church's usual preacher.
+- **Every recording taken in is copied** into `work/<sermon>/`, `import-archive`'s too,
+  so changing or remaking the original no longer changes the kit's copy.
+  ([Saving the church's work](docs/saving.md#recordings-stay-on-the-machine))
+- **YouTube's altered-content question** is answered from a new piece, `altered`, and
+  the YouTube settings `altered` and `altered_note`.
+- **The plain slide's words can always be read** on the church's colours, light or dark.
+- **The designed slide starts from the church's look and learns.** `slide-designed`
+  needs no design to begin: it starts from `[branding]`, the brief in
+  `resources/slide-designed/brief.md` and what the church said before, in `learned.md`,
+  and makes `options` slides (2) to choose from. What the person says at the pause is
+  written back; a tool can say what to keep from an approval (`at_approval`).
+  ([Flows](docs/flows.md), [Make your own](docs/custom.md))
+- `uv run kit check` warns while the church's look is still the starter's example.
+
+### Transcripts that leave nothing out
+
+- `transcribe` finds each stretch of the recording that has sound but no words after its
+  first pass, transcribes it again on its own, and puts the words in their place. It
+  says what it filled as it runs.
+- A transcript file may have `filled` and `unheard`
+  ([The data format](docs/data-format.md)). `cut-recording` moves them with the
+  transcript.
+- New command `uv run kit transcripts [SERMON...] [--fix] [--limit N]`.
+  `uv run kit check` warns about a transcript measured to be missing words, with the
+  command that fixes it. ([Fixing things](docs/fixing-things.md#words-missing-from-a-transcript))
+
+### The website shows a sermon to read, and is there before the first sermon
+
+- A sermon with a title, a date and a transcript, and nowhere to play yet, is on the
+  website to be read: the transcript, the Scripture, the summary and the topics, with a
+  line saying there is no recording to play. It is in the lists, search, topics,
+  Scripture pages and `latest.json`. When it is posted, its page gains the player and
+  keeps its address. `uv run kit show` says "yes, to read".
+  ([The data it reads](products/sermon-index/docs/data.md),
+  [Settings](products/sermon-index/docs/settings.md))
+- With no sermon ready, `uv run kit build` still builds the site: a home page in the
+  church's look that says its sermons will appear there, with a link to the church's own
+  website. So a new church's first push publishes. `uv run kit check` and the build say
+  it in one line, and neither fails. ([Putting it online](products/sermon-index/docs/online.md))
+
+## 0.5.3: two things the guides left out (December 2026)
+
+### What a church has to do
+
+Merge, then `uv sync`. Then, only where they apply:
+
+- **A church that is asked by email** and has not yet proved it: the agent sends one
+  test message, the person replies, and when the agent has read the reply it writes
+  `round_trip = true` under `[setup]` in `config/email.toml`
+  (`docs/providers-and-ways-in.md`, "Telling and asking the church").
+- **A church that posts to Facebook with a Page token,** by the kit's way `token` or a
+  tool of its own: look at the church's Meta app. If it says "In development", what it
+  posts is seen only by the people who made the app. Switch it to Live
+  (`docs/publishing.md`, "Facebook with a Page token", step 1), then look at a post
+  signed out of Facebook.
+
+### What changed
+
+- `docs/providers-and-ways-in.md` says how asking by email is proved, and that the
+  agent records it once the reply has been read.
+- `docs/publishing.md` says what going Live asks for (a public privacy policy link,
+  which can be a `PRIVACY.md` in the church's repository) and that it is not App
+  Review.
+- No code changed.
+
 ## 0.5.2: Facebook with a Page token (December 2026)
 
 ### What a church has to do

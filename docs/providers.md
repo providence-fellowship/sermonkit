@@ -1,151 +1,66 @@
 # The providers
 
-A provider is one outside system the church's work reaches: where its files are kept, where its sermons are posted, how its people are told things. It says what the system can be asked to do, and every way of getting in to it. [Providers](providers-and-ways-in.md) explains how they work and how a church chooses a way in.
+A provider is one outside system the church's work reaches: where its files are kept, where its sermons are posted, how its people are told things. It says what the system can be asked to do, and every way of getting in to it. [Providers and ways in](providers-and-ways-in.md) explains how they work and how a church chooses a way in.
 
-This page is written from the files in `providers/`. `uv run kit providers` prints the same list with the way in this church chose, and `uv run kit provider NAME` everything about one. A church can make providers of its own in `custom/providers/`, called with `custom-` in front of their names: [make your own](custom.md).
+Each provider has a page of its own: what it is for, which way in to choose, what to have ready, what to ask the agent to do and what only a person can do, and then its ways in and settings. `uv run kit providers` prints the list with the way in this church chose, and `uv run kit provider NAME` everything about one.
 
-| Provider | What it is | Offers |
+## By what they give
+
+Each provider offers one or more **services**, and a service is the same thing whichever provider gives it: a tool asks for the service, and the church's settings say which provider that is.
+
+### Publishing
+
+`posting`. Putting a sermon up where people watch or listen, or finding one put up already, and bringing back its link. Its actions: `find`, `post`.
+
+| Provider | What it is | Its actions here |
 | --- | --- | --- |
-| [chat](#chat) | The agent's own chat | `notify.tell`, `notify.ask`, `notify.requests` |
-| [email](#email) | Email | `notify.tell`, `notify.ask`, `notify.requests` |
-| [facebook](#facebook) | Facebook | `posting.post` |
-| [github](#github) | GitHub | `repository.send` |
-| [podcast](#podcast) | A podcast's feed | `feed.read` |
-| [spotify](#spotify) | Spotify | `posting.post` |
-| [youtube](#youtube) | YouTube | `posting.post` |
+| [Facebook](providers/facebook.md) | The church's Facebook Page, where a sermon's video is put up as a post. | `posting.post`, `posting.find` |
+| [Spotify](providers/spotify.md) | Spotify for Creators, where the church's podcast is hosted and each sermon is put up as an episode. Spotify also publishes the podcast's feed, which other podcast apps read. | `posting.post`, `posting.find` |
+| [YouTube](providers/youtube.md) | The church's YouTube channel, where a sermon's video is put up. | `posting.post`, `posting.find` |
 
-## <a id="chat"></a>The agent's own chat
+### Importing
 
-`chat`. The conversation the church already has with its agent. The simplest way to tell the church something or to ask it something, and the one every agent has. It only reaches a person when they next open the chat.
+`importing`. Bringing in sermons that are already posted somewhere: the list of what is there, and each one's recording. Its actions: `fetch`, `list`.
 
-- **`notify.tell`:** Tell the church something. No answer is needed.
-- **`notify.ask`:** Ask the church something and wait for the answer of the person who may give it. Hands back: What was answered, who answered, and when.
-- **`notify.requests`:** Take what the church's people ask for.
-
-Ways in, in the order they are preferred:
-
-- **`chat`** (instructions for the agent, in `providers/chat/chat.md`). The agent writes in its chat with the church, and reads the answer there. *Needs:* Nothing to set up. It is slow when nobody is looking at the chat.
-
-## <a id="email"></a>Email
-
-`email`. Email between the agent and the church's people. It reaches a person wherever they are, and the thread is a record of what was asked and what was answered. An email's sender can be faked, so who may ask for what is the church's rule, not the email's word.
-
-- **`notify.tell`:** Tell the church something. No answer is needed.
-- **`notify.ask`:** Ask the church something and wait for the answer of the person who may give it. Hands back: What was answered, who answered, and when.
-- **`notify.requests`:** Take what the church's people ask for by email.
-
-Ways in, in the order they are preferred:
-
-- **`built-in`** (instructions for the agent, in `providers/email/built-in.md`). The agent sends and reads email through a mailbox or a connection its own product gives it. *Needs:* An agent that can send email and read the replies. The addresses are kept in the agent's own settings, never in the repository.
-  - Set-up: The agent has sent the church an email and read its reply. Send the person a short test, have them reply, and read the reply back to them in the chat.
-
-Settings, in `config/email.toml` beside `way` and `fallback`:
-
-| Setting | What it is | Unless the church says otherwise |
+| Provider | What it is | Its actions here |
 | --- | --- | --- |
-| `to` | Who is written to, in words and by role: "the pastor", "the church mailbox". Never an address: the repository is public. | `""` |
-| `answers_from` | Whose reply counts as the church's answer, in words and by role. Never an address. | `""` |
-| `subject` | How the subject line begins, so the church can find these emails. | `"Sermons"` |
+| [A podcast's feed](providers/podcast.md) | Any podcast, read through its feed: the public address every podcast host publishes, which lists each episode with its audio file. It is how sermons that are already posted to a podcast are brought in, whichever host the church uses. Nothing can be posted through a feed; posting is the host's own provider (Spotify has one). | `importing.list`, `importing.fetch` |
+| [YouTube](providers/youtube.md) | The church's YouTube channel, where a sermon's video is put up. | `importing.list`, `importing.fetch` |
 
-## <a id="facebook"></a>Facebook
+### Storage
 
-`facebook`. The church's Facebook Page, where a sermon's video is put up as a post.
+`storage`. Folders of the church's own where recordings are kept: one they arrive in, and one they are moved to when the work on them is done. Its actions: `fetch`, `file`.
 
-- **`posting.post`:** Put the sermon's video up on the church's Page with its title, words, cover and captions. Hands back: Under the place's name: `id` (the post's id), `url` (its address) and `at` (when it went up).
-
-Ways in, in the order they are preferred:
-
-- **`built-in`** (instructions for the agent, in `providers/facebook/built-in.md`). The agent posts through a connection to Facebook that its own product gives it. *Needs:* An agent whose product has a connection to the church's Page that can post a full-length video. Some can post only a short Reel with little text, which will not do for a sermon; try the check before choosing it.
-  - Set-up: The agent has posted to the Page once as a trial by its built-in connection, and the church has seen it. Post one sermon as a trial, show the church, and write what you learned in resources/facebook/notes.md.
-- **`website`** (instructions for the agent, in `providers/facebook/website.md`). The agent posts in a browser, on the Page itself or in Meta Business Suite, signed in as someone who manages the Page. *Needs:* A browser the agent can use that stays signed in to an account that manages the church's Page, and that can choose a file to upload.
-  - Set-up: The agent has posted to the Page once as a trial in the browser, and the church has seen it. Post one sermon as a trial, show the church, and write what you learned in resources/facebook/notes.md.
-- **`token`** (a program). A program sends the video to Facebook's own web address with a token for the Page, waits while Facebook processes it, and brings back the link. Nobody is asked to approve each post. *Needs:* A Page token that can post to the church's Page (docs/publishing.md, "Facebook with a Page token"), and the Page's id. For a church whose agent's own connection asks a person to approve every post, or cuts a sermon down to a Reel.
-  - Set-up: The token reads the church's Page. Make the token, keep it as docs/publishing.md says, write page_id in config/facebook.toml, and run `uv run kit provider facebook --check`. It reads the Page back and changes nothing.
-  - Set-up: A sermon has been posted to the Page once as a trial with the token, and the church has seen it. Post one sermon as a trial and show the church. Look at the post signed out as well: a post only its makers can see means the Meta app is not yet live.
-
-Settings, in `config/facebook.toml` beside `way` and `fallback`:
-
-| Setting | What it is | Unless the church says otherwise |
+| Provider | What it is | Its actions here |
 | --- | --- | --- |
-| `page` | The church's Page, by its name, so the agent can tell it is posting as the Page and not as a person. | `""` |
-| `page_id` | For the way "token": the Page's id, the long number in the Page's own address or under About, then Page transparency. It is public. | `""` |
-| `credential` | For the way "token", on an agent that keeps the token in a secure store of its own: the name the token has there. On Muse it is written like custom.facebook-page, and Muse puts the token on each request itself. Left empty, the token is read from FACEBOOK_PAGE_TOKEN in the machine's environment. | `""` |
-| `captions_locale` | For the way "token": the language the sermon's subtitle file is in, as Facebook names languages. | `"en_US"` |
+| [Google Drive](providers/drive.md) | The church's Google Drive, where recordings are dropped into a folder to be taken in, and moved to another folder once the sermon is done. | `storage.fetch`, `storage.file` |
 
-## <a id="github"></a>GitHub
+### Repository
 
-`github`. Where the church's repository is kept: its sermon data, flows, settings and the agent's notes. Sending a change there is what saves the church's work, and GitHub then rebuilds the website.
+`repository`. The church's own copy of its files, kept where others can read it and where its history is held. Its actions: `send`.
 
-- **`repository.send`:** Send what has changed in the church's folder as one saved change. Hands back: The name of the saved change (the commit), or nothing when nothing had changed.
-
-Ways in, in the order they are preferred:
-
-- **`git-push`** (a program). git itself commits what changed and pushes it. *Needs:* A machine where `git push` to the church's repository works: a person's own computer signed in to GitHub, or a machine that has been given the church's token for git.
-  - Set-up: git is installed. Install git from git-scm.com.
-  - Set-up: `git push` to the church's repository works from this machine. Run `uv run kit provider github --check`. It asks GitHub whether a push would be accepted, and pushes nothing.
-- **`token`** (a program). The changed files go to GitHub's own web address with a token, as one saved change: text, pictures, removals and renames. git is used only on the machine itself, to see what has changed. *Needs:* A fine-grained token for the church's repository alone, with Contents set to read and write. For a machine where git cannot be given the token, such as an agent that keeps it in a secure store of its own.
-  - Set-up: git is installed (it is only used to see what has changed). Install git from git-scm.com.
-  - Set-up: The token can write to the church's repository. Make the token, keep it as docs/saving.md says, and run `uv run kit provider github --check`. It reads the repository back and changes nothing.
-- **`built-in`** (instructions for the agent, in `providers/github/built-in.md`). The agent sends the changed files through a connection to GitHub that its own product gives it. *Needs:* An agent whose built-in connection to GitHub can send every changed file, pictures and removals included. Many cannot; try the check before choosing it.
-  - Set-up: The agent has sent a change through its built-in connection, pictures and a removal included, and the repository shows it. Follow "Check" in providers/github/built-in.md with a person watching.
-
-Settings, in `config/github.toml` beside `way` and `fallback`:
-
-| Setting | What it is | Unless the church says otherwise |
+| Provider | What it is | Its actions here |
 | --- | --- | --- |
-| `paths` | The folders and files that are sent. | `["data", "flows", "config", "resources", "agent", "branding", "custom", "church.toml"]` |
-| `repository` | The church's repository on GitHub, as owner/name. Left empty, it is read from the folder's own `origin`. | `""` |
-| `branch` | The branch the website is built from. | `"main"` |
-| `credential` | For the way "token", on an agent that keeps the token in a secure store of its own: the name the token has there. On Muse it is written like custom.github-sermons, and Muse puts the token on each request itself. Left empty, the token is read from GITHUB_TOKEN in the machine's environment. | `""` |
+| [GitHub](providers/github.md) | Where the church's repository is kept: its sermon data, flows, settings and the agent's notes. Sending a change there is what saves the church's work, and GitHub then rebuilds the website. | `repository.send` |
 
-## <a id="podcast"></a>A podcast's feed
+### Notifying
 
-`podcast`. Any podcast, read through its feed: the public address every podcast host publishes, which lists each episode with its audio file. It is how sermons that are already posted are brought in, whichever host the church uses. Nothing can be posted through a feed; posting is the host's own provider (Spotify has one).
+`notify`. Telling the church something, asking it something and waiting for the answer, and taking requests from its people. Its actions: `ask`, `requests`, `tell`. The kit uses [the agent's own chat](providers/chat.md) unless the church chooses another; nothing has to be set up for it.
 
-- **`feed.read`:** Fetch the feed as it stands now. Hands back: The feed itself, for a tool to read the episodes from.
-
-Ways in, in the order they are preferred:
-
-- **`feed`** (a program). The kit fetches the feed's address. A feed is public, so there is nothing to sign in to. *Needs:* The feed's address. A podcast host shows it in the show's settings, as the RSS feed.
-
-## <a id="spotify"></a>Spotify
-
-`spotify`. Spotify for Creators, where the church's podcast is hosted and each sermon is put up as an episode. Spotify also publishes the podcast's feed, which other podcast apps read.
-
-- **`posting.post`:** Put the sermon up as an episode of the church's show, with its title, words and art. Hands back: Under the place's name: `id` (the episode's id), `url` (the episode's page) and `at` (when it went up). With `also_feed`, an entry under `podcast` as well, once the feed shows the episode.
-
-Ways in, in the order they are preferred:
-
-- **`website`** (instructions for the agent, in `providers/spotify/website.md`). The agent uploads in a browser, at Spotify for Creators, signed in to the church's account. Spotify offers a program no way to upload an episode, so this is the way in. *Needs:* A browser the agent can use that stays signed in to the church's Spotify account, and that can choose a file to upload.
-  - Set-up: The agent has posted an episode once as a trial, and the church has seen it. Post one sermon as a trial, show the church, and write what you learned in resources/spotify/notes.md.
-
-Settings, in `config/spotify.toml` beside `way` and `fallback`:
-
-| Setting | What it is | Unless the church says otherwise |
+| Provider | What it is | Its actions here |
 | --- | --- | --- |
-| `show` | The church's show, by its name, so the agent can tell it is in the right one. | `""` |
-| `send` | What goes up as the episode: "audio" (the recording's sound) or "video" (Spotify shows video where it can and plays the sound elsewhere). | `"audio"` |
-| `also_feed` | After posting, also read the show's own feed and bring back the episode's entry there (the address of its audio file), filed under the place `podcast`. The website plays a sermon's sound from that address. | `true` |
-| `feed` | The address of the show's feed, for `also_feed`. Spotify for Creators shows it under the show's settings, as the RSS feed. | `""` |
+| [The agent's own chat](providers/chat.md) (the default) | The conversation the church already has with its agent. The simplest way to tell the church something or to ask it something, and the one every agent has. It only reaches a person when they next open the chat. | `notify.tell`, `notify.ask`, `notify.requests` |
+| [Email](providers/email.md) | Email between the agent and the church's people. It reaches a person wherever they are, and the thread is a record of what was asked and what was answered. An email's sender can be faked, so who may ask for what is the church's rule, not the email's word. | `notify.tell`, `notify.ask`, `notify.requests` |
 
-## <a id="youtube"></a>YouTube
+### Answering
 
-`youtube`. The church's YouTube channel, where a sermon's video is put up.
+`answering`. Doing a thinking step's job: reading a transcript, reading a picture, writing the posts. The church's agent does it unless a tool's `answered_by` names a model to ask in its place; either way the same instructions and material are given, and the answer is checked the same way. Its actions: `answer`. The kit uses [the church's agent](providers/agent.md) unless the church chooses another; nothing has to be set up for it.
 
-- **`posting.post`:** Put the sermon's video up on the church's channel with its title, words, picture and captions. Hands back: Under the place's name: `id` (the video's id), `url` (its address) and `at` (when it went up).
-
-Ways in, in the order they are preferred:
-
-- **`built-in`** (instructions for the agent, in `providers/youtube/built-in.md`). The agent uploads through a connection to YouTube that its own product gives it. *Needs:* An agent whose product has a connection to YouTube that can upload a video and set its title, description, thumbnail, captions and who can see it. Few do.
-  - Set-up: The agent has posted to YouTube once as a trial by its built-in connection, and the church has seen it. Post one sermon as a trial, set so that only people with the link can see it, show the church, and write what you learned in resources/youtube/notes.md.
-- **`website`** (instructions for the agent, in `providers/youtube/website.md`). The agent uploads in a browser, in YouTube Studio, signed in to the church's channel. *Needs:* A browser the agent can use that stays signed in to the church's Google account, and that can choose a file to upload. Nothing else to set up.
-  - Set-up: The agent has posted to YouTube once as a trial in the browser, and the church has seen it. Post one sermon as a trial, set so that only people with the link can see it, show the church, and write what you learned in resources/youtube/notes.md.
-
-Settings, in `config/youtube.toml` beside `way` and `fallback`:
-
-| Setting | What it is | Unless the church says otherwise |
+| Provider | What it is | Its actions here |
 | --- | --- | --- |
-| `channel` | The church's channel, in words or by its public address, so the agent can tell it is in the right one. | `""` |
-| `visibility` | Who can see the video once it is up: "public", "unlisted" or "private". | `"public"` |
-| `playlist` | A playlist to add the video to, by its address. Leave empty for none. | `""` |
-| `made_for_kids` | What to answer when YouTube asks whether the video is made for children. A sermon is not. | `false` |
+| [The church's agent](providers/agent.md) (the default) | The AI agent the church runs the kit with. It answers the thinking steps itself (reading a transcript, reading a picture, writing the posts) unless a tool's `answered_by` names another provider. Every church that has an agent has this, with nothing to set up. | `answering.answer` |
+| [Google Gemini](providers/gemini.md) | A language model from Google that a program can ask. It is optional: the church's agent answers the thinking steps itself unless a tool's `answered_by` names Gemini. A church chooses it for steps it wants answered without its agent, such as on a schedule with nobody there, or to save its agent's effort on long transcripts. Its free tier is enough for a church's week. | `answering.answer` |
+
+## A provider of the church's own
+
+A church can make providers of its own in `custom/providers/`, called with `custom-` in front of their names ([Make your own](custom.md#a-provider)). One with a `guide.md` beside its `provider.toml` gets a page the same way, written by `uv run kit reference` as `README.md` in its own folder, where GitHub shows it.

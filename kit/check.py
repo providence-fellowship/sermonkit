@@ -22,12 +22,12 @@ import re
 from pathlib import Path
 
 from . import CONFIG, CUSTOM_PREFIX, DATA, FLOWS, FORMAT, KIT, PICTURE_DIR, RESOURCES, ROOT, SERMON_DIR, TRANSCRIPT_DIR
-from . import contracts, flows, notify, products, providers, records, rules, tools, version
-from .settings import settings
+from . import contracts, flows, notify, products, providers, records, rules, tools, unheard, version
+from .settings import CHURCH_TOML, settings
 
 # Pieces that sit on the record under their own name, in the shape the contract gives.
 ON_RECORD = ("title", "date", "speaker", "passage", "topical", "description", "summary", "topics",
-             "sections", "duration", "published", "bounds", "loudness", "places")
+             "sections", "duration", "published", "bounds", "loudness", "places", "altered")
 # Keys from the earlier data format. A record that still has one has not been migrated.
 OLD_KEYS = ("guid", "audio_url", "audio_bytes", "link", "image", "youtube_id", "published_to", "source_file", "sermon")
 
@@ -59,9 +59,9 @@ PUBLIC_FOLDERS = ("agent", "config", "custom", "flows", "resources")
 # custom/ existed, and `uv run kit migrate` moves it there. tests/test_contracts.py holds
 # this list to the folder.
 KIT_TOOLS = (
-    "cut-recording", "fetch-recording", "grab-frame", "hand-over", "hide-stream", "import-archive", "import-podcast",
-    "import-youtube", "level-audio", "make-subtitles", "make-video", "plan", "post", "read-picture", "read-transcript", "send", "slide-designed",
-    "slide-plain", "take-in", "transcribe", "write-posts",
+    "cut-recording", "fetch-recording", "file-in-storage", "find-post", "grab-frame", "hand-over", "hide-stream", "import-archive",
+    "import-podcast", "import-youtube", "level-audio", "make-subtitles", "make-video", "plan", "post", "read-picture", "read-transcript",
+    "send", "slide-designed", "slide-plain", "take-from-storage", "take-in", "transcribe", "write-posts",
 )
 
 
@@ -69,6 +69,7 @@ class Report:
     def __init__(self) -> None:
         self.errors: list[str] = []
         self.warnings: list[str] = []
+        self.notes: list[str] = []  # worth knowing, and neither an error nor a warning
 
     def error(self, path: Path | str, message: str) -> None:
         self.errors.append(f"{_name(path)}: {message}")
@@ -212,6 +213,11 @@ def check_transcript(path: Path, report: Report) -> None:
             report.warn(path, f"segment {n} starts before the one before it.")
             return
         last = seg[0]
+    from .transcripts import missing
+
+    if lacking := missing(transcript):
+        report.warn(path, f"is missing what was said where the recording has sound: {unheard.describe(lacking)}. "
+                          f"Transcribe it again: uv run kit transcripts --fix {path.stem}")
 
 
 def check_topics(path: Path, report: Report) -> set[str]:
@@ -279,6 +285,8 @@ def check_tools(report: Report) -> None:
             # The way chosen is reported with its step where a flow reaches the provider.
             for line in providers.unconfirmed(provider, fallbacks_only=provider.name in providers.in_flows()):
                 report.warnings.append(line)
+    for problem in providers.title_problems():
+        report.error("providers", problem)
     for tool in tools.every().values():  # a tool's own settings file may name a provider that is not one
         if tool.kind == "provider" and tools.config(tool.name).get("provider"):
             for problem in tools.provider_problems(tool, tools.settings_for(tool), f"config/{tool.name}.toml"):
@@ -342,6 +350,19 @@ def check_rules(found: dict[str, dict], report: Report) -> None:
                 say(SERMON_DIR / f"{sermon_id}.json", f"{line} ({rule.name}: {rule.title})")
 
 
+def check_branding(report: Report) -> None:
+    """A church's copy begins with the starter's example look. Until the church has
+    chosen its own, the website, the slides and the posts would wear someone else's."""
+    from .themes import unchosen
+
+    reasons = unchosen(settings())
+    if reasons:
+        said = "; and ".join(reasons)
+        report.warn(CHURCH_TOML, f"{said[0].upper()}{said[1:]}. The website and the slides would look like the "
+                    "example, not the church. Choose the church's look with the person: docs/start.md, Stage 6, "
+                    "\"The church's look\".")
+
+
 def check_flows(report: Report) -> dict:
     found = flows.every()
     for flow in [*found.values(), *flows.every(FLOWS / "examples").values()]:
@@ -354,6 +375,11 @@ def check_flows(report: Report) -> dict:
         # A warning, not an error: an update to the kit can change a tool's description,
         # and that must not stop a church's website from being built.
         report.warn(path, "no longer matches its flow or the tools it names. Run `uv run kit flows write`.")
+    from . import reference
+
+    for path in reference.stale(kit=False):
+        # A church's own provider with a guide.md: its page is written beside it.
+        report.warn(path, "is not there or no longer matches the provider's guide.md and provider.toml. Run `uv run kit reference`.")
     return found
 
 
@@ -383,7 +409,9 @@ def check(report: Report | None = None) -> Report:
             found[path.stem] = record
     seen: dict[tuple, str] = {}
     for sermon_id, record in found.items():
-        keys = [("recording", (record.get("recording") or {}).get("original"))]
+        recording = record.get("recording") or {}
+        # Two sermons may arrive as files of the same name; only the same bytes are the same recording.
+        keys = [("recording", recording.get("fingerprint") or recording.get("original"))]
         keys += [(f"place {place}", entry.get("id")) for place, entry in (record.get("places") or {}).items()
                  if isinstance(entry, dict)]
         for key in keys:
@@ -411,6 +439,26 @@ def check(report: Report | None = None) -> Report:
                 report.error(path, f"is larger than {records.PICTURE_BYTES // 1000} KB. A sermon's picture is kept as a compressed copy.")
     for name in PUBLIC_FOLDERS:
         check_private(ROOT / name, report)
+    check_branding(report)
+    unmeasured = 0
+    if TRANSCRIPT_DIR.is_dir():
+        from .transcripts import measured
+
+        for path in TRANSCRIPT_DIR.glob("*.json"):
+            try:
+                unmeasured += not measured(json.loads(path.read_text(encoding="utf-8")))
+            except (OSError, ValueError):
+                pass  # check_transcript reports it
+    try:
+        none_ready = not any(records.is_public(r) for r in records.every(include_hidden=False))
+    except (OSError, ValueError):
+        none_ready = False  # a record that cannot be read is reported above
+    if none_ready:
+        report.notes.append(records.NONE_READY + " The website is still built, with a home page that says sermons will appear there.")
+    if unmeasured:
+        report.notes.append(f"{unmeasured} transcript{' was' if unmeasured == 1 else 's were'} made before 0.6 and "
+                            f"{'has' if unmeasured == 1 else 'have'} never been measured for words left out. "
+                            "To measure them: uv run kit transcripts")
     if version.notice():
         report.warnings.append(version.notice())
     return report
@@ -418,6 +466,8 @@ def check(report: Report | None = None) -> Report:
 
 def main() -> int:
     report = check()
+    for line in report.notes:
+        print(f"note: {line}")
     for line in report.warnings:
         print(f"warning: {line}")
     for line in report.errors:

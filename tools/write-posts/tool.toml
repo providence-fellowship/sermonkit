@@ -3,7 +3,7 @@ task = "write-the-posts"
 kind = "agent"
 service = true
 title = "Write the posts"
-about = "Writes the title and the words to post with the sermon in each place the church posts to, from the sermon's summary and details. The words are kept with the sermon, under each place."
+about = "Writes the title and the words to post with the sermon in each place the church posts to, from the sermon's summary and details. The words are kept with the sermon, under each place. A sermon with no speaker is posted naming no one."
 best = "A church that posts sermons to places that each want a title and a description."
 cost = "The agent's own effort for a short piece of writing, or nothing on Gemini's free tier."
 
@@ -17,7 +17,7 @@ about = "How the church's posts should sound, in a sentence or two. Written with
 default = "Plain and warm. Say what the sermon is about and invite people to listen. No hype, no emoji, no hashtags."
 
 [settings.title]
-about = "How a post's title is made up, using {title}, {speaker}, {passage} and {date}."
+about = "How a post's title is made up, using {title}, {speaker}, {passage} and {date}. A part the sermon does not have is left out with its punctuation, so a sermon with no speaker names no one."
 default = "{title} | {passage}"
 
 [settings.per_place]

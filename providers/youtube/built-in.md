@@ -13,10 +13,24 @@ Upload the video with the title and the words exactly as given. Set who can see 
 date, the thumbnail to the sermon's picture, the captions to its subtitle file, and add
 it to the playlist `$playlist` when one is named.
 
-Before you upload, list the channel's recent videos and look for this title. If it is
-there, do not upload again: hand back that one.
+YouTube asks whether a video is altered or synthetic content. Say yes if either says
+so: the church's answer for every video, which is `$altered`, or **Altered or AI-made**
+in the material, for this sermon. Then also add this as the last line of the
+description, after the words given:
+
+> $altered_note
+
+Otherwise say no and add nothing. If your connection cannot answer the question, say so in what
+you hand back.
 
 ## Check
 
 List the channel's five newest videos through the connection and confirm they are the
 church's. Change nothing.
+
+## posting.find
+
+List the channel's recent videos through the connection, live streams and unlisted
+ones included, and look for this sermon: the title given, from about the sermon's date.
+If it is there, that is the video: hand back its `id`, its address as the `url`, and
+when it went up as `at`, and put nothing up. If it is not there, say so.

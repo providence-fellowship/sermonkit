@@ -11,8 +11,12 @@ about = "What the sermon's date is when none is given and the file's name holds 
 default = "ask"
 choices = ["ask", "last-sunday", "today"]
 
+[settings.speaker]
+about = "Who preached, for a recording handed over with no speaker given. For a church with one regular preacher. Leave empty for none: the sermon then names no one, on the slide, in the posts or on the website."
+default = ""
+
 [takes.file]
-about = "The recording: an audio or video file on this machine."
+about = "The recording: an audio or video file on this machine. The kit keeps a copy of its own in work/, so the original can be moved or changed afterwards."
 required = true
 
 [takes.date]
@@ -22,7 +26,7 @@ about = "The day it was preached, such as 2026-03-08."
 about = "The sermon's title."
 
 [takes.speaker]
-about = "Who preached."
+about = "Who preached. Leave it out when nobody is to be named; the speaker setting stands in when it is set."
 
 [takes.passage]
 about = "The passage it was preached from, such as \"Ephesians 6:10-20\"."

@@ -284,7 +284,8 @@ def load() -> list[dict]:
         s["players"] = players(s, chosen)
         s["blocks"] = blocks_for(s, chosen)
         # The names the page templates have always used, kept for a church's own templates.
-        main = s["players"][0]
+        # A sermon shown to read has no player: these are empty.
+        main = s["players"][0] if s["players"] else {"kind": "", "id": "", "url": "", "link": ""}
         s["youtube_id"] = main["id"] if main["kind"] == "youtube" else ""
         s["audio_url"] = main["url"] if main["kind"] == "audio" else ""
         s["link"] = main["link"]
@@ -430,18 +431,16 @@ def build(base: str = "/", run_pagefind: bool = True) -> None:
     env.filters["topicslug"] = topics.topic_slug
     chosen = site()
     sermons = load()
-    if not sermons:
-        raise SystemExit(
-            "No sermon is ready for the website yet. A sermon is shown once it has a title, a date and "
-            "somewhere to play. `uv run kit next` says what each one is waiting for."
-        )
+    # With no sermon ready, the site is still built: a home page in the church's look that
+    # says sermons will appear there, every asset, and empty lists and files, so a new
+    # church's first push publishes something.
     # What the page templates see as `cfg`: the church, its look, and this tool's settings.
     # `source` holds the "listen on" link under the name templates have always used.
     listen = {"listen_label": chosen["listen_label"], "listen_url": chosen["listen_url"]}
     cfg = {**settings(), "site": chosen, "bible": chosen["bible"], "source": listen}
     cfg["bible"].setdefault("link", {"label": "", "url": "", "note": ""})
     site_url = chosen["url"].rstrip("/")
-    watched = sum(s["players"][0]["kind"] == "youtube" for s in sermons)
+    watched = sum(bool(s["players"]) and s["players"][0]["kind"] == "youtube" for s in sermons)
     env.globals.update(
         base=base,
         cfg=cfg,
@@ -481,7 +480,7 @@ def build(base: str = "/", run_pagefind: bool = True) -> None:
         if s["speaker"]:
             speakers[s["speaker"]].append(s)
     speaker_list = sorted(speakers.items(), key=lambda kv: (-len(kv[1]), kv[0]))
-    env.globals["first_year"] = min(years)
+    env.globals["first_year"] = min(years) if years else ""
     # With one preacher (or none named) a Speakers page says nothing: leave it out.
     show_speakers = len(speakers) > 1
     env.globals["show_speakers"] = show_speakers
@@ -535,7 +534,7 @@ def build(base: str = "/", run_pagefind: bool = True) -> None:
         recent=sermons[:12],
         total=len(sermons),
         transcribed=transcribed,
-        first_year=min(years),
+        first_year=min(years) if years else "",
         book_aliases={alias.lower(): [name, slug(name)] for alias, name in book_aliases().items()},
         topic_index=[
             {
@@ -601,23 +600,32 @@ def build(base: str = "/", run_pagefind: bool = True) -> None:
             (folder / f"{n}.json").write_text(
                 json.dumps(verses, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
             )
-    # The newest sermon, for the church website's "Latest sermon" card.
-    newest = sermons[0]
+    # The newest sermon, for the church website's "Latest sermon" card. With none yet,
+    # every key is there and empty, and `count` is 0.
+    newest = sermons[0] if sermons else None
     latest = {
-        "id": newest["id"],
-        "title": newest["title"],
-        "date": newest["date_long"],
-        "speaker": newest["speaker"],
-        "passage": newest["passage"],
-        "minutes": round(newest["duration"] / 60) if newest["duration"] else None,
-        "summary": newest.get("summary", ""),
-        "topics": newest["topics"],
-        "url": f"{site_url}/sermon/{newest['id']}/",
+        "id": newest["id"] if newest else None,
+        "title": newest["title"] if newest else None,
+        "date": newest["date_long"] if newest else None,
+        "speaker": newest["speaker"] if newest else None,
+        "passage": newest["passage"] if newest else None,
+        "minutes": round(newest["duration"] / 60) if newest and newest["duration"] else None,
+        "summary": newest.get("summary", "") if newest else None,
+        "topics": newest["topics"] if newest else [],
+        "url": f"{site_url}/sermon/{newest['id']}/" if newest else None,
+        # What its page plays: "video", "audio", or "" for a sermon only to read (posted
+        # nowhere yet), so a card can say "Watch", "Listen" or "Read" and never promise sound.
+        "plays": ({"youtube": "video", "audio": "audio"}.get(newest["players"][0]["kind"], "") if newest and newest["players"] else ""),
+        "action": ({"youtube": "Watch", "audio": "Listen"}.get(newest["players"][0]["kind"], "Read")
+                   if newest and newest["players"] else "Read" if newest else None),
         "count": len(sermons),
     }
     (DIST / "latest.json").write_text(json.dumps(latest, ensure_ascii=False), encoding="utf-8")
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"built {len(sermons)} sermon pages ({transcribed} with transcripts) -> {DIST}")
+    if not sermons:
+        print(f"{records.NONE_READY} The site was built with a home page that says sermons will appear there -> {DIST}")
+    else:
+        print(f"built {len(sermons)} sermon pages ({transcribed} with transcripts) -> {DIST}")
 
     if run_pagefind:
         subprocess.run(

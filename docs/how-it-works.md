@@ -54,13 +54,13 @@ kinds:
 | Kind | Who does the work | Examples |
 | --- | --- | --- |
 | A program | Code. It runs with nobody there. | `transcribe`, `level-audio`, `slide-plain`, `make-video` |
-| The agent's | The agent running the kit, following the tool's written description. For a few of these the kit can ask Google's Gemini instead, so that no agent is needed. | `read-transcript`, `write-posts`, `slide-designed` |
+| The agent's | The agent running the kit, following the tool's written description. The agent is the provider that answers these unless the church chooses another; for a few, a model such as Google's Gemini can do it instead, so that no agent is needed. | `read-transcript`, `write-posts`, `slide-designed` |
 | A person's | Someone hands something over. | `take-in` (a recording), `plan` (what will be preached) |
-| Through a provider | Code or the agent, according to the way in the church chose to the outside system. | `post`, `send` |
+| Through a provider | Code or the agent, according to the way in the church chose to the outside system. | `post`, `send`, `find-post`, `import-youtube`, `fetch-recording`, `take-from-storage` |
 
 More than one tool can do the same task. `slide-plain` draws the same clean layout every
-week with no set-up. `slide-designed` has the agent make each slide in a style the church
-has agreed with it. Both do "make a slide"; a church's flow names the one it wants.
+week with no set-up. `slide-designed` has the agent make each slide in the church's own style,
+starting from its colours and fonts and learning from what the church says at approval. Both do "make a slide"; a church's flow names the one it wants.
 
 Every tool says where it works best, what it costs, the settings it has, and the set-up
 it needs before it can run. [The tools](tools.md) lists all of them.
@@ -71,14 +71,16 @@ can be shaped the same way. [Settings](settings.md) explains.
 
 ## A provider is an outside system, and the ways in to it
 
-The church's files are kept on GitHub. Its sermons go to YouTube, Spotify and Facebook.
-Its people are asked things by email. Each of those is a **provider**: a folder in
+The church's files are kept on GitHub. Its recordings arrive in a Google Drive folder.
+Its sermons go to YouTube, Spotify and Facebook, and the ones already posted come in from
+YouTube or a podcast's feed. Its people are asked things by email. Each of those is a
+**provider**: a folder in
 `providers/` that says what the system can be asked to do, and every way of getting in
 to it.
 
 A tool that reaches outside does not carry that knowledge itself. `post` knows which
-video, which title and which words; the `youtube` provider knows how to get in to
-YouTube. So one `post` tool serves every place, and a new place needs a provider and
+video, which title and which words; `import-youtube` knows what a video says about its
+sermon; the `youtube` provider knows how to get in to YouTube, for both. So one `post` tool serves every place, and a new place needs a provider and
 nothing else.
 
 A provider's ways in are of three kinds: a program with a key, the agent's own built-in
@@ -142,7 +144,8 @@ the data has changed.
 
 The kit comes with one product, the
 [Sermon Indexer](../products/sermon-index/README.md): the church's sermon website, with
-a page for every sermon that has a title, a date and somewhere to play, and search
+a page for every sermon that has a title, a date, and somewhere to play or a transcript
+to read, and search
 across every transcript. It lives in `products/sermon-index/`, and it has guides of its
 own, because a church may want the website and little else.
 
@@ -229,9 +232,10 @@ Run them from the top of the church's folder.
 | `uv run kit show SERMON` | Everything a sermon has, what filled each piece, and where it is in its flow. |
 | `uv run kit join FLOW SERMON...` | Puts sermons that already exist on a flow. `--missing PIECE...` picks every sermon that lacks a piece. |
 | `uv run kit use TOOL SERMON` | Runs one tool on one sermon, outside any flow. |
+| `uv run kit transcripts` | Measures each transcript made before the kit filled what Whisper leaves out, against its recording, and lists those missing words. `--fix` transcribes them again. |
 | `uv run kit tools` | Every tool, the kit's and the church's own, and whether it is set up here. |
 | `uv run kit tool NAME` | One tool or product: what it does, its settings in force, and its set-up. For a tool an agent does, `--prompt` prints what the agent is asked. |
-| `uv run kit providers` | Every provider, and the way in this church chose to each. |
+| `uv run kit providers` | Every provider, the way in this church chose to each, and which provider does each thing the church's flows need, and why. |
 | `uv run kit provider NAME` | One provider: what it offers, each way in, its set-up and its settings. `--check` tries the way chosen and each fallback, and changes nothing. |
 | `uv run kit save "..."` | Saves the church's work to its repository now, outside any flow, with that note: after a change to a flow, a setting or the agent's notes. |
 | `uv run kit tell "..."`, `uv run kit ask "..."` | What the agent is to do to tell the church something, or to ask it something, in the way the church chose. |

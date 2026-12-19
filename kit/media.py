@@ -4,10 +4,12 @@ downloading."""
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import time
 import urllib.request
+from datetime import date
 from pathlib import Path
 
 AGENT = "church-kit/1.0"
@@ -42,6 +44,44 @@ def probe(path: Path) -> dict:
     if video:
         out.update(width=video[0].get("width"), height=video[0].get("height"))
     return out
+
+
+def square(source: Path, target: Path, size: int = 1400) -> Path:
+    """A square copy of a sermon's picture, for a place that crops art to a square
+    (Spotify's episode art). Nothing is cut off: the picture is set in the middle of a
+    square of its own ground colour (the commonest colour along its edge), then made
+    `size` pixels a side."""
+    from PIL import Image
+
+    with Image.open(source) as opened:
+        picture = opened.convert("RGB")
+    width, height = picture.size
+    edge = [picture.getpixel((x, y)) for x in range(0, width, max(1, width // 64)) for y in (0, height - 1)]
+    edge += [picture.getpixel((x, y)) for y in range(0, height, max(1, height // 64)) for x in (0, width - 1)]
+    alike: dict[tuple, list] = {}  # edge colours, grouped where they differ only slightly
+    for colour in edge:
+        alike.setdefault(tuple(v // 8 for v in colour), []).append(colour)
+    commonest = max(alike.values(), key=len)
+    ground = tuple(round(sum(c[i] for c in commonest) / len(commonest)) for i in range(3))
+    side = max(width, height)
+    canvas = Image.new("RGB", (side, side), ground)
+    canvas.paste(picture, ((side - width) // 2, (side - height) // 2))
+    target.parent.mkdir(parents=True, exist_ok=True)
+    canvas.resize((size, size), Image.LANCZOS).save(target, "JPEG", quality=90)
+    return target
+
+
+def fingerprint(path: Path) -> str:
+    """What tells one recording from another whatever it is called: the SHA-256 of its
+    bytes. Two recordings with the same name (every week's "Sunday service.mp3") are
+    told apart by this, never by the name."""
+    import hashlib
+
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as source:
+        while chunk := source.read(1 << 20):
+            digest.update(chunk)
+    return "sha256:" + digest.hexdigest()
 
 
 def ffmpeg(*args: str) -> str:
@@ -98,3 +138,18 @@ def picture(value: dict | None) -> tuple[str, bytes] | None:
         if mime in ("image/jpeg", "image/png", "image/webp"):
             return mime, data
     return None
+
+
+_ISO = re.compile(r"(?<!\d)(\d{4})[-_.]?(\d{2})[-_.]?(\d{2})(?!\d)")
+
+
+def date_in(name: str) -> str:
+    """A date written in a file's name as year, month, day (2026-03-08 or 20260308), or ""."""
+    for year, month, day in _ISO.findall(name):
+        try:
+            found = date(int(year), int(month), int(day))
+        except ValueError:
+            continue
+        if 1990 <= found.year <= 2100:
+            return found.isoformat()
+    return ""

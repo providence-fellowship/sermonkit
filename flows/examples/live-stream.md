@@ -8,7 +8,7 @@ The church streams its whole service to YouTube. The sermon is found in the stre
 
 ```mermaid
 flowchart TD
-  import["Import from a YouTube playlist"]:::code
+  import["Import from YouTube"]:::code
   fetch["Fetch the recording"]:::code
   transcribe["Transcribe with Whisper"]:::code
   read["Read the transcript"]:::agent
@@ -47,29 +47,29 @@ Blue steps are done by code. Yellow steps are done by the agent. Green steps wai
 
 ## The steps
 
-### 1. Import from a YouTube playlist
+### 1. Import from YouTube
 
-- **Tool:** `import-youtube`. Reads a YouTube playlist and begins a record for each video: its title, date, the passage named in its title or description, its thumbnail, and where it plays. Private, deleted, upcoming and live videos are left for a later run.
+- **Tool:** `import-youtube`. Reads the church's YouTube playlist or channel and begins a record for each video: its title, date, the passage named in its title or description, its thumbnail, and where it plays. Private, deleted, upcoming and live videos are left for a later run. What it reads from is the `youtube` provider's setting `import_from`; reading YouTube is the provider's, by the program yt-dlp, with no account.
 - **Who:** code runs it.
 - **Needs:** nothing.
 - **Gives:** title, date, places.
 - **Gives when it is there to be found:** speaker, passage, description, length, published, picture.
 - **Set for this step:** `place` = `stream`.
 
-Set this tool's playlist to the church's live streams, and set `since` in config/import-youtube.toml to the day to begin from, or every past stream is brought in. The stream is recorded as the place called "stream", so the sermon's own video can be the place called "youtube".
+Set `import_from` in config/youtube.toml to the playlist of the church's live streams (or its channel), and set `since` in config/import-youtube.toml to the day to begin from, or every past stream is brought in. The stream is recorded as the place called "stream", so the sermon's own video can be the place called "youtube".
 
 ### 2. Fetch the recording
 
-- **Tool:** `fetch-recording`. Downloads a sermon's recording from a place it is already posted (a podcast's audio file, or a YouTube video) into the working folder, so other steps can work on it.
+- **Tool:** `fetch-recording`. Downloads a sermon's recording from a place it is already posted into the working folder, so other steps can work on it. A YouTube video is fetched through the provider `youtube` (by the program yt-dlp, with no account), a podcast episode's audio through `podcast`, and any other place through the provider named like it. An address that belongs to no provider, such as an audio file on the church's own site, is downloaded directly. It says which it did.
 - **Who:** code runs it.
 - **Needs:** somewhere to play it.
 - **Gives:** recording.
 - **Set for this step:** `want` = `video`, `place` = `stream`.
-- **Comes after:** Import from a YouTube playlist.
+- **Comes after:** Import from YouTube.
 
 ### 3. Transcribe with Whisper
 
-- **Tool:** `transcribe`. Turns the recording into a transcript of timed sentences, with the Whisper speech-to-text model running on this machine. Uses a graphics card when there is one, and the processor otherwise.
+- **Tool:** `transcribe`. Turns the recording into a transcript of timed sentences, with the Whisper speech-to-text model running on this machine. Uses a graphics card when there is one, and the processor otherwise. Where Whisper leaves a stretch of sound without words, often a reading of Scripture, it transcribes that stretch again on its own (docs/fixing-things.md, "Words missing from a transcript").
 - **Who:** code runs it.
 - **Needs:** recording (and uses, when there: title, speaker, passage).
 - **Gives:** transcript.
@@ -111,7 +111,7 @@ Someone looks at where the sermon was found to start and stop (`uv run kit show 
 
 ### 8. Make a plain slide
 
-- **Tool:** `slide-plain`. Draws the sermon's picture from its details: the title large, with the passage, the speaker and the date, on the church's colour or on a background picture of the church's. The same layout every week, with no one's judgement in it.
+- **Tool:** `slide-plain`. Draws the sermon's picture from its details: the title large, with the passage, the speaker and the date, on the church's colour or on a background picture of the church's. The words are always in a colour that can be read on the background, whether the church's colours are light or dark. The same layout every week, with no one's judgement in it.
 - **Who:** code runs it.
 - **Needs:** title (and uses, when there: passage, speaker, date).
 - **Gives:** picture.
@@ -127,7 +127,7 @@ Someone looks at where the sermon was found to start and stop (`uv run kit show 
 
 ### 10. Write the posts
 
-- **Tool:** `write-posts`. Writes the title and the words to post with the sermon in each place the church posts to, from the sermon's summary and details. The words are kept with the sermon, under each place.
+- **Tool:** `write-posts`. Writes the title and the words to post with the sermon in each place the church posts to, from the sermon's summary and details. The words are kept with the sermon, under each place. A sermon with no speaker is posted naming no one.
 - **Who:** the agent does it, following the tool's description.
 - **Needs:** title (and uses, when there: summary, transcript, speaker, passage, sections).
 - **Gives:** wording.
@@ -148,7 +148,7 @@ The recording is a video already, so this only marks it as the sermon's video. I
 
 - **Tool:** `post`. Puts the sermon up in one place with the title and words written for that place, and brings back the link. A flow uses it once for each place: YouTube, Spotify, Facebook, or any other the church has a provider for. How the place is reached is the provider's, by the way in the church chose.
 - **Who:** the agent does it, following the tool's description.
-- **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date).
+- **Needs:** recording, wording (and uses, when there: video, picture, subtitles, title, date, altered or ai-made).
 - **Gives:** places.
 - **Set for this step:** `place` = `youtube`.
 - **Comes after:** Make a video from the audio and the picture, Make subtitles from the transcript, Write the posts.

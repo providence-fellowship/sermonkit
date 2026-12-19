@@ -37,39 +37,65 @@ better asked for in [an issue](https://github.com/solafide-dev/church-kit/issues
 ## Update
 
 ```sh
+uv run kit update
+```
+
+It takes the kit's newest version from its repository on GitHub and merges it into your
+folder, here, with git: your copy keeps the kit's history, so the next update merges from
+this one. Where a file was changed on both sides, it settles it by the two lists above
+and says which: one of yours keeps yours, one of the project's takes the project's. It
+sends nothing. Save anything waiting first (`uv run kit save "..."`); it will not merge
+into changes that are not saved.
+
+Then, in this order:
+
+```sh
+uv sync                     # with the extras your church uses: --extra transcribe, --extra youtube
+uv run kit version          # what changed; do what each entry says under "What a church has to do"
+uv run kit flows write
+uv run kit check            # 0 errors before anything is sent
+uv run kit build            # open dist/index.html and look at it
+uv run kit version --read
+uv run kit save "Take in ChurchKit 0.6.3"
+```
+
+`uv run kit save` sends the update and what it asked of the church as **one** saved
+change, whichever way your church saves ([Saving the work](saving.md)). With `git-push`
+it is a push. With the `token` way, the files that changed go to GitHub in one commit
+whose parents are your repository's last commit and the kit's version that was merged,
+so GitHub keeps the kit's history as a push would. The website is then rebuilt once,
+from the whole of it. Never send the kit's files in parts, or the church's settings
+ahead of the kit that knows them: a website run between the two fails.
+
+If GitHub will not take the kit's history with the token's commit, nothing is sent and
+the kit says what to do: press **Sync fork** on your repository's page on GitHub, run
+`git pull` here, and save again. If the update changes `.github/workflows/site.yml`,
+GitHub accepts it only from a token that may also change workflows ("Workflows: read and
+write"); the token way's page says how to make one
+([GitHub](providers/github.md)).
+
+`uv run kit check` reads everything and changes nothing. `uv run kit flows write` writes
+your flows' pages again, in case a tool they use has changed; it writes the pages of the
+example flows in `flows/examples/` as the kit ships them, whatever ways in your church
+chose, so they never collide at the next update. If the check says to run
+`uv run kit migrate`, see "Moving from 0.2 to 0.3" or "Moving from the earlier layout"
+below.
+
+If the run's `publish` job fails, choose **Re-run failed jobs**
+([Putting it online](../products/sermon-index/docs/online.md#how-it-gets-published)).
+
+**By hand, with git.** `uv run kit update` is these commands, with conflicts settled for
+you:
+
+```sh
 git remote add upstream https://github.com/solafide-dev/church-kit.git   # once
 git fetch upstream
 git merge upstream/main
-```
-
-If git reports a conflict, settle each file by the two lists above:
-
-```sh
-git checkout --ours church.toml                      # one of yours: keep yours
+git checkout --ours church.toml                      # a conflict in one of yours: keep yours
 git checkout --theirs .github/workflows/site.yml     # one of the project's: take the project's
 git add church.toml .github/workflows/site.yml
 git commit
 ```
-
-Then make sure it still works, before pushing:
-
-```sh
-uv sync
-uv run kit check
-uv run kit flows write
-uv run kit build
-```
-
-`uv run kit check` reads everything and changes nothing. `uv run kit flows write` writes
-your flows' pages again, in case a tool they use has changed. `uv run kit build` builds
-the website into `dist/`; open `dist/index.html` and look at it. If the check says to
-run `uv run kit migrate`, see "Moving from 0.2 to 0.3" or "Moving from the earlier
-layout" below.
-
-Then see what changed ("After an update: what changed", below), and `git push`. The
-push rebuilds the website. If the run's `publish` job fails,
-choose **Re-run failed jobs**
-([Putting it online](../products/sermon-index/docs/online.md#how-it-gets-published)).
 
 **If the church has a prompt of its own** (a file named `config/<tool>.prompt.md`),
 compare it with the tool's after every update: `tools/<tool>/prompt.md` may have been
@@ -80,12 +106,13 @@ improved, and the church's copy does not follow it
 that does the same job, yours is still the one your flow names. Try the kit's with
 `uv run kit use` and choose.
 
-GitHub also offers **Sync fork** on your repository's page, which does the fetch and the
-merge when nothing collides. It cannot run the checks or write your flows' pages again,
-so the commands above are the way to update.
+GitHub's **Sync fork** button does the merge on GitHub when nothing collides. It cannot
+run the checks or write your flows' pages again, and the website is rebuilt from the
+kit's new version before your church's changes arrive, so `uv run kit update` is the
+way to update.
 
 A copy made with "Use this template" instead of Fork shares no history with the project,
-and needs `git merge upstream/main --allow-unrelated-histories` the first time.
+and needs `git merge upstream/main --allow-unrelated-histories` the first time, by hand.
 
 ## After an update: what changed
 
@@ -123,6 +150,48 @@ they are. `uv run kit tool NAME` shows every setting a tool has, what each means
 what is in force for your church. [The tools](tools.md) lists them all. When a setting a
 tool cannot work without is missing, `uv run kit check` says which, and where to write
 it.
+
+## Moving from 0.5 to 0.6
+
+In 0.6 sermons come **in** through providers too, as they already went out: the tools
+that import from YouTube and from a podcast, and the one that fetches a recording, ask
+the provider `youtube` or `podcast` to read or download, and where sermons come from is
+the provider's setting. A failed read now becomes the agent's job to repair, as a
+failed post does ([Providers and ways in](providers-and-ways-in.md#when-a-way-in-fails)).
+Merge, `uv sync` (with the extras you use), then:
+
+```sh
+uv run kit migrate
+uv run kit check
+```
+
+What `uv run kit migrate` moves:
+
+| Before | After |
+| --- | --- |
+| `playlist` in `config/import-youtube.toml` | `import_from` in `config/youtube.toml`. `playlist` there stays what it was: the playlist a posted video is added to. |
+| `pause` in `config/import-youtube.toml` | `pause` in `config/youtube.toml`. |
+| `feed` in `config/import-podcast.toml` | `feed` in `config/podcast.toml`. |
+| `feed` in `config/spotify.toml` | The same `feed` in `config/podcast.toml`, which `also_feed` now reads. Where the two addresses differed, the move keeps the import's and says so: check it. |
+| A step's `with` that gave one of these | The same, in the provider's file. |
+
+A settings file left with nothing in it is removed. A church that posts to YouTube by
+the website still imports by the program yt-dlp, because that is the only way in that
+brings sermons in.
+
+Then, once, on a machine that can transcribe:
+
+```sh
+uv run kit transcripts --fix
+```
+
+Whisper sometimes left a stretch of a recording out of a transcript, often a reading of
+Scripture, without saying so. This measures each older transcript against its recording,
+lists the ones missing words and transcribes those again
+([Fixing things](fixing-things.md#words-missing-from-a-transcript)). New transcripts
+fill such stretches themselves.
+
+The `CHANGELOG.md` entry for 0.6.0 lists the rest, each with what a church has to do.
 
 ## Moving from 0.4 to 0.5
 
@@ -166,9 +235,10 @@ Then look at four things yourself:
   agent's chat. A church whose person approves by email wants `ask = "email"` in
   `config/notify.toml`, and who is written to in `config/email.toml`
   ([Providers and ways in](providers-and-ways-in.md#telling-and-asking-the-church)).
-- **`also_feed` and `feed` in `config/spotify.toml`,** so that a sermon posted to
-  Spotify also gets its audio file's address from the show's feed
-  ([Posting to places](publishing.md#spotify-and-the-podcasts-feed)).
+- **`also_feed` in `config/spotify.toml`, and the show's `feed` in
+  `config/podcast.toml`,** so that a sermon posted to Spotify also gets its audio file's
+  address from the show's feed
+  ([Spotify](providers/spotify.md)).
 
 If `uv run kit` then stops with "attempted relative import with no known parent
 package", the kit's own program was not put back when its name changed: run

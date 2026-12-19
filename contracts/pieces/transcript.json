@@ -3,7 +3,7 @@
   "title": "Transcript",
   "about": "What was said, as timed sentences.",
   "kept": "file",
-  "on_record": "`transcript` holds `file` (in data/transcripts/), `model` and `duration`. The file holds the sentences.",
+  "on_record": "`transcript` holds `file` (in data/transcripts/), `model` and `duration`. The file holds the sentences, and what was measured against the recording when it was made: `filled`, the stretches the transcriber transcribed again because its first pass left them without words, and `unheard`, stretches that have sound and still no words, each with the seconds of sound in it. A transcript without `filled` was made before the kit did that, and `unheard` there was measured afterwards by `kit transcripts`.",
   "schema": {
     "type": "object",
     "required": [
@@ -20,6 +20,46 @@
       "duration": {
         "type": "number",
         "minimum": 0
+      },
+      "filled": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "number",
+              "minimum": 0
+            }
+          ]
+        }
+      },
+      "unheard": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "number",
+              "minimum": 0
+            }
+          ]
+        }
       },
       "segments": {
         "type": "array",

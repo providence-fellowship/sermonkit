@@ -3,7 +3,7 @@
   "title": "Recording",
   "about": "The audio or video file of the sermon that the runner holds.",
   "kept": "work",
-  "on_record": "`recording` holds `file` (its name in work/<id>/), `original` (the name it arrived with), `kind` and `duration`. The file is never put in the repository.",
+  "on_record": "`recording` holds `file` (its name in work/<id>/), `original` (the name it arrived with), `kind`, `duration` and `fingerprint` (the SHA-256 of the recording as it arrived, which tells two recordings with the same name apart). The file is never put in the repository.",
   "schema": {
     "type": "object",
     "required": [
@@ -28,6 +28,10 @@
       "duration": {
         "type": "number",
         "minimum": 0
+      },
+      "fingerprint": {
+        "type": "string",
+        "pattern": "^sha256:[0-9a-f]{64}$"
       }
     }
   }

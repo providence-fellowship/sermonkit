@@ -16,8 +16,8 @@ Sermon Kit until version 0.5. It has three parts:
 
 - **The kit**: how an agent works here, the flows that say what is done in what order,
   and the **providers**, which are the outside systems the work reaches (GitHub,
-  YouTube, Spotify, Facebook, email, a church management system) and every way of
-  getting in to each.
+  YouTube, Spotify, Facebook, Google Drive, email, a language model, a church
+  management system) and every way of getting in to each.
 - **Sermons**: the first, and so far the only, set of data the kit keeps. The tasks and
   tools that take a sermon from a recording to everywhere it goes.
 - **Products** made from that data. The first is the
@@ -33,7 +33,16 @@ transcribed and summarized; a slide, a video, subtitles and the words for each p
 made; someone from the church says yes; and it goes up everywhere the church posts and
 onto the sermon website.
 
-Read [Automate the whole week](docs/automate-the-week.md).
+Read [Automate the whole week](docs/automate-the-week.md). If the recording is dropped
+into the church's Google Drive, read [The week from a Drive folder](docs/from-drive.md).
+
+### "I have a sermon's recording, and nothing else."
+
+One file, with no title, speaker or passage written down. The kit works them out from
+the sermon itself, makes the slide, the video and the posts, and after someone from the
+church says yes it goes up on YouTube, the podcast and the website.
+
+Read [One recording, with nothing else known](docs/from-a-file.md).
 
 ### "I already post my sermons, and want the website and the other tools."
 
@@ -105,8 +114,9 @@ Read [Providers and ways in](docs/providers-and-ways-in.md) and [Flows](docs/flo
   written out so that any agent does them the same way. Some are a person handing
   something over.
 - **A provider is an outside system and the ways in to it.** A tool that posts a
-  sermon knows what is to be posted; the YouTube provider knows how to get in to
-  YouTube. A church chooses one way in for each provider when it is set up: a program
+  sermon knows what is to be posted, and one that brings sermons in knows what a post
+  says about its sermon; the YouTube provider knows how to get in to YouTube, both
+  ways. A church chooses one way in for each provider when it is set up: a program
   with a key, the agent's own connection, or the website. When that way fails, the
   agent repairs it, or falls back to another the church set up, and says so.
 - **The sermon's data is the heart of the sermon work.** Each sermon has one small file
@@ -136,8 +146,6 @@ the [Sermon Indexer's](products/sermon-index/README.md), published at
 | Guide | What it covers |
 | --- | --- |
 | [Start here](docs/start.md) | One message to give an AI agent, and the whole set-up procedure the agent follows with you. No technical knowledge needed. |
-| [Notes for Meta's Muse](docs/with-muse.md) | For the agent: what we have found running the kit with Muse, provider by provider. |
-| [Notes for xAI's GrokBot](docs/with-grokbot.md) | For the agent: what we have found running the kit with GrokBot. |
 | [Set up by yourself](docs/by-yourself.md) | The same set-up done by hand, for someone at home with a terminal. |
 
 ### The kit
@@ -147,7 +155,6 @@ the [Sermon Indexer's](products/sermon-index/README.md), published at
 | [How it fits together](docs/how-it-works.md) | Flows, tools, providers, the sermon data and products, who does which work, and the commands. |
 | [Flows](docs/flows.md) | The flow file, every key in it, how a sermon moves through one, and flows that run for the church as a whole. |
 | [Providers and ways in](docs/providers-and-ways-in.md) | The outside systems the work reaches, choosing a way in to each, what happens when one fails, telling and asking the church, and who may ask the agent for what. |
-| [The providers](docs/providers.md) | Every provider: what it offers, its ways in, their set-up and its settings. |
 | [Saving the church's work](docs/saving.md) | Getting what changed to the church's repository: by `git push`, by a token, or by the agent's own connection. |
 | [Settings](docs/settings.md) | `church.toml`, each tool's and provider's settings in `config/`, shaping what an agent is asked, files in `resources/`, and keys. |
 | [Working with an AI agent](docs/ai-agents.md) | Which work needs an agent, how an agent does one of the kit's jobs, and what to ask of it. |
@@ -155,11 +162,33 @@ the [Sermon Indexer's](products/sermon-index/README.md), published at
 | [Make your own](docs/custom.md) | Pieces of sermon data, tasks, tools, providers, checks and products of the church's own, for what the kit does not do or does differently from how your church needs it. |
 | [Updating](docs/updating.md) | Picking up a newer version of the kit, and moving a church from an earlier one. |
 
+### What the kit connects to
+
+Every outside system the kit reaches, grouped by what it gives, each with a page: which
+way in to choose, what to have ready, what to ask your agent to do, and what only a
+person can do.
+
+| Guide | What it covers |
+| --- | --- |
+| [The providers](docs/providers.md) | Every provider, grouped by what it gives, with what each offers. |
+| [Facebook](docs/providers/facebook.md) | **Publishing.** Posting to the church's Page with a token that belongs to the church and never expires, set up with a Meta system user, click by click. |
+| [YouTube](docs/providers/youtube.md) | **Publishing, Importing.** Posting to the church's channel in YouTube Studio, and bringing in sermons already posted there. The altered-content question. |
+| [Spotify](docs/providers/spotify.md) | **Publishing.** Episodes on Spotify for Creators, confirming the account, and the show's feed, which turns on after the first episode. |
+| [A podcast's feed](docs/providers/podcast.md) | **Importing.** Bringing in sermons from any podcast through its public feed. |
+| [Google Drive](docs/providers/drive.md) | **Storage.** Taking recordings from the church's Drive folder, and moving them when done, by a small script in the church's own account. |
+| [GitHub](docs/providers/github.md) | **Repository.** Saving the church's work with a token for its one repository, and the routes that do not work for an agent. |
+| [Email](docs/providers/email.md) | **Notifying.** Telling and asking the church by email, and who may ask the agent for things. |
+| [The agent's own chat](docs/providers/chat.md) | **Notifying.** The conversation the church already has with its agent. |
+| [The church's agent](docs/providers/agent.md) | **Answering.** The agent running the kit does the thinking steps itself. What the kit uses unless the church chooses otherwise; nothing to set up. |
+| [Google Gemini](docs/providers/gemini.md) | **Answering.** Optional. A free language model that does chosen thinking steps in the agent's place, for a church that wants them done without its agent. |
+
 ### Sermons: ways to use it
 
 | Guide | What it covers |
 | --- | --- |
 | [Automate the whole week](docs/automate-the-week.md) | One recording handed over; everything else done, approved and posted. |
+| [The week from a Drive folder](docs/from-drive.md) | The same week, starting from the newest recording in the church's Google Drive folder and ending by moving it to the done folder. |
+| [One recording, with nothing else known](docs/from-a-file.md) | A single file with no title, speaker or passage: the kit works them out, and it is approved and posted. Sermons with no speaker. |
 | [A website from what you already post](docs/website-from-posts.md) | A searchable sermon website from a podcast feed or a YouTube playlist, with nothing about your posting changed. |
 | [A sermon video out of the live stream](docs/from-a-live-stream.md) | Finding the sermon in a stream of the whole service, cutting it out and posting it by itself. |
 | [A podcast that posts video too](docs/podcast-to-video.md) | A slide and a video for each podcast episode, posted to YouTube. |
@@ -214,7 +243,7 @@ The kit is free, and it is built so that what surrounds it costs as little as po
   run on a computer the church already has.
 - **A language model is used only where judgement is needed:** reading a sermon to
   summarize it, writing the words for a post. The agent running the kit does that
-  itself, or the kit asks Google's Gemini on its free tier.
+  itself, or, where the church chooses, the kit asks Google's Gemini on its free tier.
 - **Work is never done twice.** A step whose result is already there is skipped.
 - **Hosting is free.** The website is plain files on GitHub Pages. There is no server
   and no database.

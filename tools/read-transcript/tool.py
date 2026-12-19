@@ -54,6 +54,12 @@ def wants_bounds(job) -> bool:
     return bool(job.settings["whole_service"]) and "bounds" in job.gives
 
 
+# No speaker came with the sermon: either none is known or the church shows none.
+NO_SPEAKER = """as "the preacher" if at all. No speaker is named with this sermon: never
+name one, never guess one from the transcript, and never write "by" with no name after it.
+Most summaries need no mention of the preacher."""
+
+
 def wants_picture(job) -> bool:
     return job.settings["title_from"] == "picture" and "title" in job.gives and bool(job.needs.get("picture"))
 
@@ -67,6 +73,8 @@ def instructions(job, with_picture: bool) -> str:
     preacher = job.settings["preacher"].strip()
     if not preacher.endswith("."):
         preacher += "."
+    if not job.needs.get("speaker"):
+        preacher = NO_SPEAKER
     title_rule = TIDY if job.needs.get("title") else WRITE if writes_title(job) else LEAVE
     return Template(tools.prompt(job.tool)).safe_substitute(
         preacher=preacher,
@@ -83,7 +91,7 @@ def material(job) -> str:
     marker on each paragraph (the same paragraphs the website shows)."""
     needs = job.needs
     return (
-        f"Title: {needs.get('title') or 'not given'}\nSpeaker: {needs.get('speaker') or 'unknown'}\n"
+        f"Title: {needs.get('title') or 'not given'}\nSpeaker: {needs.get('speaker') or 'none named'}\n"
         f"Passage: {needs.get('passage') or 'not given'}\n"
         f"Length: {clock(needs.get('duration') or needs['transcript']['duration'])}\n\n"
         f"Transcript:\n{marked(needs['transcript']['segments'])}"

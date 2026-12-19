@@ -3,8 +3,8 @@
 ChurchKit can be set up by an AI agent, with you answering its questions. You do not
 need to know anything about computers. You need:
 
-- **An AI agent that has its own computer and web browser,** such as Meta's Muse or
-  xAI's GrokBot. A free account is enough to begin.
+- **An AI agent that has its own computer and web browser.** A free account is enough
+  to begin.
 - **About an hour,** in which the agent will ask you about your church and now and then
   ask you to sign in somewhere or press a button.
 - **Your sermons,** wherever they are now: a podcast, a YouTube channel, or recordings on
@@ -47,10 +47,14 @@ If you cannot open this page's links, the same guides are plain text at
   the one thing to do, and take the browser back as soon as it is done.
 - **If you have no browser they can take over,** walk them through it instead: exactly
   what to click, one screen at a time, waiting for them to say each is done.
-- **When something blocks you, work to unblock it yourself** before you ask. Try another
-  way, write a small script, read the error. Go to the person when you need something
-  only they have, and then ask for exactly that. Once the repository exists, write the
-  snag and the way round it in `agent/hurdles.md`.
+- **Find a way yourself before you ask.** When something blocks you, try another way,
+  write a small script, read the error, read the page for the provider it concerns
+  ([The providers](providers.md)) and the page for your own product. Ask the person only
+  when nothing else is available, and then for exactly the one thing only they have.
+  Once the repository exists, write the snag and the way round it in `agent/hurdles.md`.
+- **When the person has to do something in your browser,** leave that screen in front,
+  tell them the one thing to do, and do nothing else in that window until they say it is
+  done. Never open another tab in front of a screen that is waiting for them.
 - **Never ask for a password or a sign-in code in the chat.** They type it into the
   sign-in page themselves. Never write one down anywhere.
 - **Keys and tokens are your job, not theirs.** When set-up makes a key, a token or
@@ -60,6 +64,11 @@ If you cannot open this page's links, the same guides are plain text at
   If it has to pass through them, post it in the chat by itself, in a box that is easy
   to copy, with the one place to paste it and nothing else to choose. Never put it in
   the repository.
+- **A key for a secure store is made where the store's page opens.** Some agents' stores
+  take a value only through a page the person pastes into, which opens in the person's
+  own browser and not in the agent's, and the agent's browser cannot copy anything out
+  to the person. Then the key is made in the person's own browser, signed in as the
+  church, and pasted into that page there, with you walking them through it.
 - **Write down how you made each key, the day you make it.** Do not try to back keys
   up. A key can always be made again; what gets lost is how. In `agent/setup.md` write
   the steps exactly: the site, the pages and buttons in order, each setting you chose,
@@ -95,15 +104,12 @@ sentences, what you found. Check each of these by trying it, not by assuming:
 If something is missing, say what it means for them in plain words ("I can build your
 sermon website, but I cannot post videos for you") and carry on with what you can do.
 
-**Then read the page for your own product,** before you go on. It holds what we have
-already met with an agent like you and how we got past it, so that you do not find it
-out in front of the person.
-
-| If you are | Read |
-| --- | --- |
-| Meta's Muse | [Notes for Meta's Muse](with-muse.md) |
-| xAI's GrokBot | [Notes for xAI's GrokBot](with-grokbot.md) |
-| Any other agent | There is no page yet. Take extra care over the table above, try everything in stage 9 before relying on it, and write what you find in `agent/hurdles.md`. |
+**Then read [Working with an AI agent](ai-agents.md)**, before you go on, and its
+section for any kind of agent you are: one whose machine asks its person to approve
+what it does, or one that keeps keys in a secure store of its own. What is particular to
+a system the work reaches is on that provider's page, and what a tool needs is in its
+own set-up (`uv run kit tool NAME`). Try everything in stage 9 before relying on it, and
+write what you find in `agent/hurdles.md`.
 
 **How to read these guides.** A sentence that says what happened ("Facebook showed it
 as a Reel", "this took ten minutes") is what we saw. It is not a step, and it does not
@@ -116,7 +122,9 @@ Ask: "Has anyone set up ChurchKit for your church before, or is this the first t
 
 - **It has one already.** Ask for its address on GitHub, or the address of the sermon
   website (the page footer or the church's GitHub organisation will lead you to it). Do
-  not make a second copy. Get access to it (stage 3, last step), then read `AGENTS.md`,
+  not make a second copy. Get access to it (stage 3, last step), and make sure what
+  GitHub runs is switched on (stage 3, step 4): a forked copy has workflows off until
+  someone switches them on, and until then nothing rebuilds the website. Then read `AGENTS.md`,
   everything in `agent/`, and each flow's page in `flows/`. The flows are how this
   church's work is done. `agent/setup.md` lists what you must put back before you can
   do it: accounts, connections, keys, programs. Work through that list, and correct it
@@ -143,11 +151,14 @@ and you carry on.
    right, **Your organizations**, **New organization**, the **Free** plan, and a name such
    as the church's name. One organisation for one church.
 3. **The church's copy.** Open https://github.com/solafide-dev/church-kit and press
-   **Fork**. Owner: the church's organisation. Name: `sermonkit`. Leave the rest as it is.
+   **Fork**. Owner: the church's organisation. Leave the name as it is, `church-kit`, and
+   the rest too.
    The copy must stay public; free hosting needs that.
 4. **Switch on what GitHub runs.** In the copy: the **Actions** tab, and press the button
    that enables workflows. Then **Settings**, **Pages**, and under **Build and
-   deployment** set **Source** to **GitHub Actions**.
+   deployment** set **Source** to **GitHub Actions**. From the next push the sermon
+   website is up at its address, with a home page that says the church's sermons will
+   appear there until the first one is ready.
 5. **Access for you.** You need to be able to save files to the copy, and, if you will
    work with nobody watching, to do it without a person pressing "approve" each time.
    Find out which of these your product can do, and test it by pushing a small change:
@@ -160,8 +171,11 @@ and you carry on.
      and write**. Tell them in a sentence what it is: a key that lets you save files to
      this one repository and nothing else. Ask how long it should last. If it has an end
      date, tell them the date and that your work stops then unless a new one is made.
-     Save the token yourself. Never put it in the repository or in `agent/`. Write these
-     steps, as you actually did them, in `agent/setup.md`;
+     Save the token yourself. Never put it in the repository or in `agent/`. If your
+     store takes a key only through a page that opens in the person's browser, make the
+     token there instead, with them (see "How to work with this person" above). Write these steps, as you
+     actually did them, in `agent/setup.md`. [GitHub](providers/github.md) has every
+     field, and the routes that do not work;
    - your product's own GitHub connection, approved by the person for this one
      repository. Some ask the person to approve every single push. That is fine while
      they are in the chat, and it stops unattended work.
@@ -179,8 +193,10 @@ Tell the person the address of their copy. It is theirs.
    on, and its "Rules that must not be broken" are not optional.
 3. Read [How it fits together](how-it-works.md). It is short, and the rest of this page
    uses its words: piece, task, tool, flow.
-4. At the top of the repository run `uv sync`, then `uv run kit check`. It should report
-   0 errors.
+4. At the top of the repository run `uv sync` (where `uv` is missing, `pip install uv`
+   installs it), then `uv run kit check`. It should report 0 errors. Its warnings
+   include each tool's set-up still to do, with how to do it; `uv run kit tool NAME`
+   shows one tool's.
 5. From now on, what you learn and decide goes in `agent/`, in the formats given in
    `agent/README.md`. The repository is public: nothing private is ever written there.
 
@@ -225,6 +241,8 @@ Read a way's guide before you offer it.
 | What they say | The way to start from |
 | --- | --- |
 | "Take the recording and do everything." | [Automate the whole week](automate-the-week.md) |
+| "The recording goes in our Google Drive." | [The week from a Drive folder](from-drive.md) |
+| "All we have is the recording, nothing written down." | [One recording, with nothing else known](from-a-file.md) |
 | "We already post them. I just want the website." | [A website from what you already post](website-from-posts.md) |
 | "We live stream the whole service." | [A sermon video out of the live stream](from-a-live-stream.md) |
 | "We have a podcast and want video as well." | [A podcast that posts video too](podcast-to-video.md) |
@@ -245,8 +263,11 @@ posting:
   shared folder, a form.)
 - Which places should it be posted to? Who can sign in to each?
 - What should the sermon's picture look like? The kit can draw a plain, consistent slide
-  with nothing to set up. If they want artwork of their own each week, and you can make
-  pictures, ask for slides they like and the church's logo.
+  in the church's colours (the look is chosen in stage 6). If they want artwork of their
+  own each week, and you can make pictures, that is `slide-designed`: ask once for
+  slides they like and anything they never want, and write it in
+  `resources/slide-designed/brief.md`. From then on, what they say about each slide at
+  approval is written down, so the slides get closer to what they like.
 - How should the church's posts sound? Ask for a post they were pleased with.
 - Who says yes before something is posted? Begin with a person approving every sermon.
   They can drop that later.
@@ -269,12 +290,31 @@ who says yes. Each of those is a setting of a tool, and you write their answer t
 
 ### Stage 6. Set the church up
 
-1. **The church.** Fill in `church.toml`. Every setting is explained beside it.
-2. **The website.** In `config/sermon-index.toml`, set its `title` and `url`. Make it
-   look like their church: the name in the header, the logo and the colours
-   ([Making it look like your church](../products/sermon-index/docs/look.md)). Ask for the logo; take the colours from their website
-   and show them the result.
-3. **The flow.** Copy the nearest example into `flows/` under a name that suits, or have
+1. **The church.** Fill in `[church]` in `church.toml`. Every setting is explained beside
+   it.
+2. **The church's look.** Do this before anything is drawn or shown to anyone. The copy
+   begins with the starter's example look (a church called Grace Community Church, black
+   and blue), and until it is replaced the website and every slide wear it;
+   `uv run kit check` says so. One walk-through, done once, gives the website, the plain
+   slide and the designed slide the same answers, so the person is asked once.
+   - **Offer to take it from what they have first:** the address of the church's
+     website, a logo file, a style guide or a printed bulletin. Read the colours, the
+     fonts and the name from those, and ask only about what is missing.
+   - **Ask for, or confirm:** the name as it should appear (the bold part and the plain
+     part of the header), the colours (a main colour, a colour for the header band and
+     its words, an accent), the fonts for headings and for other words, the logo, the
+     small icons a browser shows (`favicon.svg`, `apple-touch-icon.png`), a picture for
+     when a link is shared (`share.png`), and whether the look is light or dark.
+   - **Write it** in `[branding]` in `church.toml`, starting from the theme nearest to
+     it, and put the files in `branding/`. Each setting is in
+     [Making it look like your church](../products/sermon-index/docs/look.md).
+   - **Show the result:** build the website on this computer
+     (`uv run kit build --no-pagefind`) and show them the home page, and make one slide
+     (`uv run kit use slide-plain latest` once there is a sermon, or the designed slide's
+     first draft). Change what they would change, and show again.
+   - `uv run kit check` no longer warns about the example look once it is done.
+3. **The website.** In `config/sermon-index.toml`, set its `title` and `url`.
+4. **The flow.** Copy the nearest example into `flows/` under a name that suits, or have
    the kit draft one (`uv run kit plan`), and change it until it is exactly what was
    agreed in stage 5. Each way's guide has the steps, and
    [Your own flow](your-own-flow.md) has how to change them. Put a pause before anything
@@ -287,33 +327,39 @@ who says yes. Each of those is a setting of a tool, and you write their answer t
      nothing set up but a sign-in; one that is a program is steadier but needs a key,
      and is only worth offering if you can make that key yourself or walk them through
      it with little for them to do.
-4. **Each tool's set-up.** Run `uv run kit flows`. It lists what every step of the flow
+5. **Each tool's set-up.** Run `uv run kit flows`. It lists what every step of the flow
    still needs: a program to install, a setting only the church can give, something to
    confirm. Do each one. `uv run kit tool NAME` shows a tool's settings and what each
    means; the church's answers go in `config/<tool>.toml` ([Settings](settings.md)).
    - Leave `answered_by` as it is. You are the language model for the steps that need
-     one, so no key is needed.
+     one ([the church's agent](providers/agent.md), the answering provider the kit uses
+     unless the church chooses another), so no key is needed.
    - A setting such as how the church's posts should sound, or its design for slides, is
      written with the person, in their words.
    - **Each provider's way in.** `uv run kit providers` lists every outside system the
-     flow reaches. For each, weigh its ways in with the person
+     flow reaches. For each, read its page first ([The providers](providers.md) links
+     each one: what to have ready, the way in to choose, and where the person is
+     needed), weigh its ways in with the person
      (`uv run kit provider NAME` describes them), write the one they choose as `way`
      in `config/<provider>.toml`, and run its check. Where a second way is cheap to
-     set up, set it up too and list it as `fallback`, so the work goes on when the
-     first fails ([Providers and ways in](providers-and-ways-in.md)).
+     set up, set it up too, prove it by its own check, and list it as `fallback`, so the
+     work goes on when the first fails ([Providers and ways in](providers-and-ways-in.md)).
+     A way listed there before its check has passed is not fallen back on, and
+     `uv run kit check` says so.
    - What you learn about a place when you do its trial post goes in
      `resources/<provider>/notes.md` ([Posting to places](publishing.md)).
    - **How the church is told and asked.** `config/notify.toml`: the chat by default,
      email where you can send it and the person would rather. Ask whether anyone but
      them may ask you for things; if so, write the rule in `config/requests.toml`.
-5. **Check and save.** `uv run kit flows write` writes the flow's page.
+6. **Check and save.** `uv run kit flows write` writes the flow's page.
    `uv run kit version --read` records the version of the kit the church is starting
    on, so that you are told when it changes. `uv run kit check` must report 0 errors.
    Commit and push.
-6. **Read it back.** Tell the person, in plain words and in order, what will now happen
+7. **Read it back.** Tell the person, in plain words and in order, what will now happen
    to each sermon, from the flow's page. Ask if it is right. Record each choice in
    `agent/decisions.md` with who made it.
-7. **The address.** The website is now at `https://<organisation>.github.io/sermonkit/`.
+8. **The address.** The website is now at `https://<organisation>.github.io/church-kit/`
+   (the repository's name is the last part).
    Give the person the link. An address of their own, such as
    `sermons.theirchurch.org`, is free if the church owns its domain;
    [Set up by yourself](by-yourself.md), "The website's address", has what to ask

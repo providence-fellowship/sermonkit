@@ -5,14 +5,18 @@ get in, and what it can be asked to do. It is a folder in providers/ with a
 provider.toml; one a church made for itself is a folder in custom/providers/, called by
 its folder's name with "custom-" in front.
 
-A provider offers services (a repository, posting, a feed, notifying), each with
-actions (send, post, read, tell). A service's name is shared between providers, so the
-church's work can say "the repository" and its settings say which provider that is.
+A provider offers services (a repository, posting, importing, notifying), each with
+actions (send, post, list, fetch, tell). A service's name is shared between providers,
+so the church's work can say "the repository" and its settings say which provider that
+is. Each service has a short title, the same in every provider that offers it, and the
+reference groups providers under it.
 
 A provider has ways in, listed in the order they are preferred. A way is a program (the
 kit runs it) or instructions for the agent (the kit writes them into the agent's job).
 The church chooses one way when it is set up, in config/<provider>.toml, and may list
-others to fall back on. What the agent learns about getting in goes in
+others to fall back on. A way may serve only some of the provider's services (`services`
+in its [[ways]] item); for a service the chosen way does not serve, the only way that
+does is used without choosing. What the agent learns about getting in goes in
 resources/<provider>/notes.md, and is given with every job written from the provider.
 
 Nothing here knows what a sermon is. Tools do; they ask a provider for the access.
@@ -42,13 +46,17 @@ def folders() -> list[tuple[Path, str]]:
     return [(KIT / "providers", ""), (CUSTOM / "providers", CUSTOM_PREFIX)]
 
 
-@dataclass
+@dataclass(eq=False)  # one way is one object: kept in sets and as keys
 class Way:
     name: str
     kind: str
     about: str
     needs: str = ""
     setup: list = field(default_factory=list)
+    services: list = field(default_factory=list)  # the services it serves; empty for every one
+
+    def serves(self, service: str) -> bool:
+        return not service or not self.services or service in self.services
 
 
 @dataclass
@@ -57,10 +65,11 @@ class Provider:
     folder: Path
     title: str
     about: str
-    services: dict = field(default_factory=dict)  # service -> {"about", "actions": {action: {"about", "hands_back"}}}
+    services: dict = field(default_factory=dict)  # service -> {"title", "about", "actions": {action: {"about", "hands_back"}}}
     ways: list = field(default_factory=list)
     settings: dict = field(default_factory=dict)
     problems: list = field(default_factory=list)
+    default_for: list = field(default_factory=list)  # the services the kit uses it for unless the church says otherwise
 
     @property
     def custom(self) -> bool:
@@ -101,13 +110,15 @@ def _read(folder: Path, prefix: str = "") -> Provider:
         if not isinstance(spec, dict) or not spec.get("about"):
             problems.append(f"service '{service}' needs an 'about' that says what it is.")
             continue
+        if not spec.get("title"):
+            problems.append(f"service '{service}' needs a short 'title', the same in every provider that offers it.")
         actions = spec.get("actions") or {}
         if not actions:
             problems.append(f"service '{service}' has no actions.")
         for action, what in actions.items():
             if not isinstance(what, dict) or not what.get("about"):
                 problems.append(f"'{service}.{action}' needs an 'about' that says what it does.")
-        services[service] = {"about": spec.get("about", ""), "actions": actions}
+        services[service] = {"title": spec.get("title", ""), "about": spec.get("about", ""), "actions": actions}
     if not services:
         problems.append("offers no services.")
     ways = []
@@ -125,7 +136,11 @@ def _read(folder: Path, prefix: str = "") -> Provider:
             problems.append(f"way '{item['name']}' is instructions for the agent, so it needs {item['name']}.md beside provider.toml.")
         if kind == "program" and not (folder / "provider.py").exists():
             problems.append(f"way '{item['name']}' is a program, so the provider needs a provider.py beside provider.toml.")
-        ways.append(Way(item["name"], kind, item.get("about", ""), item.get("needs", ""), list(item.get("setup") or [])))
+        served = list(item.get("services") or [])
+        for service in served:
+            if service not in (raw.get("services") or {}):
+                problems.append(f"way '{item['name']}' serves '{service}', which this provider does not offer.")
+        ways.append(Way(item["name"], kind, item.get("about", ""), item.get("needs", ""), list(item.get("setup") or []), served))
     if not ways:
         problems.append("has no ways in. Add at least one [[ways]].")
     if len({w.name for w in ways}) != len(ways):
@@ -134,10 +149,23 @@ def _read(folder: Path, prefix: str = "") -> Provider:
     for key, spec in settings.items():
         if not isinstance(spec, dict) or not spec.get("about"):
             problems.append(f"setting '{key}' needs an 'about' that says what it is.")
+            continue
+        for need in spec.get("needed_for") or []:
+            service, _, action = str(need).partition(".")
+            if action not in ((services.get(service) or {}).get("actions") or {}):
+                problems.append(f"setting '{key}' is needed for {need!r}, which this provider does not offer.")
     for key in ("way", "fallback", "setup"):
         if key in settings:
             problems.append(f"'{key}' is the kit's own word in a provider's settings file; name the setting something else.")
-    return Provider(called, folder, raw.get("title", folder.name), raw.get("about", ""), services, ways, settings, problems)
+    default_for = [str(s) for s in raw.get("default_for") or []]
+    if default_for and prefix:
+        problems.append("'default_for' is for the kit's own providers. A church chooses its own provider in its settings.")
+        default_for = []
+    for service in default_for:
+        if service not in services:
+            problems.append(f"'default_for' names '{service}', which this provider does not offer.")
+    return Provider(called, folder, raw.get("title", folder.name), raw.get("about", ""), services, ways, settings, problems,
+                    [s for s in default_for if s in services])
 
 
 @lru_cache(maxsize=1)
@@ -162,6 +190,36 @@ def offering(service: str, action: str = "") -> list[Provider]:
     return [p for p in every().values() if p.offers(service, action)]
 
 
+def titles() -> dict[str, dict[str, set[str]]]:
+    """Each service's title, as each provider that offers it gives it: {service: {title:
+    {provider, ...}}}. One title for each service is right; more is a mistake."""
+    out: dict[str, dict[str, set[str]]] = {}
+    for provider in every().values():
+        for service, spec in provider.services.items():
+            out.setdefault(service, {}).setdefault(spec.get("title", ""), set()).add(provider.name)
+    return out
+
+
+def default(service: str) -> str:
+    """The provider the kit uses for a service unless the church says otherwise: the one
+    whose provider.toml says `default_for` it. Empty when the church must choose."""
+    return next((p.name for p in every().values() if service in p.default_for), "")
+
+
+def title_problems() -> list[str]:
+    """Two providers that give one service different titles, or two that are both its default."""
+    out = []
+    for service in sorted({s for p in every().values() for s in p.default_for}):
+        named = sorted(p.name for p in every().values() if service in p.default_for)
+        if len(named) > 1:
+            out.append(f"the service '{service}' has more than one default: {', '.join(named)}. Give it one.")
+    for service, given in sorted(titles().items()):
+        if len(given) > 1:
+            out.append(f"the service '{service}' has more than one title: " + "; ".join(
+                f"{title!r} in {', '.join(sorted(names))}" for title, names in sorted(given.items())) + ". Give it one.")
+    return out
+
+
 def in_use() -> set[str]:
     """The providers this church's work goes through: those a step of one of its flows
     reaches, those it is told and asked through, and any it has a settings file for."""
@@ -174,12 +232,89 @@ def in_use() -> set[str]:
             tool = flows.tool_of(step)
             if tool is None:
                 continue
-            if tool.name == "import-podcast":
-                used.add("podcast")
+            answerer = answerer_of(tool, tools.settings_for(tool, step.settings))
+            if answerer is not None:
+                used.add(answerer.name)
             provider = tools.provider_of(tool, tools.settings_for(tool, step.settings))
             if provider is not None:
                 used.add(provider.name)
     return used
+
+
+def answerer_of(tool, values: dict):
+    """The provider that answers a thinking tool's jobs: the one its `answered_by` names,
+    or, left empty, the kit's default for answering, which is the church's own agent
+    (`agent`). None for a tool that is always the agent's own (no `service`), and for a
+    name that is no provider that answers."""
+    if not getattr(tool, "service", False):
+        return None
+    found = every().get(str(values.get("answered_by") or default("answering")))
+    return found if found is not None and found.offers("answering", "answer") else None
+
+
+def answers_by_program(tool, values: dict) -> bool:
+    """Whether the kit asks a program for this tool's answer (Gemini's `key`) rather than
+    writing the job for the agent. A name in `answered_by` that is no answering provider,
+    or one with no way chosen, counts as a program: the kit tries it, says what failed,
+    and hands the job to the agent."""
+    if not getattr(tool, "service", False):
+        return False
+    answerer = answerer_of(tool, values)
+    if answerer is None:
+        return True
+    way = chosen(answerer, "answering")
+    return way is None or way.kind == "program"
+
+
+def filling() -> dict[str, list[tuple[str, str]]]:
+    """Which provider does each service this church's work uses, and why: by service,
+    each (provider, why). The one rule: a step's tool names its provider in its
+    `provider` setting (the step's `with`, or config/<tool>.toml); left empty, it is the
+    provider named like the step's place, or the only one that offers the service. A
+    thinking tool's `answered_by` names the provider that answers for it, and
+    config/notify.toml names who tells and asks the church."""
+    from . import flows, notify, tools
+
+    out: dict[str, list[tuple[str, str]]] = {}
+
+    def add(service: str, provider: str, why: str) -> None:
+        rows = out.setdefault(service, [])
+        if (provider, why) not in rows:
+            rows.append((provider, why))
+
+    for flow in flows.every().values():
+        for step in flow.steps.values():
+            tool = flows.tool_of(step)
+            if tool is None:
+                continue
+            where = f"the step `{step.id}` in flows/{flow.name}.toml"
+            values = tools.settings_for(tool, step.settings)
+            provider = tools.provider_of(tool, values)
+            if provider is not None:
+                service = tool.through.split(".", 1)[0]
+                if step.settings.get("provider"):
+                    why = f"{where} names it"
+                elif tools.config(tool.name).get("provider"):
+                    why = f"config/{tool.name}.toml names it, for {where}"
+                elif provider.name in (values.get("place"), CUSTOM_PREFIX + str(values.get("place") or "")):
+                    why = f"named like the place in {where}"
+                else:
+                    why = f"the only provider that offers {tool.through}, for {where}"
+                add(service, provider.name, why)
+            answerer = answerer_of(tool, values)
+            if answerer is not None:
+                if step.settings.get("answered_by"):
+                    add("answering", answerer.name, f"`answered_by` in {where}, for {tool.name}")
+                elif tools.config(tool.name).get("answered_by"):
+                    add("answering", answerer.name, f"`answered_by` in config/{tool.name}.toml, for {tool.name}")
+                else:
+                    add("answering", answerer.name, "the kit's own, for every thinking step whose `answered_by` is not set")
+    given = notify._read("notify")
+    for kind in notify.KINDS:
+        why = ("in config/notify.toml" if given.get(kind) else "as routine things, in config/notify.toml" if given.get("routine")
+               else "the chat, when config/notify.toml does not say")
+        add("notify", notify.chosen(kind), f"{kind}: {why}")
+    return out
 
 
 def in_flows() -> set[str]:
@@ -216,19 +351,31 @@ def settings_for(provider: Provider) -> dict:
     return merge(out, {k: v for k, v in config(provider.name).items() if k not in ("way", "fallback", "setup")})
 
 
-def chosen(provider: Provider) -> Way | None:
-    """The way in this church chose. A provider with one way needs no choosing."""
+def ways_for(provider: Provider, service: str = "") -> list[Way]:
+    """The ways in that serve a service (every way, with no service named)."""
+    return [w for w in provider.ways if w.serves(service)]
+
+
+def chosen(provider: Provider, service: str = "") -> Way | None:
+    """The way in this church chose, for a service. A provider, or a service, with one way
+    needs no choosing: the way chosen in config is for the services it serves."""
+    able = ways_for(provider, service)
     name = config(provider.name).get("way")
     if name:
-        return provider.way(str(name))
-    return provider.ways[0] if len(provider.ways) == 1 else None
+        way = provider.way(str(name))
+        if way is None or way in able:
+            return way
+    return able[0] if len(able) == 1 else None
 
 
-def fallbacks(provider: Provider) -> list[Way]:
+def fallbacks(provider: Provider, service: str = "") -> list[Way]:
     """The other ways the church has set up to fall back on, in order."""
-    first = chosen(provider)
+    first = chosen(provider, service)
     named = config(provider.name).get("fallback") or []
-    return [w for w in (provider.way(str(n)) for n in named) if w is not None and w is not first]
+    return [
+        w for w in (provider.way(str(n)) for n in named)
+        if w is not None and w is not first and w.serves(service) and not unproven(provider, w)
+    ]
 
 
 def notes_path(provider: Provider) -> Path:
@@ -256,6 +403,9 @@ def config_problems(provider: Provider) -> list[str]:
             out.append(f"{where}: 'fallback' names {name!r}. {provider.title}'s ways in: {names}.")
         elif name == given.get("way"):
             out.append(f"{where}: 'fallback' names {name!r}, which is the way already chosen.")
+        elif not provider.problems and (missing := unproven(provider, provider.way(str(name)))):
+            out.append(f"{where}: 'fallback' names {name!r}, which has not passed its own check, so it is not fallen back on: "
+                       f"{'; '.join(missing)}. Set it up and check it (`uv run kit provider {provider.name}`), or take it off the list.")
     for key, value in given.items():
         if key in ("way", "fallback", "setup"):
             continue
@@ -276,15 +426,17 @@ def config_problems(provider: Provider) -> list[str]:
 # Set-up ------------------------------------------------------------------------------
 
 
-def setup_state(provider: Provider, way: Way) -> list[dict]:
+def setup_state(provider: Provider, way: Way, need: str = "") -> list[dict]:
     """Each set-up item of one way with whether it is done: True, False, or None when a
-    program cannot tell and nobody has confirmed it."""
+    program cannot tell and nobody has confirmed it. `need` is the "service.action" to be
+    done, for settings only that action needs (`needed_for`)."""
     values = settings_for(provider)
     confirmed = config(provider.name).get("setup", {})
     items = []
     for key, spec in provider.settings.items():
         ways = spec.get("ways")
-        if spec.get("required") and (not ways or way.name in ways) and values.get(key) in (None, "", [], {}):
+        wanted = spec.get("required") or (need and need in (spec.get("needed_for") or []))
+        if wanted and (not ways or way.name in ways) and values.get(key) in (None, "", [], {}):
             items.append({"what": f"The setting '{key}' is filled in", "check": f"setting:{key}", "done": False,
                           "how": f"Write it in config/{provider.name}.toml. It is: {spec['about']}"})
     for item in way.setup:
@@ -297,6 +449,10 @@ def setup_state(provider: Provider, way: Way) -> list[dict]:
             done = values.get(arg) not in (None, "", [], {})
         elif kind == "secret":
             done = bool(secret(arg))
+        elif kind == "credential":  # a key in the environment, or named in the agent's own secure store
+            from . import credentials
+
+            done = credentials.available(values, arg)
         elif kind == "confirm":
             done = True if confirmed.get(arg) else None
         else:
@@ -305,27 +461,39 @@ def setup_state(provider: Provider, way: Way) -> list[dict]:
     return items
 
 
-def lacking(provider: Provider, way: Way | None = None) -> list[str]:
+def unproven(provider: Provider, way: Way) -> list[str]:
+    """The set-up of a way that is not yet done or confirmed. A way may be fallen back
+    on only when this is empty: it has passed its own check at set-up."""
+    return [item["what"].rstrip(".") for item in setup_state(provider, way) if item["done"] is not True]
+
+
+def lacking(provider: Provider, way: Way | None = None, service: str = "", need: str = "") -> list[str]:
     """What stops this provider being used at all: no way chosen, or set-up the chosen
     way cannot run without. What only a person can vouch for does not stop a run."""
     if provider.problems:
         return [f"{provider.where}/provider.toml: {problem}" for problem in provider.problems]
-    way = way or chosen(provider)
+    way = way or chosen(provider, service)
     if way is None:
-        if config(provider.name).get("way"):
+        if config(provider.name).get("way") and provider.way(str(config(provider.name)["way"])) is None:
             return []  # config_problems says it
-        return [f"Needed first: choose how this church gets in to {provider.title}. Write `way = \"...\"` in "
-                f"config/{provider.name}.toml, one of: {', '.join(w.name for w in provider.ways)}. "
+        return [f"Needed first: choose how this church gets in to {provider.title}"
+                + (f" for {provider.services[service]['title'].lower() or service}" if service in provider.services and len(provider.services) > 1 else "")
+                + f". Write `way = \"...\"` in config/{provider.name}.toml, one of: "
+                f"{', '.join(w.name for w in ways_for(provider, service))}. "
                 f"`uv run kit provider {provider.name}` describes each."]
-    return [f"Needed first: {item['what'].rstrip('.')}. {item['how']}" for item in setup_state(provider, way) if item["done"] is False]
+    return [f"Needed first: {item['what'].rstrip('.')}. {item['how']}" for item in setup_state(provider, way, need) if item["done"] is False]
 
 
 def unconfirmed(provider: Provider, fallbacks_only: bool = False) -> list[str]:
     """Set-up of the chosen way, and of each fallback, that only a person can vouch for
     and nobody has yet."""
-    out = []
-    first = chosen(provider)
-    for way in ([first] if first and not fallbacks_only else []) + fallbacks(provider):
+    out, ways = [], []
+    for service in provider.services:
+        first = chosen(provider, service)
+        for way in ([first] if first and not fallbacks_only else []) + fallbacks(provider, service):
+            if way not in ways:
+                ways.append(way)
+    for way in ways:
         for item in setup_state(provider, way):
             if item["done"] is None:
                 arg = item["check"].partition(":")[2]
@@ -397,13 +565,21 @@ def instructions(provider: Provider, way: Way, service: str, action: str, more: 
     """What the agent is told for one action by a way that is instructions: the way's
     general part, its part for this action, and the church's own notes."""
     path = provider.folder / f"{way.name}.md"
-    values = {k: (", ".join(map(str, v)) if isinstance(v, list) else v) for k, v in settings_for(provider).items()}
+    values = {}
+    for other in every().values():  # another provider's setting is $<provider>_<setting>: $podcast_feed
+        if other is not provider and other.name.isidentifier():
+            values.update({f"{other.name}_{k}": v for k, v in settings_for(other).items()})
+    values.update(settings_for(provider))
+    values = {k: (", ".join(map(str, v)) if isinstance(v, list) else v) for k, v in values.items()}
     values.update(more or {})
     parts = _sections(Template(path.read_text(encoding="utf-8")).safe_substitute(values))
     out = [f"### Getting in to {provider.title}: the way \"{way.name}\"", parts.get("", "")]
     section = parts.get(f"{service}.{action}")
     if section:
         out.append(section)
+    looking = parts.get(f"{service}.find")
+    if looking and action != "find":  # what puts something up looks first, so nothing is done twice
+        out.append(f"**Before you do it, look first.**\n\n{looking}")
     own = notes(provider)
     where = notes_path(provider).relative_to(RESOURCES.parent).as_posix()
     if own:
@@ -426,7 +602,7 @@ def repair(provider: Provider, way: Way, service: str, action: str, failure: str
         f"`uv run kit provider {provider.name} --check`, and then run this step again. Do not ask a person to type a "
         f"password or a sign-in code into the chat.",
     ]
-    others = fallbacks(provider)
+    others = fallbacks(provider, service)
     if others:
         lines.append(f"2. **If you cannot repair it now, fall back.** This church has also set up: "
                      f"{', '.join(w.name for w in others)}. Use the first that works. Before you do anything that puts "

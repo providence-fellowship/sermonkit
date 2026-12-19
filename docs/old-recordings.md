@@ -26,16 +26,20 @@ If your old sermons are already on a podcast or YouTube, this is not the page: r
 | `post` | Posts it to YouTube and brings back the link. | The agent |
 | `publish` | Sends the data to GitHub, which rebuilds the website. | Code |
 
-**Why it has to be posted somewhere.** The website does not store recordings; it plays
-each sermon from where the church posted it. So an old recording needs a home before it
-can have a page. The example posts to YouTube, which is free and has no limit on how
+**Why it is posted somewhere.** The website does not store recordings; it plays each
+sermon from where the church posted it. An old recording that is only transcribed is on
+the website to be read, with no player; posting it gives its page the player. The example posts to YouTube, which is free and has no limit on how
 much a channel holds. Spotify works as well: give the `post` step `place = "spotify"`,
 and write for the place `"spotify"` in the `posts` step.
 
 ## What you need
 
 - **The recordings on the machine that does the work,** or on a disk plugged into it.
-  They are linked into the kit's working folder, not copied, where the disk allows it.
+  Each one taken in is copied into the kit's working folder, so the originals can be
+  moved or changed without changing what the kit works on. A batch at a time
+  (`--limit 10`) keeps the copies, and the videos made from them, to a size the disk
+  can hold. See [Saving the church's work](saving.md), "Recordings stay on the
+  machine".
 - **File names that hold a date.** The date is the one thing the kit cannot work out
   from the sound. A file with no date in its name is listed and left alone.
 - **The church's copy of the kit,** set up: [Start here](start.md) with an agent, or

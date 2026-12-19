@@ -3,15 +3,33 @@ title = "YouTube"
 about = "The church's YouTube channel, where a sermon's video is put up."
 
 [services.posting]
-about = "Putting a sermon up where people watch or listen, and bringing back its link."
+title = "Publishing"
+about = "Putting a sermon up where people watch or listen, or finding one put up already, and bringing back its link."
 
 [services.posting.actions.post]
 about = "Put the sermon's video up on the church's channel with its title, words, picture and captions."
 hands_back = "Under the place's name: `id` (the video's id), `url` (its address) and `at` (when it went up)."
 
+[services.posting.actions.find]
+about = "Look in the place for this sermon's post, made by hand or by an earlier try, and bring back its link. Nothing is put up."
+hands_back = "Under the place's name: `id`, `url` and `at` of the post found, or nothing when it is not there."
+
+[services.importing]
+title = "Importing"
+about = "Bringing in sermons that are already posted somewhere: the list of what is there, and each one's recording."
+
+[services.importing.actions.list]
+about = "List the videos in the playlist or channel the church imports from (`import_from`), with the details of each one not already known: its title, when it went up, its description, length and thumbnail. Private, deleted, members-only, upcoming and live videos are counted and left out."
+hands_back = "`listed` (the id of every video there), `videos` (for each new one: `id`, `title`, `url`, `published` or only its `day`, `description`, `duration` in seconds, `picture`), `skipped` (how many, by reason), `left` (new videos not asked about because YouTube refused) and `held` (left for later by a limit)."
+
+[services.importing.actions.fetch]
+about = "Download one video to this machine: its sound alone, or its picture and sound."
+hands_back = "The path of the downloaded file."
+
 [[ways]]
 name = "built-in"
 kind = "agent"
+services = ["posting"]
 about = "The agent uploads through a connection to YouTube that its own product gives it."
 needs = "An agent whose product has a connection to YouTube that can upload a video and set its title, description, thumbnail, captions and who can see it. Few do."
 
@@ -20,9 +38,15 @@ what = "The agent has posted to YouTube once as a trial by its built-in connecti
 check = "confirm:trial_post"
 how = "Post one sermon as a trial, set so that only people with the link can see it, show the church, and write what you learned in resources/youtube/notes.md."
 
+[[ways.setup]]
+what = "The channel is verified, so it can put up a video longer than 15 minutes and a custom thumbnail"
+check = "confirm:verified"
+how = "A channel that has not verified a phone number cannot put up a video longer than 15 minutes (YouTube takes it and then abandons it as \"Video is too long\") or set a custom thumbnail. In YouTube Studio: Settings, Channel, Feature eligibility, Intermediate features, Verify phone number. YouTube sends a code to the phone, so a person at the church does it. Then write verified = true under [setup] in config/youtube.toml."
+
 [[ways]]
 name = "website"
 kind = "agent"
+services = ["posting"]
 about = "The agent uploads in a browser, in YouTube Studio, signed in to the church's channel."
 needs = "A browser the agent can use that stays signed in to the church's Google account, and that can choose a file to upload. Nothing else to set up."
 
@@ -30,6 +54,32 @@ needs = "A browser the agent can use that stays signed in to the church's Google
 what = "The agent has posted to YouTube once as a trial in the browser, and the church has seen it"
 check = "confirm:trial_post"
 how = "Post one sermon as a trial, set so that only people with the link can see it, show the church, and write what you learned in resources/youtube/notes.md."
+
+[[ways.setup]]
+what = "The channel is verified, so it can put up a video longer than 15 minutes and a custom thumbnail"
+check = "confirm:verified"
+how = "A channel that has not verified a phone number cannot put up a video longer than 15 minutes (YouTube takes it and then abandons it as \"Video is too long\") or set a custom thumbnail. In YouTube Studio: Settings, Channel, Feature eligibility, Intermediate features, Verify phone number. YouTube sends a code to the phone, so a person at the church does it. Then write verified = true under [setup] in config/youtube.toml."
+
+[[ways]]
+name = "yt-dlp"
+kind = "program"
+services = ["importing"]
+about = "The kit reads YouTube with yt-dlp, a free program. There is no account and nothing to sign in to: it sees only what anyone could see. It is the way in for bringing sermons in, and needs no choosing."
+needs = "yt-dlp, installed with `uv sync --extra youtube`, and a home or office connection: YouTube refuses requests for a video's details, and downloads, from GitHub and other hosted servers. Listing a playlist works anywhere."
+
+[[ways.setup]]
+what = "The program that reads YouTube (yt-dlp) is installed"
+check = "python:yt_dlp"
+how = "Run `uv sync --extra youtube` in the church's folder."
+
+[settings.import_from]
+about = "For importing: the playlist or channel sermons are brought in from, by its address (a playlist's id will do). A channel's address brings in its videos and its past live streams. This is not `playlist`, the playlist a posted video is added to."
+default = ""
+needed_for = ["importing.list"]
+
+[settings.pause]
+about = "For importing: seconds to wait between requests for videos' details, so YouTube does not refuse them."
+default = 2.0
 
 [settings.channel]
 about = "The church's channel, in words or by its public address, so the agent can tell it is in the right one."
@@ -47,3 +97,11 @@ default = ""
 [settings.made_for_kids]
 about = "What to answer when YouTube asks whether the video is made for children. A sermon is not."
 default = false
+
+[settings.altered]
+about = "What to answer when YouTube asks whether the video is altered or synthetic content, for every sermon the church posts: true for a church whose recordings are all AI-generated or altered, such as test sermons with a made-up voice. Leave it false for real sermons; a single sermon is marked with `uv run kit set SERMON altered true`."
+default = false
+
+[settings.altered_note]
+about = "The line added at the end of the description of a video marked as altered or synthetic, so viewers are told too."
+default = "This video contains AI-generated or altered content."

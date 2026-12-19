@@ -30,7 +30,7 @@ the overview. (The kit was called Sermon Kit until version 0.5.)
 | `tools/`, `providers/`, `checks/`, `products/` | The kit's tools, its providers (the outside systems and the ways in to each), the checks a church can turn on (`docs/checks.md`), and what is made from the sermon data (the website is `products/sermon-index/`). | No. See "Leave the kit alone". |
 | `kit/`, `contracts/`, `docs/` | The kit's code, its contracts and its guides. | No. |
 | `.github/workflows/site.yml` | Checks the data and publishes the website on every push. | No. A schedule of the church's own goes in another file there (`docs/on-a-schedule.md`). |
-| `work/` | Recordings and working files. Never committed. | Yes. It is yours to work in. |
+| `work/` | Recordings and working files. Never committed. A recording taken in is the church's own copy here; nothing outside changes it. | Yes. It is yours to work in. |
 | `README.md`, `CHANGELOG.md`, `LICENSE`, `pyproject.toml`, `uv.lock` | The project's own files. | No. |
 
 ## What you can do here
@@ -41,8 +41,8 @@ the overview. (The kit was called Sermon Kit until version 0.5.)
 | Set the church up from nothing, with a person who is not technical | `docs/start.md` |
 | Do this week's sermon | `uv run kit next`, and the flow's page in `flows/` |
 | Do one of the kit's jobs yourself (summarize, write posts, read a slide) | `docs/ai-agents.md` |
-| Get in to an outside system, choose a way in, or fall back when one fails | `docs/providers-and-ways-in.md`, `uv run kit provider NAME` |
-| Post a sermon to YouTube, Spotify or Facebook | `docs/publishing.md` |
+| Get in to an outside system, choose a way in, or fall back when one fails | `docs/providers-and-ways-in.md`, the provider's own page in `docs/providers/`, `uv run kit provider NAME` |
+| Post a sermon to YouTube, Spotify or Facebook | `docs/publishing.md`, and the place's page in `docs/providers/` |
 | Save the church's work to its repository | `docs/saving.md` |
 | Tell the church something, ask it something, or take a request from one of its people | `uv run kit tell`, `uv run kit ask`, `uv run kit requests`, and `docs/providers-and-ways-in.md` |
 | Change how the church's work is done | `docs/your-own-flow.md`, `docs/flows.md` |
@@ -53,7 +53,7 @@ the overview. (The kit was called Sermon Kit until version 0.5.)
 | Start the work without being asked | `docs/on-a-schedule.md` |
 | Make something the kit does not have: a tool, a provider for a system the church uses, a task, a piece of sermon data, a rule every sermon must pass, another product | `docs/custom.md` |
 | See what changed in the kit since the church last took a version in | `uv run kit version` |
-| Update to a newer version of the kit | `docs/updating.md` and `CHANGELOG.md` |
+| Update to a newer version of the kit | `uv run kit update`, `docs/updating.md` and `CHANGELOG.md` |
 | Read or write sermon files from a program of your own | `docs/data-format.md` |
 
 ## How the work is done
@@ -84,7 +84,9 @@ uv run kit save "..."            # save the church's work to its repository now,
 uv run kit tell "..."            # tell the church something, in the way it chose
 uv run kit ask "..."             # ask the church something, in the way it chose
 uv run kit check                 # check everything; changes nothing
+uv run kit transcripts --fix     # find transcripts missing words where the recording has sound, and transcribe them again
 uv run kit version               # the kit's version, and what changed since the church last took one in
+uv run kit update                # merge the kit's newest version in, here; `kit save` then sends it as one change
 ```
 
 `SERMON` is a sermon's id, any part of its id that no other sermon shares, or `latest`.
@@ -131,13 +133,18 @@ explains them; `uv run kit providers` lists them.
   waiting to be asked; then tell the church that you fell back and what needs fixing
   (`uv run kit tell`), and write it in `agent/hurdles.md`. The next run starts from the
   way the church chose.
+- **Bringing sermons in goes through providers too.** `import-youtube`, `import-podcast`
+  and `fetch-recording` read through `youtube` and `podcast`. When a feed or a playlist
+  cannot be read, `uv run kit start` says so and writes the job in
+  `work/_kit/<step>/job.md`; when it is repaired, run `uv run kit start` again.
 - **Three limits on falling back.** Look at the place itself first, and finish a try
   that got part of the way: never do it twice. Never fall back to something that costs
   money, or that needs a person to type a password or a sign-in code into the chat.
-  Fall back only to a way listed in `fallback`.
+  Fall back only to a way listed in `fallback`, which the kit allows only once that way
+  has passed its own check.
 - **When the church uses a system the kit has no provider for, write one,** in
-  `custom/providers/` (`docs/custom.md`). Do not keep how you get in to it in your
-  memory.
+  `custom/providers/` (`docs/custom.md`), with a `guide.md` for its page. Do not keep
+  how you get in to it in your memory.
 
 ## Telling, asking, and being asked
 
@@ -193,7 +200,11 @@ sermon from recording to website without asking you anything.
   what starts the work each week. Change it the day any of those changes.
 - **Leave nothing the work needs only on your machine.** Settings go in `config/`, files
   a tool needs go in `resources/`, and whatever you build goes in `custom/`. What is private
-  or too large goes in the church's own storage, listed in `agent/setup.md`.
+  or too large goes in the church's own storage, listed in `agent/setup.md`. A sermon's
+  recording, video and subtitles stay in `work/` on the machine that made them: when the
+  work is split across machines, see `docs/fixing-things.md`, "A sermon's files on
+  another machine". A key is the machine's: each machine keeps its own in `.env`, and the
+  church's settings stay the same on all of them.
 - **Write tools and providers that work from a fresh copy of the repository.** Where one
   leans on something only your product has, it says so (a tool under `best`, a provider
   in the way's `needs`), and says what another agent would use.
@@ -234,7 +245,8 @@ sermon from recording to website without asking you anything.
   them) and the list in `data/topics.json`. Change those when the church asks.
 - **Never guess.** If a job asks for something you cannot find, hand back `null` for it.
   A title, a speaker, a passage or a date that nobody gave and the material does not
-  show is left empty for a person.
+  show is left empty for a person. A sermon with no speaker names no one, anywhere:
+  that is not a gap to fill.
 - **Use only what is in the transcript.** A summary or a post adds no doctrine, quote or
   detail the preacher did not say.
 - **A person's word stands.** The kit will not replace a piece a person gave with a
@@ -381,6 +393,11 @@ does, yours carries on. Try the kit's, and tell the church which you recommend a
 
 ## When to stop and ask a person
 
+Find a way yourself first: another way in, the provider's page and its notes, the page
+for your own product, a small tool. Ask a person only when nothing else is available,
+and then for exactly the one thing. When they must do something in your browser, leave
+that screen in front and do nothing else in that window until they have done it.
+
 - A command fails and its message does not say how to fix it.
 - Something about a sermon looks wrong: the speaker credited does not sound like the one
   preaching, the passage does not match what was read, the recording stops early. Report
@@ -428,11 +445,15 @@ were done.
 
 ## Updating the kit
 
-After an update, do the steps in "Know which version you are on".
-See `docs/updating.md` and `CHANGELOG.md`. When a merge has conflicts: `church.toml`,
-`config/`, the church's own flows in `flows/`, `data/`, `resources/`, `branding/`,
-everything in `custom/`, any workflow the church added, and everything in `agent/`
-except `agent/README.md`, are the church's. Everything else is the project's.
+Update with `uv run kit update`, whichever way the church saves: it merges the kit's
+newest version in here with git, keeping the kit's history, and settles a file changed
+on both sides by whose it is. It sends nothing. Then do the steps in "Know which version
+you are on", and send the update and what it asked of the church together, as one
+change, with `uv run kit save`. Never send the kit's files by hand, or in parts. See
+`docs/updating.md` and `CHANGELOG.md`. When a merge by hand has conflicts:
+`church.toml`, `config/`, the church's own flows in `flows/`, `data/`, `resources/`,
+`branding/`, everything in `custom/`, any workflow the church added, and everything in
+`agent/` except `agent/README.md`, are the church's. Everything else is the project's.
 
 ## Working on the kit itself
 

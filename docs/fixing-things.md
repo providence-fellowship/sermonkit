@@ -60,15 +60,20 @@ Three things a correction does not do:
 
 ## Hand a piece back to the tools
 
-To have a tool or an agent fill a piece again after a person set it, take it off first,
-then do the step that gives it again:
+To have a tool or an agent fill a piece again, take it off:
 
 ```sh
-uv run kit unset SERMON summary
-uv run kit do SERMON read --again
+uv run kit unset SERMON picture
+uv run kit next SERMON
 ```
 
-`unset` removes the piece and the note of what filled it. For one place, name it:
+`unset` removes the piece and the note of what filled it, and opens again the step of
+the sermon's flow that gave it, so the next `uv run kit go` or `uv run kit do` makes it
+afresh. It says which steps it opened. A step after it that made a file from the piece is
+opened too: taking off the picture opens the slide and the video made from it. What was
+written from the piece is left (a summary from a transcript; do that step again if it
+should change), and a step that posts is never opened: what is up stays up. An approval
+already given is asked again once a step before it has been done again. For one place, name it:
 `uv run kit unset SERMON places.youtube` takes off the link to that post (the post itself
 is untouched), and `wording.youtube` takes off the words written for it. Taking off the
 transcript or the picture deletes its file in `data/` too.
@@ -146,6 +151,102 @@ hint = "John Smith, Habakkuk, propitiation"
 
 The church's name, and the sermon's title, speaker and passage when they are known, are
 always given to it without being listed.
+
+## The transcriber's model will not download
+
+`transcribe` needs the Whisper model on the machine. The first time it runs,
+faster-whisper downloads it by itself: about 1.6 GB for the default, one file at a
+time, from huggingface.co and one Hugging Face download server (a name ending in hf.co).
+After that it loads from disk and asks the network nothing. `uv run kit tool transcribe`
+says whether the model is there.
+
+If the download is refused or fails, the step says so in a line, with what to do. Let
+the machine reach those two sites (on a machine that asks its person to approve each
+site, ask them once to always allow both), and run the step again. A download that
+stopped carries on from where it stopped. Do not fetch the model's files yourself.
+
+## Words missing from a transcript
+
+Whisper, the transcriber, sometimes leaves a stretch of the recording without words:
+often a reading of Scripture, ten to thirty seconds long. Its output does not say so.
+The kit measures it. Every tenth of a second of the recording that has sound is held
+against the sentences of the transcript, and a stretch of five seconds or more of sound
+with no words is a stretch that is missing.
+
+**A new transcript fills its own.** As it transcribes, `transcribe` finds each stretch
+of two seconds or more of sound with no words (a single sentence Whisper skipped is that
+short), transcribes it again on its own, and puts the words in their place. It says
+so as it goes, and the transcript notes what it filled (`filled`) and anything that
+still has no words (`unheard`: music, noise, or speech that cannot be made out). Nothing
+is left for you to do. Listen at those times if it matters.
+
+**Whisper is given no hint.** Told what to expect (the church's name, how Scripture is
+cited), Whisper leaves sentences out more often, so the kit sends nothing of its own. The
+`hint` setting in `config/transcribe.toml` is for a church whose recordings have a name
+Whisper spells wrong every time; leave it empty otherwise.
+
+**A transcript made before the kit did this** may have such stretches. A short one, a
+sentence of two or three seconds, cannot be found afterwards from the transcript's
+sentences; to be sure of it, transcribe that sermon again
+(`uv run kit do SERMON STEP --again` for its transcribing step). One command finds
+them and transcribes them again:
+
+```sh
+uv run kit transcripts --fix
+```
+
+It measures each older transcript against its recording, and writes what it found into
+the transcript (`unheard`). A recording that is not on this computer is fetched from
+where the sermon is posted, and removed again when it is done. Then it transcribes again
+each one that is missing words, with the church's settings in `config/transcribe.toml`.
+On a processor that takes a while for each; `--limit 20` measures 20 at a time, and
+`uv run kit transcripts SERMON` does one sermon. Without `--fix` it measures and lists,
+and transcribes nothing.
+
+While older transcripts have never been measured, `uv run kit check` says how many, in
+one line that is not a warning:
+
+```
+note: 372 transcripts were made before 0.6 and have never been measured for words left out. To measure them: uv run kit transcripts
+```
+
+Once a transcript is measured and found missing words, `uv run kit check` warns about
+it until it is transcribed again:
+
+```
+warning: data/transcripts/2026-01-18-speaking-the-truth.json: is missing what was said where the recording has sound: 21 seconds at 0:51. Transcribe it again: uv run kit transcripts --fix 2026-01-18-speaking-the-truth
+```
+
+What was made from the old transcript stays as it was: the summary and sections, the
+subtitles, a posted description. The words that come back are usually a reading, so the
+summary rarely needs it, but to have one made afresh, do that step again
+([Do a step again](#do-a-step-again)).
+
+A transcript a person corrected by hand is their word, and transcribing again does not
+replace it. Take it off first (`uv run kit unset SERMON transcript`) if it should be.
+A sermon whose recording was cut out of a whole service cannot be transcribed again this
+way from where it is posted, since that holds the whole service: do the flow's steps that
+fetch and cut the recording again, then the transcribing step
+(`uv run kit do SERMON STEP --again`).
+
+## A sermon's files on another machine
+
+The recording, the video and the subtitles are kept in `work/<sermon>/`, which is never
+saved to the repository: they are too large, and the record names them only by file
+name. So when one machine takes a sermon in and makes its video, and another posts it,
+the second has nothing to post.
+
+The kit says so on both machines. On the one that made them, `uv run kit save` and the
+step that saves the work name each sermon part-way through its flow whose files are on
+that machine only, and the steps still to do that need them. On the other, a step that
+needs one stops and names the file; it never does the step with less (the recording
+posted where the video was meant).
+
+Either do those steps on the machine that has the files, or copy the sermon's folder in
+`work/` to the other machine, at the same place, before doing them there: by the
+church's storage (a private folder in the church's Drive does), or any other way the two
+machines share files. A sermon whose steps are all done needs its files nowhere: the
+website plays from where it was posted.
 
 ## The sermon starts or ends in the wrong place
 

@@ -7,7 +7,7 @@ best = "A flow that begins with plan. A flow that begins from the recording itse
 cost = "Free."
 
 [takes.file]
-about = "The recording: an audio or a video file on this machine."
+about = "The recording: an audio or a video file on this machine. The kit keeps a copy of its own in work/, so the original can be moved or changed afterwards."
 required = true
 
 [[setup]]
