@@ -121,7 +121,7 @@ sermon has that piece, in this order:
 
 | Key | What it holds |
 | --- | --- |
-| `transcript` | `file` (inside `data/`), the `model` that made it, and its `duration`. The sentences are in the file. |
+| `transcript` | `file` (inside `data/`), the `model` that made it, its `duration`, and `made`: a fingerprint of the sentences as the kit wrote them (`sha256:` and 64 hex digits), so the kit knows when a person has corrected them since. The sentences are in the file. |
 | `picture` | Either `file` (a compressed copy inside `data/`, at most about 400 KB) or `url` (a public address that begins `https://`). |
 | `recording` | `file` (its name inside `work/<id>/`), `original` (the name it arrived with), `kind` (`"audio"` or `"video"`) and `duration`. |
 | `video` | `file`: a video made for places that only take video, inside `work/<id>/`. |
@@ -214,18 +214,24 @@ Each segment is `[start, end, text]`, with times in seconds from the start of th
 recording the transcript was made from. Segments are in order. Each is about a sentence;
 the website shows them as paragraphs and plays from a sentence when it is clicked.
 
-Two more keys say what was measured against the recording, in the same seconds:
+More keys say what was measured against the recording, in the same seconds:
 
 - `filled`: `[start, end]` for each stretch the transcriber found without words and
   transcribed again. A transcript with this key was made by a transcriber that does so,
   even when the list is empty.
+- `refill`: the shortest stretch without words, in seconds, that the transcriber looked
+  for (2 since 0.6.3; written since 0.6.4). One with `filled` and no `refill` was made by
+  0.6.0 to 0.6.3, which `uv run kit transcripts` tells apart by git.
 - `unheard`: `[start, end, seconds]` for each stretch that has sound and no words, with
   how many seconds of it have sound. In a transcript with `filled`, it is what was still
   without words afterwards (music, noise). In one without, `uv run kit transcripts` wrote
   it, and `uv run kit check` warns about it ([Fixing things](fixing-things.md)).
+- `measured`: in a transcript without `filled`, the shortest stretch, in seconds, that
+  `uv run kit transcripts` looked for when it wrote `unheard`.
 
 ```json
  "filled": [[1091.0, 1099.6]],
+ "refill": 2.0,
  "unheard": [],
 ```
 

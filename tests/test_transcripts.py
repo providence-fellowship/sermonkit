@@ -114,8 +114,8 @@ def test_the_transcript_file_keeps_what_was_measured(church):
 def test_check_notes_older_transcripts_never_measured(church, capsys):
     church.sermon(transcript=True)
     report = church.check.check()
-    assert report.notes == ["1 transcript was made before 0.6 and has never been measured for words left out. "
-                            "To measure them: uv run kit transcripts"]
+    assert report.notes == ["1 transcript was made before 0.6 and has not been measured for short stretches of words "
+                            "left out. To measure them: uv run kit transcripts"]
     assert report.warnings == [] and report.errors == []  # a note, not a warning
     code, said = church.kit("check", capsys=capsys)
     assert code == 0 and "note: 1 transcript was made before 0.6" in said and "0 errors, 0 warnings" in said
@@ -125,7 +125,7 @@ def test_check_warns_about_an_older_transcript_missing_words(church):
     record = church.sermon(transcript=True)
     path = church.home / "data" / "transcripts" / f"{record['id']}.json"
     transcript = json.loads(path.read_text(encoding="utf-8"))
-    church.records.write_transcript(record["id"], {**transcript, "unheard": []})
+    church.records.write_transcript(record["id"], {**transcript, "unheard": [], "measured": 2.0})
     assert church.check.check().warnings == [] and church.check.check().notes == []
     church.records.write_transcript(record["id"], {**transcript, "unheard": [[9.0, 70.0, 23.0]]})
     warnings = "\n".join(church.check.check().warnings)
@@ -136,9 +136,9 @@ def test_check_warns_about_an_older_transcript_missing_words(church):
 def test_cutting_moves_what_was_measured():
     cut = tool("cut-recording")
     transcript = {"model": "test", "duration": 300.0, "segments": [[100.0, 104.0, "Hello."]],
-                  "filled": [[50.0, 60.0], [120.0, 130.0]], "unheard": [[250.0, 270.0, 15.0]]}
+                  "filled": [[50.0, 60.0], [120.0, 130.0]], "refill": 2.0, "unheard": [[250.0, 270.0, 15.0]]}
     out = cut.shifted(transcript, 100.0, 260.0)
-    assert out["filled"] == [[20.0, 30.0]] and out["unheard"] == [[150.0, 160.0, 15.0]]
+    assert out["filled"] == [[20.0, 30.0]] and out["unheard"] == [[150.0, 160.0, 15.0]] and out["refill"] == 2.0
 
 
 def ffmpeg(*args):
@@ -167,7 +167,7 @@ def test_kit_transcripts_measures_and_transcribes_again(church, capsys, monkeypa
     code, said = church.kit("transcripts", capsys=capsys)
     assert code == 0 and "measured, missing words" in said and "To transcribe them again: uv run kit transcripts --fix" in said
     stored = json.loads((church.home / "data" / "transcripts" / f"{record['id']}.json").read_text(encoding="utf-8"))
-    assert stored["unheard"] and stored["unheard"][0][0] >= 9 and "filled" not in stored
+    assert stored["unheard"] and stored["unheard"][0][0] >= 9 and "filled" not in stored and stored["measured"] == 2.0
     assert any("is missing what was said" in w for w in church.check.check().warnings)
 
     module = church.tools.module(church.tools.get("transcribe"))
@@ -176,7 +176,7 @@ def test_kit_transcripts_measures_and_transcribes_again(church, capsys, monkeypa
     monkeypatch.setattr(kit_tools.importlib.util, "find_spec", lambda name: object())  # as if Whisper were installed
     kit_tools._lacking.cache_clear()
     monkeypatch.setattr(module, "run", lambda job: {"transcript": {
-        "model": "test", "duration": 204.0, "filled": [[9.0, 70.0]], "unheard": [],
+        "model": "test", "duration": 204.0, "filled": [[9.0, 70.0]], "unheard": [], "refill": 2.0,
         "segments": [[float(t), float(t) + 2.0, "Words said here."] for t in range(0, 204, 3)]}})
     code, said = church.kit("transcripts", "--fix", capsys=capsys)
     assert code == 0 and "transcribed 1 again" in said
@@ -189,3 +189,205 @@ def test_kit_transcripts_says_what_it_cannot_measure(church, capsys):
     church.sermon(transcript=True)
     code, said = church.kit("transcripts", capsys=capsys)
     assert code == 0 and "1 could not be measured" in said and "nowhere it is posted" in said
+
+
+# Transcripts made by 0.6.0 to 0.6.2, and what --fix may replace (K22 to K25) ----------
+
+
+def test_what_is_known_of_a_transcript():
+    from kit.transcripts import condition
+
+    made = {"model": "large-v3-turbo", "duration": 60.0, "segments": [[0.0, 4.0, "Hello."]]}
+    assert condition({**made, "filled": [], "refill": 2.0}) == "whole"
+    assert condition({**made, "filled": []}) == "older"  # 0.6.0 to 0.6.2 looked for five seconds
+    assert condition({**made, "filled": []}, (0, 6, 2)) == "older"
+    assert condition({**made, "filled": []}, (0, 6, 3)) == "whole"  # 0.6.3 already looked for two
+    assert condition(made) == "unmeasured"
+    assert condition({**made, "unheard": []}) == "unmeasured"  # measured at five seconds: measured again
+    assert condition({**made, "unheard": [], "measured": 2.0}) == "measured"
+
+
+def git(home, *args):
+    subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", *args], cwd=home, check=True,
+                   capture_output=True)
+
+
+def test_the_version_that_saved_each_transcript_comes_from_git(church):
+    home = church.home
+    git(home, "init", "-q")
+    first, second = church.sermon("2026-03-01-first", transcript=True), church.sermon("2026-03-08-second", transcript=True)
+    church.write("pyproject.toml", '[project]\nname = "church-kit"\nversion = "0.6.2"\n')
+    git(home, "add", "pyproject.toml", f"data/transcripts/{first['id']}.json")
+    git(home, "commit", "-q", "-m", "0.6.2")
+    church.write("pyproject.toml", '[project]\nname = "church-kit"\nversion = "0.6.3"\n')
+    git(home, "add", "-A")
+    git(home, "commit", "-q", "-m", "0.6.3")
+    assert church.transcripts.made_in() == {first["id"]: (0, 6, 2), second["id"]: (0, 6, 3)}
+
+
+def recorded(church, record, name="sermon.mp3"):
+    folder = church.home / "work" / record["id"]
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / name).write_bytes(b"sound")
+    record["recording"] = {"file": name, "kind": "audio"}
+    church.records.save(record)
+
+
+def transcriber(church, monkeypatch, run=None):
+    """The tool transcribe, as if Whisper were installed, giving `run`'s transcript."""
+    from kit import tools as kit_tools
+
+    monkeypatch.setattr(kit_tools.importlib.util, "find_spec", lambda name: object())
+    kit_tools._lacking.cache_clear()
+    module = church.tools.module(church.tools.get("transcribe"))
+    monkeypatch.setattr(module, "run", run or (lambda job: {"transcript": {
+        "model": "large-v3-turbo", "duration": 204.0, "filled": [], "unheard": [], "refill": 2.0,
+        "segments": [[0.0, 4.0, "Words said again."]]}}))
+    return module
+
+
+def made_by_0_6_2(church, record, model="large-v3-turbo"):
+    church.records.put(record, "transcript", {"model": model, "duration": 204.0, "filled": [], "unheard": [],
+                                              "segments": [[0.0, 4.0, "Words said once."]]}, by="tool", tool="transcribe")
+    record["transcript"].pop("made")  # 0.6.2 kept no fingerprint
+    church.records.save(record)
+
+
+def test_a_transcript_made_by_0_6_2_is_transcribed_again(church, capsys, monkeypatch):
+    record = church.sermon()
+    made_by_0_6_2(church, record)
+    recorded(church, record)
+    assert any("made by 0.6.0 to 0.6.2" in n for n in church.check.check().notes)
+    code, said = church.kit("transcripts", capsys=capsys)
+    assert code == 0 and "made by 0.6.0 to 0.6.2" in said and "uv run kit transcripts --fix" in said
+    transcriber(church, monkeypatch)
+    code, said = church.kit("transcripts", "--fix", capsys=capsys)
+    assert code == 0 and "transcribed 1 again" in said
+    stored = church.records.read_transcript(church.records.read(record["id"]))
+    assert stored["refill"] == 2.0 and stored["segments"][0][2] == "Words said again."
+    code, said = church.kit("transcripts", capsys=capsys)
+    assert "No transcript is missing words (0 measured now, 1 already known)" in said
+    assert not any("0.6.0 to 0.6.2" in n for n in church.check.check().notes)
+
+
+def test_a_transcript_a_person_corrected_is_not_replaced_unless_asked(church, capsys, monkeypatch):
+    record = church.sermon()
+    church.records.put(record, "transcript", {"model": "large-v3-turbo", "duration": 204.0, "filled": [], "unheard": [],
+                                              "segments": [[0.0, 4.0, "the lord bless you"]]}, by="tool", tool="transcribe")
+    church.records.save(record)
+    recorded(church, record)
+    assert church.records.corrected(record) is False
+    transcript = church.records.read_transcript(record)
+    transcript["segments"][0][2] = "The LORD bless you"  # a person corrects it by hand
+    church.records.write_transcript(record["id"], transcript)
+    assert church.records.corrected(record) is True
+    transcriber(church, monkeypatch)
+
+    code, said = church.kit("transcripts", "--fix", capsys=capsys)  # not measured, not offered (K26)
+    assert "1 transcript is a person's, and left as they are" in said and "transcribed" not in said
+    assert church.transcripts.may_replace(record) == (False, "its words were changed by hand since the kit wrote it")
+    assert church.records.read_transcript(church.records.read(record["id"]))["segments"][0][2] == "The LORD bless you"
+
+    # Done in the flow, the tool's transcript is not put in its place either, and the
+    # record says from then on that the transcript is a person's.
+    outcome = church.records.put(record, "transcript", {"model": "large-v3-turbo", "duration": 204.0,
+                                                        "segments": [[0.0, 4.0, "the lord bless you"]]}, by="tool", tool="transcribe")
+    assert outcome == "kept" and church.records.filled_by(record, "transcript") == "person"
+    church.records.save(record)
+
+    code, said = church.kit("transcripts", "--fix", "--replace", record["id"], capsys=capsys)
+    assert code == 0 and "transcribed 1 again" in said
+    record = church.records.read(record["id"])
+    assert church.records.read_transcript(record)["segments"][0][2] == "Words said again."
+    assert church.records.filled_by(record, "transcript") == "tool" and church.records.corrected(record) is False
+
+
+def test_a_transcript_made_outside_the_kit_is_not_replaced_without_asking(church, capsys, monkeypatch):
+    record = church.sermon()
+    made_by_0_6_2(church, record, model="small (spans recovered with large-v3-turbo; mis-hearings corrected)")
+    recorded(church, record)
+    transcriber(church, monkeypatch)
+    code, said = church.kit("transcripts", "--fix", capsys=capsys)
+    assert "not by the kit's transcriber alone" in said and "transcribed 0 again" in said
+    assert church.records.read_transcript(church.records.read(record["id"]))["segments"][0][2] == "Words said once."
+
+
+def fetcher(church, monkeypatch, seen):
+    """fetch-recording, as if it downloaded the feed's MP3 into the sermon's working folder."""
+    module = church.tools.module(church.tools.get("fetch-recording"))
+
+    def run(job):
+        file = job.work / "recording.mp3"
+        file.write_bytes(b"feed")
+        seen.append(file)
+        return {"recording": {"file": str(file), "original": file.name, "kind": "audio", "duration": 204.0}}
+
+    monkeypatch.setattr(module, "run", run)
+
+
+def test_transcribing_again_keeps_the_record_s_own_recording(church, capsys, monkeypatch):
+    record = church.sermon(places={"podcast": {"audio": "https://example.org/sermon.mp3"}})
+    made_by_0_6_2(church, record)
+    record["recording"] = {"file": "2026-12-13 10.50.24.wav", "original": "2026-12-13 10.50.24.wav", "kind": "audio"}
+    record["filled"]["recording"] = {"by": "agent", "tool": "", "at": "2026-12-15T15:02:47+00:00"}
+    church.records.save(record)
+    before = {k: church.records.read(record["id"])[k] for k in ("recording",)}, church.records.read(record["id"])["filled"]["recording"]
+    seen = []
+    fetcher(church, monkeypatch, seen)
+    used = []
+    transcriber(church, monkeypatch, lambda job: used.append(job.needs["recording"]["file"]) or {"transcript": {
+        "model": "large-v3-turbo", "duration": 204.0, "filled": [], "unheard": [], "refill": 2.0,
+        "segments": [[0.0, 4.0, "Words said again."]]}})
+    code, said = church.kit("transcripts", "--fix", capsys=capsys)
+    assert code == 0 and "transcribed 1 again" in said
+    after = church.records.read(record["id"])
+    assert ({"recording": after["recording"]}, after["filled"]["recording"]) == before
+    assert used == [str(seen[0])] and not seen[0].exists()  # transcribed from the feed's copy, which is gone
+
+
+def test_a_run_stopped_part_way_leaves_the_record_as_it_was(church, capsys, monkeypatch):
+    record = church.sermon(places={"podcast": {"audio": "https://example.org/sermon.mp3"}})
+    made_by_0_6_2(church, record)
+    seen, on_disk = [], []
+    fetcher(church, monkeypatch, seen)
+
+    def stopped(job):
+        on_disk.append(church.records.read(record["id"]).get("recording"))
+        raise KeyboardInterrupt  # the run is stopped while it transcribes
+
+    transcriber(church, monkeypatch, stopped)
+    try:
+        church.kit("transcripts", "--fix", capsys=capsys)
+    except KeyboardInterrupt:
+        pass
+    assert on_disk == [None]  # even killed outright, the record never named the fetched file
+    assert "recording" not in church.records.read(record["id"]) and not seen[0].exists()
+
+
+def test_a_hint_is_tried_with_and_without(church, capsys, monkeypatch):
+    record = church.sermon()
+    recorded(church, record)
+
+    def run(job):
+        hinted = bool(job.settings["hint"])
+        words = "Pastor Cronin read Numbers six." if hinted else "Pastor Cronan read Numbers six."
+        return {"transcript": {"model": "large-v3-turbo", "duration": 204.0, "unheard": [], "refill": 2.0,
+                               "filled": [[10.0, 13.0]] if hinted else [], "segments": [[0.0, 4.0, words]]}}
+
+    transcriber(church, monkeypatch, run)
+    code, said = church.kit("transcripts", "--hint", "--words", "Cronin", record["id"], capsys=capsys)
+    assert code == 0 and '"Cronin": 1 times with the hint, 0 without' in said
+    assert "left without words: 1 with the hint, 0 without" in said and "without: cronan  |  with: cronin" in said
+    assert "but the first pass left out more" in said
+
+    monkeypatch.setattr(church.tools.module(church.tools.get("transcribe")), "run", lambda job: {"transcript": {
+        "model": "large-v3-turbo", "duration": 204.0, "unheard": [], "refill": 2.0, "filled": [],
+        "segments": [[0.0, 4.0, "Pastor Cronin read." if job.settings["hint"] else "Pastor Cronan read."]]}})
+    church.write("config/transcribe.toml", 'hint = "Cronin"\n')
+    church.tools.config.cache_clear()
+    code, said = church.kit("transcripts", "--hint", record["id"], capsys=capsys)
+    assert "Keep the hint: with it, Cronin came out as written" in said
+    church.write("config/transcribe.toml", "")
+    church.tools.config.cache_clear()
+    code, said = church.kit("transcripts", "--hint", record["id"], capsys=capsys)
+    assert code == 1 and "The church has no hint" in said

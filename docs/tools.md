@@ -200,7 +200,7 @@ Settings (the church's go in `config/transcribe.toml`):
 | Setting | What it is | Default |
 | --- | --- | --- |
 | `model` | The Whisper model. | `"large-v3-turbo"` |
-| `hint` | Words the model should expect, such as a name it spells wrong in every sermon. Leave it empty unless one does: Whisper takes a hint as words it has already heard, and with one it is more likely to leave a sentence out. Left empty, nothing is sent. | `""` |
+| `hint` | Words the model should expect, such as a name it spells wrong in every sermon. Leave it empty unless one does: Whisper takes a hint as words it has already heard, and with one it is more likely to leave a sentence out. Try it before keeping it: `uv run kit transcripts --hint --words "..." SERMON` transcribes a sermon with it and without and says which is better. Left empty, nothing is sent. | `""` |
 | `language` | The language spoken, as a two-letter code. | `"en"` |
 | `device` | Where the model runs: "auto" uses a graphics card when this machine has one it can use, and the processor otherwise. The church's settings are the same on every machine its work is done on, so leave it "auto" unless every one of them is the same; "cuda" or "cpu" only forces it. | `"auto"` |
 | `batch_size` | How many stretches of sound are worked on at once. 0 lets the tool choose: 8 on a graphics card, 4 on a processor. | `0` |
